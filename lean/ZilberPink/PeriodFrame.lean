@@ -23,7 +23,7 @@ def flagKernel (a : Fin r → ℤ) (B : Vec d → Mat r) : Set (Vec d) :=
 
 variable {a b : Fin r → ℤ} {A B : Vec d → Mat r}
 
-private theorem analytic_det_frame (ha : ∀ i j, AnalyticAt ℂ (fun t => A t i j) 0) :
+theorem analytic_det_frame (ha : ∀ i j, AnalyticAt ℂ (fun t => A t i j) 0) :
     AnalyticAt ℂ (fun t => (A t).det) 0 := by
   simp_rw [Matrix.det_apply']
   apply Finset.analyticAt_fun_sum
@@ -31,7 +31,7 @@ private theorem analytic_det_frame (ha : ∀ i j, AnalyticAt ℂ (fun t => A t i
   apply AnalyticAt.mul analyticAt_const
   exact Finset.analyticAt_fun_prod _ fun i _ => ha (σ i) i
 
-private theorem analytic_inverse_frame (ha : ∀ i j, AnalyticAt ℂ (fun t => A t i j) 0)
+theorem analytic_inverse_frame (ha : ∀ i j, AnalyticAt ℂ (fun t => A t i j) 0)
     (ha0 : (A 0).det ≠ 0) (i j : Fin r) :
     AnalyticAt ℂ (fun t => (A t)⁻¹ i j) 0 := by
   have hh : AnalyticAt ℂ (fun t => (A t).adjugate i j) 0 := by
@@ -45,14 +45,14 @@ private theorem analytic_inverse_frame (ha : ∀ i j, AnalyticAt ℂ (fun t => A
   simp_rw [Matrix.inv_def, Ring.inverse_eq_inv, Matrix.smul_apply, smul_eq_mul]
   exact ((analytic_det_frame ha).inv ha0).mul hh
 
-private theorem analytic_mul_frame
+theorem analytic_mul_frame
     (ha : ∀ i j, AnalyticAt ℂ (fun t => A t i j) 0)
     (hb : ∀ i j, AnalyticAt ℂ (fun t => B t i j) 0) (i j : Fin r) :
     AnalyticAt ℂ (fun t => (A t * B t) i j) 0 := by
   simp_rw [Matrix.mul_apply]
   exact Finset.analyticAt_fun_sum _ fun k _ => (ha i k).fun_mul (hb k j)
 
-private theorem tangent_mul_frame
+theorem tangent_mul_frame
     (ha : ∀ i j, AnalyticAt ℂ (fun t => A t i j) 0)
     (hb : ∀ i j, AnalyticAt ℂ (fun t => B t i j) 0) (v : Vec d) :
     tangent (fun t => A t * B t) v = A 0 * tangent B v + tangent A v * B 0 := by
@@ -65,7 +65,7 @@ private theorem tangent_mul_frame
   rw [fderiv_fun_mul (ha i k).differentiableAt (hb k j).differentiableAt]
   simp [mul_comm]
 
-private theorem tangent_congr_frame (h : A =ᶠ[𝓝 (0 : Vec d)] B) (v : Vec d) :
+theorem tangent_congr_frame (h : A =ᶠ[𝓝 (0 : Vec d)] B) (v : Vec d) :
     tangent A v = tangent B v := by
   ext i j
   have he : (fun t => A t i j) =ᶠ[𝓝 (0 : Vec d)] (fun t => B t i j) :=

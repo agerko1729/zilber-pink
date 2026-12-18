@@ -6,7 +6,7 @@
 
 ## Lean formalization
 
-[Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
+[Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
 **The general conjecture remains unproved in Lean.** The library proves a conditional reduction, special cases and parts of §§2–9 in Lean 4 and Mathlib. Its axiom check and kernel replay verify these declarations. The general implication has substantial geometric and arithmetic hypotheses.
 

@@ -2,6 +2,8 @@
 
 Section numbers refer to the [manuscript](../integral-zilber-pink.pdf). The [review](../REVIEW.md) and Appendix B give the sources of the mathematical arguments.
 
+The [§8 guide](COMPARISON.md) traces the two rank comparisons through [`strongFiniteness_of_comparisonPresentations`](ZilberPink/ComparisonFamilies.lean). **The universal premise of this implication remains unproved.**
+
 ## Geometric target
 
 The Lean statement has been written in coordinates so it can be inspected without assuming an arithmetic realization of the variation.
@@ -72,6 +74,8 @@ For arbitrary rank, [CurveReduction](ZilberPink/CurveReduction.lean) requires on
 
 [CountableCurve](ZilberPink/CountableCurve.lean) proves countability of all special subvarieties on a smooth curve with an analytic cover. This holds in every rank on the punctured line, without a global Hodge locus theorem.
 
+[CountableOptima](ZilberPink/CountableOptima.lean) extends the curve countability result to optima for the defect $a(Z)-\dim Z$ in every closed input. Under analytic covering hypotheses, each optimum is an irreducible component of the intersection of the input with a special subvariety. [NonDensity](ZilberPink/NonDensity.lean) proves that on an irreducible finite-dimensional Noetherian base, finiteness of optima in **every** closed input is equivalent to nondensity of the union of strict defect drops **relative to each irreducible subvariety**. This does not establish the required nondensity.
+
 ### A bound on detectors
 
 There is also a route to finiteness that avoids the family comparison. [TensorComplexity](ZilberPink/TensorComplexity.lean) specifies a size bound $N$ on a detector for a point attaining maximal group dimension. It requires the two tensor exponents $m,k$ and the self-pairing in the weight-zero variation to be at most $N$. The lattice and the pairing come from the given variation. Every subvariety admits a detector for some $N$.
@@ -95,7 +99,7 @@ The library constructs constant variations and the tensor operations on a given 
 | §4 | [Arithmetic](ZilberPink/Arithmetic.lean) constructs an action on the span of group matrices from invariant traces, then treats Lie brackets, an invariant lattice and the group-theoretic steps in removing inertia. | Nondegeneracy of the trace pairing in the application, identification of the tangent Lie algebra, Galois invariance, specialization over an integral model and purity. |
 | §5 | [Scalar](ZilberPink/Scalar.lean) proves the reflection argument for finite polynomial tests and the deduction from equality of the two weights. [FlagRank](ZilberPink/FlagRank.lean) constructs the matrix pencils from a filtered subspace and proves the jump for its graded quotients using minors. | Construction of the seeds, arithmetic specialization on disks before the de Rham realization exists, equality of the two exact weights, rigidity and descent. |
 | §§6–7 | [Transport](ZilberPink/Energy/Transport.lean) gives finite-orbit transfer under pullback, marking transport and passage from subgroups of finite index. | Approximation by curves, local non-abelian Hodge loci, a quantitatively separated parameter, the Esnault–Kerz extension and the path-geometric presentation on the total space. |
-| §8 | [Tangents](ZilberPink/Tangents.lean), [Comparison](ZilberPink/Comparison.lean), [FiberPower](ZilberPink/FiberPower.lean) and [Transfer](ZilberPink/Transfer.lean) handle rank-nullity, the size contradiction, the uniform bound in complex fibers, and changes of input and defect. [HeightCost](ZilberPink/HeightCost.lean) proves the required Northcott bound for incidence descriptions of bounded degrees and normalized coefficient height. | Existence and estimates for comparison representatives, algebraicity of Hodge loci, recovery by Chow forms with the geometric degree and normalization used in §8.2, joint orbit dimensions and the family’s component bounds. |
+| §8 | The [§8 guide](COMPARISON.md) explains the arithmetic envelope, ordinary rank comparison, polynomial sampling, correction and transfer on the high power. [Tangents](ZilberPink/Tangents.lean), [Comparison](ZilberPink/Comparison.lean), [FiberPower](ZilberPink/FiberPower.lean) and [Transfer](ZilberPink/Transfer.lean) handle rank-nullity, the size contradiction, the uniform bound in complex fibers, and changes of input and defect. [HeightCost](ZilberPink/HeightCost.lean) proves the required Northcott bound for incidence descriptions of bounded degrees and normalized coefficient height. | Existence and estimates for comparison representatives, algebraicity of Hodge loci, recovery by Chow forms with the geometric degree and normalization used in §8.2, joint orbit dimensions and the family’s component bounds. |
 | §9 | [Filtered](ZilberPink/Filtered.lean) and [Fixed](ZilberPink/Fixed.lean) treat strict filtered maps and simple Lie factors. [Reduction](ZilberPink/Reduction.lean) composes the conditional results of §§8–9 for the coordinate target. | Construction of the subquotient from the moving variation and its fibers, the algebraicity and analytic branch inputs specified above, and the singular-image comparison. |
 
 ### Exact strength of the counting premises

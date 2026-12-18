@@ -28,6 +28,50 @@ example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
   V.conclusion_iff_of_projective_curve hs hd hc hp A
 
 #print ZilberPink.Coordinates.StrongFiniteness
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] {n : ℕ} {M : ProjectiveModel X n}
+    (h : M.StableOverAlgebraics) (Z : Subvariety X) :
+    Z ≤ h.envelope Z ∧ Chow.DefinedOverAlgebraics M.chow (h.envelope Z : Set X) ∧
+      ∀ Y : Subvariety X, Chow.DefinedOverAlgebraics M.chow (Y : Set X) →
+        Z ≤ Y → h.envelope Z ≤ Y :=
+  ⟨h.le_envelope Z, h.envelope_defined Z, fun _ hy hle => h.envelope_le hy hle⟩
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r)
+    (h : M.StableOverAlgebraics) (hs : M.Smooth) (A : Set X) (B H : Subvariety X → ℕ)
+    (e : V.GraphEstimates h A B H) :
+    (optima V.data.e (inside A)).Finite ∧
+      ∀ Z ∈ optima V.data.e (inside A), Chow.DefinedOverAlgebraics M.chow (Z : Set X) :=
+  e.finite_defined hs
+
+#print ZilberPink.Coordinates.ComparisonPresentations
+#print ZilberPink.Coordinates.ComparisonFamily
+#print ZilberPink.Coordinates.ArithmeticPower
+#print ZilberPink.Coordinates.Variation.GraphEstimates
+#print ZilberPink.Coordinates.Variation.MarkedGraph.OrdinaryInput
+#print ZilberPink.Coordinates.Variation.PrecisionInput
+#print ZilberPink.Coordinates.Variation.MarkedGraph.DetectsFlag
+#print ZilberPink.Coordinates.Variation.MarkedGraph.KernelLifts
+#print ZilberPink.Coordinates.Variation.MarkedGraph.Lifts
+#print ZilberPink.Coordinates.Variation.MarkedGraph
+#print ZilberPink.Precision.Samples
+#print ZilberPink.Precision.Gap
+#print ZilberPink.Precision.Moderate
+#print ZilberPink.Precision.Negligible
+#check ZilberPink.Coordinates.strongFiniteness_of_comparisonPresentations
+#print axioms ZilberPink.Coordinates.strongFiniteness_of_comparisonPresentations
+#check ZilberPink.Coordinates.ArithmeticPower.uniform
+#check ZilberPink.Coordinates.Variation.ComparisonGerm.rank
+#check ZilberPink.Coordinates.Variation.GraphEstimates.finite_defined
+#check ZilberPink.Coordinates.Variation.marked_lie_descent
+#check ZilberPink.Coordinates.rationalCore_bracket_of_generic
+#check ZilberPink.Coordinates.Variation.MarkedGraph.ordinary
+#check ZilberPink.Coordinates.Variation.PrecisionInput.comparison
+#check ZilberPink.Precision.exists_graph_samples
+#check ZilberPink.Precision.Samples.correct
+#check ZilberPink.GridSampling.exists_in_polydisk
+
 #check ZilberPink.Coordinates.strongFiniteness_of_obligations
 #print ZilberPink.Coordinates.Obligations
 #print ZilberPink.Coordinates.Geometry

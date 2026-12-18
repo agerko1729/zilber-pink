@@ -38,25 +38,34 @@ theorem extend_to_complex {F : Type} [Field F] [Algebra F ℂ] (e : F ≃+* F) :
   simpa using hσ (MvPolynomial.C x)
 
 /-- Translation on the polynomial algebra moves a given transcendental number. -/
-theorem exists_complex_aut_translate {x : ℂ} (hx : Transcendental ℚ x) :
-    ∃ σ : ℂ ≃+* ℂ, σ x = x + 1 := by
-  have hi : AlgebraicIndepOn ℚ id {x} :=
+theorem exists_complex_algAut_translate {F : Type} [Field F] [Algebra F ℂ]
+    {x : ℂ} (hx : Transcendental F x) :
+    ∃ σ : ℂ ≃ₐ[F] ℂ, σ x = x + 1 := by
+  have hi : AlgebraicIndepOn F id {x} :=
     (algebraicIndependent_singleton_iff (⟨x, rfl⟩ : ({x} : Set ℂ))).mpr hx
   obtain ⟨s, hsub, hs⟩ := exists_isTranscendenceBasis_superset hi
   let i : s := ⟨x, hsub rfl⟩
-  let f : MvPolynomial s ℚ →ₐ[ℚ] MvPolynomial s ℚ :=
+  let f : MvPolynomial s F →ₐ[F] MvPolynomial s F :=
     MvPolynomial.aeval (fun j => MvPolynomial.X j + 1)
-  let g : MvPolynomial s ℚ →ₐ[ℚ] MvPolynomial s ℚ :=
+  let g : MvPolynomial s F →ₐ[F] MvPolynomial s F :=
     MvPolynomial.aeval (fun j => MvPolynomial.X j - 1)
-  have hfg : f.comp g = AlgHom.id ℚ _ := by
+  have hfg : f.comp g = AlgHom.id F _ := by
     ext j : 1
     simp [f, g]
-  have hgf : g.comp f = AlgHom.id ℚ _ := by
+  have hgf : g.comp f = AlgHom.id F _ := by
     ext j : 1
     simp [f, g]
   obtain ⟨σ, hσ⟩ := extend_on_basis hs (AlgEquiv.ofAlgHom f g hfg hgf).toRingEquiv
-  refine ⟨σ, ?_⟩
+  have hfix (x : F) : σ (algebraMap F ℂ x) = algebraMap F ℂ x := by
+    simpa [f] using hσ (MvPolynomial.C x)
+  refine ⟨AlgEquiv.ofRingEquiv hfix, ?_⟩
+  change σ x = x + 1
   simpa [f, i] using hσ (MvPolynomial.X i)
+
+theorem exists_complex_aut_translate {x : ℂ} (hx : Transcendental ℚ x) :
+    ∃ σ : ℂ ≃+* ℂ, σ x = x + 1 := by
+  obtain ⟨σ, hσ⟩ := exists_complex_algAut_translate hx
+  exact ⟨σ.toRingEquiv, hσ⟩
 
 /-- A complex number fixed by all field automorphisms is rational. -/
 theorem rational_of_fixed {x : ℂ} (hx : ∀ σ : ℂ ≃+* ℂ, σ x = x) :

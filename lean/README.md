@@ -6,11 +6,12 @@
 
 Start with [Conjecture.lean](ZilberPink/Conjecture.lean). `ZilberPink.Coordinates.StrongFiniteness` is a **definition of a proposition**. It uses a strengthened closed-input formulation of [Baldi–Klingler–Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0). See the [mathematical scope](SCOPE.md) for the conventions and the missing comparison with the usual geometric objects.
 
-Three implications express the remaining work at different levels.
+Four implications express the remaining work at different levels.
 
 - [`Coordinates.strongFiniteness_of_obligations`](ZilberPink/Reduction.lean) takes the dimension comparisons in `Geometry` and an `AmbientReduction` for every closed input.
 - [`Coordinates.strongFiniteness_of_inputs`](ZilberPink/Main.lean) derives `Geometry` from analytic covers of the subvarieties, algebraicity of certain transported point-group loci and [local data on analytic branches](ZilberPink/LocalBounds.lean). It needs the same ambient reductions. [`Coordinates.fromCover`](ZilberPink/Realization.lean) supplies some of their fields from a finite group cover and a locally closed embedding.
 - [`Coordinates.strongFiniteness_of_presentations`](ZilberPink/Presentations.lean) uses dominating models, properties of the space of bounded integral classes of weight zero, branch data on the remaining strict inclusions and arithmetic reductions only on irreducible inputs.
+- [`Coordinates.strongFiniteness_of_comparisonPresentations`](ZilberPink/ComparisonFamilies.lean) replaces the abstract arithmetic reduction by a finite group cover, a family, and a smooth base in projective coordinates of an auxiliary arithmetic input with its own variation. The high power must have matching loci and dimensions. The [graph estimates](ZilberPink/GraphFiniteness.lean) on that input require ordinary and finite-precision comparison data. See the [§8 proof guide](COMPARISON.md) for the logical dependencies and the open existence problems.
 
 **No theorem proves these premises in general.** In particular, an ambient reduction requires [tangent and size estimates](ZilberPink/Chow.lean) on a power of a family. The [logical audit](ZilberPink/ChowAudit.lean) shows exactly how much is being assumed. For fixed coordinates, nonnegative dimensions and a controlling cost, the estimates amount to finiteness on that power together with polynomial descriptions for the optima. [Freely chosen coordinates](ZilberPink/ArbitraryCoordinates.lean) can make even the description requirement vacuous. The §§2–7 results do not yet give the necessary arithmetic and Hodge comparison theorems.
 
@@ -20,6 +21,8 @@ Three implications express the remaining work at different levels.
 - The entire coordinate conclusion holds for [constant variations](ZilberPink/Constant.lean) and [single Hodge types](ZilberPink/TateType.lean), including rank one.
 - [In ranks at most three](ZilberPink/LowRank.lean) both conclusions hold on smooth curves of positive period rank or with a connected analytic cover. On [the affine line minus any finite set](ZilberPink/AffineLine.lean) the result applies to every variation in these ranks, regardless of monodromy or period rank.
 - In every rank, Lean proves [local holomorphic equations](ZilberPink/AnalyticTransport.lean) for the transported containment locus using one [integral tensor](ZilberPink/Detector.lean). It proves the required Zariski closedness for [smooth compact curves with connected analytic covers](ZilberPink/Compactification.lean), including classically connected smooth projective curves.
+
+[CountableOptima](ZilberPink/CountableOptima.lean) proves that every closed input on a finitely punctured affine line has **at most countably many** optimal subvarieties for $a(Z)-\dim Z$ in every rank. Finiteness in arbitrary rank remains open.
 
 Under analytic covering hypotheses Lean compares [actual nested point groups](ZilberPink/GenericContainment.lean), proves [strict decrease of domain dimension](ZilberPink/GlobalOrbit.lean) for proper special inclusions and identifies [special components](ZilberPink/SpecialComponent.lean). The reduction to spaces of bounded integral classes [constructs the weight-zero variation](ZilberPink/TwistVariation.lean) and [proves the image formula](ZilberPink/AlgebraicTransport.lean).
 
