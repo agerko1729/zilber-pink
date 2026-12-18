@@ -1,18 +1,23 @@
 import ZilberPink.Arithmetic
 import ZilberPink.Atlas
+import ZilberPink.Compactification
 import ZilberPink.Constant
 import ZilberPink.Curve
+import ZilberPink.CurveReduction
 import ZilberPink.Energy
 import ZilberPink.Entropy
 import ZilberPink.Filtered
 import ZilberPink.Fixed
 import ZilberPink.FlagRank
+import ZilberPink.FlatTransport
 import ZilberPink.FullPeriod
+import ZilberPink.LowRank
 import ZilberPink.Main
 import ZilberPink.PeriodSource
-import ZilberPink.TensorDetector
+import ZilberPink.SmoothCover
 import ZilberPink.Tangents
 import ZilberPink.TateType
+import ZilberPink.TensorDetector
 import ZilberPink.Trace
 
 /-!

@@ -17,7 +17,8 @@ There are two ways to read the last part of the proposed proof.
 
 - For every variation in this model, the [period rank](ZilberPink/PeriodRank.lean) is attained and [does not exceed the domain dimension](ZilberPink/PeriodDomain.lean). In the case of equality on the base the numerical atypical locus is empty.
 - The entire coordinate conclusion holds for [constant variations](ZilberPink/Constant.lean) and [single Hodge types](ZilberPink/TateType.lean), including rank one.
-- In rank two it holds for any smooth curve of [positive period rank](ZilberPink/Curve.lean) and for all [finitely punctured affine lines](ZilberPink/FlatConclusion.lean), without a hypothesis on the period rank. The latter theorem quantifies over all variations on an [explicit projective model](ZilberPink/AffineLine.lean).
+- [In ranks at most three](ZilberPink/LowRank.lean) both conclusions hold on smooth curves of positive period rank or with a connected analytic cover. On [the affine line minus any finite set](ZilberPink/AffineLine.lean) the result applies to every variation in these ranks, regardless of monodromy or period rank.
+- In every rank, Lean proves [local holomorphic equations](ZilberPink/AnalyticTransport.lean) for the transported containment locus using one [integral tensor](ZilberPink/Detector.lean). It proves the required Zariski closedness for [smooth compact curves with connected analytic covers](ZilberPink/Compactification.lean), including classically connected smooth projective curves.
 
 The [scope guide](SCOPE.md) includes the other cases and maps the proofs and unproved inputs to the manuscript.
 

@@ -44,6 +44,25 @@ can have the same axiom list as an unconditional theorem.
 #check ZilberPink.Coordinates.AffineLine.conclusion_rank_two
 #print axioms ZilberPink.Coordinates.AffineLine.conclusion_rank_two
 
+#check ZilberPink.Coordinates.Tensor.exists_lineDetector
+#check ZilberPink.Coordinates.Tensor.LineDetector.containment_iff
+#check ZilberPink.Coordinates.Variation.transported_eq_orbitLocus
+#check ZilberPink.Coordinates.Variation.balanced_detector
+#check ZilberPink.Coordinates.weil_posDef
+#check ZilberPink.Coordinates.Variation.finite_balanced_near
+#check ZilberPink.Coordinates.Variation.analytic_transported
+#check ZilberPink.Coordinates.ProjectiveModel.PlotAnalyticSet.local_equations
+#check ZilberPink.Coordinates.ProjectiveModel.SmoothOfDim.analyticCover
+#check ZilberPink.Coordinates.Variation.closedTransported_of_compact_curve
+#check ZilberPink.Coordinates.Variation.closedTransported_of_compactification
+#check ZilberPink.Coordinates.Variation.domain_le_one_low_rank
+#check ZilberPink.Coordinates.conclusion_curve_of_reduction
+#check ZilberPink.Coordinates.conclusion_closed_period_zero
+#check ZilberPink.Coordinates.conclusion_low_rank_curve
+#check ZilberPink.Coordinates.AffineLine.conclusion_low_rank
+#print axioms ZilberPink.Coordinates.AffineLine.conclusion_low_rank
+#print ZilberPink.Coordinates.Variation.ClosedTensorOrbits
+
 #check ZilberPink.Coordinates.conclusion_rank_one
 #check ZilberPink.Coordinates.constant_conclusion
 #check ZilberPink.Coordinates.conclusion_rank_two_curve
