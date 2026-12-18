@@ -328,6 +328,24 @@ example (F : Finset ℂ) (r : ℕ) (V : Variation (AffineLine.model F) r)
 #print ZilberPink.Coordinates.Variation.ArithmeticPatch
 #print ZilberPink.Coordinates.Variation.ArithmeticPatch.HasRepresentatives
 #check ZilberPink.Coordinates.Variation.ArithmeticPatch.frequently_source
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
+    (hM : M.StableOverAlgebraics) (Z : Subvariety X) {A : Set X}
+    (hA : Chow.DefinedOverAlgebraics M.chow A) (hz : Z ∈ optima V.data.e (inside A))
+    (ht : V.ClosedTensorOrbits ∨ sdim (hM.envelope Z) ≤ 1)
+    {E : Set X} (hE : IsClosed E) (hZ : ¬ (Z : Set X) ⊆ E)
+    (hD : ∀ x ∈ (Z : Set X), x ∉ E → ∃ (s : ℕ) (L : M.ImmersedPlot (whole X) x s)
+      (D : V.ArithmeticPatch L), D.HasRepresentatives hM Z) :
+    Chow.DefinedOverAlgebraics M.chow (Z : Set X) :=
+  Variation.optimum_defined_of_patches hM Z hs hA hz ht hE hZ hD
+
+#print ZilberPink.Coordinates.Variation.MarkedDescentInput
+#check ZilberPink.Coordinates.Variation.near_markedGroup_of_tensorOrbits
+#check ZilberPink.Coordinates.Variation.marked_descent_of_tensorOrbits
+#check ZilberPink.Coordinates.Variation.sheets_of_curve_envelope
+#check ZilberPink.Coordinates.Variation.optimum_defined_of_patches_curve
+#print axioms ZilberPink.Coordinates.Variation.marked_descent_of_tensorOrbits
 #check ZilberPink.Coordinates.Variation.optimum_defined_of_patches
 #check ZilberPink.Coordinates.Variation.ArithmeticPatch.hasRepresentatives_iff_transcendental_constant
 #check ZilberPink.Coordinates.WeightTwoLine.affineLine_obstruction

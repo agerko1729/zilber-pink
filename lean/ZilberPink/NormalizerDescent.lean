@@ -3,7 +3,7 @@ import ZilberPink.GradeLimit
 import ZilberPink.LieNormalizer
 import ZilberPink.NormalizingDirections
 import ZilberPink.RationalLieCore
-import ZilberPink.SmoothMarkedDescent
+import ZilberPink.TensorMarkedDescent
 
 /-!
 # Marked descent through the normalizer
@@ -26,11 +26,16 @@ variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
     {Y : Subvariety X} {x i : X} {j : Fin n}
     {I : Type*} {l : Filter I} [l.NeBot] {t : I → X} {R : Submodule ℂ (Mat r)}
 
+/-- The global tensor-orbit property or the local alternative
+for bounded classes at this center suffices for marked descent. -/
+def MarkedDescentInput (Y : Subvariety X) (i x : X) : Prop :=
+  V.ClosedTensorOrbits ∨ ∀ m k K, (V.tensorVariation m k).BoundedSheetAlternative Y i x K
+
 /-- Generic orbit directions modulo the limiting flag stabilizer.
 No rationality assumption on the given subspace is needed. -/
 theorem marked_lie_descent (hs : M.SmoothOfDim d) (hM : M.StableOverAlgebraics)
     (hi : x ∈ V.patch i)
-    (hb : ∀ m k K, (V.tensorVariation m k).BoundedSheetAlternative Y i x K)
+    (hb : V.MarkedDescentInput Y i x)
     (he : M.arithmeticClosure {x} = (Y : Set X)) (hxj : M.rep x j ≠ 0)
     (hj : ∀ᶠ s in l, M.rep (t s) j ≠ 0) (ht : Tendsto (M.chart j ∘ t) l (𝓝 (M.chart j x)))
     (ha : ∀ᶠ s in l, M.AlgebraicPoint (t s)) (hy : ∀ᶠ s in l, t s ∈ (Y : Set X))
@@ -54,7 +59,8 @@ theorem marked_lie_descent (hs : M.SmoothOfDim d) (hM : M.StableOverAlgebraics)
     filter_upwards [hy, hpatch, hsub] with s hys hsi hls
     exact ⟨hys, hsi, pointGroup_subset_normalizer hC hcb (V.polarized i (t s) hsi).basis hls⟩
   obtain ⟨y, hy, hyi, hxy, hle, _, _, hr⟩ :=
-    V.marked_descent_smooth hs.smooth hM hi hb he hxj hj ht ha hg hm
+    Or.elim hb (fun h => V.marked_descent_of_tensorOrbits hs.smooth hM hi h he hxj hj ht ha hg hm)
+      (fun h => V.marked_descent_smooth hs.smooth hM hi h he hxj hj ht ha hg hm)
   have hn : ∀ T ∈ V.chartLieSpace hyi, ∀ U ∈ C, T * U - U * T ∈ C := by
     intro T hT
     exact lie_normalizer_iff.mp (lieSpace_mono (V.markedGroup_rational hyi) hg hle hT)
@@ -71,7 +77,7 @@ variable {V} (q : V.MarkedGraph Y)
 /-- The marking derivative need only lift the fixed subspace
 modulo the stabilizer. It need not contain the Lie normalizer. -/
 theorem lifts_of_lie_limit (hs : M.SmoothOfDim d) (hM : M.StableOverAlgebraics)
-    (hb : ∀ m k K, (V.tensorVariation m k).BoundedSheetAlternative Y q.i (q.base 0) K)
+    (hb : V.MarkedDescentInput Y q.i (q.base 0))
     (he : M.arithmeticClosure {q.base 0} = (Y : Set X))
     (hj : ∀ᶠ s in l, M.rep (t s) q.j ≠ 0)
     (ht : Tendsto (M.chart q.j ∘ t) l (𝓝 (M.chart q.j (q.base 0))))

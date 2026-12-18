@@ -112,7 +112,7 @@ theorem FrameChart.ordinaryInput_of_deRham [IrreducibleSpace X]
     (s : b.Source Z) (he : M.arithmeticClosure {b.base 0} = (Y : Set X)) (hc : C.Regular)
     (hp : b.RegularProjection C)
     (H : DeRhamComparison C.g (b.θ ∘ C.g) (b.S ∘ b.π ∘ C.g))
-    (hs : ∀ m k K, ∃ B : (V.tensorVariation m k).BoundedPresentation K, B.GenericallyOpenOver Y)
+    (hs : V.ClosedTensorOrbits ∨ sdim Y ≤ 1)
     (hr : (0 : Vec d) ∈ closure {v | (b.restrict C hp he).Representative v}) :
     (b.restrict C hp he).OrdinaryInput Z := by
   let q := b.restrict C hp he
@@ -120,7 +120,7 @@ theorem FrameChart.ordinaryInput_of_deRham [IrreducibleSpace X]
   have hx : b.base 0 ∈ (Z : Set X) := by
     simpa only [s.center, b.π₀] using s.lands.self_of_nhds
   exact q.ordinaryInput_of_identity_fiber hM hx he hf hm (b.source_lift C s)
-    (V.sheet_of_arithmeticClosure hM he b.mem hs) hr
+    (V.markedDescentInput_of_orbits_or_curve hM he b.mem hs) hr
 
 end Variation
 end ZilberPink.Coordinates

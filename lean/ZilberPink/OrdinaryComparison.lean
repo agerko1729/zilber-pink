@@ -84,7 +84,7 @@ structure OrdinaryInput (Z : Subvariety X) : Prop where
     AnalyticAt ℂ u 0 ∧ u 0 = 0 ∧ (∀ᶠ v in 𝓝 0, q.Ψ (u v) = 1) ∧
       (∀ᶠ v in 𝓝 0, q.base (q.p (u v)) ∈ (Z : Set X)) ∧
       Function.Injective (fderiv ℂ (q.p ∘ u) 0)
-  sheet : ∀ m k K, (V.tensorVariation m k).BoundedSheetAlternative Y q.i (q.base 0) K
+  descent : V.MarkedDescentInput Y q.i (q.base 0)
   approx : ∃ t : ℕ → X,
     (∀ᶠ i in atTop, M.rep (t i) q.j ≠ 0) ∧
     Tendsto (M.chart q.j ∘ t) atTop (𝓝 (M.chart q.j (q.base 0))) ∧
@@ -97,7 +97,7 @@ theorem ordinary (hs : M.SmoothOfDim d) (hM : M.StableOverAlgebraics)
   obtain ⟨t, hj, ht, ha, hy, hl⟩ := hq.approx
   obtain ⟨u, hu, hu₀, hid, _, hi⟩ := hq.graph
   refine ⟨⟨q, ?_, q.directions_of_graph hu hu₀ hid hi, q.flagBound_of_generic hq.point hq.flag⟩⟩
-  apply q.lifts_of_lie_limit hs hM hq.sheet hq.generic hj ht ha hy
+  apply q.lifts_of_lie_limit hs hM hq.descent hq.generic hj ht ha hy
     (rationalCore_bracket_of_generic q.identity q.marking hq.form) hl
   intro A hA
   obtain ⟨v, hv⟩ := rationalCore_le _ hA

@@ -54,7 +54,7 @@ theorem ordinaryInput_of_identity_fiber [IrreducibleSpace X]
       AnalyticAt ℂ u 0 ∧ u 0 = 0 ∧ (∀ᶠ v in 𝓝 0, q.Ψ (u v) = 1) ∧
         (∀ᶠ v in 𝓝 0, q.base (q.p (u v)) ∈ (Z : Set X)) ∧
         Function.Injective (fderiv ℂ (q.p ∘ u) 0))
-    (hs : ∀ m k K, (V.tensorVariation m k).BoundedSheetAlternative Y q.i (q.base 0) K)
+    (hs : V.MarkedDescentInput Y q.i (q.base 0))
     (hr : (0 : Vec q.t) ∈ closure {v | q.Representative v}) :
     q.OrdinaryInput Z := by
   obtain ⟨a, ha, ht⟩ := mem_closure_iff_seq_limit.mp hr

@@ -61,8 +61,7 @@ theorem exists_chart_with_representatives (T : M.ImmersedPlot Z x (Order.height 
   exact ⟨w u, h, hq, he, d, C, hp d C, hC, ⟨a⟩, hrep⟩
 
 theorem ordinary (T : M.ImmersedPlot Z x (Order.height Z).toNat)
-    (hs : ∀ m k K, ∃ B : (V.tensorVariation m k).BoundedPresentation K,
-      B.GenericallyOpenOver (hM.envelope Z))
+    (hs : V.ClosedTensorOrbits ∨ sdim (hM.envelope Z) ≤ 1)
     (hr : D.HasRepresentatives hM Z) :
     ∃ q : V.MarkedGraph (hM.envelope Z), q.OrdinaryInput Z := by
   obtain ⟨w, h, hq, he, d, C, hp, hC, ⟨a⟩, hrep⟩ := D.exists_chart_with_representatives hM Z T hr
@@ -76,8 +75,7 @@ end ArithmeticPatch
 Zariski open of the source suffices. No hypothesis on the smoothness
 or arithmeticity of the source is needed. -/
 theorem ordinary_of_patches
-    (hs : ∀ m k K, ∃ B : (V.tensorVariation m k).BoundedPresentation K,
-      B.GenericallyOpenOver (hM.envelope Z))
+    (hs : V.ClosedTensorOrbits ∨ sdim (hM.envelope Z) ≤ 1)
     {E : Set X} (hE : IsClosed E) (hZ : ¬ (Z : Set X) ⊆ E)
     (hD : ∀ x ∈ (Z : Set X), x ∉ E → ∃ (s : ℕ) (L : M.ImmersedPlot (whole X) x s)
       (D : V.ArithmeticPatch L), D.HasRepresentatives hM Z) :
@@ -94,8 +92,7 @@ theorem ordinary_of_patches
 input. The conclusion uses the original projective coordinates. -/
 theorem optimum_defined_of_patches (hm : M.Smooth) {A : Set X}
     (hA : Chow.DefinedOverAlgebraics M.chow A) (hz : Z ∈ optima V.data.e (inside A))
-    (hs : ∀ m k K, ∃ B : (V.tensorVariation m k).BoundedPresentation K,
-      B.GenericallyOpenOver (hM.envelope Z))
+    (hs : V.ClosedTensorOrbits ∨ sdim (hM.envelope Z) ≤ 1)
     {E : Set X} (hE : IsClosed E) (hZ : ¬ (Z : Set X) ⊆ E)
     (hD : ∀ x ∈ (Z : Set X), x ∉ E → ∃ (s : ℕ) (L : M.ImmersedPlot (whole X) x s)
       (D : V.ArithmeticPatch L), D.HasRepresentatives hM Z) :
@@ -103,5 +100,22 @@ theorem optimum_defined_of_patches (hm : M.Smooth) {A : Set X}
   obtain ⟨q, hq⟩ := ordinary_of_patches hM Z hs hE hZ hD
   obtain ⟨P⟩ := q.ordinary hm.2 hM hq
   exact V.optimum_defined_of_germ hM hm.1 hA hz P
+
+/-- For an arithmetic input all of whose components have
+dimension at most one, the representative condition on patches
+suffices. There is no global tensor-algebraicity premise. -/
+theorem optimum_defined_of_patches_curve (hm : M.Smooth) {A : Set X}
+    (hA : Chow.DefinedOverAlgebraics M.chow A) (hz : Z ∈ optima V.data.e (inside A))
+    (hd : ∀ C ∈ maximalMembers (inside A), sdim C ≤ 1)
+    {E : Set X} (hE : IsClosed E) (hZ : ¬ (Z : Set X) ⊆ E)
+    (hD : ∀ x ∈ (Z : Set X), x ∉ E → ∃ (s : ℕ) (L : M.ImmersedPlot (whole X) x s)
+      (D : V.ArithmeticPatch L), D.HasRepresentatives hM Z) :
+    Chow.DefinedOverAlgebraics M.chow (Z : Set X) := by
+  have hY : hM.envelope Z ∈ inside A := M.arithmeticClosure_minimal hA hz.1
+  have inc := sdim_strictMono hm.1
+  obtain ⟨C, hC, he⟩ := exists_maximal_above sdim (inside A) (sdim (whole X))
+    (fun Y _ => inc.monotone (le_whole Y)) (fun _ _ _ _ hp => inc hp) hY
+  exact optimum_defined_of_patches hM Z hm hA hz (Or.inr ((inc.monotone he).trans (hd C hC)))
+    hE hZ hD
 
 end ZilberPink.Coordinates.Variation

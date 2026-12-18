@@ -1,5 +1,6 @@
 import ZilberPink.ArithmeticFrameChart
 import ZilberPink.ArithmeticPlot
+import ZilberPink.CurveSheet
 import ZilberPink.GenericGraphPoint
 import ZilberPink.RegularConnection
 
@@ -13,6 +14,19 @@ the frame tuple and recover the source graph inside that chart.
 The representative hypothesis and arithmetic regularity of the
 period data are substantive inputs.
 -/
+
+namespace ZilberPink.Coordinates.Variation
+
+/-- At an arithmetic-generic center we can use the global
+tensor property, or one-variable analyticity on a curve. -/
+theorem markedDescentInput_of_orbits_or_curve {X : Type} [TopologicalSpace X]
+    [IrreducibleSpace X] {n r : ℕ} {M : ProjectiveModel X n}
+    (V : Variation M r) {Y : Subvariety X} {i x : X} (hM : M.StableOverAlgebraics)
+    (he : M.arithmeticClosure {x} = (Y : Set X)) (hi : x ∈ V.patch i)
+    (hs : V.ClosedTensorOrbits ∨ sdim Y ≤ 1) : V.MarkedDescentInput Y i x :=
+  hs.imp_right (V.sheets_of_curve_envelope hM he hi)
+
+end ZilberPink.Coordinates.Variation
 
 namespace ZilberPink.Coordinates.Variation.FrameChart
 
@@ -60,21 +74,21 @@ variable [IrreducibleSpace X]
 theorem ordinaryInput (hM : M.StableOverAlgebraics) (σ : b.Source Z)
     (he : M.arithmeticClosure {b.base 0} = (Y : Set X)) (hc : C.Regular)
     (hp : b.RegularProjection C) (hf : b.RegularFlag C) (hm : b.RegularConnection C)
-    (hs : ∀ m k K, ∃ B : (V.tensorVariation m k).BoundedPresentation K, B.GenericallyOpenOver Y)
+    (hs : V.ClosedTensorOrbits ∨ sdim Y ≤ 1)
     (hr : (0 : Vec d) ∈ closure {v | (b.restrict C hp he).Representative v}) :
     (b.restrict C hp he).OrdinaryInput Z := by
   have hx : b.base 0 ∈ (Z : Set X) := by
     simpa only [σ.center, b.π₀] using σ.lands.self_of_nhds
   exact (b.restrict C hp he).ordinaryInput_of_identity_fiber hM hx he
     (relationsPersist_of_regular C.relations hf) (b.relationsPersist C hc hm)
-    (b.source_lift C σ) (V.sheet_of_arithmeticClosure hM he b.mem hs) hr
+    (b.source_lift C σ) (V.markedDescentInput_of_orbits_or_curve hM he b.mem hs) hr
 
 /-- Once the regularity and representative hypotheses are
 available for the arithmetic charts, the existence of a chart
 with regular Jacobian is automatic. -/
 theorem exists_ordinaryInput (hM : M.StableOverAlgebraics) (σ : b.Source Z)
     (he : M.arithmeticClosure {b.base 0} = (Y : Set X))
-    (hs : ∀ m k K, ∃ B : (V.tensorVariation m k).BoundedPresentation K, B.GenericallyOpenOver Y)
+    (hs : V.ClosedTensorOrbits ∨ sdim Y ≤ 1)
     (h : ∀ (d : ℕ) (C : Specialization.Chart x d), C.Regular →
       ∃ hp : b.RegularProjection C, b.RegularFlag C ∧ b.RegularConnection C ∧
         (0 : Vec d) ∈ closure {v | (b.restrict C hp he).Representative v}) :
