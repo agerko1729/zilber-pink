@@ -1,0 +1,45 @@
+# Final review of the conditional proof proposal
+
+18 December 2026 · Revision 8
+
+## Assessment
+
+One final adversarial review used three automated readers of the same frozen revision. They covered §§2–4 and Appendix A, §§5–6, and §§1 and 7–9, respectively. A further check examined the links between those sections, the scope of the cited results and attribution. The review found no new blocking gap **under the stated comparison hypotheses**. It did not establish the correctness of the three comparison preprints or provide an independent human or formal verification of the proposed extensions.
+
+The [manuscript](integral-zilber-pink.pdf) addresses [Baldi–Klingler–Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0) in the polarizable pure integral setting. Theorem 1.1 is conditional. There is no assertion for general mixed variations or effective bounds for the atypical locus.
+
+## What is assumed
+
+The following links refer to the exact source revision used in the proof.
+
+- [Adelic comparison for tensors and Hodge filtrations (ADC)](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex) supplies the tensor and Hodge measurement results. [Theorem H.1](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L13800-L13974) is the starting point for the trace argument.
+- [Monodromy and algebraic relations among periods (MAP)](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex) supplies the algebraic approximation and return estimates. The [full cover in §4.1](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex#L1668-L1778) matters before restricting to a curve.
+- [Effective Zilber–Pink for mixed Shimura varieties (EZP)](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex) supplies [arithmetic specialization, Theorem 12.12](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L8436-L8527), and [comparison of sizes, Theorem 7.6](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L2831-L2862). The latter is applied to a fixed ambient list of triples in the ordinary ultrapower setting.
+
+Appendix B gives a more detailed account of the inputs. The paper does not reprove their foundations.
+
+## Where independent checking matters most
+
+| Location | What to check |
+| --- | --- |
+| Lemma 2.2 and Appendix A | **Highest risk.** ADC H.1 uses Hodge data in both collections of embeddings and logarithmically many binary digits. The argument here uses only finite pointed data in one collection. Its entropy bound must survive a much larger digit range, including the cost of every lower digit. The Hodge comparison is made only on the short central range. |
+| Theorem 3.3 and §7.1 | Fixed-boundary calculations pass to punctured surfaces by exhaustion. Only the low-energy portion projects injectively. Both the bound on the reduced orbit and control of the marked energy on the approximating curves are needed. There is no a priori bound on the full orbit from the energy estimate alone. |
+| Proposition 4.1 | Specialization must remove inertia on a single integral model at every dyadic level. The purity argument needs an absolutely irreducible restriction and preservation of the residue field. |
+| Lemmas 5.2 and 5.4 | The seed construction starts with Betti and étale data. The comparison must be done on input flags with constant step dimensions before taking the image whose rank jumps. Invoking a theorem that required a de Rham model at this stage would be circular. |
+| Proposition 6.1 and Proposition 7.1 | Orbit sizes on successive approximating curves may be unbounded. The proof uses an algebraic point in a local Hodge locus, restarts the differential equation and transfers the arithmetic action on the whole parameter space. Extension to the complex total space precedes arithmetic realization of its moving Lie algebra. |
+| Theorem 8.1 and §9 | Descent of the optimal subvarieties on algebraic inputs precedes the size estimate. The argument in complex fibers uses joint Mumford–Tate groups. Fixed factors are handled through a fiber of the moving variation. The singularity test uses the reduced period image in the original quotient. |
+
+These rows describe arguments offered in the manuscript that need verification. They are separate from the adopted preprint results.
+
+## Attribution and changes in this revision
+
+- §1 distinguishes [Klingler's horizontal dimension](https://arxiv.org/abs/1711.09387) from the full domain dimension used here. It compares [Baldi–Urbanik's families](https://arxiv.org/abs/2406.16628v3), [Klingler–Tayou's reduction for geometric origin](https://arxiv.org/abs/2504.00865) and the scope of earlier Shimura results.
+- §4 credits [Litt](https://arxiv.org/abs/1809.03524), [Klevdal–Patrikis](https://arxiv.org/abs/2303.03863v2), [Patrikis](https://arxiv.org/abs/2504.00305v2) and [the proof of EZP Proposition 6.8](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L1929-L1971). §6 distinguishes the arithmetic orbit from [Litt’s result over a complex function field](https://arxiv.org/abs/2409.02234).
+- §§5–6 distinguish two uses of the term *anchor* and separate the optional analyticity argument from the boundary estimate. The text credits [Simpson](https://arxiv.org/abs/alg-geom/9604005), [Engel–Tayou](https://arxiv.org/abs/2305.00943) and [Esnault–Kerz](https://arxiv.org/abs/2408.13910v5). The main extension argument uses Esnault–Kerz Theorem 1.1.
+- §8 credits the [Habegger–Pila optimality criterion](https://arxiv.org/abs/1409.0771), [Barroero–Dill on changing the ground field](https://arxiv.org/abs/2103.07422v4), [Long–Le Blanc's argument at ordinary points](https://hexagonmath.org/2612.01663v1) and the use of EZP's fiber powers and size estimates. §1 now identifies the two different inputs for optimality in §9.3.
+
+The title, abstract and main propositions make the assumptions more visible. No priority claim is made.
+
+## Build check
+
+The source ZIP contains one file. A clean XeTeX build reproduced the text and rendered pages of the distributed PDF. All 89 pages, 320 internal links, 44 source line references, 36 bibliography entries and the blank author metadata were checked. These checks concern the files and typesetting.
