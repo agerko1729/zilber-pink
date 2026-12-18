@@ -12,6 +12,75 @@ can have the same axiom list as an unconditional theorem.
 open ZilberPink ZilberPink.Coordinates in
 example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
     {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
+    (z : X) (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
+    (hl : V.ArithmeticLevel hs z Γ)
+    (h : r ≤ 3 ∨ V.data.p (whole X) = 0 ∨ V.data.a (whole X) ≤ 1) :
+    V.chosenImageNumerical hΓ = ∅ ∧ V.chosenCombined hΓ (V.hodgeSingular hΓ) = ∅ ∧
+      V.ChosenConclusion hΓ (V.hodgeSingular hΓ) :=
+  V.domainConclusion_of_small hs hΓ hl.domain h
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (hk : M.ClassicallyCompact)
+    (z : X) (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
+    (hl : V.ArithmeticLevel hs z Γ) :
+    V.ChosenConclusion hΓ (V.hodgeSingular hΓ) ↔
+      V.BoundedBasisHeights z (V.chosenMaxima hΓ (V.hodgeSingular hΓ)) :=
+  V.domainConclusion_iff_boundedBasisHeights hs hΓ hl.domain hk
+
+open ZilberPink.Coordinates in
+example : ArithmeticFiniteness ↔ IntegralArithmeticFiniteness := arithmeticFiniteness_iff_integral
+
+open ZilberPink.Coordinates in
+example : ArithmeticInputs → ArithmeticFiniteness := arithmeticFiniteness_of_inputs
+
+#print ZilberPink.Coordinates.ArithmeticFiniteness
+#print ZilberPink.Coordinates.IntegralArithmeticFiniteness
+#print ZilberPink.Coordinates.ArithmeticInputs
+#print ZilberPink.Coordinates.Variation.ArithmeticLevel
+#print ZilberPink.Coordinates.Variation.integralDomainGroup
+#print ZilberPink.Coordinates.Variation.hodgeDomain
+#print ZilberPink.Coordinates.Variation.hodgeSingular
+#print ZilberPink.Coordinates.Variation.domainSingular
+#print ZilberPink.Coordinates.DomainQuotient.Regular
+#check ZilberPink.Coordinates.arithmeticFiniteness_iff_integral
+#check ZilberPink.Coordinates.arithmeticFiniteness_of_inputs
+#check ZilberPink.Coordinates.domainFiniteness_iff_hodgeFiniteness
+#check ZilberPink.Coordinates.Variation.exists_arithmeticLevel
+#check ZilberPink.Coordinates.Variation.integralGenericGroup_relIndex_monodromy
+#check ZilberPink.Coordinates.Variation.ArithmeticLevel.extension
+#check ZilberPink.Coordinates.Variation.arithmeticLevel_of_commensurable
+#check ZilberPink.Coordinates.Variation.exists_integralPresentation
+#check ZilberPink.Coordinates.Variation.ReferenceLattice.arithmeticLevel_iff
+#check ZilberPink.Coordinates.Variation.IntegralPresentation.preimage_eq
+#check ZilberPink.Coordinates.Variation.hodgeClasses_eq
+#check ZilberPink.Coordinates.Variation.connectedComponentIn_hodgeDomain
+#check ZilberPink.Coordinates.Variation.exists_hodgeParameter
+#check ZilberPink.Coordinates.Variation.domainParameter_covers
+#check ZilberPink.Coordinates.Variation.holomorphic_iff_domainParameter
+#check ZilberPink.Coordinates.Variation.hodgeSingular_eq
+#check ZilberPink.Coordinates.Variation.compact_regular_hodgePeriodImage_dimension
+#check ZilberPink.Coordinates.Variation.domainConclusion_of_small
+#check ZilberPink.Coordinates.Variation.domainConclusion_iff_boundedBasisHeights
+#check ZilberPink.Coordinates.Variation.domainConclusion_iff_boundedPairings
+#check ZilberPink.Coordinates.Variation.domainConclusion_iff_exceptional_periods_compact
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (hk : M.ClassicallyCompact)
+    (z : X) (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
+    (hl : V.ArithmeticLevel hs z Γ) (Y : Subvariety X) (k : ℕ) :
+    (∃ p ∈ V.domainPeriodImage hΓ (V.hodgeDomain z) Y,
+      DomainQuotient.Regular (closure (V.domainPeriodImage hΓ (V.hodgeDomain z) Y)) p k) ↔
+      k = (V.data.p Y).toNat :=
+  V.exists_regular_domainPeriodImage_iff hs hΓ hl.domain hk Y k
+
+#check ZilberPink.Coordinates.Variation.dense_regular_domainPeriodImage
+#check ZilberPink.Coordinates.Variation.regular_domainPeriodImage_dimension
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
     (hr : r ≤ 3) (z : X) (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
     (hQ : ∀ e ∈ Γ, ∀ v u, pairing (V.Q z) (e.l.mulVec v) (e.l.mulVec u) = pairing (V.Q z) v u)
     (hI : ∀ e ∈ Γ, e.integral) :

@@ -4,7 +4,7 @@
 
 ## The precise finiteness criterion
 
-Let $V$ be a variation in the [coordinate model](SCOPE.md) on a smooth irreducible projective base. Fix a reference point $z$ and a group of integral isometries of its lattice containing monodromy. Take the [maximal members of each atypical class](ZilberPink/CompactDetectorCriterion.lean), numerical and combined, in the chosen quotient. A numerical maximum may lie strictly inside a combined maximum. Take both lists.
+Let $V$ be a variation in the [coordinate model](SCOPE.md) on a smooth irreducible projective base. Fix a reference point $z$ and a group of integral isometries of its lattice containing monodromy. Alternatively use the [generic domain quotient at rational level](QUOTIENT.md), in particular any arithmetic level. The [basis](ZilberPink/DomainFiniteness.lean) and [pairing](ZilberPink/DomainHeights.lean) criteria still use the **original lattice and polarization**. Take the [maximal members of each atypical class](ZilberPink/CompactDetectorCriterion.lean), numerical and combined, in the chosen quotient. A numerical maximum may lie strictly inside a combined maximum. Take both lists.
 
 Lean proves that each of the following is equivalent to the two finiteness conclusions for this variation and quotient.
 

@@ -1,6 +1,7 @@
 import ZilberPink.AffineObstruction
 import ZilberPink.ArbitraryCoordinates
 import ZilberPink.Arithmetic
+import ZilberPink.ArithmeticReduction
 import ZilberPink.Atlas
 import ZilberPink.BoundaryCounts
 import ZilberPink.ChosenConclusion
@@ -12,6 +13,7 @@ import ZilberPink.ComparisonFamilies
 import ZilberPink.ComparisonLoci
 import ZilberPink.CompatibleFlag
 import ZilberPink.ComplexPaths
+import ZilberPink.ConnectedDomain
 import ZilberPink.Constant
 import ZilberPink.CountableCurve
 import ZilberPink.CountableFlagOrbits
@@ -21,6 +23,9 @@ import ZilberPink.CurveComplexity
 import ZilberPink.CurveCriterion
 import ZilberPink.CurveOptima
 import ZilberPink.CurveReduction
+import ZilberPink.DomainEquations
+import ZilberPink.DomainHeights
+import ZilberPink.DomainImageDimension
 import ZilberPink.DomainSlice
 import ZilberPink.DominatingSheet
 import ZilberPink.Energy
