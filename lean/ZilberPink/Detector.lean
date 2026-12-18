@@ -77,16 +77,27 @@ structure LineDetector (G : Set (Mat r)) where
   detects : ∀ T : Mat r, T ∈ G ↔
     T.det ≠ 0 ∧ ∃ c : ℂ, c ≠ 0 ∧ (rho m k T).mulVec v = c • v
 
-/-- An explicit instance of Chevalley's line stabilizer theorem over ℚ. -/
-theorem exists_lineDetector (hG : RationalGroup G) : Nonempty (LineDetector G) := by
-  obtain ⟨m, hd⟩ := exists_detector hG
+/-- Given a detecting tensor power, the number of columns is
+bounded by the dimension of the ambient matrix space. -/
+theorem exists_lineDetector_of_degree (hG : RationalGroup G) (m : ℕ)
+    (hd : ∀ T : Mat r, T ∈ G ↔
+      T.det ≠ 0 ∧ ∀ X ∈ hull m G, act m T * X ∈ hull m G) :
+    ∃ D : LineDetector G, D.m = m ∧ D.k ≤ Fintype.card (Slot r m × Slot r m) := by
   obtain ⟨k, A, hi, ha, hm⟩ := hull_columns m hG
+  have hk : k ≤ Fintype.card (Slot r m × Slot r m) := by
+    simpa only [Fintype.card_fin, Module.finrank_pi] using ha.fintype_card_le_finrank
   refine ⟨⟨m, k, Plucker.minors A, Plucker.minors_lift (Int.castRingHom ℂ) hi,
-    Plucker.minors_ne_zero ha, ?_⟩⟩
+    Plucker.minors_ne_zero ha, ?_⟩, rfl, hk⟩
   intro T
-  rw [(hd m le_rfl T).2]
+  rw [hd T]
   by_cases ht : T.det ≠ 0
   · rw [line_iff ha hm T ht]
   · simp only [ht, false_and]
+
+/-- An explicit instance of Chevalley's line stabilizer theorem over ℚ. -/
+theorem exists_lineDetector (hG : RationalGroup G) : Nonempty (LineDetector G) := by
+  obtain ⟨m, hd⟩ := exists_detector hG
+  obtain ⟨D, _, _⟩ := exists_lineDetector_of_degree hG m (fun T => (hd m le_rfl T).2)
+  exact ⟨D⟩
 
 end ZilberPink.Coordinates.Tensor

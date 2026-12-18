@@ -50,6 +50,8 @@ The right side counts **distinct periods**. Each fiber can have positive dimensi
 
 ## Remaining hypotheses
 
+In **all** ranks and period dimensions on a smooth compact base, either of two [exact size criteria](TENSORS.md) suffices without any closedness premise on the singular preimage. Both criteria concern the maximal members of the two classes. Neither bound has been proved in general.
+
 For higher lattice rank and positive period dimension, [`periodFiniteness_of_inputs`](ZilberPink/PeriodFiniteness.lean) asks for [arithmetic comparison families](COMPARISON.md) on a finite list and the remaining geometric inputs below.
 
 | Base | Period dimension | Additional geometric inputs |

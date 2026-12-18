@@ -111,7 +111,7 @@ private theorem pull_eq (x : X) (Z : Subvariety X) (hz : Z ∈ inside A) :
   · rintro ⟨y, hy, rfl⟩; exact ⟨⟨y, hz hy, rfl⟩, hy⟩
 
 variable {A} (hs : M.Smooth) {h : M.StableOverAlgebraics} {B H : Subvariety X → ℕ}
-    (e : V.GraphEstimates h A B H)
+    (e : V.OptimalGraphEstimates h A B H)
 
 private noncomputable def power (x : X) : ArithmeticPower (family V A) where
   X := X
@@ -181,11 +181,23 @@ noncomputable def ofPower (ha : IsClosed A) (P : ArithmeticPower (family V A)) :
     exact projection (Int.ofNat_le.mp (V.domain_mono hlt.le))
   · exact fun j _ Y hY => FiberPower.BoxFamily.components_bound (fun _ h => h.1.nonempty) j Y hY
 
-noncomputable def comparison (x : X) : ComparisonFamily V A :=
+noncomputable def comparisonOptimal (x : X) : ComparisonFamily V A :=
   ofPower V hs (M.isClosed_of_described
     (Chow.described_of_definedOverAlgebraics (M.coordinates_pos x) e.defined)) (power V hs e x)
 
+noncomputable def comparison (E : V.GraphEstimates h A B H) (x : X) : ComparisonFamily V A :=
+  comparisonOptimal V hs E.optimal x
+
 end IdentityFamily
+
+/-- Estimates on optima in the original arithmetic model suffice.
+The input need not be irreducible or nonempty. -/
+theorem Variation.OptimalGraphEstimates.comparisonFamily {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n r : ℕ} {M : ProjectiveModel X n} {V : Variation M r} {A : Set X}
+    {h : M.StableOverAlgebraics} {B H : Subvariety X → ℕ}
+    (e : V.OptimalGraphEstimates h A B H) (hs : M.Smooth) : Nonempty (ComparisonFamily V A) := by
+  obtain ⟨x, _⟩ := (whole X).isIrreducible.nonempty
+  exact ⟨IdentityFamily.comparisonOptimal V hs e x⟩
 
 /-- Graph estimates on the original arithmetic model suffice.
 The input need not be irreducible or nonempty. -/

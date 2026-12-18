@@ -10,7 +10,9 @@ The [§8 guide](COMPARISON.md) and [§9 guide](GEOMETRY.md) trace the arithmetic
 
 [`strongFiniteness_of_restrictedFamilies`](ZilberPink/ComparisonLoci.lean) isolates two sufficient premises that refer to the given variation. Its transported containment loci must be Zariski closed. For a fixed closed input $A$, [`imageConclusion_of_comparisonLoci`](ZilberPink/ComparisonLoci.lean) needs a comparison family only for members $Y$ of a **finite list**. Take the whole base and the irreducible components of $A$, then keep only those $Y$ with a point where the orbit dimension is at least two below $a(Y)$. The other members have finite optima by the [orbit spread bound](ZilberPink/OrbitSpread.lean).
 
-The [ordinary graph obstruction](ZilberPink/AffineObstruction.lean) explains the orbit-drop condition on the auxiliary arithmetic model. The [exact test for curve inputs](ZilberPink/GraphCurve.lean) and [family construction for points](ZilberPink/PointComparison.lean) delineate cases where comparison data can be supplied. The [§8 guide](COMPARISON.md) describes these tests in detail.
+[Estimates on optima](ZilberPink/OptimalGraphEstimates.lean) now suffice in the high power of the family. On the smooth stable arithmetic model this premise is itself **equivalent to finiteness and arithmetic descent of the optima** for any fixed costs. An independent construction is needed. [Full Lie inclusion](ZilberPink/MarkedLieDescent.lean) follows from the ordinary graph data. [Low flag equations](ZilberPink/PrecisionFlagTests.lean) follow from compatible samples and bounds on the marked basis costs.
+
+The [ordinary graph obstruction](ZilberPink/AffineObstruction.lean) explains the orbit-drop condition on the auxiliary arithmetic model. The [test of the stronger graph premise for curve inputs](ZilberPink/GraphCurve.lean) and [family construction for points](ZilberPink/PointComparison.lean) delineate cases where comparison data can be supplied. The [§8 guide](COMPARISON.md) describes these tests in detail.
 
 ## Geometric target
 
@@ -147,9 +149,11 @@ There is a higher-dimensional result for the §8 defect. If $a(S)\le 1$, $a(Z)-\
 
 [CurveOptima](ZilberPink/CurveOptima.lean) identifies the optima of the whole smooth curve in every rank. They are the curve itself and exactly the numerical exceptions. For any closed input the two conclusions together are equivalent to finiteness of the optima of the whole curve. One comparison family on that curve thus suffices, without any bounded class hypothesis.
 
-### A bound on detectors
+### Bounded tensor degrees and the remaining size bound
 
-There is also a route to finiteness that avoids the family comparison. [TensorComplexity](ZilberPink/TensorComplexity.lean) specifies a size bound $N$ on a detector for a point attaining maximal group dimension. It requires the two tensor exponents $m,k$ and the self-pairing in the weight-zero variation to be at most $N$. The lattice and the pairing come from the given variation. Every subvariety admits a detector for some $N$.
+[The tensor guide](TENSORS.md) gives the sharper criterion. Both tensor exponents can be restricted to a finite list depending only on rank and Hodge indices. On a smooth projective base the chosen conclusion is equivalent to a [uniform bound on detector self-pairings](ZilberPink/CompactDetectorCriterion.lean) or a [uniform bound on marked generic basis heights](ZilberPink/CompactBasisCriterion.lean). This holds in all ranks and period dimensions, with no hypothesis of closedness of the singular preimage.
+
+The earlier [TensorComplexity](ZilberPink/TensorComplexity.lean) specifies a size bound $N$ on a detector for a point attaining maximal group dimension. It requires the two tensor exponents $m,k$ and the self-pairing in the weight-zero variation to be at most $N$. The lattice and the pairing come from the given variation. Every subvariety admits a detector for some $N$.
 
 With the bounded class hypotheses, [BoundedOrbits](ZilberPink/BoundedOrbits.lean) gives only finitely many selected orbit loci at each fixed bound. On a smooth base the component criterion in [SmoothSpecial](ZilberPink/SmoothSpecial.lean) gives finitely many **special** subvarieties at that bound. Thus the desired conclusion for an input is equivalent to one bound for all its maximal numerical and combined members. On a smooth projective base of any dimension the [equivalence](ZilberPink/ProjectiveClasses.lean) has no bounded class premise. **There is no proof of the uniform bound in general.** It is unnecessary to bound all special subvarieties at once.
 

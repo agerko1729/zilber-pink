@@ -30,6 +30,38 @@ example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
       (V.chosenPeriodMap hΓ '' {x | V.pointOrbitRank x + 2 ≤ V.data.a (whole X)}).Finite :=
   V.periodConclusion_iff_exceptional_periods_compact hΓ hQ hI hs hk hp
 
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (hk : M.ClassicallyCompact)
+    (z : X) (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
+    (hQ : ∀ e ∈ Γ, ∀ v u, pairing (V.Q z) (e.l.mulVec v) (e.l.mulVec u) = pairing (V.Q z) v u)
+    (hI : ∀ e ∈ Γ, e.integral) :
+    V.ChosenConclusion hΓ (V.periodSingular hΓ) ↔
+      V.BoundedBasisHeights z (V.chosenMaxima hΓ (V.periodSingular hΓ)) :=
+  V.periodConclusion_iff_boundedBasisHeights_compact hΓ hQ hI hs hk
+
+open ZilberPink.Coordinates in
+example (r b : ℕ) :
+    ∃ m k : ℕ, ∀ (w : ℤ) (a : Fin r → ℤ), MatrixWords.characterDegree w a ≤ b →
+      ∀ B : Mat r, B.det ≠ 0 → ∃ D : Tensor.LineDetector (pointGroup w a B), D.m = m ∧ D.k ≤ k :=
+  Tensor.uniform_pointGroup_detector r b
+
+#print ZilberPink.Coordinates.Variation.OptimalGraphEstimates
+#check ZilberPink.Coordinates.Variation.optimalGraphEstimates_iff
+#check ZilberPink.Coordinates.Variation.MarkedGraph.OrdinaryInput.full_inclusion
+#print ZilberPink.Coordinates.Variation.basesBelow
+#print ZilberPink.Coordinates.Variation.chosenMaxima
+#check ZilberPink.Coordinates.Variation.periodConclusion_iff_boundedPairings_compact
+#check ZilberPink.Coordinates.MatrixWords.exists_word_pointGroup
+#check ZilberPink.Elimination.uniform_projection
+#check ZilberPink.Coordinates.pointGroup_boundedEquations
+#check ZilberPink.Coordinates.MatrixWords.lie_groupClosure_le
+#print ZilberPink.Coordinates.Tensor.pointBasisHeight
+#print ZilberPink.Coordinates.Tensor.BasisBound
+#check ZilberPink.Coordinates.Tensor.subpower_pointBasisHeight_iff_lie_span
+#print ZilberPink.Coordinates.Variation.SampleFlag
+#check ZilberPink.Coordinates.Variation.precision_tests_of_sampleFlags
+
 #print ZilberPink.Coordinates.PeriodFiniteness
 #print ZilberPink.Coordinates.Variation.PeriodInputs
 #print ZilberPink.Coordinates.Variation.periodSingular

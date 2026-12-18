@@ -6,6 +6,7 @@ import ZilberPink.BoundaryCounts
 import ZilberPink.ChosenConclusion
 import ZilberPink.ClassAlgebraicity
 import ZilberPink.ClassModel
+import ZilberPink.CompactBasisCriterion
 import ZilberPink.Compactification
 import ZilberPink.ComparisonFamilies
 import ZilberPink.ComparisonLoci
@@ -41,10 +42,12 @@ import ZilberPink.HeightCost
 import ZilberPink.ImageCurves
 import ZilberPink.JointRanks
 import ZilberPink.LatticeNaturality
+import ZilberPink.LieSubpower
 import ZilberPink.LocalLattice
 import ZilberPink.LowDomainOptima
 import ZilberPink.LowRank
 import ZilberPink.Main
+import ZilberPink.MarkedLieDescent
 import ZilberPink.NonDensity
 import ZilberPink.OrbitGerm
 import ZilberPink.OrbitSpread
@@ -64,6 +67,7 @@ import ZilberPink.RealOrbit
 import ZilberPink.RegularMarking
 import ZilberPink.RegularRelations
 import ZilberPink.RepresentationTrace
+import ZilberPink.SampleFlagTests
 import ZilberPink.SmoothCover
 import ZilberPink.SmoothCurves
 import ZilberPink.SmoothNumerical

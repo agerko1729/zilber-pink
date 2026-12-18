@@ -1,4 +1,4 @@
-import ZilberPink.GraphFiniteness
+import ZilberPink.OptimalArithmeticPower
 import ZilberPink.Presentations
 
 /-!
@@ -6,7 +6,8 @@ import ZilberPink.Presentations
 
 The arithmetic variation belongs to a power of an auxiliary
 family. No arithmetic descent of the optima of the original
-variation is asserted. The cover, family laws, arithmetic
+variation is asserted. Graph estimates concern only optima
+of the high power. The cover, family laws, arithmetic
 realization and geometric hypotheses are still required.
 -/
 
@@ -35,7 +36,7 @@ structure ArithmeticPower where
   dim : ∀ Z ∈ inside A, G.dim (coordinates.pull Z) = sdim Z
   cost : Subvariety X → ℕ
   basisCost : Subvariety X → ℕ
-  graphs : W.GraphEstimates stable A cost basisCost
+  graphs : W.OptimalGraphEstimates stable A cost basisCost
 
 attribute [instance] ArithmeticPower.top ArithmeticPower.irr
 
@@ -46,8 +47,7 @@ theorem ArithmeticPower.uniform (e : ArithmeticPower G) (laws : FiberPower.Laws 
       (G.components Y u).Finite ∧ (G.components Y u).ncard ≤ m) :
     ∃ m : ℕ, ∀ b : D, (optima G.fiberDefect (G.fiber b)).Finite ∧
       (optima G.fiberDefect (G.fiber b)).ncard ≤ m :=
-  uniform_optima_of_arithmetic_power laws comp e.coordinates e.loci e.orbit e.dim
-    (e.graphs.arithmetic e.smooth) e.smooth.1
+  uniform_optima_of_optimal_graphs laws comp e.coordinates e.loci e.orbit e.dim e.graphs e.smooth
 
 variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
   {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r)
@@ -97,7 +97,7 @@ theorem ComparisonFamily.ambient {A : Set X} (hA : IsClosed A) (e : ComparisonFa
     Nonempty (AmbientReduction V.data.e (inside A)) := by
   let w := e.power
   let T := w.coordinates.presentation w.M
-  have he := w.coordinates.estimates (w.graphs.arithmetic w.smooth) w.smooth.1
+  have he := w.coordinates.estimates_of_optimal_graphs w.graphs w.smooth
     w.loci w.orbit w.dim (fun _ => 0)
   exact ⟨fromCover V A hA e.f e.continuous e.closed e.onto e.orbits e.i e.embedding
     e.localClosed e.family e.b e.fiber e.dim e.c e.projection e.laws e.components

@@ -80,7 +80,7 @@ theorem comparisonFamily_point (hs : M.Smooth) (x : X) : Nonempty (ComparisonFam
       dim := ?_
       cost := fun _ => 2
       basisCost := fun _ => 2
-      graphs := e }
+      graphs := e.optimal }
   · change _ = (family V {x}).power 1
     rw [power_one_eq, inside_point, inside_point, image_singleton, image_singleton, pointPull]
   · rw [inside_point]

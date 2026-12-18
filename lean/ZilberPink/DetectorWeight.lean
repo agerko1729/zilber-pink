@@ -69,6 +69,20 @@ private theorem power_diagonal {I : Type} [DecidableEq I] (k : ℕ) (u : I → �
       exact h (funext he)
     exact Finset.prod_eq_zero (Finset.mem_univ i) (if_neg hi)
 
+/-- Homotheties act on a word by its unpadded degree. -/
+theorem rho_scalar (m k : ℕ) (z : ℂ) :
+    rho m k (z • (1 : Mat r)) =
+      Matrix.diagonal (fun s : Word r m k => z ^ degree s) := by
+  have he : z • (1 : Mat r) = Matrix.diagonal (fun _ => z) := by
+    ext i j
+    by_cases h : i = j <;> simp [h]
+  rw [rho, he, act_diagonal, block_diagonal, power_diagonal]
+  congr 1
+  funext s
+  have hp (q : Option (Fin r)) : q.elim 1 (fun _ => z) = z ^ q.elim 0 (fun _ => 1 : Fin r → ℕ) := by
+    cases q <;> simp
+  simp only [hp, Finset.prod_pow_eq_pow_sum, degree]
+
 private theorem zpow_weight (w : ℤ) (a : Fin r → ℤ) (s : Word r m k)
     {t : ℂ} (ht : t ≠ 0) : (∏ i, t ^ label w a (s i).1) = t ^ weight w a s := by
   suffices h : ∀ S : Finset (Fin k), (∏ i ∈ S, t ^ label w a (s i).1) =
