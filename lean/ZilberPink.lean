@@ -1,6 +1,9 @@
 import ZilberPink.ArbitraryCoordinates
 import ZilberPink.Arithmetic
 import ZilberPink.Atlas
+import ZilberPink.ChosenConclusion
+import ZilberPink.ClassAlgebraicity
+import ZilberPink.ClassModel
 import ZilberPink.Compactification
 import ZilberPink.ComparisonFamilies
 import ZilberPink.CompatibleFlag
@@ -12,6 +15,7 @@ import ZilberPink.CountableOptima
 import ZilberPink.Curve
 import ZilberPink.CurveComplexity
 import ZilberPink.CurveCriterion
+import ZilberPink.CurveOptima
 import ZilberPink.CurveReduction
 import ZilberPink.DominatingSheet
 import ZilberPink.Energy
@@ -42,6 +46,7 @@ import ZilberPink.PatchComparison
 import ZilberPink.PathContinuation
 import ZilberPink.PeriodQuotient
 import ZilberPink.PeriodSource
+import ZilberPink.PolarizedQuotient
 import ZilberPink.Presentations
 import ZilberPink.ProjectiveChow
 import ZilberPink.RealLieArc

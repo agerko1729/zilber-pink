@@ -56,6 +56,6 @@ Consider what happens if removing the exceptional set makes the image meagre. [N
 
 ## What remains
 
-On a smooth base the geometric input still needed for this proof is **algebraicity of the transported loci**. This reduces to the weight-zero bounded class theorem of [Cattani–Deligne–Kaplan](https://arxiv.org/pdf/alg-geom/9402009#page=2) through [an explicit sufficient presentation](ZilberPink/BoundedPresentation.lean).
+On a smooth base the geometric input still needed for this proof is **algebraicity of the transported loci**. This reduces to the weight-zero bounded class theorem of [Cattani–Deligne–Kaplan](https://arxiv.org/pdf/alg-geom/9402009#page=2) through the [bounded component property](ZilberPink/BoundedClasses.lean). On a smooth compact curve [CompactClasses](ZilberPink/CompactClasses.lean) proves this property for all weight-zero variations.
 
 [ComparisonInputs](ZilberPink/ComparisonInputs.lean) combines these results with finiteness of the optima on the base and on the test input, or with [arithmetic comparison families](COMPARISON.md) that would imply the finiteness. The [scope guide](SCOPE.md) explains the remaining comparison between flag germs and the analytic period quotient.

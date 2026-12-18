@@ -59,7 +59,7 @@ example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
 open ZilberPink ZilberPink.Coordinates in
 example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
     {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
-    (hc : ∀ (s : ℕ) (W : Variation M s), W.weight = 0 → W.HasBoundedPresentation)
+    (hc : ∀ (s : ℕ) (W : Variation M s), W.weight = 0 → W.HasBoundedComponents)
     (hf : ∀ Y : Subvariety X, Nonempty (ComparisonFamily V (Y : Set X)))
     (z : X) {A : Set X} (hA : IsClosed A) : V.ImageLocusConclusion z A :=
   V.imageConclusion_of_comparison_families hs hc hf z hA
@@ -82,6 +82,38 @@ example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
 #check ZilberPink.Coordinates.Variation.optima_eq_maximalMembers_of_componentOrbitSpread
 #check ZilberPink.Coordinates.Variation.imageNumerical_eq_empty_of_orbitSpread
 #check ZilberPink.Coordinates.Variation.imageConclusion_curve_iff
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
+    (hc : ∀ m k, (V.tensorVariation m k).HasBoundedComponents)
+    (hf : ∀ Y : Subvariety X, Nonempty (ComparisonFamily V (Y : Set X)))
+    (z : X) {A : Set X} (hA : IsClosed A) : V.ImageLocusConclusion z A :=
+  V.imageConclusion_of_tensor_components hs hc hf z hA
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r) (hw : V.weight = 0)
+    (hs : M.Smooth) (hd : sdim (whole X) = 1) (hp : M.Projective) :
+    V.HasBoundedComponents :=
+  V.boundedComponents_of_projective_curve hw hs hd hp
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
+    (hd : sdim (whole X) ≤ 1) (hr : r ≤ 3) {z : X}
+    {Γ : Subgroup (RationalChange r)} (hΓ : V.monodromyGroup z ≤ Γ)
+    {T : Set (FlagQuotient V.label Γ)} (hA : IsClosed (V.chosenPeriodMap hΓ ⁻¹' T))
+    (hn : V.chosenPeriodMap hΓ ⁻¹' T ≠ Set.univ) : V.ChosenConclusion hΓ T :=
+  V.chosenConclusion_curve_low_rank hΓ hs hd hr hA hn
+
+#print ZilberPink.Coordinates.Variation.ChosenConclusion
+#check ZilberPink.Coordinates.Variation.chosenConclusion_of_factorization
+#check ZilberPink.Coordinates.Variation.t2Space_polarizedMonodromy
+#check ZilberPink.Coordinates.Variation.boundedComponents_iff_closedClassImages
+#check ZilberPink.Coordinates.Variation.imageConclusion_curve_iff_finite_optima
+#check ZilberPink.Coordinates.Variation.GraphEstimates.basisCost_polynomial
+#print axioms ZilberPink.Coordinates.Variation.boundedComponents_of_projective_curve
+#print axioms ZilberPink.Coordinates.Variation.chosenConclusion_curve_low_rank
 #print ZilberPink.Coordinates.ComparisonInputs
 #check ZilberPink.Coordinates.ProjectiveModel.RegularSheet.fiber_rank_bound
 #check ZilberPink.Coordinates.ProjectiveModel.exists_generic_submersion

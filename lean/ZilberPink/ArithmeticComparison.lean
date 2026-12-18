@@ -40,7 +40,8 @@ structure ArithmeticEstimates (h : M.StableOverAlgebraics) (A : Set X)
   height : ∃ f : ℕ → ℕ, Monotone f ∧ ∀ Z ∈ inside A,
     Chow.DefinedOverAlgebraics M.chow (Z : Set X) →
       (Z : Set X) ∈ Chow.heightBounded M.chow (f (B Z))
-  ordinary : ∀ Z ∈ inside A, Nonempty (V.ComparisonGerm Z (h.envelope Z))
+  ordinary : ∀ Z ∈ inside A, ¬ Chow.DefinedOverAlgebraics M.chow (Z : Set X) →
+    Nonempty (V.ComparisonGerm Z (h.envelope Z))
   precision : ∀ Z : ℕ → Subvariety X,
     (∀ i, Z i ∈ optima V.data.e (inside A) ∧
       Chow.DefinedOverAlgebraics M.chow (Z i : Set X)) →
@@ -66,7 +67,9 @@ theorem comparison : Comparison V.data.a sdim (inside A)
     rintro Z ⟨⟨hz, hd⟩, hk⟩
     exact Chow.heightBounded_mono M.chow (hf hk) (hb Z hz hd)
   · intro Z hz
-    obtain ⟨q⟩ := e.ordinary Z hz.1
+    by_cases ha : Chow.DefinedOverAlgebraics M.chow (Z : Set X)
+    · exact ⟨Z, hz.1, ⟨hz.1, ha⟩, le_rfl, le_of_eq (add_comm _ _)⟩
+    obtain ⟨q⟩ := e.ordinary Z hz.1 ha
     have hm : h.envelope Z ∈ inside A := M.arithmeticClosure_minimal e.defined hz.1
     exact ⟨_, hm, ⟨hm, h.envelope_defined Z⟩, h.le_envelope Z, ComparisonGerm.rank V q hfin⟩
   · intro Z hz hb

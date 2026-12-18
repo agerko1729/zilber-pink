@@ -17,7 +17,7 @@ namespace ZilberPink.Coordinates
 open Set Filter
 open scoped Topology
 
-private theorem finite_union_equations {d : ℕ} {I J : Type} [Fintype I] [Fintype J]
+theorem finite_union_equations {d : ℕ} {I J : Type} [Fintype I] [Fintype J]
     (q : I → J → Vec d → ℂ) (ha : ∀ i j, AnalyticAt ℂ (q i j) 0) :
     ∃ F : Finset (Vec d → ℂ), (∀ g ∈ F, AnalyticAt ℂ g 0) ∧
       ∀ t, (∃ i, ∀ j, q i j t = 0) ↔ ∀ g ∈ F, g t = 0 := by

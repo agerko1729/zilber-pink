@@ -18,17 +18,19 @@ open Filter
 variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
   {M : ProjectiveModel X n} (V : Variation M r)
 
-/-- Conditions on an arithmetic input. The second graph comparison
-is requested on every sequence of arithmetic subvarieties whose
-complexity grows at least linearly. The costs and the coordinates
-are fixed before choosing that sequence. -/
+/-- Conditions on an arithmetic input. The ordinary comparison
+is needed only for subvarieties that are not already defined
+over the algebraic numbers. The second comparison is requested
+on every sequence of arithmetic subvarieties whose complexity
+grows at least linearly. Both costs are fixed in advance. -/
 structure GraphEstimates (h : M.StableOverAlgebraics) (A : Set X)
     (B H : Subvariety X → ℕ) : Prop where
   defined : Chow.DefinedOverAlgebraics M.chow A
   height : ∃ f : ℕ → ℕ, Monotone f ∧ ∀ Z ∈ inside A,
     Chow.DefinedOverAlgebraics M.chow (Z : Set X) →
       (Z : Set X) ∈ Chow.heightBounded M.chow (f (B Z))
-  ordinary : ∀ Z ∈ inside A, ∃ q : V.MarkedGraph (h.envelope Z), q.OrdinaryInput Z
+  ordinary : ∀ Z ∈ inside A, ¬ Chow.DefinedOverAlgebraics M.chow (Z : Set X) →
+    ∃ q : V.MarkedGraph (h.envelope Z), q.OrdinaryInput Z
   precision : ∀ Z : ℕ → Subvariety X,
     (∀ i, Z i ∈ inside A ∧ Chow.DefinedOverAlgebraics M.chow (Z i : Set X)) →
     (∀ i, i + 2 ≤ B (Z i)) →
@@ -40,6 +42,41 @@ structure GraphEstimates (h : M.StableOverAlgebraics) (A : Set X)
       Nonempty (V.PrecisionInput L u g Z Y) ∧
       Subpower L (B ∘ Y) u ∧ (Subpower L (B ∘ Z) u → Subpower L (H ∘ Z) u)
 
+/-- On a single algebraic point both costs can be constant for
+any variation. Neither graph comparison is needed on this input. -/
+theorem graphEstimates_singleton (h : M.StableOverAlgebraics) {x : X}
+    (hx : M.AlgebraicPoint x) : V.GraphEstimates h {x} (fun _ => 2) (fun _ => 2) := by
+  letI := M.t1
+  have hd : Chow.DefinedOverAlgebraics M.chow {x} := by
+    rw [← (isClosed_singleton (x := x)).closure_eq]
+    exact h.closure_defined_of_algebraicPoint (by simpa using hx)
+  obtain ⟨b, hb⟩ := (Chow.exists_heightBounded_iff M.chow).mpr
+    (Chow.described_of_definedOverAlgebraics (M.coordinates_pos x) hd)
+  have he (Z : Subvariety X) (hz : Z ∈ inside {x}) : (Z : Set X) = {x} := by
+    obtain ⟨y, hy⟩ := Z.isIrreducible.1
+    have hyx : y = x := hz hy
+    exact Set.Subset.antisymm hz (Set.singleton_subset_iff.mpr (hyx ▸ hy))
+  refine ⟨hd, ⟨fun _ => b, monotone_const, ?_⟩, ?_, ?_⟩
+  · intro Z hz _
+    rwa [he Z hz]
+  · intro Z hz hn
+    exact (hn ((he Z hz).symm ▸ hd)).elim
+  · intro Z _ hc
+    have := hc 1
+    change 1 + 2 ≤ 2 at this
+    omega
+
+/-- Every stable model admits a nonempty input with graph estimates. -/
+theorem exists_graphEstimates_singleton (h : M.StableOverAlgebraics) :
+    ∃ x, M.AlgebraicPoint x ∧ V.GraphEstimates h {x} (fun _ => 2) (fun _ => 2) := by
+  obtain ⟨x, hx⟩ := (h.envelope (whole X)).isIrreducible.1
+  obtain ⟨j, hj⟩ : ∃ j, M.rep x j ≠ 0 := by
+    by_contra! he
+    exact M.nonzero x (funext he)
+  obtain ⟨y, _, _, _, hy⟩ := h.exists_algebraicPoint_in_chart (h.envelope_defined (whole X))
+    hx hj univ_mem
+  exact ⟨y, hy, V.graphEstimates_singleton h hy⟩
+
 namespace GraphEstimates
 
 variable {V} {h : M.StableOverAlgebraics} {A : Set X} {B H : Subvariety X → ℕ}
@@ -49,8 +86,8 @@ include e hs
 
 theorem arithmetic : V.ArithmeticEstimates h A B H := by
   refine ⟨e.defined, e.height, ?_, ?_⟩
-  · intro Z hz
-    obtain ⟨q, hq⟩ := e.ordinary Z hz
+  · intro Z hz hn
+    obtain ⟨q, hq⟩ := e.ordinary Z hz hn
     exact q.ordinary hs.2 h hq
   · intro Z hz hb
     obtain ⟨L, g, Y, hl, hg, hy, ⟨q⟩, hc, hH⟩ :=

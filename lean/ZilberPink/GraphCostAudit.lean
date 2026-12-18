@@ -3,12 +3,14 @@ import ZilberPink.HeightPartial
 import ZilberPink.ProjectiveDimension
 
 /-!
-# Strict enlargement in the finite-precision graph hypothesis
+# Consequences of the finite-precision graph hypothesis
 
 At the maximum of the two costs, the two subpower bounds cannot
 hold simultaneously once the scale is at least two. Thus for a
 growing sequence the implication about basis cost already rules
 out subpower growth of the initial cost relative to this scale.
+Quantifying over all such sequences gives a uniform polynomial
+bound for the auxiliary cost at sufficiently large initial cost.
 -/
 
 namespace ZilberPink
@@ -48,6 +50,21 @@ namespace Coordinates.Variation.GraphEstimates
 variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
     {M : ProjectiveModel X n} {V : Variation M r} {h : M.StableOverAlgebraics}
     {A : Set X} {B H : Subvariety X → ℕ}
+
+/-- The abstract basis cost satisfies a polynomial bound uniform
+over the arithmetic subvarieties of the input. No identification
+of this cost with sizes of actual Hodge bases is assumed. -/
+theorem basisCost_polynomial (e : V.GraphEstimates h A B H) :
+    ∃ N : ℕ, ∀ Z ∈ inside A, Chow.DefinedOverAlgebraics M.chow (Z : Set X) →
+      N + 2 ≤ B Z → H Z ≤ B Z ^ N := by
+  by_contra! hn
+  choose Z hA hd hb hh using hn
+  obtain ⟨L, _, _, hl, _, _, _, _, hc⟩ := e.precision Z (fun i => ⟨hA i, hd i⟩) hb
+  apply (subpower_imp_iff_not_subpower (b := B ∘ Z) (h := H ∘ Z) hb).mp hc
+  intro k
+  filter_upwards [(eventually_ge_atTop k).filter_mono hl] with i hi
+  have hp : 0 < B (Z i) := by have := hb i; omega
+  exact ((Nat.pow_le_pow_right hp hi).trans (hh i).le).trans (le_max_right _ _)
 
 /-- On every growing arithmetic sequence in the input, the same
 ultrafilter and comparison data give strict enlargement and the
