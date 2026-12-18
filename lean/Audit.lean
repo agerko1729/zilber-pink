@@ -74,6 +74,37 @@ example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
       ∀ x ∈ (Z : Set X), x ∉ D → Nonempty (M.ImmersedPlot Z x (Order.height Z).toNat) :=
   M.generic_immersedPlot Z
 
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) :
+    IsCoveringMap V.latticeCore.proj :=
+  V.lattice_isCoveringMap
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
+    {x : X} (γ : Path (M.point x) (M.point x)) (hx : V.dimPointLie x = V.data.g (whole X)) :
+    (V.transportChange γ).act '' V.markedGroup x x = V.markedGroup x x :=
+  V.monodromy_normalizes hs γ hx
+
+#print ZilberPink.Coordinates.LatticeAtlas
+#print ZilberPink.Coordinates.LatticeAtlas.PointData
+#print ZilberPink.Coordinates.LatticeAtlas.LocalHodgeData
+#check ZilberPink.Coordinates.LatticeAtlas.totalHomeomorph
+#check ZilberPink.Coordinates.LatticeAtlas.totalHomeomorph_monodromy
+#check ZilberPink.Coordinates.strongFiniteness_iff_localLattice
+#check ZilberPink.Coordinates.Variation.generic_containment_by_path
+#check ZilberPink.Coordinates.Variation.special_iff_no_path_equivalence
+#check ZilberPink.Coordinates.Variation.group_inclusion_along
+#check ZilberPink.Coordinates.RationalGroup.orbitRank_isGreatest
+#check ZilberPink.Coordinates.RationalGroup.real_lie_iff_arc
+#check ZilberPink.Coordinates.real_orbit_rank
+#check ZilberPink.Coordinates.Variation.exists_ball_period_rank
+#check ZilberPink.Coordinates.Variation.exists_joint_ranks_avoiding
+#print axioms ZilberPink.Coordinates.strongFiniteness_iff_localLattice
+#print axioms ZilberPink.Coordinates.Variation.exists_joint_ranks_avoiding
+#print axioms ZilberPink.Coordinates.Variation.monodromy_normalizes
+
 #print ZilberPink.Coordinates.ProjectiveModel.ImmersedPlot
 #print ZilberPink.Coordinates.BaseDeRham
 #print ZilberPink.Coordinates.Variation.ArithmeticPatch
