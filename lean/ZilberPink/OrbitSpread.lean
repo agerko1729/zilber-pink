@@ -96,29 +96,26 @@ theorem finite_defined_of_componentOrbitSpread (hM : M.StableOverAlgebraics)
 
 /-- Finiteness on the whole base can be supplied independently of
 the orbit dimension bounds on the components of the closed input. -/
-theorem imageConclusion_of_componentOrbitSpread (hs : M.Smooth)
-    (hc : ∀ Y : Subvariety X, AnalyticCover M (Y : Set X)) (ht : V.ClosedTransported)
+theorem imageConclusion_of_componentOrbitSpread (hs : M.Smooth) (ht : V.ClosedTransported)
     (hS : (optima V.data.e Set.univ).Finite) (h : V.ComponentOrbitSpreadLE A 1)
     (z : X) (hA : IsClosed A) : V.ImageLocusConclusion z A :=
-  V.imageConclusion_of_finite_optima hs hc ht z A hS (V.finite_optima_of_componentOrbitSpread h hA)
+  V.imageConclusion_of_finite_optima hs ht z A hS (V.finite_optima_of_componentOrbitSpread h hA)
 
 /-- With a global spread of at most one, no arithmetic input is needed. -/
-theorem imageConclusion_of_orbitSpread (hs : M.Smooth)
-    (hc : ∀ Y : Subvariety X, AnalyticCover M (Y : Set X)) (ht : V.ClosedTransported)
+theorem imageConclusion_of_orbitSpread (hs : M.Smooth) (ht : V.ClosedTransported)
     (h : V.OrbitSpreadLE Set.univ 1) (z : X) (hA : IsClosed A) : V.ImageLocusConclusion z A := by
   have hu : inside (Set.univ : Set X) = Set.univ := Set.eq_univ_of_forall fun _ => Set.subset_univ _
-  exact V.imageConclusion_of_componentOrbitSpread hs hc ht
+  exact V.imageConclusion_of_componentOrbitSpread hs ht
     (hu ▸ V.finite_optima_of_componentOrbitSpread h.components isClosed_univ)
     (h.mono (subset_univ A)).components z hA
 
 /-- The strict numerical class is empty in the global case. -/
-theorem imageNumerical_eq_empty_of_orbitSpread (hs : M.Smooth)
-    (hc : ∀ Y : Subvariety X, AnalyticCover M (Y : Set X)) (ht : V.ClosedTransported)
+theorem imageNumerical_eq_empty_of_orbitSpread (hs : M.Smooth) (ht : V.ClosedTransported)
     (h : V.OrbitSpreadLE Set.univ 1) (z : X) : V.imageNumerical z = ∅ := by
-  rw [V.imageNumerical_eq hc z]
+  rw [V.imageNumerical_eq_smooth hs z]
   apply subset_empty_iff.mp
   rintro Z ⟨hZ, hlt⟩
-  have hf := (V.geometry_of_covers_and_closed hs hc ht).fiber hZ (le_whole Z)
+  have hf := (V.geometry_of_closed hs ht).fiber hZ (le_whole Z)
   have he := V.e_antitoneOn_of_componentOrbitSpread h.components
     (subset_univ (Z : Set X)) (subset_univ (whole X : Set X)) (le_whole Z)
   change V.data.a (whole X) - sdim (whole X) ≤ V.data.a Z - sdim Z at he

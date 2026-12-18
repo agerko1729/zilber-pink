@@ -133,9 +133,18 @@ def HasRankCover (Y : Subvariety X) : Prop :=
 
 variable [IrreducibleSpace X] {Y : Subvariety X}
 
-/-- The two maxima are intrinsic to the union. The points attaining
-the global group maximum are dense even in each plot's source. -/
-theorem global_ranks_on_charts (C : ConnectedPlotCover (Y : Set X))
+/-- Every point of Y has both ranks bounded by a point of S. -/
+def RanksDominated (Y : Subvariety X) (S : Set X) : Prop :=
+  S ⊆ (Y : Set X) ∧ ∀ x ∈ (Y : Set X), ∃ y ∈ S,
+    V.dimPointLie x ≤ V.dimPointLie y ∧ V.pointOrbitRank x ≤ V.pointOrbitRank y
+
+omit [IrreducibleSpace X] in
+theorem ranksDominated_self (Y : Subvariety X) : V.RanksDominated Y (Y : Set X) :=
+  ⟨Subset.rfl, fun x hx => ⟨x, hx, le_rfl, le_rfl⟩⟩
+
+/-- A subset controlling the two ranks suffices for propagation. -/
+theorem ranks_on_subset_charts {S : Set X} (hS : V.RanksDominated Y S)
+    (C : ConnectedPlotCover S)
     (h : ∀ i, V.LocalRanks (C.chart i).f (C.chart i).U) (i : C.index) :
     (∀ t ∈ (C.chart i).U, V.dimPointLie ((C.chart i).f t) ≤ V.data.g Y ∧
       V.pointOrbitRank ((C.chart i).f t) ≤ V.data.a Y ∧
@@ -160,25 +169,39 @@ theorem global_ranks_on_charts (C : ConnectedPlotCover (Y : Set X))
       obtain ⟨hg, ha⟩ := edge _ _ e
       exact ⟨ih.1.trans hg, ih.2.trans ha⟩
   obtain ⟨x, hx⟩ := Y.isIrreducible.nonempty
-  obtain ⟨j, t, ht, _⟩ := C.covers hx
+  obtain ⟨y, hy, _⟩ := hS.2 x hx
+  obtain ⟨j, t, ht, _⟩ := C.covers hy
   haveI : Nonempty (C.chart j).U := ⟨⟨t, ht⟩⟩
   obtain ⟨u, hu⟩ := (hd j).nonempty
-  have hY := C.lands j u.property
+  have hY := hS.1 (C.lands j u.property)
   have hu' := (hb j u u.property).2.2 hu
   have hg : g i = V.data.g Y := by
     apply le_antisymm
     · exact (path i j).1.trans ((V.group_isGreatest Y).2 ⟨_, hY, hu⟩)
     · obtain ⟨x, hx, he⟩ := (V.group_isGreatest Y).1
-      obtain ⟨k, v, hv, rfl⟩ := C.covers hx
-      exact he.symm.le.trans ((hb k v hv).1.trans (path k i).1)
+      obtain ⟨y, hy, hy'⟩ := hS.2 x hx
+      obtain ⟨k, v, hv, rfl⟩ := C.covers hy
+      exact (he.symm.le.trans hy'.1).trans ((hb k v hv).1.trans (path k i).1)
   have ha : a i = V.data.a Y := by
     apply le_antisymm
     · exact (path i j).2.trans ((V.domain_isGreatest Y).2 ⟨_, hY, hu'⟩)
     · obtain ⟨x, hx, he⟩ := (V.domain_isGreatest Y).1
-      obtain ⟨k, v, hv, rfl⟩ := C.covers hx
-      exact he.symm.le.trans ((hb k v hv).2.1.trans (path k i).2)
+      obtain ⟨y, hy, hy'⟩ := hS.2 x hx
+      obtain ⟨k, v, hv, rfl⟩ := C.covers hy
+      exact (he.symm.le.trans hy'.2).trans ((hb k v hv).2.1.trans (path k i).2)
   rw [← hg, ← ha]
   exact ⟨hb i, hd i⟩
+
+/-- The two maxima are intrinsic to the union. The points attaining
+the global group maximum are dense even in each plot's source. -/
+theorem global_ranks_on_charts (C : ConnectedPlotCover (Y : Set X))
+    (h : ∀ i, V.LocalRanks (C.chart i).f (C.chart i).U) (i : C.index) :
+    (∀ t ∈ (C.chart i).U, V.dimPointLie ((C.chart i).f t) ≤ V.data.g Y ∧
+      V.pointOrbitRank ((C.chart i).f t) ≤ V.data.a Y ∧
+      (V.dimPointLie ((C.chart i).f t) = V.data.g Y →
+        V.pointOrbitRank ((C.chart i).f t) = V.data.a Y)) ∧
+    Dense {t : (C.chart i).U | V.dimPointLie ((C.chart i).f t) = V.data.g Y} :=
+  V.ranks_on_subset_charts (V.ranksDominated_self Y) C h i
 
 theorem orbit_of_max_group (h : V.HasRankCover Y) {x : X} (hx : x ∈ (Y : Set X))
     (hg : V.dimPointLie x = V.data.g Y) : V.pointOrbitRank x = V.data.a Y := by

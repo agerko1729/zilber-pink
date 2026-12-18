@@ -50,6 +50,11 @@ import ZilberPink.RegularMarking
 import ZilberPink.RegularRelations
 import ZilberPink.RepresentationTrace
 import ZilberPink.SmoothCover
+import ZilberPink.SmoothCurves
+import ZilberPink.SmoothNumerical
+import ZilberPink.SmoothOrbit
+import ZilberPink.SmoothPeriod
+import ZilberPink.SmoothSpecial
 import ZilberPink.SpecialComponent
 import ZilberPink.Tangents
 import ZilberPink.TateType

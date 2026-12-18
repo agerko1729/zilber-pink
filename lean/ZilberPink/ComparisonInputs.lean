@@ -1,14 +1,14 @@
 import ZilberPink.ComparisonFamilies
 import ZilberPink.DomainGeometry
-import ZilberPink.ImageConclusion
 import ZilberPink.LowDomainOptima
+import ZilberPink.SmoothImage
 
 /-!
-# Reduction to connected analytic covers, bounded classes and arithmetic families
+# Reduction to bounded classes and arithmetic families
 
-The two local dimension comparisons now follow from the first
-two geometric inputs. The existence of the three kinds of
-presentations in general is still open in this library.
+The two local dimension comparisons follow from Zariski
+closedness of the transported group containment loci. The
+bounded class and family hypotheses remain open in general.
 -/
 
 namespace ZilberPink.Coordinates
@@ -20,51 +20,53 @@ namespace Variation
 
 /-- The two optimality inputs refer to the whole base and the
 specified test set. This version works for arbitrary test sets. -/
-theorem imageConclusion_of_finite_optima (hs : M.Smooth)
-    (hd : ∀ Y : Subvariety X, AnalyticCover M (Y : Set X)) (ht : V.ClosedTransported)
+theorem imageConclusion_of_finite_optima (hs : M.Smooth) (ht : V.ClosedTransported)
     (z : X) (A : Set X)
     (hS : (optima V.data.e Set.univ).Finite) (hA : (optima V.data.e (inside A)).Finite) :
     V.ImageLocusConclusion z A :=
-  (V.imageLocusConclusion_iff hd z A).mpr
-    (conclusion_of_two_inputs V hs (V.geometry_of_covers_and_closed hs hd ht) A hS hA)
+  (V.imageLocusConclusion_iff_smooth hs z A).mpr
+    (conclusion_of_two_inputs V hs (V.geometry_of_closed hs ht) A hS hA)
 
 /-- In domain dimension at most one the two finiteness premises
 are theorems, for closed test sets in any base dimension. -/
-theorem imageConclusion_domain_le_one (hs : M.Smooth)
-    (hd : ∀ Y : Subvariety X, AnalyticCover M (Y : Set X)) (ht : V.ClosedTransported)
+theorem imageConclusion_domain_le_one (hs : M.Smooth) (ht : V.ClosedTransported)
     (ha : V.data.a (whole X) ≤ 1) (z : X) {A : Set X} (hA : IsClosed A) :
     V.ImageLocusConclusion z A :=
-  (V.imageLocusConclusion_iff hd z A).mpr
-    (V.conclusion_of_geometry_domain_le_one hs (V.geometry_of_covers_and_closed hs hd ht) ha hA)
+  (V.imageLocusConclusion_iff_smooth hs z A).mpr
+    (V.conclusion_of_geometry_domain_le_one hs (V.geometry_of_closed hs ht) ha hA)
 
-/-- Both closed-input conclusions for a fixed variation. There
-is no premise about the dimension of a branch or its fibers. -/
-theorem conclusion_of_comparison_families (hs : M.Smooth)
-    (hd : ∀ Y : Subvariety X, AnalyticCover M (Y : Set X))
-    (hc : ∀ (s : ℕ) (W : Variation M s), W.weight = 0 → W.HasBoundedPresentation)
+/-- If the transported containment loci are already known to
+be algebraic, no other variation on the base is needed here. -/
+theorem conclusion_of_closed_and_families (hs : M.Smooth) (ht : V.ClosedTransported)
     (hf : ∀ Y : Subvariety X, Nonempty (ComparisonFamily V (Y : Set X)))
     {A : Set X} (hA : IsClosed A) : LocusConclusion V.data A := by
-  have ht := V.closedTransported_of_weight_zero (fun s W hw => (hc s W hw).hasBoundedComponents)
-  refine conclusion_of_component_reductions V hs (V.geometry_of_covers_and_closed hs hd ht) ?_ A hA
+  refine conclusion_of_component_reductions V hs (V.geometry_of_closed hs ht) ?_ A hA
   intro Y
   obtain ⟨P⟩ := hf Y
   exact ComparisonFamily.ambient V Y.isClosed P
 
+/-- Both closed-input conclusions for a fixed variation. There
+is no premise about the dimension of a branch or its fibers. -/
+theorem conclusion_of_comparison_families (hs : M.Smooth)
+    (hc : ∀ (s : ℕ) (W : Variation M s), W.weight = 0 → W.HasBoundedPresentation)
+    (hf : ∀ Y : Subvariety X, Nonempty (ComparisonFamily V (Y : Set X)))
+    {A : Set X} (hA : IsClosed A) : LocusConclusion V.data A := by
+  have ht := V.closedTransported_of_weight_zero (fun s W hw => (hc s W hw).hasBoundedComponents)
+  exact V.conclusion_of_closed_and_families hs ht hf hA
+
 /-- Equivalent formulation by paths and ranks of holomorphic germs. -/
 theorem imageConclusion_of_comparison_families (hs : M.Smooth)
-    (hd : ∀ Y : Subvariety X, AnalyticCover M (Y : Set X))
     (hc : ∀ (s : ℕ) (W : Variation M s), W.weight = 0 → W.HasBoundedPresentation)
     (hf : ∀ Y : Subvariety X, Nonempty (ComparisonFamily V (Y : Set X)))
     (z : X) {A : Set X} (hA : IsClosed A) : V.ImageLocusConclusion z A :=
-  (V.imageLocusConclusion_iff hd z A).mpr
-    (V.conclusion_of_comparison_families hs hd hc hf hA)
+  (V.imageLocusConclusion_iff_smooth hs z A).mpr
+    (V.conclusion_of_comparison_families hs hc hf hA)
 
 end Variation
 
 /-- The outstanding universal premises on a fixed model.
 No premise here is a Lean axiom. -/
 structure ComparisonInputs (M : ProjectiveModel X n) : Prop where
-  covers : ∀ Y : Subvariety X, AnalyticCover M (Y : Set X)
   classes : ∀ (s : ℕ) (W : Variation M s), W.weight = 0 → W.HasBoundedPresentation
   families : ∀ (s : ℕ) (W : Variation M s) (Y : Subvariety X),
     Nonempty (ComparisonFamily W (Y : Set X))
@@ -75,7 +77,7 @@ theorem strongFiniteness_of_comparisonInputs
       (n : ℕ) (M : ProjectiveModel X n), M.Smooth → ComparisonInputs M) :
     StrongFiniteness := by
   intro X _ _ n M hs r V A hA
-  obtain ⟨hd, hc, hf⟩ := h X n M hs
-  exact V.conclusion_of_comparison_families hs hd hc (hf r V) hA
+  obtain ⟨hc, hf⟩ := h X n M hs
+  exact V.conclusion_of_comparison_families hs hc (hf r V) hA
 
 end ZilberPink.Coordinates

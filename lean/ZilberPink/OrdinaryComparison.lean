@@ -92,12 +92,12 @@ structure OrdinaryInput (Z : Subvariety X) : Prop where
     ∀ᶠ i in atTop, lie (V.markedGroup q.i (t i)) ⊆ ((tangentMap q.Ψ).range : Set (Mat r))
 
 theorem ordinary (hs : M.SmoothOfDim d) (hM : M.StableOverAlgebraics)
-    (hc : AnalyticCover M (Y : Set X)) (hq : q.OrdinaryInput Z) :
+    (hq : q.OrdinaryInput Z) :
     Nonempty (V.ComparisonGerm Z Y) := by
   obtain ⟨t, hj, ht, ha, hy, hl⟩ := hq.approx
   obtain ⟨u, hu, hu₀, hid, _, hi⟩ := hq.graph
   refine ⟨⟨q, ?_, q.directions_of_graph hu hu₀ hid hi, q.flagBound_of_generic hq.point hq.flag⟩⟩
-  apply q.lifts_of_lie_limit hs hM hc hq.sheet hq.generic hj ht ha hy
+  apply q.lifts_of_lie_limit hs hM hq.sheet hq.generic hj ht ha hy
     (rationalCore_bracket_of_generic q.identity q.marking hq.form) hl
   intro A hA
   obtain ⟨v, hv⟩ := rationalCore_le _ hA

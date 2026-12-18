@@ -1,6 +1,6 @@
 import ZilberPink.GenericImmersion
 import ZilberPink.OrbitEquations
-import ZilberPink.OrbitSheet
+import ZilberPink.RegularMaxima
 import ZilberPink.RegularSheet
 
 /-!
@@ -22,14 +22,17 @@ variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
 
 /-- The number of analytic equations is exactly the difference
 of the two orbit dimensions. -/
-theorem exists_isolating_sheet (hs : M.Smooth) (hc : AnalyticCover M (Y : Set X))
+theorem exists_isolating_sheet (hs : M.Smooth)
     (hle : Z ≤ Y) (hx : V.Isolated Z i x) :
     ∃ (A : M.RegularSheet Y x) (k : ℕ) (F : X → Vec k),
       M.GermAnalytic F x ∧ (k : ℤ) = V.data.a Y - V.data.a Z ∧
       M.Near x (fun y => M.point y ∈ closure A.S → F y = F x → y ∈ (Z : Set X)) := by
   obtain ⟨hxZ, hi, _, hxrank, D, hD, hxD, hsub⟩ := hx
   obtain ⟨E, hE, hn, hp⟩ := M.generic_immersedPlot Y
-  obtain ⟨G, hG, hleG, hr, hcl⟩ := V.exists_orbitSheet hc (hle hxZ) hi hE hn hp
+  obtain ⟨z, _, hj, _, _, _, hleG, hr, hcl⟩ := V.regular_control_max hs (hle hxZ) hi hE hn hp
+  let G := V.markedGroup i z
+  have hG : RationalGroup G := V.markedGroup_rational hj
+  change Filtered.rank (parabolicSpace V.label (V.H i x)) (lieSpace hG) = V.data.a Y at hr
   let S := V.orbitSheet Y i G E
   have hplots : M.Near x (fun y => M.point y ∈ closure S → y ∉ E →
       ∃ P : M.ImmersedPlot Y y (Order.height Y).toNat,

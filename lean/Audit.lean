@@ -10,28 +10,66 @@ can have the same axiom list as an unconditional theorem.
 
 /- Explicit signatures catch accidental strengthening of the premises. -/
 open ZilberPink ZilberPink.Coordinates in
-example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
-    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
-    (hc : ∀ Y : Subvariety X, AnalyticCover M (Y : Set X))
-    (ht : V.ClosedTransported) : Geometry V :=
-  V.geometry_of_covers_and_closed hs hc ht
+example {X : Type} [TopologicalSpace X] {n : ℕ} (M : ProjectiveModel X n)
+    (Y : Subvariety X) (D : Set X) (hD : IsClosed D) (hn : ¬ (Y : Set X) ⊆ D) :
+    IsPathConnected (M.value ⁻¹' ((Y : Set X) \ D)) :=
+  M.isPathConnected_diff hD hn
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (z : X) (A : Set X) :
+    V.ImageLocusConclusion z A ↔ LocusConclusion V.data A :=
+  V.imageLocusConclusion_iff_smooth hs z A
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
+    (hd : sdim (whole X) ≤ 1) (hr : r ≤ 3) (z : X) {A : Set X} (hA : IsClosed A) :
+    V.ImageLocusConclusion z A :=
+  V.imageConclusion_curve_low_rank_smooth hs hd hr z hA
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (hr : r ≤ 3) (z : X) :
+    V.imageNumerical z = ∅ :=
+  V.imageNumerical_empty_low_rank hs hr z
+
+#check ZilberPink.Coordinates.Variation.imageConclusion_of_period_zero
+#check ZilberPink.Coordinates.Variation.exists_max_group_near_smooth
+#print ZilberPink.Coordinates.ImageStrongFiniteness
+#check ZilberPink.Coordinates.strongFiniteness_iff_image
+#check ZilberPink.Coordinates.strongFiniteness_iff_maximalDetectorBound_of_weight_zero
+#check ZilberPink.Coordinates.ProjectiveModel.closure_diff
+#check ZilberPink.Coordinates.ProjectiveModel.exists_arc_diff
+#check ZilberPink.Coordinates.Variation.groupPath_to_maximal_smooth
+#check ZilberPink.Coordinates.Variation.periodBoundGerm_iff_smooth
+#check ZilberPink.Coordinates.Variation.exists_joint_ranks
+#check ZilberPink.Coordinates.Variation.domain_eq_iff_group_eq_smooth
+#check ZilberPink.Coordinates.Variation.imageConclusion_curve_iff_smooth
+#check ZilberPink.Coordinates.Variation.conclusion_of_closed_and_families
+#print axioms ZilberPink.Coordinates.strongFiniteness_iff_image
+#print axioms ZilberPink.Coordinates.Variation.imageConclusion_curve_low_rank_smooth
 
 open ZilberPink ZilberPink.Coordinates in
 example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
     {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
-    (hd : ∀ Y : Subvariety X, AnalyticCover M (Y : Set X))
+    (ht : V.ClosedTransported) : Geometry V :=
+  V.geometry_of_closed hs ht
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
     (hc : ∀ (s : ℕ) (W : Variation M s), W.weight = 0 → W.HasBoundedPresentation)
     (hf : ∀ Y : Subvariety X, Nonempty (ComparisonFamily V (Y : Set X)))
     (z : X) {A : Set X} (hA : IsClosed A) : V.ImageLocusConclusion z A :=
-  V.imageConclusion_of_comparison_families hs hd hc hf z hA
+  V.imageConclusion_of_comparison_families hs hc hf z hA
 
 open ZilberPink ZilberPink.Coordinates in
 example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
-    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
-    (hd : ∀ Y : Subvariety X, AnalyticCover M (Y : Set X)) (ht : V.ClosedTransported)
+    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (ht : V.ClosedTransported)
     (ha : V.data.a (whole X) ≤ 1) (z : X) {A : Set X} (hA : IsClosed A) :
     V.ImageLocusConclusion z A :=
-  V.imageConclusion_domain_le_one hs hd ht ha z hA
+  V.imageConclusion_domain_le_one hs ht ha z hA
 
 open ZilberPink ZilberPink.Coordinates in
 example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
@@ -50,12 +88,12 @@ example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
 #check ZilberPink.Coordinates.Variation.exists_joint_ranks_of_cover
 #check ZilberPink.Coordinates.RationalGroup.lower_grade_mem_iff
 #check ZilberPink.Coordinates.Variation.exists_orbit_equations
-#check ZilberPink.Coordinates.Variation.inequalities_of_covers
+#check ZilberPink.Coordinates.Variation.inequalities_of_closed
 #check ZilberPink.Coordinates.Variation.GraphEstimates.strict_enlargement
 #check ZilberPink.Coordinates.Variation.imageConclusion_of_finite_optima
 #check ZilberPink.Coordinates.Variation.imageConclusion_of_comparison_families
 #check ZilberPink.Coordinates.strongFiniteness_of_comparisonInputs
-#print axioms ZilberPink.Coordinates.Variation.geometry_of_covers_and_closed
+#print axioms ZilberPink.Coordinates.Variation.geometry_of_closed
 #print axioms ZilberPink.Coordinates.strongFiniteness_of_comparisonInputs
 
 open ZilberPink ZilberPink.Coordinates in

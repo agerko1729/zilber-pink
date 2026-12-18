@@ -1,4 +1,5 @@
-import ZilberPink.CoveredRanks
+import ZilberPink.SmoothGroupPath
+import ZilberPink.SmoothRanks
 import ZilberPink.FiberRankBound
 import ZilberPink.FlagCoordinates
 import ZilberPink.GenericIsolation
@@ -21,10 +22,10 @@ variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
     {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r)
     {Z Y : Subvariety X} {i x : X}
 
-theorem inequalities_at_isolated (hs : M.Smooth) (hc : AnalyticCover M (Y : Set X))
+theorem inequalities_at_isolated (hs : M.Smooth)
     (hle : Z ≤ Y) (hx : V.Isolated Z i x) (hj : V.JointRanksAt Z x) :
     sdim Y - V.data.p Y ≤ sdim Z - V.data.p Z ∧ sdim Y - sdim Z ≤ V.data.a Y - V.data.a Z := by
-  obtain ⟨A, k, F, hf, hk, hi⟩ := V.exists_isolating_sheet hs hc hle hx
+  obtain ⟨A, k, F, hf, hk, hi⟩ := V.exists_isolating_sheet hs hle hx
   obtain ⟨B⟩ := hj.2.2.1
   obtain ⟨P⟩ := hs.2.exists_local_plot x
   refine ⟨?_, (A.codim_bound P B.toLocalPlot hf hi).trans_eq hk⟩
@@ -45,33 +46,32 @@ theorem inequalities_at_isolated (hs : M.Smooth) (hc : AnalyticCover M (Y : Set 
     (B.plot.eventually_of_near (V.openPatch i _ (B.center.symm ▸ hx.2.1)))
   rwa [hlocal.self.2 _ _ _ B.center B.plot hS, hj.2.2.2 _ B.toLocalPlot i hx.2.1 S hS] at hr
 
-/-- The two covers and closedness of transported tensor loci suffice.
-No lift of the inclusion of Z into Y is required. -/
-theorem inequalities_of_covers (hs : M.Smooth) (ht : V.ClosedTransported)
-    (hcZ : AnalyticCover M (Z : Set X)) (hcY : AnalyticCover M (Y : Set X))
+/-- Closedness of the transported containment loci isolates
+a special subvariety at a center with all three maximal ranks. -/
+theorem exists_joint_isolated (hs : M.Smooth) (ht : V.ClosedTransported)
+    (hz : Z ∈ V.data.special) :
+    ∃ x ∈ (Z : Set X), V.JointRanksAt Z x ∧ ∀ i, x ∈ V.patch i → V.Isolated Z i x := by
+  obtain ⟨y, hy, hm⟩ := (V.group_isGreatest Z).1
+  have hi := V.covers y
+  have hG := V.markedGroup_rational hi
+  have hd : finrank ℂ (lieSpace hG) = V.data.g Z := (V.chart_finrank hi).symm.trans hm
+  obtain ⟨A, hA, hn, hsub⟩ := V.separate_closed hz (ht y y hi)
+    (fun _ hx => (V.transported_rank hG hx).trans_eq hd)
+  have hZ := V.subset_transported_of_max_smooth hs hy hi hm
+  obtain ⟨x, hx, hxA, hj⟩ := V.exists_joint_ranks hs hA hn
+  exact ⟨x, hx, hj, fun i hix => ⟨hx, hix, hj.1, hj.2.1, A, hA, hxA,
+    (V.flagOrbit_subset_transported hix (hZ hx)).trans hsub⟩⟩
+
+/-- No assumption on the analytic covers of Z or Y is needed. -/
+theorem inequalities_of_closed (hs : M.Smooth) (ht : V.ClosedTransported)
     (hz : Z ∈ V.data.special) (hle : Z ≤ Y) :
     sdim Y - V.data.p Y ≤ sdim Z - V.data.p Z ∧ sdim Y - sdim Z ≤ V.data.a Y - V.data.a Z := by
-  obtain ⟨A, hA, hn, hi⟩ := V.exists_closed_exceptional_isolated hz ht hcZ
-  obtain ⟨x, hx, hxA, hj⟩ := V.exists_joint_ranks_of_cover hs hcZ hA hn
-  exact V.inequalities_at_isolated hs hcY hle (hi x hx hxA hj.1 x (V.covers x)) hj
+  obtain ⟨x, _, hj, hi⟩ := V.exists_joint_isolated hs ht hz
+  exact V.inequalities_at_isolated hs hle (hi x (V.covers x)) hj
 
-theorem geometry_of_covers_and_closed (hs : M.Smooth)
-    (hc : ∀ Y : Subvariety X, AnalyticCover M (Y : Set X))
-    (ht : V.ClosedTransported) : Geometry V :=
-  V.geometry_of_covers hc
-    (fun Z Y hz hle => (V.inequalities_of_covers hs ht (hc Z) (hc Y) hz hle).1)
-    (fun Z Y hz hle => (V.inequalities_of_covers hs ht (hc Z) (hc Y) hz hle).2)
-
-/-- Alternative using a smooth model dominating the smaller subvariety. -/
-theorem inequalities_of_model (hs : M.Smooth) (ht : V.ClosedTransported)
-    (D : DominatingModel M (Z : Set X)) (hc : AnalyticCover M (Y : Set X))
-    (hz : Z ∈ V.data.special) (hle : Z ≤ Y) :
-    sdim Y - V.data.p Y ≤ sdim Z - V.data.p Z ∧ sdim Y - sdim Z ≤ V.data.a Y - V.data.a Z :=
-  V.inequalities_of_covers hs ht D.analyticCover hc hz hle
-
-theorem geometry_of_domination (hs : M.Smooth)
-    (hd : ∀ Y : Subvariety X, Nonempty (DominatingModel M (Y : Set X)))
-    (ht : V.ClosedTransported) : Geometry V :=
-  V.geometry_of_covers_and_closed hs (fun Y => (Classical.choice (hd Y)).analyticCover) ht
+theorem geometry_of_closed (hs : M.Smooth) (ht : V.ClosedTransported) : Geometry V where
+  same := V.domain_eq_smooth hs
+  fiber hz hle := (V.inequalities_of_closed hs ht hz hle).1
+  codim hz hle := (V.inequalities_of_closed hs ht hz hle).2
 
 end ZilberPink.Coordinates.Variation

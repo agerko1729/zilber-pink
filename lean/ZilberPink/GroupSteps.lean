@@ -83,16 +83,16 @@ private theorem steps_on_piece (ho : IsOpen U) (hc : IsConnected U)
     obtain ⟨z, hm, hb, hc'⟩ := hd.exists_mem_open ((hop b).inter (hop c)) hbc
     exact fun a ha => (ih z hb).head (edge a z c ha hc' hm)
 
-/-- Every point can reach any point of maximal group dimension
-by steps in which transport gives point-group containment. -/
-theorem markedSteps_to_maximal (h : AnalyticCover M (Y : Set X)) {x y : X}
-    (hx : x ∈ (Y : Set X)) (hy : y ∈ (Y : Set X)) (hm : V.dimPointLie y = V.data.g Y) :
+/-- Propagation inside a connected analytic cover of a subset
+controlling both maximal ranks. -/
+theorem markedSteps_on_subset {S : Set X} (hs : V.RanksDominated Y S) (h : AnalyticCover M S)
+    {x y : X} (hx : x ∈ S) (hy : y ∈ S) (hm : V.dimPointLie y = V.data.g Y) :
     Relation.ReflTransGen (V.MarkedStep Y) x y := by
   obtain ⟨C, hC⟩ := h
   have hr := fun i => V.localRanks_of_connected (hC i).1 (hC i).2.1 (hC i).2.2
-  have hd := fun i => (V.global_ranks_on_charts C hr i).2
+  have hd := fun i => (V.ranks_on_subset_charts hs C hr i).2
   have step := fun i => V.steps_on_piece (hC i).1 (hC i).2.1 (hC i).2.2
-    (fun _ ht => C.lands i ht) (hd i)
+    (fun _ ht => hs.1 (C.lands i ht)) (hd i)
   obtain ⟨i, u, hu, rfl⟩ := C.covers hy
   obtain ⟨j, t, ht, rfl⟩ := C.covers hx
   suffices ∀ k, Relation.ReflTransGen (fun a b => (C.chart a).overlaps (C.chart b)) i k →
@@ -109,5 +109,12 @@ theorem markedSteps_to_maximal (h : AnalyticCover M (Y : Set X)) {x y : X}
     have hw' : Relation.ReflTransGen (V.MarkedStep Y) ((C.chart b).f w) ((C.chart i).f u) :=
       hwv.symm ▸ ih v
     exact fun t => (step b ⟨w, hw⟩ hmw t).trans hw'
+
+/-- Every point can reach any point of maximal group dimension
+by steps in which transport gives point-group containment. -/
+theorem markedSteps_to_maximal (h : AnalyticCover M (Y : Set X)) {x y : X}
+    (hx : x ∈ (Y : Set X)) (hy : y ∈ (Y : Set X)) (hm : V.dimPointLie y = V.data.g Y) :
+    Relation.ReflTransGen (V.MarkedStep Y) x y :=
+  V.markedSteps_on_subset (V.ranksDominated_self Y) h hx hy hm
 
 end ZilberPink.Coordinates.Variation

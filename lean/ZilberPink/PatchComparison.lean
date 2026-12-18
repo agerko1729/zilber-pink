@@ -94,7 +94,6 @@ theorem ordinary_of_patches
 input. The conclusion uses the original projective coordinates. -/
 theorem optimum_defined_of_patches (hm : M.Smooth) {A : Set X}
     (hA : Chow.DefinedOverAlgebraics M.chow A) (hz : Z ∈ optima V.data.e (inside A))
-    (hc : AnalyticCover M (hM.envelope Z : Set X))
     (hs : ∀ m k K, ∃ B : (V.tensorVariation m k).BoundedPresentation K,
       B.GenericallyOpenOver (hM.envelope Z))
     {E : Set X} (hE : IsClosed E) (hZ : ¬ (Z : Set X) ⊆ E)
@@ -102,7 +101,7 @@ theorem optimum_defined_of_patches (hm : M.Smooth) {A : Set X}
       (D : V.ArithmeticPatch L), D.HasRepresentatives hM Z) :
     Chow.DefinedOverAlgebraics M.chow (Z : Set X) := by
   obtain ⟨q, hq⟩ := ordinary_of_patches hM Z hs hE hZ hD
-  obtain ⟨P⟩ := q.ordinary hm.2 hM hc hq
+  obtain ⟨P⟩ := q.ordinary hm.2 hM hq
   exact V.optimum_defined_of_germ hM hm.1 hA hz P
 
 end ZilberPink.Coordinates.Variation

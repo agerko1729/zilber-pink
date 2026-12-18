@@ -14,7 +14,7 @@ namespace ProjectiveModel
 
 /-- The rank attained by a plot is attained or exceeded on a
 full-dimensional regular chart arbitrarily close to its center. -/
-theorem exists_regular_rank_of_plot (hs : M.Smooth) (hc : AnalyticCover M (Y : Set X))
+theorem exists_regular_rank_of_plot (hs : M.Smooth)
     (he : IsClosed E) (hn : ¬ (Y : Set X) ⊆ E) {g : Vec d → X} (hg : M.Plot g)
     (hy : ∀ᶠ t in 𝓝 0, g t ∈ (Y : Set X)) {F : X → Vec k} (hf : M.GermAnalytic F (g 0))
     {P : X → Prop} (hp : M.Near (g 0) P) :
@@ -48,7 +48,7 @@ theorem exists_regular_rank_of_plot (hs : M.Smooth) (hc : AnalyticCover M (Y : S
   obtain ⟨W, hsub, ho, hw⟩ := mem_nhds_iff.mp hnh
   have hnm : ¬ IsMeagre (G '' ((Y : Set X) ∩ U)) :=
     fun h => not_isMeagre_of_isOpen ho ⟨_, hw⟩ (h.mono hsub)
-  obtain ⟨y, ⟨hy, hU⟩, hE, B, hB⟩ := exists_generic_submersion hs hc hu ha hnm he hn
+  obtain ⟨y, ⟨hy, hU⟩, hE, B, hB⟩ := exists_generic_submersion hs hu ha hnm he hn
   obtain ⟨hF, hP⟩ := Near.self hU
   let D' := fderiv ℂ (F ∘ B.g) 0
   have hD' : fderiv ℂ (G ∘ B.g) 0 = L.comp D' :=
@@ -69,7 +69,7 @@ variable (V : Variation M r)
 
 /-- Maximal period rank is realized on a regular chart outside
 any prescribed proper algebraic condition. -/
-theorem exists_period_submersion (hs : M.Smooth) (hc : AnalyticCover M (Y : Set X))
+theorem exists_period_submersion (hs : M.Smooth)
     (he : IsClosed E) (hn : ¬ (Y : Set X) ⊆ E) :
     ∃ (x : X) (B : M.ImmersedPlot Y x (Order.height Y).toNat) (i : X)
       (F : Vec (Order.height Y).toNat → Mat r), x ∈ (Y : Set X) ∧ x ∉ E ∧ x ∈ V.patch i ∧
@@ -82,7 +82,7 @@ theorem exists_period_submersion (hs : M.Smooth) (hc : AnalyticCover M (Y : Set 
   have hi := hy.self_of_nhds.1
   obtain ⟨k, H, hH, hprop⟩ := V.exists_flag_coordinates hs hi
   obtain ⟨x, hx, hE, ⟨hxi, hxrank⟩, B, hB⟩ :=
-    ProjectiveModel.exists_regular_rank_of_plot hs hc he hn hg (hy.mono fun _ h => h.2)
+    ProjectiveModel.exists_regular_rank_of_plot hs he hn hg (hy.mono fun _ h => h.2)
       hH ((V.openPatch i _ hi).and hprop)
   have hbi : B.g 0 ∈ V.patch i := B.center.symm ▸ hxi
   obtain ⟨F, hF⟩ := V.transversality i _ B.g B.plot (B.plot.eventually_of_near (V.openPatch i _ hbi))

@@ -1,8 +1,8 @@
-import ZilberPink.Continuation
 import ZilberPink.FiberRankBound
 import ZilberPink.GenericImmersion
 import ZilberPink.MinimalImage
 import ZilberPink.RegularImage
+import ZilberPink.ZariskiDensity
 
 /-!
 # Transferring submersion to the regular locus
@@ -22,26 +22,11 @@ open scoped Topology
 variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n k : ℕ}
     {M : ProjectiveModel X n} {Y : Subvariety X}
 
-omit [IrreducibleSpace X] in
-theorem closure_diff_of_analyticCover (hc : AnalyticCover M (Y : Set X)) {D : Set X}
-    (hD : IsClosed D) (hn : ¬ (Y : Set X) ⊆ D) :
-    closure (M.value ⁻¹' ((Y : Set X) \ D)) = M.value ⁻¹' (Y : Set X) := by
-  apply Subset.antisymm (closure_minimal (preimage_mono diff_subset) (Y.isClosed.preimage M.continuous_value))
-  obtain ⟨C, ha⟩ := hc
-  intro u hu
-  change M.value u ∈ (Y : Set X) at hu
-  obtain ⟨j, t, ht, he⟩ := C.covers hu
-  have hf := (continuousOn_point_of_plots (ha j).2.2).restrict
-  have h := (mem_closure_iff_frequently.mp ((C.dense_avoid ha hD hn j).2 ⟨t, ht⟩))
-  rw [← M.point_value u, ← he]
-  apply mem_closure_iff_frequently.mpr
-  exact (hf.tendsto ⟨t, ht⟩).frequently (h.mono fun s hs => ⟨C.lands j s.property, hs⟩)
-
-theorem exists_full_sheet (hc : AnalyticCover M (Y : Set X)) {x : X} (hx : x ∈ (Y : Set X)) :
+theorem exists_full_sheet (M : ProjectiveModel X n) {x : X} (hx : x ∈ (Y : Set X)) :
     ∃ A : M.RegularSheet Y x, closure A.S = M.value ⁻¹' (Y : Set X) := by
   obtain ⟨E, hE, hn, hplot⟩ := M.generic_immersedPlot Y
   let S := M.value ⁻¹' ((Y : Set X) \ E)
-  have he : closure S = M.value ⁻¹' (Y : Set X) := closure_diff_of_analyticCover hc hE hn
+  have he : closure S = M.value ⁻¹' (Y : Set X) := M.closure_diff hE hn
   refine ⟨⟨S, E, hE, fun _ ht => ht.2, he.symm ▸ hx, M.near_of_forall x ?_⟩, he⟩
   intro y hy hyE
   rw [he] at hy ⊢
@@ -50,7 +35,7 @@ theorem exists_full_sheet (hc : AnalyticCover M (Y : Set X)) {x : X} (hx : x ∈
 
 /-- Removing a proper algebraic subset cannot turn a nonmeagre
 holomorphic image into a meagre one. -/
-theorem nonmeagre_image_diff (hs : M.Smooth) (hc : AnalyticCover M (Y : Set X))
+theorem nonmeagre_image_diff (hs : M.Smooth)
     {F : X → Vec k} {U D : Set X} (ho : IsOpen (M.value ⁻¹' U)) (hf : ∀ y ∈ U, M.GermAnalytic F y)
     (hn : ¬ IsMeagre (F '' ((Y : Set X) ∩ U))) (hD : IsClosed D) (hy : ¬ (Y : Set X) ⊆ D) :
     ¬ IsMeagre (F '' (((Y : Set X) ∩ U) \ D)) := by
@@ -62,7 +47,7 @@ theorem nonmeagre_image_diff (hs : M.Smooth) (hc : AnalyticCover M (Y : Set X))
   obtain ⟨x, hx, hne, B, hb⟩ :=
     exists_submersion_of_nonmeagre M (Y := Z) (F := F) ha (fun y h => hf y h.1)
       (fun y h => hreg y h.1 h.2.2) hE (by rwa [heq])
-  obtain ⟨S, hS⟩ := exists_full_sheet hc (hlt.le hx.1)
+  obtain ⟨S, hS⟩ := M.exists_full_sheet (hlt.le hx.1)
   have hnear : M.Near x (fun y => M.point y ∈ closure S.S → F y = F x → y ∈ (Z : Set X)) := by
     have h := (M.isOpen_points_iff _).mp ha x hx.2
     refine h.mono fun y hv hy he => ?_
@@ -84,7 +69,7 @@ theorem nonmeagre_image_diff (hs : M.Smooth) (hc : AnalyticCover M (Y : Set X))
 
 /-- A nonmeagre image forces surjectivity on a full-dimensional
 plot centered outside any prescribed proper closed set. -/
-theorem exists_generic_submersion (hs : M.Smooth) (hc : AnalyticCover M (Y : Set X))
+theorem exists_generic_submersion (hs : M.Smooth)
     {F : X → Vec k} {U E : Set X} (ho : IsOpen (M.value ⁻¹' U)) (hf : ∀ y ∈ U, M.GermAnalytic F y)
     (hn : ¬ IsMeagre (F '' ((Y : Set X) ∩ U))) (he : IsClosed E) (hy : ¬ (Y : Set X) ⊆ E) :
     ∃ y ∈ (Y : Set X) ∩ U, y ∉ E ∧ ∃ B : M.ImmersedPlot Y y (Order.height Y).toNat,
@@ -92,7 +77,7 @@ theorem exists_generic_submersion (hs : M.Smooth) (hc : AnalyticCover M (Y : Set
   obtain ⟨D, hD, hD', hp⟩ := M.generic_immersedPlot Y
   have h : ¬ (Y : Set X) ⊆ E ∪ D := fun hsub =>
     ((isPreirreducible_iff_isClosed_union_isClosed.mp Y.isIrreducible.2) E D he hD hsub).elim hy hD'
-  have hh := nonmeagre_image_diff hs hc ho hf hn (he.union hD) h
+  have hh := nonmeagre_image_diff hs ho hf hn (he.union hD) h
   have ha : IsOpen (M.value ⁻¹' (U \ (E ∪ D))) := ho.sdiff ((he.union hD).preimage M.continuous_value)
   have heq : (Y : Set X) ∩ (U \ (E ∪ D)) = ((Y : Set X) ∩ U) \ (E ∪ D) := by ext; simp [and_assoc]
   obtain ⟨x, hx, _, B, hb⟩ :=

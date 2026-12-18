@@ -3,6 +3,7 @@ import ZilberPink.GradeLimit
 import ZilberPink.LieNormalizer
 import ZilberPink.NormalizingDirections
 import ZilberPink.RationalLieCore
+import ZilberPink.SmoothMarkedDescent
 
 /-!
 # Marked descent through the normalizer
@@ -28,7 +29,7 @@ variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
 /-- Generic orbit directions modulo the limiting flag stabilizer.
 No rationality assumption on the given subspace is needed. -/
 theorem marked_lie_descent (hs : M.SmoothOfDim d) (hM : M.StableOverAlgebraics)
-    (hc : AnalyticCover M (Y : Set X)) (hi : x ∈ V.patch i)
+    (hi : x ∈ V.patch i)
     (hb : ∀ m k K, (V.tensorVariation m k).BoundedSheetAlternative Y i x K)
     (he : M.arithmeticClosure {x} = (Y : Set X)) (hxj : M.rep x j ≠ 0)
     (hj : ∀ᶠ s in l, M.rep (t s) j ≠ 0) (ht : Tendsto (M.chart j ∘ t) l (𝓝 (M.chart j x)))
@@ -52,7 +53,8 @@ theorem marked_lie_descent (hs : M.SmoothOfDim d) (hM : M.StableOverAlgebraics)
       V.markedGroup i (t s) ⊆ normalizer C := by
     filter_upwards [hy, hpatch, hsub] with s hys hsi hls
     exact ⟨hys, hsi, pointGroup_subset_normalizer hC hcb (V.polarized i (t s) hsi).basis hls⟩
-  obtain ⟨y, hy, hyi, hxy, hle, _, _, hr⟩ := V.marked_descent hM hc hi hb he hxj hj ht ha hg hm
+  obtain ⟨y, hy, hyi, hxy, hle, _, _, hr⟩ :=
+    V.marked_descent_smooth hs.smooth hM hi hb he hxj hj ht ha hg hm
   have hn : ∀ T ∈ V.chartLieSpace hyi, ∀ U ∈ C, T * U - U * T ∈ C := by
     intro T hT
     exact lie_normalizer_iff.mp (lieSpace_mono (V.markedGroup_rational hyi) hg hle hT)
@@ -69,7 +71,6 @@ variable {V} (q : V.MarkedGraph Y)
 /-- The marking derivative need only lift the fixed subspace
 modulo the stabilizer. It need not contain the Lie normalizer. -/
 theorem lifts_of_lie_limit (hs : M.SmoothOfDim d) (hM : M.StableOverAlgebraics)
-    (hc : AnalyticCover M (Y : Set X))
     (hb : ∀ m k K, (V.tensorVariation m k).BoundedSheetAlternative Y q.i (q.base 0) K)
     (he : M.arithmeticClosure {q.base 0} = (Y : Set X))
     (hj : ∀ᶠ s in l, M.rep (t s) q.j ≠ 0)
@@ -80,7 +81,7 @@ theorem lifts_of_lie_limit (hs : M.SmoothOfDim d) (hM : M.StableOverAlgebraics)
     (hlift : ∀ T ∈ rationalCore R, ∃ v,
       T - tangent q.Ψ v ∈ parabolicSpace V.label (V.H q.i (q.base 0))) :
     q.Lifts := by
-  obtain ⟨_, y, hy, hi, hxy, hr, h⟩ := V.marked_lie_descent hs hM hc q.mem hb he
+  obtain ⟨_, y, hy, hi, hxy, hr, h⟩ := V.marked_lie_descent hs hM q.mem hb he
     q.chart.self_of_nhds hj ht ha hy hcb hl
   refine ⟨y, hy, hi, hxy, hr, fun T hT => ?_⟩
   obtain ⟨U, hU, hTU⟩ := h T hT

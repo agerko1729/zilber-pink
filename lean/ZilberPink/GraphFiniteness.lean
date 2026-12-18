@@ -28,8 +28,7 @@ structure GraphEstimates (h : M.StableOverAlgebraics) (A : Set X)
   height : ∃ f : ℕ → ℕ, Monotone f ∧ ∀ Z ∈ inside A,
     Chow.DefinedOverAlgebraics M.chow (Z : Set X) →
       (Z : Set X) ∈ Chow.heightBounded M.chow (f (B Z))
-  ordinary : ∀ Z ∈ inside A, AnalyticCover M (h.envelope Z : Set X) ∧
-    ∃ q : V.MarkedGraph (h.envelope Z), q.OrdinaryInput Z
+  ordinary : ∀ Z ∈ inside A, ∃ q : V.MarkedGraph (h.envelope Z), q.OrdinaryInput Z
   precision : ∀ Z : ℕ → Subvariety X,
     (∀ i, Z i ∈ inside A ∧ Chow.DefinedOverAlgebraics M.chow (Z i : Set X)) →
     (∀ i, i + 2 ≤ B (Z i)) →
@@ -51,8 +50,8 @@ include e hs
 theorem arithmetic : V.ArithmeticEstimates h A B H := by
   refine ⟨e.defined, e.height, ?_, ?_⟩
   · intro Z hz
-    obtain ⟨hc, q, hq⟩ := e.ordinary Z hz
-    exact q.ordinary hs.2 h hc hq
+    obtain ⟨q, hq⟩ := e.ordinary Z hz
+    exact q.ordinary hs.2 h hq
   · intro Z hz hb
     obtain ⟨L, g, Y, hl, hg, hy, ⟨q⟩, hc, hH⟩ :=
       e.precision Z (fun i => ⟨(hz i).1.1, (hz i).2⟩) hb
