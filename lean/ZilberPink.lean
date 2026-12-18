@@ -11,6 +11,7 @@ import ZilberPink.CountableFlagOrbits
 import ZilberPink.CountableOptima
 import ZilberPink.Curve
 import ZilberPink.CurveComplexity
+import ZilberPink.CurveCriterion
 import ZilberPink.CurveReduction
 import ZilberPink.DominatingSheet
 import ZilberPink.Energy
@@ -23,6 +24,7 @@ import ZilberPink.FlatTransport
 import ZilberPink.FullPeriod
 import ZilberPink.GenericContainment
 import ZilberPink.GenericPeriodRank
+import ZilberPink.GraphCostAudit
 import ZilberPink.GridSampling
 import ZilberPink.GroupTransport
 import ZilberPink.HeightCost
@@ -35,6 +37,7 @@ import ZilberPink.LowRank
 import ZilberPink.Main
 import ZilberPink.NonDensity
 import ZilberPink.OrbitGerm
+import ZilberPink.OrbitSpread
 import ZilberPink.PatchComparison
 import ZilberPink.PathContinuation
 import ZilberPink.PeriodQuotient
