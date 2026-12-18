@@ -10,6 +10,74 @@ can have the same axiom list as an unconditional theorem.
 
 /- Explicit signatures catch accidental strengthening of the premises. -/
 open ZilberPink ZilberPink.Coordinates in
+example {n : ℕ} {S : Set (Vec n)} (h : AnalyticCone S) :
+    ∃ F : Finset (MvPolynomial (Fin n) ℂ),
+      (∀ p ∈ F, p ≠ 0 ∧ ∃ d : ℕ, 0 < d ∧ p.IsHomogeneous d) ∧
+      S = {x | ∀ p ∈ F, MvPolynomial.eval x p = 0} :=
+  h.exists_homogeneous_equations
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] {n r d : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hw : V.weight = 0)
+    (hs : M.SmoothOfDim d) (hp : M.Projective) : V.HasBoundedComponents :=
+  V.boundedComponents_of_projective hw hs hp
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
+    (hr : r ≤ 3) (z : X) (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
+    (hQ : ∀ e ∈ Γ, ∀ v u, pairing (V.Q z) (e.l.mulVec v) (e.l.mulVec u) = pairing (V.Q z) v u)
+    (hI : ∀ e ∈ Γ, e.integral) (hfree : ∀ e ∈ Γ, IsOfFinOrder e → e = 1) :
+    V.chosenImageNumerical hΓ = ∅ ∧ V.chosenCombined hΓ (V.closureSingular hΓ) = ∅ ∧
+      V.ChosenConclusion hΓ (V.closureSingular hΓ) :=
+  V.closureConclusion_low_rank hΓ hQ hI hfree hs hr
+
+#print ZilberPink.Coordinates.TorsionFreeFiniteness
+#print ZilberPink.Coordinates.Variation.ClosureInputs
+#print ZilberPink.Coordinates.Variation.closureSingular
+#print ZilberPink.Coordinates.Variation.ImageFactorization.ComparesClosure
+#print ZilberPink.Coordinates.Variation.ExtendsFlagsAt
+#print ZilberPink.Coordinates.AnalyticCone
+#check ZilberPink.Coordinates.Weierstrass.preparation
+#check ZilberPink.Coordinates.AnalyticCone.exists_homogeneous_equations
+#check ZilberPink.Coordinates.ProjectiveModel.ChartAnalyticSet.exists_homogeneous_equations
+#check ZilberPink.Coordinates.ProjectiveModel.classicallyCompact_iff_projective
+#check ZilberPink.Coordinates.ProjectiveModel.ChartAnalyticSet.isClosed_iff_boundary
+#check ZilberPink.Coordinates.ProjectiveModel.isClosed_coordinateSingular
+#check ZilberPink.Coordinates.PolarizedQuotient.exists_openEmbedding_slice
+#check ZilberPink.Coordinates.PolarizedQuotient.biholomorphicAt_slicePreimage
+#check ZilberPink.Coordinates.torsionFreeFiniteness_of_inputs
+#check ZilberPink.Coordinates.Variation.closedTransported_of_projective
+#check ZilberPink.Coordinates.Variation.boundedComponents_of_projective
+#check ZilberPink.Coordinates.Variation.closedTransported_iff_boundary
+#check ZilberPink.Coordinates.Variation.closedTransported_of_boundaryFlags
+#check ZilberPink.Coordinates.Variation.boundedComponents_of_closed_counts
+#check ZilberPink.Coordinates.Variation.boundedComponents_of_boundaryFlags
+#check ZilberPink.Coordinates.Variation.geometry_of_projective
+#check ZilberPink.Coordinates.Variation.countable_optima_of_projective
+#check ZilberPink.Coordinates.Variation.conclusion_iff_of_projective
+#check ZilberPink.Coordinates.Variation.imageConclusion_projective_of_families
+#check ZilberPink.Coordinates.Variation.imageConclusion_projective_low_rank
+#check ZilberPink.Coordinates.Variation.imageConclusion_projective_of_spread
+#check ZilberPink.Coordinates.Variation.period_lt_of_chosen_preimage
+#check ZilberPink.Coordinates.Variation.dimPointLie_eq_of_period_zero_smooth
+#check ZilberPink.Coordinates.Variation.chosenConclusion_low_rank
+#check ZilberPink.Coordinates.Variation.chosenConclusion_iff_numerical_of_period_le_one
+#check ZilberPink.Coordinates.Variation.regularAt_slice_low_rank
+#check ZilberPink.Coordinates.Variation.closureConclusion_low_rank
+#check ZilberPink.Coordinates.Variation.closureConclusion_period_zero
+#check ZilberPink.Coordinates.Variation.closureConclusion_domain_le_one
+#check ZilberPink.Coordinates.Variation.closureConclusion_monodromy_domain_le_one
+#check ZilberPink.Coordinates.Variation.ImageFactorization.closureSingular_preimage
+#check ZilberPink.Coordinates.Variation.ImageFactorization.closureConclusion_of_families
+#check ZilberPink.Coordinates.Variation.ImageFactorization.closureConclusion_projective_of_families
+#print axioms ZilberPink.Coordinates.AnalyticCone.exists_homogeneous_equations
+#print axioms ZilberPink.Coordinates.Variation.boundedComponents_of_projective
+#print axioms ZilberPink.Coordinates.Variation.closureConclusion_low_rank
+#print axioms ZilberPink.Coordinates.Variation.closureConclusion_domain_le_one
+#print axioms ZilberPink.Coordinates.torsionFreeFiniteness_of_inputs
+
+open ZilberPink ZilberPink.Coordinates in
 example {X : Type} [TopologicalSpace X] {n : ℕ} (M : ProjectiveModel X n)
     (Y : Subvariety X) (D : Set X) (hD : IsClosed D) (hn : ¬ (Y : Set X) ⊆ D) :
     IsPathConnected (M.value ⁻¹' ((Y : Set X) \ D)) :=

@@ -73,10 +73,12 @@ theorem transition_step (hi : x ∈ V.patch i) (hj : x ∈ V.patch j) (p : ℤ) 
 /-- One fixed change of basis transports the germ. For each
 nearby parameter the corresponding path starts in the patch
 and continues along the given path. -/
-theorem plot_in_periodImage {g : Vec d → X} {B : Vec d → Mat r} (hg : M.Plot g)
-    (hZ : ∀ᶠ t in 𝓝 0, g t ∈ (Z : Set X)) (hi : g 0 ∈ V.patch i)
-    (hb : HorizontalFrame V.label (V.H i ∘ g) B) (η : Path (M.point (g 0)) (M.point z)) :
-    ∃ e : RationalChange r, ∀ᶠ t in 𝓝 0, e.l * B t ∈ V.periodImage Z z := by
+theorem plot_in_marked_fiber {g : Vec d → X} {B : Vec d → Mat r} (hg : M.Plot g)
+    (hi : g 0 ∈ V.patch i) (hb : HorizontalFrame V.label (V.H i ∘ g) B)
+    (η : Path (M.point (g 0)) (M.point z)) :
+    ∃ e : RationalChange r, ∀ᶠ t in 𝓝 0, (e.l * B t).det ≠ 0 ∧
+      ∃ γ : Path (M.point (g t)) (M.point z), ∀ p,
+        step V.label (e.l * B t) p = (V.transportChange γ).l.mulVec '' step V.label (V.H (g t) (g t)) p := by
   let e := (V.transportChange η).comp (V.transition (V.covers _) hi)
   refine ⟨e, ?_⟩
   obtain ⟨ε, he, h⟩ := Metric.mem_nhds_iff.mp
@@ -86,7 +88,7 @@ theorem plot_in_periodImage {g : Vec d → X} {B : Vec d → Mat r} (hg : M.Plot
   have hc := (convex_ball (0 : Vec d) ε).isPathConnected ⟨0, h₀⟩
   have hf := ProjectiveModel.continuousOn_point_of_plots (M := M) (f := g) (U := U)
     (fun _ ht => (h ht).1)
-  filter_upwards [ball_mem_nhds _ he, hZ, hb.flags] with t ht hz hB
+  filter_upwards [ball_mem_nhds _ he, hb.flags] with t ht hB
   obtain ⟨γ, hγ⟩ := (hc.joinedIn t ht 0 h₀).map_continuousOn hf
   change Path (M.point (g t)) (M.point (g 0)) at γ
   have hmark : ∀ s, M.value (γ s) ∈ V.patch i := by
@@ -96,13 +98,22 @@ theorem plot_in_periodImage {g : Vec d → X} {B : Vec d → Mat r} (hg : M.Plot
     rw [← he']
     exact (h hv).2
   have ha : (e.l * B t).det ≠ 0 := by rw [Matrix.det_mul]; exact mul_ne_zero e.det_left_ne_zero hB.1
-  refine ⟨ha, g t, hz, γ.trans η, fun p => ?_⟩
+  refine ⟨ha, γ.trans η, fun p => ?_⟩
   have hq := V.transportChange_in γ hmark (h ht).2 hi
   change V.transportChange γ =
     (V.transition (V.covers (g 0)) hi).comp (V.transition (h ht).2 (V.covers (g t))) at hq
   rw [V.transportChange_trans γ η, hq, RationalChange.comp_image, RationalChange.comp_image,
     V.transition_step (h ht).2 (V.covers _) p, ← RationalChange.comp_image]
   exact (columnSpace_mul _ _ _).trans (congrArg (e.l.mulVec '' ·) (hB.2 p))
+
+theorem plot_in_periodImage {g : Vec d → X} {B : Vec d → Mat r} (hg : M.Plot g)
+    (hZ : ∀ᶠ t in 𝓝 0, g t ∈ (Z : Set X)) (hi : g 0 ∈ V.patch i)
+    (hb : HorizontalFrame V.label (V.H i ∘ g) B) (η : Path (M.point (g 0)) (M.point z)) :
+    ∃ e : RationalChange r, ∀ᶠ t in 𝓝 0, e.l * B t ∈ V.periodImage Z z := by
+  obtain ⟨e, he⟩ := V.plot_in_marked_fiber hg hi hb η
+  refine ⟨e, ?_⟩
+  filter_upwards [hZ, he] with t ht h
+  exact ⟨h.1, g t, ht, h.2⟩
 
 theorem rank_mem_periodImage {g : Vec d → X} {B : Vec d → Mat r} (hg : M.Plot g)
     (hZ : ∀ᶠ t in 𝓝 0, g t ∈ (Z : Set X)) (hi : g 0 ∈ V.patch i)

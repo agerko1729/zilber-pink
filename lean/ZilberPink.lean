@@ -2,6 +2,7 @@ import ZilberPink.AffineObstruction
 import ZilberPink.ArbitraryCoordinates
 import ZilberPink.Arithmetic
 import ZilberPink.Atlas
+import ZilberPink.BoundaryCounts
 import ZilberPink.ChosenConclusion
 import ZilberPink.ClassAlgebraicity
 import ZilberPink.ClassModel
@@ -19,6 +20,7 @@ import ZilberPink.CurveComplexity
 import ZilberPink.CurveCriterion
 import ZilberPink.CurveOptima
 import ZilberPink.CurveReduction
+import ZilberPink.DomainSlice
 import ZilberPink.DominatingSheet
 import ZilberPink.Energy
 import ZilberPink.Entropy
@@ -53,6 +55,7 @@ import ZilberPink.PointComparison
 import ZilberPink.PolarizedQuotient
 import ZilberPink.Presentations
 import ZilberPink.ProjectiveChow
+import ZilberPink.QuotientFiniteness
 import ZilberPink.RealLieArc
 import ZilberPink.RealOrbit
 import ZilberPink.RegularMarking

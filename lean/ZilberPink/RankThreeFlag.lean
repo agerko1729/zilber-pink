@@ -14,7 +14,8 @@ namespace ZilberPink.Coordinates
 
 variable {r : ℕ} {w : ℤ} {a : Fin r → ℤ} {Q : Matrix (Fin r) (Fin r) ℚ} {B : Mat r}
 
-private noncomputable def gram (Q : Matrix (Fin r) (Fin r) ℚ) (B : Mat r) : Mat r :=
+/-- Matrix of the polarization on the frame columns. -/
+noncomputable def gram (Q : Matrix (Fin r) (Fin r) ℚ) (B : Mat r) : Mat r :=
   B.transpose * Q.map (algebraMap ℚ ℂ) * B
 
 private theorem gram_det (hB : Polarized w a Q B) : (gram Q B).det ≠ 0 := by
@@ -25,7 +26,7 @@ private theorem gram_det (hB : Polarized w a Q B) : (gram Q B).det ≠ 0 := by
   rw [gram, Matrix.det_mul, Matrix.det_mul, Matrix.det_transpose]
   exact mul_ne_zero (mul_ne_zero hB.basis hq) hB.basis
 
-private theorem gram_zero (hB : Polarized w a Q B) {i j : Fin r} (h : a i + a j ≠ w) :
+theorem gram_zero (hB : Polarized w a Q B) {i j : Fin r} (h : a i + a j ≠ w) :
     gram Q B i j = 0 := by
   have hh := hB.orthogonal _ _ _ _ (column_in_piece a B i) (column_in_piece a B j) h
   rw [pairing_eq_dotProduct] at hh
@@ -50,7 +51,7 @@ private noncomputable def pairedEntries (w : ℤ) (a : Fin r → ℤ) (Q : Matri
 
 /-- The Gram matrix pairs complementary indices. Vanishing of the high
 entries of the product thus forces all lowering entries to vanish. -/
-private theorem lower_zero (hB : Polarized w a Q B) (U : Mat r)
+theorem lower_zero_of_gram (hB : Polarized w a Q B) (U : Mat r)
     (hz : ∀ i j, w < a i + a j → (gram Q B * U) i j = 0)
     {i j : Fin r} (hij : a i < a j) : U i j = 0 := by
   let x : Vec r := fun k => if a k < a j then U k j else 0
@@ -105,7 +106,7 @@ private theorem pairedEntries_ker (hB : Polarized w a Q B) (hQ : Q.transpose = Q
     rw [← mul_assoc B B⁻¹, B.mul_nonsing_inv hu, one_mul]
   apply (lowerCoordinates_eq_zero_iff a B T hu).mp
   funext ij
-  apply lower_zero hB (B⁻¹ * T * B) _ (Finset.mem_filter.mp ij.property).2
+  apply lower_zero_of_gram hB (B⁻¹ * T * B) _ (Finset.mem_filter.mp ij.property).2
   rw [he]
   exact hn
 

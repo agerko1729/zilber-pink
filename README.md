@@ -8,7 +8,11 @@
 
 [Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Local dimension in §9](lean/GEOMETRY.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
-**The general conjecture remains unproved in Lean.** The library proves a conditional reduction, special cases and parts of §§2–9 in Lean 4 and Mathlib. Its axiom check and kernel replay verify these declarations. The [general implication](lean/ZilberPink/ComparisonLoci.lean) still requires Zariski closedness of certain Hodge loci and arithmetic comparison families on inputs with a drop of at least two in orbit dimension. A [formal counterexample](lean/ZilberPink/AffineObstruction.lean) rules out requiring an ordinary comparison graph for every variation and every nonarithmetic subvariety. One unconditional result is the [locus conclusion for every smooth curve in lattice rank at most three](lean/ZilberPink/SmoothCurves.lean). The relation to the analytic period quotient also remains open.
+**The general conjecture remains unproved in Lean.** The library proves the following cases and implications in a coordinate model of integral variations.
+
+- [Period-image singularities](lean/QUOTIENT.md). For a torsion-free group of integral isometries containing monodromy, both atypical classes are empty in ranks at most three, or when the period dimension is zero. This also holds in arbitrary rank and domain dimension at most one if the group preserves the generic Mumford–Tate group.
+- [Projective algebraicity](lean/ALGEBRAICITY.md). Lean proves set-theoretic Chow and the needed algebraicity of bounded Hodge-class images on smooth projective bases of every dimension.
+- [General implication](lean/ZilberPink/QuotientFiniteness.lean). In the remaining cases the proof needs algebraicity, a proper closed singular preimage and arithmetic comparison families. A [counterexample](lean/ZilberPink/AffineObstruction.lean) rules out demanding an ordinary comparison graph for every nonarithmetic subvariety of the original variation. The general analytic and arithmetic constructions are incomplete.
 
 ## What the claim depends on
 
