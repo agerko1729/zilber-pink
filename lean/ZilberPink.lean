@@ -21,23 +21,27 @@ import ZilberPink.FlagRank
 import ZilberPink.FlatTransport
 import ZilberPink.FullPeriod
 import ZilberPink.GenericContainment
+import ZilberPink.GenericPeriodRank
 import ZilberPink.GridSampling
 import ZilberPink.HeightCost
 import ZilberPink.LowDomainOptima
 import ZilberPink.LowRank
 import ZilberPink.Main
 import ZilberPink.NonDensity
+import ZilberPink.PatchComparison
 import ZilberPink.PeriodSource
 import ZilberPink.Presentations
 import ZilberPink.ProjectiveChow
 import ZilberPink.RegularMarking
 import ZilberPink.RegularRelations
+import ZilberPink.RepresentationTrace
 import ZilberPink.SmoothCover
 import ZilberPink.SpecialComponent
 import ZilberPink.Tangents
 import ZilberPink.TateType
 import ZilberPink.TensorDetector
 import ZilberPink.Trace
+import ZilberPink.WeightTwoComparison
 
 /-!
 # Partial Lean formalization of the integral Zilber–Pink argument

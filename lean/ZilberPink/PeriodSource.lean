@@ -36,7 +36,7 @@ theorem Plot.analytic_chart (hf : M.Plot f) {j : Fin n} (hj : M.rep (f 0) j ≠ 
   funext i
   exact div_div_div_cancel_right₀ ht _ _
 
-private theorem eq_of_chart_eq {j : Fin n} {x y : X}
+theorem eq_of_chart_eq {j : Fin n} {x y : X}
     (hx : M.rep x j ≠ 0) (hy : M.rep y j ≠ 0) (h : M.chart j x = M.chart j y) : x = y := by
   apply M.injective x y _ (div_ne_zero hx hy)
   funext i

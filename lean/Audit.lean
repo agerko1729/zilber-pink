@@ -48,10 +48,46 @@ example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
 open ZilberPink ZilberPink.Coordinates in
 example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
     {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r)
-    (hfin : Order.height (whole X) < ⊤) (hr : r ≤ 3)
-    {A : Set X} (hA : IsClosed A) :
+    (hr : r ≤ 3) {A : Set X} (hA : IsClosed A) :
     (optima V.data.e (inside A)).Finite :=
-  V.finite_optima_low_rank hfin hr hA
+  V.finite_optima_low_rank hr hA
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r)
+    (h : M.StableOverAlgebraics) (hr : r ≤ 3) {A : Set X}
+    (hA : Chow.DefinedOverAlgebraics M.chow A) :
+    (optima V.data.e (inside A)).Finite ∧
+      ∀ Z ∈ optima V.data.e (inside A), Chow.DefinedOverAlgebraics M.chow (Z : Set X) :=
+  V.finite_defined_low_rank h hr hA
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r) (Z : Subvariety X) :
+    V.data.p Z ≤ sdim Z :=
+  V.period_le_sdim Z
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n : ℕ} (M : ProjectiveModel X n) (Z : Subvariety X) :
+    ∃ D : Set X, IsClosed D ∧ ¬ (Z : Set X) ⊆ D ∧
+      ∀ x ∈ (Z : Set X), x ∉ D → Nonempty (M.ImmersedPlot Z x (Order.height Z).toNat) :=
+  M.generic_immersedPlot Z
+
+#print ZilberPink.Coordinates.ProjectiveModel.ImmersedPlot
+#print ZilberPink.Coordinates.BaseDeRham
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch.HasRepresentatives
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.frequently_source
+#check ZilberPink.Coordinates.Variation.optimum_defined_of_patches
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.hasRepresentatives_iff_transcendental_constant
+#check ZilberPink.Coordinates.WeightTwoLine.affineLine_obstruction
+#check ZilberPink.Coordinates.WeightTwoLine.affineLine_comparisons
+#check ZilberPink.Arithmetic.TraceData.ofDense
+#check ZilberPink.Arithmetic.matrix_trace_separates
+#print axioms ZilberPink.Coordinates.Variation.optimum_defined_of_patches
+#print axioms ZilberPink.Coordinates.ProjectiveModel.generic_immersedPlot
+#print axioms ZilberPink.Coordinates.WeightTwoLine.affineLine_comparisons
 
 open ZilberPink ZilberPink.Coordinates in
 example {X : Type} [TopologicalSpace X] {n : ℕ} {M : ProjectiveModel X n}

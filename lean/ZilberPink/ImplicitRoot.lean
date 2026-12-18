@@ -76,6 +76,23 @@ private theorem analytic_graph {F : ℂ × Vec n → ℂ} {z : ℂ} {x : Vec n} 
     rw [heq] at hr
     exact congrArg Prod.fst hr
 
+/-- A polynomial with analytic coefficients near a parameter point.
+The coefficient ring permits both arithmetic and complex equations. -/
+theorem exists_analytic_root_of_coefficients {R : Type*} [CommRing R]
+    (v : Vec n → R →+* ℂ) (p : Polynomial R) {z : ℂ} {x : Vec n}
+    (ha : ∀ j, AnalyticAt ℂ (fun y => v y (p.coeff j)) x)
+    (hz : p.eval₂ (v x) z = 0) (hd : p.derivative.eval₂ (v x) z ≠ 0) :
+    ∃ g : Vec n → ℂ, AnalyticAt ℂ g x ∧ g x = z ∧
+      ∀ᶠ t in 𝓝 (z, x), p.eval₂ (v t.2) t.1 = 0 ↔ t.1 = g t.2 := by
+  have hF : AnalyticAt ℂ (fun t : ℂ × Vec n => p.eval₂ (v t.2) t.1) (z, x) := by
+    simp only [Polynomial.eval₂_eq_sum_range]
+    refine Finset.analyticAt_fun_sum _ fun j _ => ?_
+    exact ((ha j).comp_of_eq analyticAt_snd rfl).fun_mul (analyticAt_fst.fun_pow j)
+  have hc : HasDerivAt (fun t => p.eval₂ (v x) t) (p.derivative.eval₂ (v x) z) z := by
+    simpa only [Polynomial.eval₂_eq_eval_map, Polynomial.derivative_map] using
+      (p.map (v x)).hasDerivAt z
+  exact analytic_graph hF hz hc hd
+
 theorem hasDerivAt_specialized (p : Polynomial (MvPolynomial (Fin n) K)) (x : Vec n) (z : ℂ) :
     HasDerivAt (fun w => p.eval₂ (value x) w) (p.derivative.eval₂ (value x) z) z := by
   simpa only [Polynomial.eval₂_eq_eval_map, Polynomial.derivative_map] using
@@ -87,13 +104,8 @@ theorem exists_analytic_root (p : Polynomial (MvPolynomial (Fin n) K)) {z : ℂ}
     (hz : p.eval₂ (value x) z = 0) (hd : p.derivative.eval₂ (value x) z ≠ 0) :
     ∃ g : Vec n → ℂ, AnalyticAt ℂ g x ∧ g x = z ∧
       ∀ᶠ t in 𝓝 (z, x), p.eval₂ (value t.2) t.1 = 0 ↔ t.1 = g t.2 := by
-  let F := fun t : ℂ × Vec n => p.eval₂ (value t.2) t.1
-  have ha : AnalyticAt ℂ F (z, x) := by
-    simp only [F, Polynomial.eval₂_eq_sum_range]
-    refine Finset.analyticAt_fun_sum _ fun j _ => ?_
-    have hj : AnalyticAt ℂ (fun t : ℂ × Vec n => value t.2 (p.coeff j)) (z, x) :=
-      AnalyticAt.aeval_mvPolynomial (analyticAt_pi_iff.mp analyticAt_snd) (p.coeff j)
-    exact hj.fun_mul (analyticAt_fst.fun_pow j)
-  exact analytic_graph ha hz (hasDerivAt_specialized p x z) hd
+  apply exists_analytic_root_of_coefficients value p _ hz hd
+  intro j
+  exact AnalyticAt.aeval_mvPolynomial (analyticAt_pi_iff.mp analyticAt_id) (p.coeff j)
 
 end ZilberPink.Coordinates

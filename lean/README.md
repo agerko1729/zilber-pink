@@ -17,12 +17,12 @@ Four implications express the remaining work at different levels.
 
 ## Results without the general comparison hypotheses
 
-- For every variation in this model, the [period rank](ZilberPink/PeriodRank.lean) is attained and [does not exceed the domain dimension](ZilberPink/PeriodDomain.lean). In the case of equality on the base the numerical atypical locus is empty.
+- For every variation in this model, the [period rank](ZilberPink/PeriodRank.lean) is attained and [does not exceed the domain dimension](ZilberPink/PeriodDomain.lean) or [the dimension of the source](ZilberPink/PeriodDimension.lean), even on a singular base. In the case of equality on the base the numerical atypical locus is empty.
 - The entire coordinate conclusion holds for [constant variations](ZilberPink/Constant.lean) and [single Hodge types](ZilberPink/TateType.lean), including rank one.
 - [In ranks at most three](ZilberPink/LowRank.lean) both conclusions hold on smooth curves of positive period rank or with a connected analytic cover. On [the affine line minus any finite set](ZilberPink/AffineLine.lean) the result applies to every variation in these ranks, regardless of monodromy or period rank.
 - In every rank, Lean proves [local holomorphic equations](ZilberPink/AnalyticTransport.lean) for the transported containment locus using one [integral tensor](ZilberPink/Detector.lean). It proves the required Zariski closedness for [smooth compact curves with connected analytic covers](ZilberPink/Compactification.lean), including classically connected smooth projective curves.
 
-[LowDomainOptima](ZilberPink/LowDomainOptima.lean) proves **finiteness of the optimal subvarieties** for every closed input on any irreducible finite-dimensional base with $a(S)\le 1$, including all ranks up to three. They are precisely the irreducible components of the input. This result requires neither smoothness nor analytic covers. Deducing the atypical-locus conclusion in arbitrary dimension still requires geometric hypotheses.
+[LowDomainOptima](ZilberPink/LowDomainOptima.lean) proves **finiteness of the optimal subvarieties** for every closed input on any irreducible base in the coordinate model with $a(S)\le 1$, including all ranks up to three. They are precisely the irreducible components of the input. On a stable model they are defined over the algebraic numbers whenever the input is. This result requires neither smoothness nor analytic covers. Deducing the atypical-locus conclusion in arbitrary dimension still requires geometric hypotheses.
 
 [CountableOptima](ZilberPink/CountableOptima.lean) proves that every closed input on a finitely punctured affine line has **at most countably many** optimal subvarieties for $a(Z)-\dim Z$ in every rank. Finiteness in arbitrary rank remains open.
 
@@ -31,6 +31,8 @@ Under analytic covering hypotheses Lean compares [actual nested point groups](Zi
 A separate [equivalence](ZilberPink/TensorComplexity.lean) asks for a bound on the size of integral line detectors for the maximal loci. The bound can depend on the base, variation and closed input. With analytic covers and the bounded class theorem it is equivalent to the conclusion. For [classically connected smooth projective curves](ZilberPink/CurveComplexity.lean) the equivalence needs neither extra theorem. **The uniform bound is open here.**
 
 Lean also proves [incidence recovery](ZilberPink/IncidenceRecovery.lean) and [Northcott finiteness](ZilberPink/HeightCost.lean) for a given presentation. Bounds on polynomial degree, field degree and normalized projective coefficient height permit only finitely many distinct loci. The degree and height estimates needed in the geometric application are open here.
+
+[GenericImmersion](ZilberPink/GenericImmersion.lean) constructs a full-dimensional holomorphic parametrization around each point of a nonempty Zariski open of any irreducible subvariety. [PatchComparison](ZilberPink/PatchComparison.lean) uses it in the **conditional** arithmetic descent argument. A [constant Hodge line](ZilberPink/WeightTwoLine.lean) shows why the required comparison representatives cannot be inferred from the horizontal equations for an arbitrary comparison matrix.
 
 The [scope guide](SCOPE.md) includes the other cases and maps the proofs and unproved inputs to the manuscript.
 

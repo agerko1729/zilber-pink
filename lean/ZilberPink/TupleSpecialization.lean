@@ -38,7 +38,7 @@ theorem continuous_value (f : MvPolynomial (Fin n) K) :
   simp only [value, coe_eval₂Hom, eval₂_eq_eval_map]
   exact (MvPolynomial.map _ f).continuous_eval
 
-private theorem algebraic_value {x : Fin n → ℂ} (hx : ∀ i, IsAlgebraic ℚ (x i))
+theorem algebraic_value {x : Fin n → ℂ} (hx : ∀ i, IsAlgebraic ℚ (x i))
     (f : MvPolynomial (Fin n) K) : IsAlgebraic ℚ (value x f) := by
   induction f using MvPolynomial.induction_on with
   | C a =>
