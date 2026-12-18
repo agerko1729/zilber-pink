@@ -8,7 +8,7 @@
 
 [Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Local dimension in §9](lean/GEOMETRY.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
-**The general conjecture remains unproved in Lean.** The library proves a conditional reduction, special cases and parts of §§2–9 in Lean 4 and Mathlib. Its axiom check and kernel replay verify these declarations. The [general implication](lean/ZilberPink/ComparisonInputs.lean) still requires algebraicity for bounded integral classes and arithmetic comparison families. One unconditional result is the [locus conclusion for every smooth curve in lattice rank at most three](lean/ZilberPink/SmoothCurves.lean). The relation to the analytic period quotient also remains open.
+**The general conjecture remains unproved in Lean.** The library proves a conditional reduction, special cases and parts of §§2–9 in Lean 4 and Mathlib. Its axiom check and kernel replay verify these declarations. The [general implication](lean/ZilberPink/ComparisonLoci.lean) still requires Zariski closedness of certain Hodge loci and arithmetic comparison families on inputs with a drop of at least two in orbit dimension. A [formal counterexample](lean/ZilberPink/AffineObstruction.lean) rules out requiring an ordinary comparison graph for every variation and every nonarithmetic subvariety. One unconditional result is the [locus conclusion for every smooth curve in lattice rank at most three](lean/ZilberPink/SmoothCurves.lean). The relation to the analytic period quotient also remains open.
 
 ## What the claim depends on
 

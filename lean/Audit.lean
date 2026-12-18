@@ -114,6 +114,28 @@ example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
 #check ZilberPink.Coordinates.Variation.GraphEstimates.basisCost_polynomial
 #print axioms ZilberPink.Coordinates.Variation.boundedComponents_of_projective_curve
 #print axioms ZilberPink.Coordinates.Variation.chosenConclusion_curve_low_rank
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
+    (ht : V.ClosedTransported) (z : X) {A : Set X} (ha : IsClosed A)
+    (hf : ∀ Y ∈ V.comparisonLoci A, Nonempty (ComparisonFamily V (Y : Set X))) :
+    V.ImageLocusConclusion z A :=
+  V.imageConclusion_of_comparisonLoci hs ht z ha hf
+
+#print ZilberPink.Coordinates.Variation.comparisonLoci
+#print ZilberPink.Coordinates.Variation.PassesComponentTest
+#check ZilberPink.Coordinates.strongFiniteness_of_restrictedFamilies
+#check ZilberPink.Coordinates.Variation.chosenConclusion_of_comparisonLoci
+#check ZilberPink.Coordinates.Variation.graphEstimates_of_componentSpread
+#check ZilberPink.Coordinates.Variation.graphEstimates_iff_of_curve
+#check ZilberPink.Coordinates.Variation.GraphEstimates.comparisonFamily
+#check ZilberPink.Coordinates.Variation.comparisonFamily_point
+#check ZilberPink.Coordinates.Variation.comparisonFamilies_curve_low_rank
+#check ZilberPink.Coordinates.AlgebraicSlope.not_ordinaryInput
+#check ZilberPink.Coordinates.AlgebraicSlope.not_hasRepresentatives
+#check ZilberPink.Coordinates.AlgebraicSlope.affine_line_obstruction
+#print axioms ZilberPink.Coordinates.strongFiniteness_of_restrictedFamilies
+#print axioms ZilberPink.Coordinates.AlgebraicSlope.affine_line_obstruction
 #print ZilberPink.Coordinates.ComparisonInputs
 #check ZilberPink.Coordinates.ProjectiveModel.RegularSheet.fiber_rank_bound
 #check ZilberPink.Coordinates.ProjectiveModel.exists_generic_submersion

@@ -4,6 +4,10 @@ Section numbers refer to the [manuscript](../integral-zilber-pink.pdf). The [rev
 
 The [§8 guide](COMPARISON.md) and [§9 guide](GEOMETRY.md) trace the arithmetic and geometric steps of [`strongFiniteness_of_comparisonInputs`](ZilberPink/ComparisonInputs.lean). **The quantified premise remains unproved.** Its two parts are the bounded component property in weight zero and comparison families on irreducible inputs.
 
+[`strongFiniteness_of_restrictedFamilies`](ZilberPink/ComparisonLoci.lean) isolates two sufficient premises that refer to the given variation. Its transported containment loci must be Zariski closed. For a fixed closed input $A$, [`imageConclusion_of_comparisonLoci`](ZilberPink/ComparisonLoci.lean) needs a comparison family only for members $Y$ of a **finite list**. Take the whole base and the irreducible components of $A$, then keep only those $Y$ with a point where the orbit dimension is at least two below $a(Y)$. The other members have finite optima by the [orbit spread bound](ZilberPink/OrbitSpread.lean).
+
+The [ordinary graph obstruction](ZilberPink/AffineObstruction.lean) explains the orbit-drop condition on the auxiliary arithmetic model. The [exact test for curve inputs](ZilberPink/GraphCurve.lean) and [family construction for points](ZilberPink/PointComparison.lean) delineate cases where comparison data can be supplied. The [§8 guide](COMPARISON.md) describes these tests in detail.
+
 ## Geometric target
 
 The Lean statement has been written in coordinates so it can be inspected without assuming an arithmetic realization of the variation.

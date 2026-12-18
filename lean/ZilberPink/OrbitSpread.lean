@@ -50,6 +50,19 @@ theorem orbitSpreadLE_of_domain_le {Y : Subvariety X} (h : V.data.a Y ≤ k) :
   have hx : 0 ≤ V.pointOrbitRank x := Filtered.rank_nonneg _ _
   omega
 
+/-- The spread bound holds on nested subvarieties even when
+the input has several components. -/
+theorem orbit_gap_le_of_componentSpread (h : V.ComponentOrbitSpreadLE A k)
+    {Z Y : Subvariety X} (hY : Y ∈ inside A) (hle : Z ≤ Y) :
+    V.data.a Y - V.data.a Z ≤ k := by
+  have inc := sdim_strictMono (M.height_lt_top (whole X))
+  obtain ⟨C, hC, hYC⟩ := exists_maximal_above sdim (inside A) (sdim (whole X))
+    (fun Y _ => inc.monotone (le_whole Y)) (fun _ _ _ _ hp => inc hp) hY
+  obtain ⟨y, hy, hey⟩ := (V.domain_isGreatest Y).1
+  obtain ⟨z, hz, hez⟩ := (V.domain_isGreatest Z).1
+  rw [← hey, ← hez]
+  exact h C hC y (hYC hy) z (hYC (hle hz))
+
 /-- On nested subvarieties source dimension strictly increases, while
 the maximal orbit dimension increases by at most one. -/
 theorem e_antitoneOn_of_componentOrbitSpread (h : V.ComponentOrbitSpreadLE A 1) :
@@ -57,14 +70,8 @@ theorem e_antitoneOn_of_componentOrbitSpread (h : V.ComponentOrbitSpreadLE A 1) 
   intro Z _ Y hY hle
   rcases hle.eq_or_lt with rfl | hlt
   · exact le_rfl
-  have inc := sdim_strictMono (M.height_lt_top (whole X))
-  obtain ⟨C, hC, hYC⟩ := exists_maximal_above sdim (inside A) (sdim (whole X))
-    (fun Y _ => inc.monotone (le_whole Y)) (fun _ _ _ _ hp => inc hp) hY
-  obtain ⟨y, hy, hey⟩ := (V.domain_isGreatest Y).1
-  obtain ⟨z, hz, hez⟩ := (V.domain_isGreatest Z).1
-  have ha := h C hC y (hYC hy) z (hYC (hlt.le hz))
-  rw [hey, hez] at ha
-  have hd := inc hlt
+  have ha := V.orbit_gap_le_of_componentSpread h hY hlt.le
+  have hd := sdim_strictMono (M.height_lt_top (whole X)) hlt
   change V.data.a Y - sdim Y ≤ V.data.a Z - sdim Z
   omega
 

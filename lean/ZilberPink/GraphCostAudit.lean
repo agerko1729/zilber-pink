@@ -10,7 +10,8 @@ hold simultaneously once the scale is at least two. Thus for a
 growing sequence the implication about basis cost already rules
 out subpower growth of the initial cost relative to this scale.
 Quantifying over all such sequences gives a uniform polynomial
-bound for the auxiliary cost at sufficiently large initial cost.
+bound for the auxiliary cost at sufficiently large initial cost
+on subvarieties passing the component test.
 -/
 
 namespace ZilberPink
@@ -52,33 +53,33 @@ variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
     {A : Set X} {B H : Subvariety X → ℕ}
 
 /-- The abstract basis cost satisfies a polynomial bound uniform
-over the arithmetic subvarieties of the input. No identification
+over the arithmetic subvarieties passing the component test. No identification
 of this cost with sizes of actual Hodge bases is assumed. -/
 theorem basisCost_polynomial (e : V.GraphEstimates h A B H) :
     ∃ N : ℕ, ∀ Z ∈ inside A, Chow.DefinedOverAlgebraics M.chow (Z : Set X) →
-      N + 2 ≤ B Z → H Z ≤ B Z ^ N := by
+      V.PassesComponentTest A Z → N + 2 ≤ B Z → H Z ≤ B Z ^ N := by
   by_contra! hn
-  choose Z hA hd hb hh using hn
-  obtain ⟨L, _, _, hl, _, _, _, _, hc⟩ := e.precision Z (fun i => ⟨hA i, hd i⟩) hb
+  choose Z hA hd ht hb hh using hn
+  obtain ⟨L, _, _, hl, _, _, _, _, hc⟩ := e.precision Z (fun i => ⟨hA i, hd i⟩) ht hb
   apply (subpower_imp_iff_not_subpower (b := B ∘ Z) (h := H ∘ Z) hb).mp hc
   intro k
   filter_upwards [(eventually_ge_atTop k).filter_mono hl] with i hi
   have hp : 0 < B (Z i) := by have := hb i; omega
   exact ((Nat.pow_le_pow_right hp hi).trans (hh i).le).trans (le_max_right _ _)
 
-/-- On every growing arithmetic sequence in the input, the same
+/-- For a growing arithmetic sequence passing the component test, the same
 ultrafilter and comparison data give strict enlargement and the
 rank inequality. No optimality assumption is needed. -/
 theorem strict_enlargement (e : V.GraphEstimates h A B H) (Z : ℕ → Subvariety X)
     (hZ : ∀ i, Z i ∈ inside A ∧ Chow.DefinedOverAlgebraics M.chow (Z i : Set X))
-    (hb : ∀ i, i + 2 ≤ B (Z i)) :
+    (ht : ∀ i, V.PassesComponentTest A (Z i)) (hb : ∀ i, i + 2 ≤ B (Z i)) :
     ∃ (L : Ultrafilter ℕ) (g : ℝ) (Y : ℕ → Subvariety X),
       let u := fun i => max (B (Z i)) (H (Z i))
       (L : Filter ℕ) ≤ atTop ∧ 0 ≤ g ∧
       (∀ᶠ i in (L : Filter ℕ), Y i ∈ inside A ∧ Z i < Y i ∧
         Chow.DefinedOverAlgebraics M.chow (Y i : Set X) ∧ RankEstimate V.data.a sdim (Z i) (Y i)) ∧
       Nonempty (V.PrecisionInput L u g Z Y) ∧ Subpower L (B ∘ Y) u ∧ ¬ Subpower L (B ∘ Z) u := by
-  obtain ⟨L, g, Y, hl, hg, hy, ⟨q⟩, hc, hh⟩ := e.precision Z hZ hb
+  obtain ⟨L, g, Y, hl, hg, hy, ⟨q⟩, hc, hh⟩ := e.precision Z hZ ht hb
   let u := fun i => max (B (Z i)) (H (Z i))
   have hz : ¬ Subpower L (B ∘ Z) u :=
     (subpower_imp_iff_not_subpower (b := B ∘ Z) (h := H ∘ Z) hb).mp hh

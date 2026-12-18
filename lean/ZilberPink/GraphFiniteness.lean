@@ -5,8 +5,8 @@ import ZilberPink.PrecisionComparison
 # Finiteness from ordinary and finite-precision graph data
 
 In this sufficient condition the geometric and size inputs
-concern subvarieties without any optimality test. The proof
-uses optimality only after the two rank comparisons. As in
+concern subvarieties without any optimality test. Optimality
+forces large orbit drops, so we restrict the comparisons accordingly. As in
 §8.2, one scale bounds both the initial arithmetic cost and
 the cost of the auxiliary basis.
 -/
@@ -19,10 +19,10 @@ variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
   {M : ProjectiveModel X n} (V : Variation M r)
 
 /-- Conditions on an arithmetic input. The ordinary comparison
-is needed only for subvarieties that are not already defined
-over the algebraic numbers. The second comparison is requested
-on every sequence of arithmetic subvarieties whose complexity
-grows at least linearly. Both costs are fixed in advance. -/
+is needed only when the arithmetic envelope is larger and its
+orbit dimension rises by at least two. The second comparison
+is requested on every growing arithmetic sequence satisfying
+the test against the input components. Both costs are fixed in advance. -/
 structure GraphEstimates (h : M.StableOverAlgebraics) (A : Set X)
     (B H : Subvariety X → ℕ) : Prop where
   defined : Chow.DefinedOverAlgebraics M.chow A
@@ -30,10 +30,11 @@ structure GraphEstimates (h : M.StableOverAlgebraics) (A : Set X)
     Chow.DefinedOverAlgebraics M.chow (Z : Set X) →
       (Z : Set X) ∈ Chow.heightBounded M.chow (f (B Z))
   ordinary : ∀ Z ∈ inside A, ¬ Chow.DefinedOverAlgebraics M.chow (Z : Set X) →
+    V.data.a Z + 2 ≤ V.data.a (h.envelope Z) →
     ∃ q : V.MarkedGraph (h.envelope Z), q.OrdinaryInput Z
   precision : ∀ Z : ℕ → Subvariety X,
     (∀ i, Z i ∈ inside A ∧ Chow.DefinedOverAlgebraics M.chow (Z i : Set X)) →
-    (∀ i, i + 2 ≤ B (Z i)) →
+    (∀ i, V.PassesComponentTest A (Z i)) → (∀ i, i + 2 ≤ B (Z i)) →
     ∃ (L : Ultrafilter ℕ) (g : ℝ) (Y : ℕ → Subvariety X),
       let u := fun i => max (B (Z i)) (H (Z i))
       (L : Filter ℕ) ≤ atTop ∧ 0 ≤ g ∧
@@ -61,7 +62,7 @@ theorem graphEstimates_singleton (h : M.StableOverAlgebraics) {x : X}
     rwa [he Z hz]
   · intro Z hz hn
     exact (hn ((he Z hz).symm ▸ hd)).elim
-  · intro Z _ hc
+  · intro Z _ _ hc
     have := hc 1
     change 1 + 2 ≤ 2 at this
     omega
@@ -86,12 +87,13 @@ include e hs
 
 theorem arithmetic : V.ArithmeticEstimates h A B H := by
   refine ⟨e.defined, e.height, ?_, ?_⟩
-  · intro Z hz hn
-    obtain ⟨q, hq⟩ := e.ordinary Z hz hn
+  · intro Z hz hn hd
+    obtain ⟨q, hq⟩ := e.ordinary Z hz hn hd
     exact q.ordinary hs.2 h hq
   · intro Z hz hb
     obtain ⟨L, g, Y, hl, hg, hy, ⟨q⟩, hc, hH⟩ :=
-      e.precision Z (fun i => ⟨(hz i).1.1, (hz i).2⟩) hb
+      e.precision Z (fun i => ⟨(hz i).1.1, (hz i).2⟩)
+        (fun i => V.componentTest_of_optimum hs.1 (hz i).1) hb
     have hu : Tendsto (fun i => max (B (Z i)) (H (Z i))) (L : Filter ℕ) atTop := by
       apply tendsto_atTop.mpr
       intro t

@@ -1,3 +1,4 @@
+import ZilberPink.AffineObstruction
 import ZilberPink.ArbitraryCoordinates
 import ZilberPink.Arithmetic
 import ZilberPink.Atlas
@@ -6,6 +7,7 @@ import ZilberPink.ClassAlgebraicity
 import ZilberPink.ClassModel
 import ZilberPink.Compactification
 import ZilberPink.ComparisonFamilies
+import ZilberPink.ComparisonLoci
 import ZilberPink.CompatibleFlag
 import ZilberPink.ComplexPaths
 import ZilberPink.Constant
@@ -29,6 +31,7 @@ import ZilberPink.FullPeriod
 import ZilberPink.GenericContainment
 import ZilberPink.GenericPeriodRank
 import ZilberPink.GraphCostAudit
+import ZilberPink.GraphCurve
 import ZilberPink.GridSampling
 import ZilberPink.GroupTransport
 import ZilberPink.HeightCost
@@ -46,6 +49,7 @@ import ZilberPink.PatchComparison
 import ZilberPink.PathContinuation
 import ZilberPink.PeriodQuotient
 import ZilberPink.PeriodSource
+import ZilberPink.PointComparison
 import ZilberPink.PolarizedQuotient
 import ZilberPink.Presentations
 import ZilberPink.ProjectiveChow
