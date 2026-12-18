@@ -108,6 +108,34 @@ theorem exists_subvariety_of_projection [NoetherianSpace X] [T1Space X] [Irreduc
     have := sdim_strictMono hfin hlt
     exact ⟨Y, he.symm ▸ subset_sUnion_of_mem htS, hdT, by omega⟩
 
+/-- A closed locus containing an immersed germ has an irreducible
+subvariety of dimension at least that of the germ. -/
+theorem exists_subvariety_of_immersion [IrreducibleSpace X] (hfin : Order.height (whole X) < ⊤)
+    {A : Set X} (hA : IsClosed A) {center : Vec k} {f : Vec k → X} {j : Fin n}
+    (hz : ∀ᶠ t in 𝓝 center, f t ∈ A) (hj : ∀ᶠ t in 𝓝 center, M.rep (f t) j ≠ 0)
+    (ha : AnalyticAt ℂ (M.chart j ∘ f) center)
+    (hi : Function.Injective (fderiv ℂ (M.chart j ∘ f) center)) :
+    ∃ Z : Subvariety X, (Z : Set X) ⊆ A ∧ (k : ℤ) ≤ sdim Z := by
+  letI := M.noetherian
+  letI := M.t1
+  let L := fderiv ℂ (M.chart j ∘ f) center
+  let P := LinearMap.toContinuousLinearMap L.toLinearMap.leftInverse
+  have hs : (P.comp L).range = ⊤ := LinearMap.range_eq_top.mpr fun w =>
+    ⟨w, LinearMap.leftInverse_apply_of_inj (LinearMap.ker_eq_bot.mpr hi) w⟩
+  let G := P ∘ M.chart j
+  let D := {x | M.rep x j ≠ 0}
+  have hd : HasStrictFDerivAt (G ∘ f) (P.comp L) center :=
+    P.hasStrictFDerivAt.comp center ha.hasStrictFDerivAt
+  have hv : G '' (A ∩ D) ∈ 𝓝 ((G ∘ f) center) := by
+    rw [← hd.map_nhds_eq_of_surj hs, Filter.mem_map]
+    filter_upwards [hz, hj] with t ht h'
+    exact ⟨f t, ⟨ht, h'⟩, rfl⟩
+  have hc (i : Fin k) (a : ℂ) :
+      ∃ H : Set X, IsClosed H ∧ ∀ x ∈ D, x ∈ H ↔ G x i = a :=
+    M.exists_closed_level j ((LinearMap.proj i).comp P.toLinearMap) a
+  obtain ⟨Y, hy, _, hk⟩ := exists_subvariety_of_projection hfin hA G hc hv
+  exact ⟨Y, hy, hk⟩
+
 /-- An injective chart derivative on a holomorphic plot of dimension
 `k` forces every subvariety containing the germ to have dimension at
 least `k`. -/
@@ -116,24 +144,7 @@ theorem immersion_dim_le [IrreducibleSpace X] (hfin : Order.height (whole X) < �
     (hz : ∀ᶠ t in 𝓝 0, f t ∈ Z) (hj : ∀ᶠ t in 𝓝 0, M.rep (f t) j ≠ 0)
     (ha : AnalyticAt ℂ (M.chart j ∘ f) 0)
     (hi : Function.Injective (fderiv ℂ (M.chart j ∘ f) 0)) : (k : ℤ) ≤ sdim Z := by
-  letI := M.noetherian
-  letI := M.t1
-  let L := fderiv ℂ (M.chart j ∘ f) 0
-  let P := LinearMap.toContinuousLinearMap L.toLinearMap.leftInverse
-  have hs : (P.comp L).range = ⊤ := LinearMap.range_eq_top.mpr fun w =>
-    ⟨w, LinearMap.leftInverse_apply_of_inj (LinearMap.ker_eq_bot.mpr hi) w⟩
-  let G := P ∘ M.chart j
-  let D := {x | M.rep x j ≠ 0}
-  have hd : HasStrictFDerivAt (G ∘ f) (P.comp L) 0 :=
-    P.hasStrictFDerivAt.comp 0 ha.hasStrictFDerivAt
-  have hv : G '' ((Z : Set X) ∩ D) ∈ 𝓝 ((G ∘ f) 0) := by
-    rw [← hd.map_nhds_eq_of_surj hs, Filter.mem_map]
-    filter_upwards [hz, hj] with t ht h'
-    exact ⟨f t, ⟨ht, h'⟩, rfl⟩
-  have hc (i : Fin k) (a : ℂ) :
-      ∃ H : Set X, IsClosed H ∧ ∀ x ∈ D, x ∈ H ↔ G x i = a :=
-    M.exists_closed_level j ((LinearMap.proj i).comp P.toLinearMap) a
-  obtain ⟨Y, hy, _, hk⟩ := exists_subvariety_of_projection hfin Z.isClosed G hc hv
+  obtain ⟨Y, hy, hk⟩ := M.exists_subvariety_of_immersion hfin Z.isClosed hz hj ha hi
   exact hk.trans ((sdim_strictMono hfin).monotone hy)
 
 end ZilberPink.Coordinates.ProjectiveModel

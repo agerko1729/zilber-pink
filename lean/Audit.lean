@@ -45,6 +45,35 @@ example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
       ∀ Z ∈ optima V.data.e (inside A), Chow.DefinedOverAlgebraics M.chow (Z : Set X) :=
   e.finite_defined hs
 
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r)
+    (hfin : Order.height (whole X) < ⊤) (hr : r ≤ 3)
+    {A : Set X} (hA : IsClosed A) :
+    (optima V.data.e (inside A)).Finite :=
+  V.finite_optima_low_rank hfin hr hA
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] {n : ℕ} {M : ProjectiveModel X n}
+    (h : M.StableOverAlgebraics) {A : Set X} (hA : Chow.DefinedOverAlgebraics M.chow A)
+    {x : X} (hx : x ∈ A) {j : Fin n} (hj : M.rep x j ≠ 0)
+    {U : Set (Vec n)} (hU : U ∈ nhds (M.chart j x)) :
+    ∃ y ∈ A, M.rep y j ≠ 0 ∧ M.chart j y ∈ U ∧ M.AlgebraicPoint y :=
+  h.exists_algebraicPoint_in_chart hA hx hj hU
+
+open ZilberPink ZilberPink.Coordinates in
+example {n : ℕ} (x : Vec n) : ∃ (d : ℕ) (c : Specialization.Chart x d), c.Regular :=
+  Specialization.exists_regular_chart x
+
+#print ZilberPink.Coordinates.DeRhamComparison
+#print ZilberPink.Coordinates.Variation.FrameChart.Source
+#print ZilberPink.Coordinates.Variation.MarkedGraph.Representative
+#check ZilberPink.Coordinates.Variation.FrameChart.ordinaryInput_of_deRham
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.dense_graph_points_of_immersion
+#check ZilberPink.Coordinates.Variation.optima_eq_maximalMembers_low_rank
+#print axioms ZilberPink.Coordinates.Variation.finite_optima_low_rank
+#print axioms ZilberPink.Coordinates.Variation.FrameChart.ordinaryInput_of_deRham
+
 #print ZilberPink.Coordinates.ComparisonPresentations
 #print ZilberPink.Coordinates.ComparisonFamily
 #print ZilberPink.Coordinates.ArithmeticPower

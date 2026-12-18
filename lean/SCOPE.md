@@ -74,6 +74,8 @@ For arbitrary rank, [CurveReduction](ZilberPink/CurveReduction.lean) requires on
 
 [CountableCurve](ZilberPink/CountableCurve.lean) proves countability of all special subvarieties on a smooth curve with an analytic cover. This holds in every rank on the punctured line, without a global Hodge locus theorem.
 
+There is a higher-dimensional result for the §8 defect. If $a(S)\le 1$ and the base is finite-dimensional, $a(Z)-\dim Z$ cannot increase under strict enlargement. Thus the [optima are precisely the irreducible components](ZilberPink/LowDomainOptima.lean) of any closed input, even without smoothness. The result includes every variation of rank at most three. In arbitrary dimension, the deduction here of the coordinate conclusion additionally uses smoothness and `Geometry V`.
+
 [CountableOptima](ZilberPink/CountableOptima.lean) extends the curve countability result to optima for the defect $a(Z)-\dim Z$ in every closed input. Under analytic covering hypotheses, each optimum is an irreducible component of the intersection of the input with a special subvariety. [NonDensity](ZilberPink/NonDensity.lean) proves that on an irreducible finite-dimensional Noetherian base, finiteness of optima in **every** closed input is equivalent to nondensity of the union of strict defect drops **relative to each irreducible subvariety**. This does not establish the required nondensity.
 
 ### A bound on detectors

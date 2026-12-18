@@ -23,12 +23,14 @@ import ZilberPink.FullPeriod
 import ZilberPink.GenericContainment
 import ZilberPink.GridSampling
 import ZilberPink.HeightCost
+import ZilberPink.LowDomainOptima
 import ZilberPink.LowRank
 import ZilberPink.Main
 import ZilberPink.NonDensity
 import ZilberPink.PeriodSource
 import ZilberPink.Presentations
 import ZilberPink.ProjectiveChow
+import ZilberPink.RegularMarking
 import ZilberPink.RegularRelations
 import ZilberPink.SmoothCover
 import ZilberPink.SpecialComponent
