@@ -4,6 +4,12 @@
 
 [Read the PDF](integral-zilber-pink.pdf) · [LaTeX source](main.tex) · [Source ZIP](arxiv-source.zip) · [Review and open verification questions](REVIEW.md)
 
+## Lean formalization
+
+[Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
+
+**The general conjecture remains unproved in Lean.** The library proves a conditional reduction, special cases and parts of §§2–9 in Lean 4 and Mathlib. Its axiom check and kernel replay verify these declarations. The general implication has substantial geometric and arithmetic hypotheses.
+
 ## What the claim depends on
 
 Theorem 1.1 assumes the comparison results used from three OpenAI preprints at the [pinned revision](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676). The manuscript does not establish those results independently. In particular, the trace comparison in Lemma 2.2 and the filtered descent test in Lemma 5.4 are proposed extensions that also need independent checking. There is no claim of an unconditional or formally verified solution, effectivity, or priority.
