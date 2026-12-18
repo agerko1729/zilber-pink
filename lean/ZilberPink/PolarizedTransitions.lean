@@ -20,7 +20,7 @@ variable {r : ℕ} {w : ℤ} {a : Fin r → ℤ} {Q : Matrix (Fin r) (Fin r) ℚ
   {C D : polarizedFrames w a Q}
 
 include hQ in
-private theorem exists_linear_move (heq : mk Γ C = mk Γ D) :
+theorem exists_linear_move (heq : mk Γ C = mk Γ D) :
     ∃ L : Mat r →L[ℂ] Mat r, L C.val = D.val ∧
       ∀ B : polarizedFrames w a Q, ∃ T : polarizedFrames w a Q,
         T.val = L B.val ∧ mk Γ T = mk Γ B := by

@@ -79,12 +79,8 @@ theorem closureConclusion_low_rank (hs : M.Smooth) (hr : r ≤ 3) :
   V.chosen_empty_of_tests hΓ hs (V.closureSingular_preimage_empty_of_lifted hΓ hQ hI hfree
     (V.liftedSingular_empty_low_rank hΓ hQ hI hs hr)) (V.imageNumerical_empty_low_rank hs hr z)
 
-include hQ hI hfree in
-theorem closureConclusion_period_zero (hs : M.Smooth) (hp : V.data.p (whole X) = 0) :
-    V.chosenImageNumerical hΓ = ∅ ∧ V.chosenCombined hΓ (V.closureSingular hΓ) = ∅ ∧
-      V.ChosenConclusion hΓ (V.closureSingular hΓ) := by
-  refine V.chosen_empty_of_tests hΓ hs (V.closureSingular_preimage_empty_of_lifted hΓ hQ hI hfree
-    (V.liftedSingular_empty_period_zero hΓ hQ hI hs hp)) ?_
+theorem imageNumerical_empty_of_period_zero (hs : M.Smooth) (hp : V.data.p (whole X) = 0)
+    (z : X) : V.imageNumerical z = ∅ := by
   rw [V.imageNumerical_eq_smooth hs]
   apply eq_empty_of_forall_notMem
   rintro Y ⟨hy, hl⟩
@@ -92,5 +88,12 @@ theorem closureConclusion_period_zero (hs : M.Smooth) (hp : V.data.p (whole X) =
   have h := V.period_lt_of_special_smooth hs hy (fun he => lt_irrefl _ (he ▸ hl))
   have hn : 0 ≤ V.data.p Y := Int.natCast_nonneg _
   omega
+
+include hQ hI hfree in
+theorem closureConclusion_period_zero (hs : M.Smooth) (hp : V.data.p (whole X) = 0) :
+    V.chosenImageNumerical hΓ = ∅ ∧ V.chosenCombined hΓ (V.closureSingular hΓ) = ∅ ∧
+      V.ChosenConclusion hΓ (V.closureSingular hΓ) :=
+  V.chosen_empty_of_tests hΓ hs (V.closureSingular_preimage_empty_of_lifted hΓ hQ hI hfree
+    (V.liftedSingular_empty_period_zero hΓ hQ hI hs hp)) (V.imageNumerical_empty_of_period_zero hs hp z)
 
 end ZilberPink.Coordinates.Variation

@@ -10,9 +10,10 @@
 
 **The general conjecture remains unproved in Lean.** The library proves the following cases and implications in a coordinate model of integral variations.
 
-- [Period-image singularities](lean/QUOTIENT.md). For a torsion-free group of integral isometries containing monodromy, both atypical classes are empty in ranks at most three, or when the period dimension is zero. This also holds in arbitrary rank and domain dimension at most one if the group preserves the generic Mumford–Tate group.
+- [Period-image singularities](lean/QUOTIENT.md). For any group of integral isometries containing monodromy, both atypical classes are empty in ranks at most three, or when the period dimension is zero. This also holds in arbitrary rank and domain dimension at most one if the group preserves the generic Mumford–Tate group. These cases allow torsion.
+- [Compact bases in period dimension one](lean/ZilberPink/ExceptionalPeriods.lean). In arbitrary lattice rank, both conclusions together are equivalent to finiteness of the distinct period values at which orbit dimension drops by at least two.
 - [Projective algebraicity](lean/ALGEBRAICITY.md). Lean proves set-theoretic Chow and the needed algebraicity of bounded Hodge-class images on smooth projective bases of every dimension.
-- [General implication](lean/ZilberPink/QuotientFiniteness.lean). In the remaining cases the proof needs algebraicity, a proper closed singular preimage and arithmetic comparison families. A [counterexample](lean/ZilberPink/AffineObstruction.lean) rules out demanding an ordinary comparison graph for every nonarithmetic subvariety of the original variation. The general analytic and arithmetic constructions are incomplete.
+- [General implication](lean/ZilberPink/PeriodFiniteness.lean). In the remaining cases the proof needs algebraicity, a proper closed singular preimage and arithmetic comparison families. A [counterexample](lean/ZilberPink/AffineObstruction.lean) rules out demanding an ordinary comparison graph for every nonarithmetic subvariety of the original variation. The general analytic and arithmetic constructions are incomplete.
 
 ## What the claim depends on
 

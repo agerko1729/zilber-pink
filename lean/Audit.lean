@@ -10,6 +10,57 @@ can have the same axiom list as an unconditional theorem.
 
 /- Explicit signatures catch accidental strengthening of the premises. -/
 open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
+    (hr : r ≤ 3) (z : X) (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
+    (hQ : ∀ e ∈ Γ, ∀ v u, pairing (V.Q z) (e.l.mulVec v) (e.l.mulVec u) = pairing (V.Q z) v u)
+    (hI : ∀ e ∈ Γ, e.integral) :
+    V.chosenImageNumerical hΓ = ∅ ∧ V.chosenCombined hΓ (V.periodSingular hΓ) = ∅ ∧
+      V.ChosenConclusion hΓ (V.periodSingular hΓ) :=
+  V.periodConclusion_low_rank hΓ hQ hI hs hr
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
+    (hk : M.ClassicallyCompact) (hp : V.data.p (whole X) = 1)
+    (z : X) (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
+    (hQ : ∀ e ∈ Γ, ∀ v u, pairing (V.Q z) (e.l.mulVec v) (e.l.mulVec u) = pairing (V.Q z) v u)
+    (hI : ∀ e ∈ Γ, e.integral) :
+    V.ChosenConclusion hΓ (V.periodSingular hΓ) ↔
+      (V.chosenPeriodMap hΓ '' {x | V.pointOrbitRank x + 2 ≤ V.data.a (whole X)}).Finite :=
+  V.periodConclusion_iff_exceptional_periods_compact hΓ hQ hI hs hk hp
+
+#print ZilberPink.Coordinates.PeriodFiniteness
+#print ZilberPink.Coordinates.Variation.PeriodInputs
+#print ZilberPink.Coordinates.Variation.periodSingular
+#print ZilberPink.Coordinates.Variation.PeriodModel
+#print ZilberPink.Coordinates.PolarizedQuotient.FrameHolomorphic
+#print ZilberPink.Coordinates.PolarizedQuotient.RegularQuotient
+#print ZilberPink.Coordinates.PolarizedQuotient.ModelGerm
+#check ZilberPink.Coordinates.periodFiniteness_of_inputs
+#check ZilberPink.Coordinates.Variation.PeriodModel.conclusion
+#check ZilberPink.Coordinates.Variation.PeriodModel.preimage
+#check ZilberPink.Coordinates.PolarizedQuotient.frameHolomorphic_iff_extension
+#check ZilberPink.Coordinates.PolarizedQuotient.regularQuotient_iff
+#check ZilberPink.Coordinates.PolarizedQuotient.regularQuotient_of_slice_le_one
+#check ZilberPink.Coordinates.Variation.periodSingular_eq_of_torsionFree
+#check ZilberPink.Coordinates.Variation.periodConclusion_low_rank
+#check ZilberPink.Coordinates.Variation.periodConclusion_period_zero
+#check ZilberPink.Coordinates.Variation.periodConclusion_domain_le_one
+#check ZilberPink.Coordinates.Variation.periodConclusion_monodromy_domain_le_one
+#check ZilberPink.Coordinates.Variation.periodSingular_preimage_ne_univ_compact
+#check ZilberPink.Coordinates.Variation.finite_periodSingular_compact_curve
+#check ZilberPink.Coordinates.Variation.isClosed_periodSingular_preimage_compact_curve
+#check ZilberPink.Coordinates.Variation.periodConclusion_iff_numerical_compact_curve
+#check ZilberPink.Coordinates.Variation.periodConclusion_iff_exceptional_periods_compact
+#check ZilberPink.Coordinates.Variation.periodConclusion_compact_curve_of_family
+#check ZilberPink.Coordinates.Variation.period_pos_of_comparisonLoci
+#print axioms ZilberPink.Coordinates.Variation.periodConclusion_low_rank
+#print axioms ZilberPink.Coordinates.Variation.periodConclusion_domain_le_one
+#print axioms ZilberPink.Coordinates.Variation.periodConclusion_iff_exceptional_periods_compact
+#print axioms ZilberPink.Coordinates.periodFiniteness_of_inputs
+
+open ZilberPink ZilberPink.Coordinates in
 example {n : ℕ} {S : Set (Vec n)} (h : AnalyticCone S) :
     ∃ F : Finset (MvPolynomial (Fin n) ℂ),
       (∀ p ∈ F, p ≠ 0 ∧ ∃ d : ℕ, 0 < d ∧ p.IsHomogeneous d) ∧

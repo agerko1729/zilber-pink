@@ -24,6 +24,7 @@ import ZilberPink.DomainSlice
 import ZilberPink.DominatingSheet
 import ZilberPink.Energy
 import ZilberPink.Entropy
+import ZilberPink.ExceptionalPeriods
 import ZilberPink.Filtered
 import ZilberPink.FinitePrecisionLifts
 import ZilberPink.Fixed
@@ -49,12 +50,14 @@ import ZilberPink.OrbitGerm
 import ZilberPink.OrbitSpread
 import ZilberPink.PatchComparison
 import ZilberPink.PathContinuation
+import ZilberPink.PeriodFiniteness
 import ZilberPink.PeriodQuotient
 import ZilberPink.PeriodSource
 import ZilberPink.PointComparison
 import ZilberPink.PolarizedQuotient
 import ZilberPink.Presentations
 import ZilberPink.ProjectiveChow
+import ZilberPink.QuotientExtension
 import ZilberPink.QuotientFiniteness
 import ZilberPink.RealLieArc
 import ZilberPink.RealOrbit
