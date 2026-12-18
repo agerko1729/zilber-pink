@@ -105,6 +105,83 @@ example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
 #print axioms ZilberPink.Coordinates.Variation.exists_joint_ranks_avoiding
 #print axioms ZilberPink.Coordinates.Variation.monodromy_normalizes
 
+open ZilberPink ZilberPink.Coordinates in
+example {d n : ℕ} {F : Vec d → Vec n} {U : Set (Vec d)}
+    (ho : IsOpen U) (ha : AnalyticOnNhd ℂ F U) : SectionCover F U (F '' U) :=
+  analytic_sectionCover ho ha
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r)
+    (Z : Subvariety X) (D : DominatingModel M (Z : Set X)) :
+    V.modelPeriodRank D = V.data.p Z :=
+  V.modelPeriodRank_eq D
+
+open ZilberPink ZilberPink.Coordinates in
+example {r : ℕ} {G : Set (Mat r)} {w : ℤ} {a : Fin r → ℤ}
+    {Q : Matrix (Fin r) (Fin r) ℚ} {B : Mat r}
+    (hG : RationalGroup G) (hB : Polarized w a Q B) (hT : hodgeTorus w a B ⊆ G) :
+    IsGreatest (orbitGermRanks a (realIdentityGroup G) B)
+      (Filtered.rank (parabolicSpace a B) (lieSpace hG)) :=
+  hG.realOrbitRank_isGreatest hB hT
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
+    (hd : ∀ Y : Subvariety X, Nonempty (DominatingModel M (Y : Set X)))
+    (hc : ∀ (s : ℕ) (W : Variation M s), W.weight = 0 → W.HasBoundedPresentation)
+    (hb : V.RegularBranchBounds)
+    (hf : ∀ Y : Subvariety X, Nonempty (ComparisonFamily V (Y : Set X)))
+    {A : Set X} (hA : IsClosed A) : LocusConclusion V.data A :=
+  V.conclusion_of_regular_comparisons hs hd hc hb hf hA
+
+#print ZilberPink.Coordinates.realIdentityGroup
+#print ZilberPink.Coordinates.orbitGermRanks
+#print ZilberPink.Coordinates.SectionCover
+#print ZilberPink.Coordinates.Variation.JointRanksAt
+#print ZilberPink.Coordinates.Variation.RegularBranchBounds
+#check ZilberPink.Coordinates.Variation.domain_realOrbit_of_max_group
+#check ZilberPink.Coordinates.Variation.exists_polarized_orbit_germ
+#check ZilberPink.Coordinates.ProjectiveModel.frequently_plot_lift
+#check ZilberPink.Coordinates.Variation.modelVariation_ranks
+#check ZilberPink.Coordinates.Variation.exists_joint_ranks_of_model
+#check ZilberPink.Coordinates.Variation.very_general_group
+#check ZilberPink.Coordinates.Variation.exists_regular_isolated
+#check ZilberPink.Coordinates.Variation.conclusion_of_regular_comparisons
+#print axioms ZilberPink.Coordinates.Variation.exists_polarized_orbit_germ
+#print axioms ZilberPink.Coordinates.Variation.modelVariation_ranks
+#print axioms ZilberPink.Coordinates.Variation.conclusion_of_regular_comparisons
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) [PathConnectedSpace M.Points]
+    (Z : Subvariety X) (z : X) :
+    IsGreatest (flagGermRanks V.label (V.periodImage Z z)) (V.data.p Z) :=
+  V.periodImage_isGreatest Z z
+
+open ZilberPink ZilberPink.Coordinates in
+example (F : Finset ℂ) (r : ℕ) (V : Variation (AffineLine.model F) r)
+    (hr : r ≤ 3) (z : AffineLine.Space F) (A : Set (AffineLine.Space F)) (ha : IsClosed A) :
+    V.ImageLocusConclusion z A :=
+  AffineLine.imageConclusion_low_rank F V hr z ha
+
+#print ZilberPink.Coordinates.Variation.periodImage
+#print ZilberPink.Coordinates.Variation.GenericByPaths
+#print ZilberPink.Coordinates.Variation.pathSpecial
+#print ZilberPink.Coordinates.Variation.imageDefect
+#print ZilberPink.Coordinates.Variation.imageNumerical
+#print ZilberPink.Coordinates.Variation.ImageLocusConclusion
+#check ZilberPink.Coordinates.Variation.periodMap_eq_class
+#check ZilberPink.Coordinates.Variation.preimage_periodMap_image
+#check ZilberPink.Coordinates.Variation.countable_period_pieces
+#check ZilberPink.Coordinates.Variation.imageRank_isGreatest
+#check ZilberPink.Coordinates.Variation.imageLocusConclusion_iff
+#check ZilberPink.Coordinates.Variation.imageConclusion_of_regular_comparisons
+#check ZilberPink.Coordinates.Variation.imageConclusion_low_rank_curve
+#check ZilberPink.Coordinates.Variation.imageConclusion_iff_of_projective_curve
+#print axioms ZilberPink.Coordinates.Variation.imageConclusion_of_regular_comparisons
+#print axioms ZilberPink.Coordinates.AffineLine.imageConclusion_low_rank
+
 #print ZilberPink.Coordinates.ProjectiveModel.ImmersedPlot
 #print ZilberPink.Coordinates.BaseDeRham
 #print ZilberPink.Coordinates.Variation.ArithmeticPatch

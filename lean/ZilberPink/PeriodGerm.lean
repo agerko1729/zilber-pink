@@ -131,10 +131,9 @@ theorem period_le_iff_local_rank (A : M.LocalPlot (Y : Set X) x d) (hi : x ∈ V
   (V.periodBoundGerm_iff_period_le hc hP (A.center ▸ A.lands.self_of_nhds) k).symm.trans
     (V.periodBoundGerm_iff_local_rank A hi hb)
 
-include hc hP in
-/-- The period dimension is the maximal flag rank on any sufficiently
-small local parametrization, attained on a dense open set. -/
-theorem exists_ball_period_rank (A : M.LocalPlot (Y : Set X) x d) (hi : x ∈ V.patch i)
+theorem exists_ball_rank_of_germ
+    (h : ∀ p : ℤ, V.PeriodBoundGerm Y p x ↔ V.data.p Y ≤ p)
+    (A : M.LocalPlot (Y : Set X) x d) (hi : x ∈ V.patch i)
     (hb : HorizontalFrame V.label (V.H i ∘ A.g) B) :
     ∃ ε : ℝ, 0 < ε ∧
       (∀ t ∈ Metric.ball (0 : Vec d) ε, (flagRank V.label (fun s => B (t + s)) : ℤ) ≤ V.data.p Y) ∧
@@ -145,9 +144,23 @@ theorem exists_ball_period_rank (A : M.LocalPlot (Y : Set X) x d) (hi : x ∈ V.
   obtain ⟨ε, he, k, hle, ho, hd, hn⟩ := V.exists_periodBoundGerm_test A hi hb
   have hx : x ∈ (Y : Set X) := A.center ▸ A.lands.self_of_nhds
   have hk (q : ℤ) : V.data.p Y ≤ q ↔ k ≤ q :=
-    (V.periodBoundGerm_iff_period_le hc hP hx q).symm.trans (hn.self hx q)
+    (h q).symm.trans (hn.self hx q)
   rw [le_antisymm ((hk k).mpr le_rfl) ((hk _).mp le_rfl)]
   exact ⟨ε, he, hle, ho, hd⟩
+
+include hc hP in
+/-- The period dimension is the maximal flag rank on any sufficiently
+small local parametrization, attained on a dense open set. -/
+theorem exists_ball_period_rank (A : M.LocalPlot (Y : Set X) x d) (hi : x ∈ V.patch i)
+    (hb : HorizontalFrame V.label (V.H i ∘ A.g) B) :
+    ∃ ε : ℝ, 0 < ε ∧
+      (∀ t ∈ Metric.ball (0 : Vec d) ε, (flagRank V.label (fun s => B (t + s)) : ℤ) ≤ V.data.p Y) ∧
+      IsOpen {t : Metric.ball (0 : Vec d) ε |
+        (flagRank V.label (fun s => B (t.val + s)) : ℤ) = V.data.p Y} ∧
+      Dense {t : Metric.ball (0 : Vec d) ε |
+        (flagRank V.label (fun s => B (t.val + s)) : ℤ) = V.data.p Y} :=
+  V.exists_ball_rank_of_germ
+    (V.periodBoundGerm_iff_period_le hc hP (A.center ▸ A.lands.self_of_nhds)) A hi hb
 
 include hc hP in
 /-- Every neighborhood of the origin contains a parameter realizing

@@ -26,6 +26,7 @@ import ZilberPink.GenericPeriodRank
 import ZilberPink.GridSampling
 import ZilberPink.GroupTransport
 import ZilberPink.HeightCost
+import ZilberPink.ImageCurves
 import ZilberPink.JointRanks
 import ZilberPink.LatticeNaturality
 import ZilberPink.LocalLattice
@@ -36,6 +37,7 @@ import ZilberPink.NonDensity
 import ZilberPink.OrbitGerm
 import ZilberPink.PatchComparison
 import ZilberPink.PathContinuation
+import ZilberPink.PeriodQuotient
 import ZilberPink.PeriodSource
 import ZilberPink.Presentations
 import ZilberPink.ProjectiveChow
@@ -50,6 +52,7 @@ import ZilberPink.Tangents
 import ZilberPink.TateType
 import ZilberPink.TensorDetector
 import ZilberPink.Trace
+import ZilberPink.VeryGeneralGroup
 import ZilberPink.WeightTwoComparison
 
 /-!

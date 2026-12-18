@@ -37,6 +37,31 @@ theorem frameDerivative_mul_const {Φ : Vec d → Mat r} (hB : B.det ≠ 0)
   rw [tangent_mul_frame (B := fun _ => B) ha (fun _ _ => analyticAt_const), hz, mul_zero,
     zero_add, h₀, one_mul, mul_assoc, Matrix.mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hB), mul_one]
 
+/-- Restrict the parameter domain to a complement of the flag
+derivative kernel while preserving the image condition. -/
+theorem exists_immersed_subgerm (a : Fin r → ℤ) {F : Vec d → Mat r} {S : Set (Mat r)}
+    (hf : F 0 = B) (hB : B.det ≠ 0) (hb : ∀ i j, AnalyticAt ℂ (fun t => F t i j) 0)
+    (hm : ∀ᶠ t in 𝓝 0, F t ∈ S) :
+    ∃ Q : Vec (flagRank a F) → Mat r, Q 0 = B ∧ (∀ i j, AnalyticAt ℂ (fun t => Q t i j) 0) ∧
+      (∀ᶠ t in 𝓝 0, Q t ∈ S) ∧ Function.Injective (flagDerivative a Q) := by
+  let D := flagDerivative a F
+  obtain ⟨s, hs⟩ := D.rangeRestrict.exists_rightInverse_of_surjective D.range_rangeRestrict
+  let e := (finBasis ℂ D.range).equivFun.symm
+  let L := LinearMap.toContinuousLinearMap (s.comp e.toLinearMap)
+  have ht : Tendsto L (𝓝 0) (𝓝 0) := by simpa only [map_zero] using L.continuous.tendsto 0
+  have hz : (F ∘ L) 0 = B := by simp only [Function.comp_apply, map_zero, hf]
+  refine ⟨F ∘ L, hz,
+    fun i j => (hb i j).comp_of_eq (L.analyticAt 0) L.map_zero, ht.eventually hm, ?_⟩
+  apply LinearMap.ker_eq_bot.mp
+  apply LinearMap.ker_eq_bot'.mpr
+  intro v hv
+  have hh := (flagDerivative_eq_zero_iff (hz.symm ▸ hB) v).mp hv
+  have hD : D (L v) = 0 := (flagDerivative_eq_zero_iff (hf.symm ▸ hB) _).mpr
+    ((mem_flagKernel_comp_linear L hb v).mp hh)
+  have hh' : (D.rangeRestrict.comp s) (e v) = 0 := Subtype.ext hD
+  rw [hs, LinearMap.id_apply] at hh'
+  exact e.map_eq_zero_iff.mp hh'
+
 namespace RationalGroup
 
 variable (hG : RationalGroup G)
@@ -67,26 +92,11 @@ theorem exists_immersed_orbit_germ (a : Fin r → ℤ) (hB : B.det ≠ 0) :
   have hf : F 0 = B := by simp [F, h₀]
   have hb : ∀ i j, AnalyticAt ℂ (fun t => F t i j) 0 :=
     analytic_mul_frame (B := fun _ => B) ha fun _ _ => analyticAt_const
-  let D := flagDerivative a F
-  obtain ⟨s, hs⟩ := D.rangeRestrict.exists_rightInverse_of_surjective D.range_rangeRestrict
-  let e := (finBasis ℂ D.range).equivFun.symm
-  let L := LinearMap.toContinuousLinearMap (s.comp e.toLinearMap)
-  have ht : Tendsto L (𝓝 0) (𝓝 0) := by simpa only [map_zero] using L.continuous.tendsto 0
-  have hz : (F ∘ L) 0 = B := by simp only [Function.comp_apply, map_zero, hf]
-  refine ⟨flagRank a F, F ∘ L, he, hz,
-    fun i j => (hb i j).comp_of_eq (L.analyticAt 0) L.map_zero, ?_, ?_⟩
-  · filter_upwards [ht.eventually hm] with t h
-    have hd : (Φ (L t) * B).det ≠ 0 := by rw [Matrix.det_mul]; exact mul_ne_zero (hG.det_ne h) hB
-    exact ⟨hd, Φ (L t), h, fun _ => rfl⟩
-  · apply LinearMap.ker_eq_bot.mp
-    apply LinearMap.ker_eq_bot'.mpr
-    intro v hv
-    have hh := (flagDerivative_eq_zero_iff (hz.symm ▸ hB) v).mp hv
-    have hD : D (L v) = 0 := (flagDerivative_eq_zero_iff (hf.symm ▸ hB) _).mpr
-      ((mem_flagKernel_comp_linear L hb v).mp hh)
-    have hh' : (D.rangeRestrict.comp s) (e v) = 0 := Subtype.ext hD
-    rw [hs, LinearMap.id_apply] at hh'
-    exact e.map_eq_zero_iff.mp hh'
+  have hF : ∀ᶠ t in 𝓝 0, F t ∈ orbitFrames a G B := hm.mono fun t ht =>
+    ⟨by rw [show F t = Φ t * B from rfl, Matrix.det_mul]; exact mul_ne_zero (hG.det_ne ht) hB,
+      Φ t, ht, fun _ => rfl⟩
+  obtain ⟨Q, hQ⟩ := exists_immersed_subgerm a hf hB hb hF
+  exact ⟨flagRank a F, Q, he, hQ⟩
 
 /-- The orbit rank is the maximum over analytic flag germs in
 the orbit, including germs with no specified lift to the group. -/
