@@ -6,9 +6,10 @@ import ZilberPink.Tangents
 
 For a fixed embedding, a point of a projective subvariety of
 dimension s can be tested against all (s+1)-tuples of hyperplanes
-through it using its Chow form. We define this decoding rule. We do
-not prove the Chow construction or the bounds on minimal polynomials
-of its coefficients in terms of projective logarithmic height.
+through it using its Chow form. We define the decoding rule here. IncidenceRecovery
+characterizes its image in fixed coordinates. NorthcottBound estimates
+the size of coefficient descriptions given degree and height bounds.
+Constructing the classical Chow form is a separate problem.
 -/
 
 namespace ZilberPink.Chow

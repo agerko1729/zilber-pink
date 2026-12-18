@@ -8,6 +8,25 @@ Keep the hypothesis records visible. A theorem with an extra premise
 can have the same axiom list as an unconditional theorem.
 -/
 
+/- Explicit signatures catch accidental strengthening of the premises. -/
+open ZilberPink ZilberPink.Coordinates in
+example (F : Finset ℂ) (r : ℕ) (V : Variation (AffineLine.model F) r)
+    (hr : r ≤ 3) (A : Set (AffineLine.Space F)) (hA : IsClosed A) :
+    LocusConclusion V.data A :=
+  AffineLine.conclusion_low_rank F V hr A hA
+
+open ZilberPink.Chow in
+example {P : Type} (T : Presentation P) (n : ℕ) : (heightBounded T n).Finite :=
+  heightBounded_finite T n
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r)
+    (hs : M.Smooth) (hd : sdim (whole X) = 1)
+    (hc : M.ClassicallyConnected) (hp : M.Projective) (A : Set X) :
+    LocusConclusion V.data A ↔ V.BoundedMaxima A :=
+  V.conclusion_iff_of_projective_curve hs hd hc hp A
+
 #print ZilberPink.Coordinates.StrongFiniteness
 #check ZilberPink.Coordinates.strongFiniteness_of_obligations
 #print ZilberPink.Coordinates.Obligations
@@ -63,6 +82,45 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.Coordinates.AffineLine.conclusion_low_rank
 #print ZilberPink.Coordinates.Variation.ClosedTensorOrbits
 
+#check ZilberPink.Coordinates.strongFiniteness_of_presentations
+#print ZilberPink.Coordinates.Presentations
+#print ZilberPink.Coordinates.DominatingModel
+#print ZilberPink.Coordinates.Variation.BoundedPresentation
+#print ZilberPink.Coordinates.Variation.HasBoundedComponents
+#print ZilberPink.Coordinates.Variation.RemainingBranches
+#print axioms ZilberPink.Coordinates.strongFiniteness_of_presentations
+#check ZilberPink.Coordinates.Variation.tensorVariation
+#check ZilberPink.Coordinates.Variation.orbitLocus_eq_image
+#check ZilberPink.Coordinates.Variation.closedTransported_of_weight_zero
+#check ZilberPink.Coordinates.Variation.label_eq_iff_integral_conjugacy
+#check ZilberPink.Coordinates.Variation.compatibleRanks_of_analyticCover
+#check ZilberPink.Coordinates.Variation.domain_eq_iff_group_eq
+#check ZilberPink.Coordinates.Variation.domain_lt_of_special
+#check ZilberPink.Coordinates.Variation.special_iff_maximal_transported
+#check ZilberPink.Coordinates.Variation.geometry_of_dim_le_one
+#check ZilberPink.Coordinates.Variation.countable_special
+#check ZilberPink.Coordinates.AffineLine.countable_special
+#check ZilberPink.Coordinates.ProjectiveModel.isClosed_of_described
+#print ZilberPink.Chow.DefinedOverAlgebraics
+#check ZilberPink.Chow.described_iff_definedOverAlgebraics
+#check ZilberPink.Chow.exists_numberField_polynomial
+#check ZilberPink.ProjectiveHeight.exists_denominator
+#check ZilberPink.HeightBox.mem_scalars_of_height
+#check ZilberPink.Chow.bounded_of_logHeight
+#print ZilberPink.Chow.heightBounded
+#check ZilberPink.Chow.controls_of_polynomial_height
+#check ZilberPink.Chow.height_estimates_iff
+#check ZilberPink.Chow.tangents_iff_rank
+#check ZilberPink.Chow.estimates_iff
+#check ZilberPink.Chow.exists_free_estimates_iff
+#print ZilberPink.Coordinates.Variation.smallDetector
+#print ZilberPink.Coordinates.Variation.BoundedMaxima
+#check ZilberPink.Coordinates.Variation.finite_small_special
+#check ZilberPink.Coordinates.Variation.conclusion_iff_of_boundedComponents
+#check ZilberPink.Coordinates.Variation.conclusion_iff_of_projective_curve
+#check ZilberPink.Coordinates.strongFiniteness_iff_maximalDetectorBound
+#print ZilberPink.Coordinates.MaximalDetectorBound
+
 #check ZilberPink.Coordinates.conclusion_rank_one
 #check ZilberPink.Coordinates.constant_conclusion
 #check ZilberPink.Coordinates.conclusion_rank_two_curve
@@ -107,13 +165,17 @@ run_cmd do
           proofs := proofs + 1
   unless found.contains root && proofs > 0 do
     throwError "No project proof library was audited"
+  let mut sources := #[root]
   for file in (← System.FilePath.walkDir "ZilberPink") do
     if file.extension == some "lean" then
       let path := (file.toString.dropEnd 5).toString
       let n := ((path.replace "/" ".").replace "\\" ".").toName
+      sources := sources.push n
       unless found.contains n do
         throwError "Source module {n} was not imported. Add it to ZilberPink.lean."
   for name in found do
+    unless sources.contains name do
+      throwError "Imported project module {name} has no source file"
     logInfo m!"Audited module {name}"
   logInfo m!"Checked {checked} declarations including {proofs} theorem declarations."
   logInfo "Transitive axiom allowlist: propext, Quot.sound, Classical.choice."

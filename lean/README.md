@@ -6,12 +6,13 @@
 
 Start with [Conjecture.lean](ZilberPink/Conjecture.lean). `ZilberPink.Coordinates.StrongFiniteness` is a **definition of a proposition**. It uses a strengthened closed-input formulation of [Baldi–Klingler–Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0). See the [mathematical scope](SCOPE.md) for the conventions and the missing comparison with the usual geometric objects.
 
-There are two ways to read the last part of the proposed proof.
+Three implications express the remaining work at different levels.
 
 - [`Coordinates.strongFiniteness_of_obligations`](ZilberPink/Reduction.lean) takes the dimension comparisons in `Geometry` and an `AmbientReduction` for every closed input.
 - [`Coordinates.strongFiniteness_of_inputs`](ZilberPink/Main.lean) derives `Geometry` from analytic covers of the subvarieties, algebraicity of certain transported point-group loci and [local data on analytic branches](ZilberPink/LocalBounds.lean). It needs the same ambient reductions. [`Coordinates.fromCover`](ZilberPink/Realization.lean) supplies some of their fields from a finite group cover and a locally closed embedding.
+- [`Coordinates.strongFiniteness_of_presentations`](ZilberPink/Presentations.lean) uses dominating models, properties of the space of bounded integral classes of weight zero, branch data on the remaining strict inclusions and arithmetic reductions only on irreducible inputs.
 
-**Both theorems are implications.** In particular, an ambient reduction requires [tangent and size estimates](ZilberPink/Chow.lean) on a power of a family. No theorem constructs this reduction for arbitrary integral variations. The §§2–7 results do not yet give the necessary arithmetic and Hodge comparison theorems.
+**No theorem proves these premises in general.** In particular, an ambient reduction requires [tangent and size estimates](ZilberPink/Chow.lean) on a power of a family. The [logical audit](ZilberPink/ChowAudit.lean) shows exactly how much is being assumed. For fixed coordinates, nonnegative dimensions and a controlling cost, the estimates amount to finiteness on that power together with polynomial descriptions for the optima. [Freely chosen coordinates](ZilberPink/ArbitraryCoordinates.lean) can make even the description requirement vacuous. The §§2–7 results do not yet give the necessary arithmetic and Hodge comparison theorems.
 
 ## Results without the general comparison hypotheses
 
@@ -19,6 +20,12 @@ There are two ways to read the last part of the proposed proof.
 - The entire coordinate conclusion holds for [constant variations](ZilberPink/Constant.lean) and [single Hodge types](ZilberPink/TateType.lean), including rank one.
 - [In ranks at most three](ZilberPink/LowRank.lean) both conclusions hold on smooth curves of positive period rank or with a connected analytic cover. On [the affine line minus any finite set](ZilberPink/AffineLine.lean) the result applies to every variation in these ranks, regardless of monodromy or period rank.
 - In every rank, Lean proves [local holomorphic equations](ZilberPink/AnalyticTransport.lean) for the transported containment locus using one [integral tensor](ZilberPink/Detector.lean). It proves the required Zariski closedness for [smooth compact curves with connected analytic covers](ZilberPink/Compactification.lean), including classically connected smooth projective curves.
+
+Under analytic covering hypotheses Lean compares [actual nested point groups](ZilberPink/GenericContainment.lean), proves [strict decrease of domain dimension](ZilberPink/GlobalOrbit.lean) for proper special inclusions and identifies [special components](ZilberPink/SpecialComponent.lean). The reduction to spaces of bounded integral classes [constructs the weight-zero variation](ZilberPink/TwistVariation.lean) and [proves the image formula](ZilberPink/AlgebraicTransport.lean).
+
+A separate [equivalence](ZilberPink/TensorComplexity.lean) asks for a bound on the size of integral line detectors for the maximal loci. The bound can depend on the base, variation and closed input. With analytic covers and the bounded class theorem it is equivalent to the conclusion. For [classically connected smooth projective curves](ZilberPink/CurveComplexity.lean) the equivalence needs neither extra theorem. **The uniform bound is open here.**
+
+Lean also proves [incidence recovery](ZilberPink/IncidenceRecovery.lean) and [Northcott finiteness](ZilberPink/HeightCost.lean) for a given presentation. Bounds on polynomial degree, field degree and normalized projective coefficient height permit only finitely many distinct loci. The degree and height estimates needed in the geometric application are open here.
 
 The [scope guide](SCOPE.md) includes the other cases and maps the proofs and unproved inputs to the manuscript.
 
