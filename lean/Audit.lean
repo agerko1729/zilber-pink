@@ -11,6 +11,36 @@ can have the same axiom list as an unconditional theorem.
 /- Explicit signatures catch accidental strengthening of the premises. -/
 open ZilberPink ZilberPink.Coordinates in
 example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (hk : M.ClassicallyCompact)
+    (z : X) (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
+    (hl : V.ArithmeticLevel hs z Γ) (hp : V.data.p (whole X) = V.data.a (whole X)) :
+    V.chosenImageNumerical hΓ = ∅ ∧
+      locus (V.chosenCombined hΓ (V.hodgeSingular hΓ)) = V.chosenPeriodMap hΓ ⁻¹' V.hodgeSingular hΓ ∧
+      V.ChosenConclusion hΓ (V.hodgeSingular hΓ) :=
+  V.domainConclusion_compact_full hs hΓ hl.domain hk hp
+
+#check ZilberPink.ComplexGerms.analyticAt_orbitSum
+#check ZilberPink.Coordinates.AnalyticParametrizations.eq_of_interior
+#check ZilberPink.Coordinates.ProjectiveModel.finiteLocus_of_count_strata
+#check ZilberPink.Coordinates.PolarizedQuotient.eventually_analytic_pullback
+#check ZilberPink.Coordinates.DomainQuotient.AnalyticSubset.of_proper_projections
+#check ZilberPink.Coordinates.Variation.interior_domainPeriodImage_iff
+#check ZilberPink.Coordinates.Variation.full_domainPeriodImage_iff
+#check ZilberPink.Coordinates.Variation.surjective_hodgePeriodMap_compact
+#check ZilberPink.Coordinates.Variation.eventually_regular_domain
+#check ZilberPink.Coordinates.Variation.isClosed_domainSingular_preimage_classical
+#check ZilberPink.Coordinates.Variation.near_hodgeSingular_of_count
+#check ZilberPink.Coordinates.Variation.isClosed_periodStabilizerCount
+#check ZilberPink.Coordinates.Variation.special_periodStabilizerCount
+#check ZilberPink.Coordinates.Variation.analytic_domainPeriodImage_closure_iff
+#check ZilberPink.Coordinates.Variation.domainConclusion_full_of_dense
+#check ZilberPink.Coordinates.Variation.domainConclusion_compact_full
+#check ZilberPink.Coordinates.Variation.domainConclusion_compact_full_torsionFree
+
+#check ZilberPink.Coordinates.Variation.domainConclusion_full_of_components
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
     {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
     (z : X) (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
     (hl : V.ArithmeticLevel hs z Γ)

@@ -37,6 +37,7 @@ import ZilberPink.Fixed
 import ZilberPink.FlagRank
 import ZilberPink.FlatTransport
 import ZilberPink.FullPeriod
+import ZilberPink.FullStabilizerBound
 import ZilberPink.GenericContainment
 import ZilberPink.GenericPeriodRank
 import ZilberPink.GraphCostAudit
@@ -65,6 +66,7 @@ import ZilberPink.PointComparison
 import ZilberPink.PolarizedQuotient
 import ZilberPink.Presentations
 import ZilberPink.ProjectiveChow
+import ZilberPink.ProperZeroProjection
 import ZilberPink.QuotientExtension
 import ZilberPink.QuotientFiniteness
 import ZilberPink.RealLieArc
