@@ -7,7 +7,10 @@ import ZilberPink.Entropy
 import ZilberPink.Filtered
 import ZilberPink.Fixed
 import ZilberPink.FlagRank
-import ZilberPink.Reduction
+import ZilberPink.FullPeriod
+import ZilberPink.Main
+import ZilberPink.PeriodSource
+import ZilberPink.TensorDetector
 import ZilberPink.Tangents
 import ZilberPink.TateType
 import ZilberPink.Trace

@@ -6,14 +6,20 @@
 
 Start with [Conjecture.lean](ZilberPink/Conjecture.lean). `ZilberPink.Coordinates.StrongFiniteness` is a **definition of a proposition**. It uses a strengthened closed-input formulation of [Baldi–Klingler–Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0). See the [mathematical scope](SCOPE.md) for the conventions and the missing comparison with the usual geometric objects.
 
-The main checked implication is [`Coordinates.strongFiniteness_of_obligations`](ZilberPink/Reduction.lean). Its premise requires the following for **every** variation.
+There are two ways to read the last part of the proposed proof.
 
-1. `Geometry` supplies an equality for nested generic groups and the two local dimension inequalities of Lemma 9.2.
-2. `Obligations.ambient` supplies an `AmbientReduction` for every closed input. This includes a cover, a graph, a family, joint dimension rules, bounds on components and the tangent and size estimates in [`Chow.Estimates`](ZilberPink/Chow.lean).
+- [`Coordinates.strongFiniteness_of_obligations`](ZilberPink/Reduction.lean) takes the dimension comparisons in `Geometry` and an `AmbientReduction` for every closed input.
+- [`Coordinates.strongFiniteness_of_inputs`](ZilberPink/Main.lean) derives `Geometry` from analytic covers of the subvarieties, algebraicity of certain transported point-group loci and [local data on analytic branches](ZilberPink/LocalBounds.lean). It needs the same ambient reductions. [`Coordinates.fromCover`](ZilberPink/Realization.lean) supplies some of their fields from a finite group cover and a locally closed embedding.
 
-Neither premise has been established for general variations. The independent Lean results on traces, energy, arithmetic extension and flag weights do **not** construct this realization.
+**Both theorems are implications.** In particular, an ambient reduction requires [tangent and size estimates](ZilberPink/Chow.lean) on a power of a family. No theorem constructs this reduction for arbitrary integral variations. The §§2–7 results do not yet give the necessary arithmetic and Hodge comparison theorems.
 
-For a single Hodge type, including [rank one](ZilberPink/TateType.lean), and for [constant variations](ZilberPink/Constant.lean), the coordinate conclusion follows without either premise. The same holds [on a smooth curve](ZilberPink/Curve.lean) when the domain dimension is at most the period dimension, in particular for rank two with positive period dimension. The [statement guide](SCOPE.md) maps the other results to the paper.
+## Results without the general comparison hypotheses
+
+- For every variation in this model, the [period rank](ZilberPink/PeriodRank.lean) is attained and [does not exceed the domain dimension](ZilberPink/PeriodDomain.lean). In the case of equality on the base the numerical atypical locus is empty.
+- The entire coordinate conclusion holds for [constant variations](ZilberPink/Constant.lean) and [single Hodge types](ZilberPink/TateType.lean), including rank one.
+- In rank two it holds for any smooth curve of [positive period rank](ZilberPink/Curve.lean) and for all [finitely punctured affine lines](ZilberPink/FlatConclusion.lean), without a hypothesis on the period rank. The latter theorem quantifies over all variations on an [explicit projective model](ZilberPink/AffineLine.lean).
+
+The [scope guide](SCOPE.md) includes the other cases and maps the proofs and unproved inputs to the manuscript.
 
 ## Run the checks
 

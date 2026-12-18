@@ -20,6 +20,30 @@ can have the same axiom list as an unconditional theorem.
 #print ZilberPink.FiberPower.Laws
 #print axioms ZilberPink.Coordinates.strongFiniteness_of_obligations
 
+#check ZilberPink.Coordinates.strongFiniteness_of_inputs
+#print ZilberPink.Coordinates.Inputs
+#print ZilberPink.Coordinates.AnalyticCover
+#print ZilberPink.Coordinates.Variation.ClosedTransported
+#print ZilberPink.Coordinates.Variation.HasLocalBounds
+#print ZilberPink.Coordinates.Variation.LocalBounds
+#print ZilberPink.Germs.Branch
+#check ZilberPink.Coordinates.fromCover
+#print axioms ZilberPink.Coordinates.strongFiniteness_of_inputs
+
+#check ZilberPink.Coordinates.Variation.periodTest_iff_all_frames
+#check ZilberPink.Coordinates.Variation.period_isGreatest
+#check ZilberPink.Coordinates.Variation.period_le_source
+#check ZilberPink.Coordinates.Tensor.exists_detector
+#check ZilberPink.Coordinates.Variation.period_le_domain
+#check ZilberPink.Coordinates.Variation.domain_eq_of_analyticCover
+#check ZilberPink.Coordinates.pointGroup_le_of_flag_orbit
+#check ZilberPink.Coordinates.Variation.dense_isolated
+#check ZilberPink.Coordinates.Variation.geometry_of_localBounds
+#check ZilberPink.Coordinates.conclusion_period_zero
+#check ZilberPink.Coordinates.numerical_empty_of_full
+#check ZilberPink.Coordinates.AffineLine.conclusion_rank_two
+#print axioms ZilberPink.Coordinates.AffineLine.conclusion_rank_two
+
 #check ZilberPink.Coordinates.conclusion_rank_one
 #check ZilberPink.Coordinates.constant_conclusion
 #check ZilberPink.Coordinates.conclusion_rank_two_curve
