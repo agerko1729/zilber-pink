@@ -8,6 +8,25 @@ Keep the hypothesis records visible. A theorem with an extra premise
 can have the same axiom list as an unconditional theorem.
 -/
 
+#check ZilberPink.Arithmetic.tangent_iff_lie
+#check ZilberPink.Coordinates.Variation.monodromy_tangent_dense
+#check ZilberPink.Arithmetic.finite_traceOrbit_of_curve
+#check ZilberPink.Coordinates.Variation.MonodromySplit.rational_orbit_iff
+#check ZilberPink.Coordinates.Variation.MonodromySplit.padic_orbit_iff
+#check ZilberPink.Coordinates.Variation.MonodromySplit.nondegenerate_killing
+#check ZilberPink.Coordinates.Variation.MonodromySplit.AdjointExtension.finiteIndex_idealAction
+#check ZilberPink.Coordinates.Variation.MonodromySplit.exists_betti_square
+#check ZilberPink.Coordinates.Variation.MonodromySplit.diagonalMatrix_loop
+#check ZilberPink.Coordinates.Variation.MonodromySplit.diagonalMatrix_transported_torus
+#check ZilberPink.Coordinates.ModelObj.finiteOptima_of_betti_square
+#check ZilberPink.Coordinates.HodgeRotation.existsUnique_flat_rotation
+#check ZilberPink.Coordinates.LatticeAtlas.PointData.rotationCharts_of_twistedDifferential
+#check ZilberPink.Coordinates.LatticeAtlas.PointData.RotationCharts.variation_data
+#check ZilberPink.Separation.Follows.order_affine_lt
+#check ZilberPink.Separation.Follows.closure_separatedOn_affine
+#check ZilberPink.Separation.FollowsRational.closure_separatedOn
+#check ZilberPink.Separation.SeparatedOn.eq_zero_iff
+
 /- Explicit signatures catch accidental strengthening of the premises. -/
 open ZilberPink ZilberPink.Coordinates in
 example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}

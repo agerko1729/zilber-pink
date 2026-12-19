@@ -144,6 +144,8 @@ arithmeticFiniteness_of_fullMonodromy :
 
 Here the first premise concerns only weight-zero systems of rank at least four and orbit dimension at least two whose generic and monodromy Lie algebras agree. It asks for a representation on a cover and arithmetic finiteness on powers of the ambient system. The earlier premise `NoncompactFixedPart` has now been proved.
 
+See [the realization guide](REALIZATION.md) for extension over the character stabilizer, the Betti system on the square and reconstruction from compatible circle twists.
+
 ## Comparison with the manuscript
 
 For normality see [André, §5, Theorem 1](https://www.numdam.org/article/CM_1992__82_1_1_0.pdf#page=11), [EZP, §6.1](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L1404-L1417) on fixed parts and [EZP, Lemma 6.3](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L1602-L1659) on level. Proposition 9.1 of the manuscript uses a decomposition by rational simple factors and particular fibers of the moving adjoint. The argument by shrinking $K_L$ is an alternative proof of the transfer. It does not recover the individual simple-factor quotients.
