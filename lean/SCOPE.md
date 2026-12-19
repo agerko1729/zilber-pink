@@ -183,6 +183,8 @@ The library constructs constant variations and the tensor operations on a given 
 
 ## Checked proof structure
 
+The [general reduction](ZilberPink/ABARealization.lean) separates representability on a cover, arithmetic finiteness for weight-zero systems with full infinitesimal monodromy, and noncompact geometry. The [period guide](PERIOD.md) traces the compact arithmetic implication from three estimates through jet order, rank, graph correction, descent, moving factors and simultaneous powers. Those estimates and the existence of arithmetic patches are unproved.
+
 The [affine guide](AFFINE.md) distinguishes the general gap representative for moderate complex tuples, now proved, from the representative required **on a period graph**. A rational lift and an isolated fiber criterion are checked. Local comparability of the intrinsic Hodge basis height with the marked heights makes it possible to choose a scale before choosing the marking. The upper bound from equations of the subvariety remains a hypothesis.
 
 | Paper | Lean entry points | What still has to be supplied |

@@ -1,5 +1,7 @@
 # What the two graph comparisons prove
 
+The [period guide](PERIOD.md) gives the smaller weight-zero tests with full monodromy Lie algebra and the compact theorem in terms of height, sections and mean jet order. The [general reduction](ZilberPink/ABARealization.lean) separates representability on a cover from arithmetic finiteness on stable bases.
+
 **The general integral Zilber–Pink claim is open in this Lean project.** The key arithmetic deduction is [`OptimalGraphEstimates.finite_defined`](ZilberPink/OptimalGraphEstimates.lean). On a smooth ambient model stable over the algebraic numbers, given the specified graph and size estimates, it proves that a closed arithmetic input has only finitely many optimal subvarieties and that each is defined over the algebraic numbers. The hypotheses concern a particular variation on a fixed base. Defining the base over the algebraic numbers alone does not justify arithmetic descent for arbitrary variations.
 
 ## How the deduction works

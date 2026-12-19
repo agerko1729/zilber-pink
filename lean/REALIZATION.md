@@ -1,5 +1,7 @@
 # Realization of the moving variation
 
+The [period guide](PERIOD.md) gives the smaller weight-zero tests with full monodromy Lie algebra and the compact theorem in terms of height, sections and mean jet order. The [general reduction](ZilberPink/ABARealization.lean) separates representability on a cover from arithmetic finiteness on stable bases.
+
 [§§4 and 7 of the manuscript](../main.tex) require compatible Betti, arithmetic and filtered de Rham objects. Lean constructs the Betti square and extends its representation to an abstract fiber product under a finite character orbit and a comparison of geometric images. There is also a local criterion for reconstructing a variation. **Existence of the compatible triple is open in Lean.**
 
 ## Extension from the moving character

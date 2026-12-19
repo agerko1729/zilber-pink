@@ -8,6 +8,65 @@ Keep the hypothesis records visible. A theorem with an extra premise
 can have the same axiom list as an unconditional theorem.
 -/
 
+#print ZilberPink.Coordinates.FullLieRepresentability
+#print ZilberPink.Coordinates.FullLieArithmeticOn
+#print ZilberPink.Coordinates.CompactJetEstimates
+#print ZilberPink.Coordinates.Variation.JetEstimates
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch.HasSmallSections
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch.HasJetBounds
+#print ZilberPink.Coordinates.Jets.LinearBound
+#print ZilberPink.Coordinates.Jets.BandBounds
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.RankBound
+#check ZilberPink.Coordinates.arithmeticFiniteness_of_representability
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_representability
+#check ZilberPink.Coordinates.fullLieArithmetic_iff_representability
+#print axioms ZilberPink.Coordinates.fullLieArithmetic_iff_representability
+#check ZilberPink.Coordinates.fullLieArithmeticOn_iff_finiteOptima
+#print axioms ZilberPink.Coordinates.fullLieArithmeticOn_iff_finiteOptima
+#check ZilberPink.Coordinates.CompactJetEstimates.domainConclusion
+#print axioms ZilberPink.Coordinates.CompactJetEstimates.domainConclusion
+#check ZilberPink.Coordinates.CompactJetEstimates.finiteOptima
+#print axioms ZilberPink.Coordinates.CompactJetEstimates.finiteOptima
+#check ZilberPink.Coordinates.CompactFullLieEstimates.domainConclusion
+#print axioms ZilberPink.Coordinates.CompactFullLieEstimates.domainConclusion
+#check ZilberPink.Coordinates.Variation.HasDisplacedPatches.descent
+#print axioms ZilberPink.Coordinates.Variation.HasDisplacedPatches.descent
+#check ZilberPink.Coordinates.Variation.HasDisplacedPatches.finite_iff_polynomial
+#print axioms ZilberPink.Coordinates.Variation.HasDisplacedPatches.finite_iff_polynomial
+#check ZilberPink.Coordinates.Variation.hasIntrinsicEstimate_iff_polynomial
+#print axioms ZilberPink.Coordinates.Variation.hasIntrinsicEstimate_iff_polynomial
+#check ZilberPink.Coordinates.AlgebraicSlope.not_hasDisplacedPatches
+#print axioms ZilberPink.Coordinates.AlgebraicSlope.not_hasDisplacedPatches
+#check ZilberPink.Coordinates.Tensor.exists_pointGroup_log
+#print axioms ZilberPink.Coordinates.Tensor.exists_pointGroup_log
+#check ZilberPink.Coordinates.Jets.BandBounds.weight_add_index
+#print axioms ZilberPink.Coordinates.Jets.BandBounds.weight_add_index
+#check ZilberPink.Coordinates.Jets.exists_jet_test
+#print axioms ZilberPink.Coordinates.Jets.exists_jet_test
+#check ZilberPink.Coordinates.Jets.weight_bound
+#print axioms ZilberPink.Coordinates.Jets.weight_bound
+#check ZilberPink.Coordinates.Jets.vanishing_iff_lines
+#print axioms ZilberPink.Coordinates.Jets.vanishing_iff_lines
+#check ZilberPink.Coordinates.Jets.box_le_finrank_groupPolynomials
+#print axioms ZilberPink.Coordinates.Jets.box_le_finrank_groupPolynomials
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.exists_affineInput
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.exists_affineInput
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.exists_representative
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.exists_representative
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.containment_of_lowSection
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.containment_of_lowSection
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.lowDetectorSection_of_small
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.lowDetectorSection_of_small
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.chart_rank
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.chart_rank
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.rankBound_iff_displacedLie
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.rankBound_iff_displacedLie
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.germGroup_eq
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.germGroup_eq
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.rank_of_jetBounds
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.rank_of_jetBounds
+#check ZilberPink.Precision.Locus.MaximalSystem.exists_gap_graph_of_close
+#print axioms ZilberPink.Precision.Locus.MaximalSystem.exists_gap_graph_of_close
 #check ZilberPink.Precision.exists_gap_representative
 #print axioms ZilberPink.Precision.exists_gap_representative
 #check ZilberPink.Precision.exists_residue_prime
