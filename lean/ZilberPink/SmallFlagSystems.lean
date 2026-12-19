@@ -52,10 +52,17 @@ theorem uniform_flagSystem_of_basisHeight (r b : ℕ) :
             (∀ p ∈ F.E, p.totalDegree ≤ flagEquationDegree r m (3 * k)) ∧
             ∀ p ∈ F.E, ∀ e, ‖((p.coeff e : ℤ) : ℂ)‖ ≤ C * (1 + (basisHeight w a B m k : ℝ)) ^ N := by
   intro m k
-  have h := (uniform_detector_of_basisHeight r b).choose_spec.choose_spec
+  have h := (uniform_pointGroup_detector r b).choose_spec.choose_spec
   obtain ⟨C, N, hc, he⟩ := uniform_integral_flag_equations r m (3 * k)
   refine ⟨C, N, hc, fun w a ha {Q B} hB n => ?_⟩
-  obtain ⟨D, hm, hk, hh⟩ := h w a ha hB
+  obtain ⟨L, hl, hj⟩ := h w a ha B hB.basis
+  change L.m = m at hl
+  change L.k ≤ k at hj
+  have ht := (basisHeight_spec w a B m k).2 L.k hj
+  obtain ⟨D, hm', hk', hh⟩ := L.exists_small_of_basisBound hB (H := basisHeight w a B m k)
+    (by rw [hl]; exact ht)
+  have hm := hm'.trans hl
+  have hk : D.k ≤ 3 * k := by omega
   obtain ⟨E, hcard, hd, hs, htest⟩ :=
     he (rational_pointGroup w a B hB.basis) D hm.le hk _ (Nat.cast_nonneg _) hh w a n
   exact ⟨⟨D, E, htest⟩, hm, hk, hh, hcard, hd, hs⟩
