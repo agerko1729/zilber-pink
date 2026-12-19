@@ -1,0 +1,47 @@
+# From ordinary powers to the atypical Hodge locus
+
+**The general conjecture is open in this library.** The two implications below are the closest formal counterparts to the argument of §§7–9. Their hypotheses are ordinary arguments of Lean theorems. The axiom audit does not establish those hypotheses.
+
+## Statement
+
+[AtypicalLocusConjecture](ZilberPink/AtypicalLocus.lean) formulates the finite-union conclusion of [Baldi, Klingler and Ullmo, Conjecture 2.5](https://arxiv.org/pdf/2107.08838#page=5) in the project's coordinates. A subvariety qualifies if it is special and either its period defect drops or its **entire** period image lies in the singular locus. The test in Lean is on the classical closure in the chosen connected domain quotient. There is no lower bound on period dimension. [FiniteUnion](ZilberPink/FiniteUnion.lean) proves equivalence with finiteness of the maximal members. [ArithmeticFiniteness](ZilberPink/ArithmeticFiniteness.lean) additionally asks for separate finiteness of the numerical class and for properness of both unions.
+
+The [quotient guide](QUOTIENT.md) explains the remaining comparisons with ordinary analytic germs, the original level and the [extension convention of BKU §4.3](https://arxiv.org/pdf/2107.08838#page=13). The library uses explicit projective points, path transport and polarized horizontal filtrations. It does not prove a general equivalence with a sheaf-theoretic definition of a variation on a complex variety.
+
+## Two sufficient conditions
+
+Both [implications](ZilberPink/AtypicalLocusReduction.lean) use [NoncompactGeometry](ZilberPink/EAConclusion.lean). At the integral levels and in the range specified there, this requires algebraic closedness of the transported loci and a proper Zariski-closed preimage of the singular locus. The corresponding results for compact bases are proved.
+
+1. [AdjointPowerRealizations](ZilberPink/ABZAdjoint.lean) asks for a Hodge representation of the **moving adjoint** on a cover by pullbacks of one system on a smooth arithmetic base. It also asks for finiteness of all complex optima inside arithmetic closed inputs on every ordinary external power of that system. This second requirement is a substantial finiteness problem. Only the residual range specified in the definition is tested.
+2. [RealizesMoving](ZilberPink/MRConclusion.lean) with [MeasuredPowers](ZilberPink/ABZRealization.lean) asks for a polarized weight-zero system with the specified [loop comparison](ZilberPink/MRCover.lean) on a finite cover, and estimates on its ordinary powers. The estimates include polynomial intrinsic height, local arithmetic comparison with sections for small detecting lines, [jet measurements](JETS.md) and [sector germs](SECTORS.md) at escaping limits. They imply finiteness and descent of the optima on the arithmetic inputs of these powers. Construction of the realizing system and proof of the estimates remain open.
+
+The [moving-part equivalence](ZilberPink/ABZMoving.lean) lets one test finiteness on powers of the realizing system's moving adjoint instead. It transfers finiteness and makes no assertion about equality or descent of the two lists of optima. The alternative [full Lie algebra criterion](PERIOD.md) asks for realization of more systems. A representation can detect a finite center that the adjoint loses.
+
+## Why the parameter can be omitted
+
+Use the source defect $e(Z)=a(Z)-\dim Z$, where $a$ is generic domain dimension. The period defect for numerical atypicality is $a-p$, with $p$ the period dimension. For the general optimality method see [Habegger and Pila](https://arxiv.org/abs/1409.0771) and [Barroero and Dill, Lemma 8.3 and §10](https://arxiv.org/pdf/2103.07422v4#page=32). The argument here works with a **pulled-back variation** under an arbitrary regular map $f$ to a smooth target. Write $I(Z)=\overline{f(Z)}$ for the Zariski closure. The domain dimension on $Z$ equals the target domain dimension on $I(Z)$.
+
+Fix an irreducible closed input $Y$. For every $Z\subseteq Y$ meeting the complement of a fixed exceptional set, and for every target subvariety $I(Z)\subseteq C\subseteq I(Y)$, there is a subvariety $Z\subseteq W\subseteq Y$ such that
+
+$$
+I(W)\subseteq C,\qquad
+\dim W-\dim Z\ge \dim C-\dim I(Z).
+$$
+
+The [inverse-image dimension estimate](ZilberPink/ABXInverse.lean) gives the lower bound for $\dim W$. A [generic upper bound](ZilberPink/ABYDimension.lean) for $\dim Z-\dim I(Z)$ follows from rank-nullity in local holomorphic coordinates. Together they show that the [closure of the union of all failures](ZilberPink/ABZExceptional.lean) is a proper subset of $Y$. This intrinsic definition avoids any choice of charts over a number field. The set [descends](ZilberPink/ABZDefined.lean) when $Y$ descends and $f$ commutes with the field actions.
+
+If $Z$ is optimal and $C$ strictly enlarges $I(Z)$, then $W$ strictly enlarges $Z$. Optimality and monotonicity give
+
+$$
+a(C)-a(I(Z))\ge a(I(W))-a(I(Z))>\dim W-\dim Z\ge\dim C-\dim I(Z).
+$$
+
+Thus $I(Z)$ is optimal in $I(Y)$. Also $Z$ is [a component](ZilberPink/ABZImage.lean) of $Y\cap f^{-1}(I(Z))$. Finitely many target optima give finitely many components. [Noetherian induction](ZilberPink/ABZInduction.lean) handles the remaining optima on the exceptional set. On [arithmetic inputs](ZilberPink/ABZArithmetic.lean) all complex subvarieties still compete.
+
+Apply the result to the projection that forgets the parameter. On a stable base, [ABZPowers](ZilberPink/ABZPowers.lean) proves equivalence of three finiteness tests for a fixed variation.
+
+- Arithmetic inputs on its ordinary powers.
+- Arithmetic inputs on its powers with an arbitrary smooth stable parameter.
+- Arbitrary complex closed inputs on its ordinary powers.
+
+An ordinary power is written with $\mathbb P^0$ as its initial factor. The implication to complex inputs uses the existing [incidence and fiber-power argument](COMPARISON.md). All natural-number powers are still tested.

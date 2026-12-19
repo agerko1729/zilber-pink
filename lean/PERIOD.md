@@ -1,8 +1,10 @@
 # What would suffice for period comparison
 
-The [general implication](ZilberPink/ABARealization.lean) has **three open premises**. The chart analysis on this page concerns the second premise.
+For the route closest to §7, start with [ordinary powers of a realization of the moving adjoint](POWERS.md).
 
-1. `FullLieRepresentability` asks for a representation on a cover, using a variation on a stable arithmetic model, for each indicated weight-zero variation with full monodromy Lie algebra. This is the role of [§§2–7](REALIZATION.md).
+An alternative [general implication](ZilberPink/ABARealization.lean) has **three open premises**. The chart analysis on this page concerns the second premise.
+
+1. `FullLieRepresentability` asks for a representation on a cover, using a variation on a stable arithmetic model, for each indicated weight-zero variation with full monodromy Lie algebra. [Proposition 7.1](REALIZATION.md) concerns the moving adjoint alone. It does not supply this stronger premise. A finite center can act nontrivially on the original representation.
 2. `FullLieArithmeticOn (fun _ => True)` asks for finiteness of optimal subvarieties on arithmetic inputs on stable bases, only for the indicated systems. A subvariety is optimal if every strict enlargement inside the input has greater **source** defect $e(Z)=a(Z)-\dim Z$. Here $a$ measures generic domain dimension. Numerical atypicality uses **period** defect $a-p$, where $p$ is period dimension. The [geometric reduction](GEOMETRY.md) relates the two.
 3. `NoncompactGeometry` supplies the [geometric results needed for the special and singular loci](QUOTIENT.md) on noncompact bases.
 

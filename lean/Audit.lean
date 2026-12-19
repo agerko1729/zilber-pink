@@ -144,6 +144,142 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.finrank_le_groupPolynomials
 #check ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
+#print ZilberPink.FiniteUnion
+#print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.AdjointPowerRealizations
+#print ZilberPink.Coordinates.FullLiePowerRealizations
+#print ZilberPink.Coordinates.MeasuredMovingRealizations
+#print ZilberPink.Coordinates.ModelObj.MeasuredPowers
+#print ZilberPink.Coordinates.ModelObj.OrdinaryPowerFinite
+#print ZilberPink.Coordinates.Variation.MeasurementEstimates
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.HasMeasurements
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.MeasuredTest
+#print ZilberPink.Coordinates.Jets.HasMeasuredBands
+#print ZilberPink.Coordinates.Jets.QuotientGauge
+#print ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.LiftsDimensions
+#print ZilberPink.Coordinates.Variation.ArithmeticOptimaFinite
+#print ZilberPink.Coordinates.Variation.ArithmeticOptimaDescend
+#print ZilberPink.DyadicOrbit.ShortRows.InvariantDetection
+#check ZilberPink.finiteUnion_iff_maximal
+#print axioms ZilberPink.finiteUnion_iff_maximal
+#check ZilberPink.Coordinates.ArithmeticFiniteness.atypicalLocus
+#print axioms ZilberPink.Coordinates.ArithmeticFiniteness.atypicalLocus
+#check ZilberPink.Coordinates.Variation.finiteUnion_small
+#print axioms ZilberPink.Coordinates.Variation.finiteUnion_small
+#check ZilberPink.Coordinates.Variation.finiteUnion_compact_full
+#print axioms ZilberPink.Coordinates.Variation.finiteUnion_compact_full
+#check ZilberPink.Coordinates.atypicalLocus_of_adjointPowers
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_adjointPowers
+#check ZilberPink.Coordinates.atypicalLocus_of_measuredLoops
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_measuredLoops
+#check ZilberPink.Coordinates.arithmeticFiniteness_of_adjointPowers
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_adjointPowers
+#check ZilberPink.Coordinates.arithmeticFiniteness_of_loopPowers
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_loopPowers
+#check ZilberPink.Coordinates.arithmeticFiniteness_of_measuredLoops
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_measuredLoops
+#check ZilberPink.Coordinates.arithmeticFiniteness_of_measuredMoving
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_measuredMoving
+#check ZilberPink.Coordinates.arithmeticFiniteness_of_measurements
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_measurements
+#check ZilberPink.Coordinates.ModelObj.arithmeticJointFinite_iff_powers
+#print axioms ZilberPink.Coordinates.ModelObj.arithmeticJointFinite_iff_powers
+#check ZilberPink.Coordinates.ModelObj.ordinaryPowerFinite_iff_complex
+#print axioms ZilberPink.Coordinates.ModelObj.ordinaryPowerFinite_iff_complex
+#check ZilberPink.Coordinates.ModelObj.ordinaryPowerFinite_iff_moving
+#print axioms ZilberPink.Coordinates.ModelObj.ordinaryPowerFinite_iff_moving
+#check ZilberPink.Coordinates.ModelObj.MeasuredPowers.descend
+#print axioms ZilberPink.Coordinates.ModelObj.MeasuredPowers.descend
+#check ZilberPink.Coordinates.fullLieArithmetic_iff_powers
+#print axioms ZilberPink.Coordinates.fullLieArithmetic_iff_powers
+#check ZilberPink.Coordinates.fullLieArithmeticOn_iff_finiteOptima_of_powers
+#print axioms ZilberPink.Coordinates.fullLieArithmeticOn_iff_finiteOptima_of_powers
+#check ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.exists_large_inverse_image
+#print axioms ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.exists_large_inverse_image
+#check ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.generic_relative_dim
+#print axioms ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.generic_relative_dim
+#check ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.exceptional_lt
+#print axioms ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.exceptional_lt
+#check ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.exceptional_defined
+#print axioms ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.exceptional_defined
+#check ZilberPink.Coordinates.Variation.FiniteOptima.regular_pullback
+#print axioms ZilberPink.Coordinates.Variation.FiniteOptima.regular_pullback
+#check ZilberPink.Coordinates.Variation.ArithmeticOptimaFinite.pullback
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticOptimaFinite.pullback
+#check ZilberPink.Coordinates.Variation.ArithmeticOptimaDescend.pullback
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticOptimaDescend.pullback
+#check ZilberPink.Coordinates.Tensor.weilLength_comparison
+#print axioms ZilberPink.Coordinates.Tensor.weilLength_comparison
+#check ZilberPink.Coordinates.Jets.exists_quotientGauge
+#print axioms ZilberPink.Coordinates.Jets.exists_quotientGauge
+#check ZilberPink.Coordinates.Jets.QuotientGauge.norm_eq
+#print axioms ZilberPink.Coordinates.Jets.QuotientGauge.norm_eq
+#check ZilberPink.Coordinates.Jets.QuotientGauge.bounds
+#print axioms ZilberPink.Coordinates.Jets.QuotientGauge.bounds
+#print axioms ZilberPink.Coordinates.Variation.sector_gauge
+#print axioms ZilberPink.Coordinates.Jets.HasMeasuredBands.linearBound
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.jetBounds_of_measurements
+#print axioms ZilberPink.Coordinates.Variation.MeasurementEstimates.jetEstimates
+#print axioms ZilberPink.Coordinates.Variation.ConstantFiberPeriods.hodgeConclusion_iff_slice
+#print axioms ZilberPink.Coordinates.ProjectiveModel.IrreducibleProjection.special_eq
+#print axioms ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.imageClosure_classical
+#print axioms ZilberPink.Coordinates.Variation.domainGeometry_iff_pullback
+#print axioms ZilberPink.Coordinates.Variation.domainGeometry_of_pullback_extension
+#print axioms ZilberPink.Coordinates.Variation.closure_attained_regular_of_analytic
+#print axioms ZilberPink.Coordinates.Variation.domainSingular_preimage_ne_univ_of_analytic
+#print axioms ZilberPink.Coordinates.Variation.domainGeometry_iff_boundary
+#print axioms ZilberPink.Coordinates.Variation.DetectorBranches.domainGeometry
+#print axioms ZilberPink.Coordinates.Variation.ExtendsFlagsAt.invariantTensorFrame
+#print axioms ZilberPink.Coordinates.Variation.invariantTensorFrameAt_of_nilpotent
+#print axioms ZilberPink.Coordinates.Tensor.fixed_exp_of_finite_powers
+#print axioms ZilberPink.Coordinates.Variation.isClosed_orbitLocus_of_tensorBranches
+#print axioms ZilberPink.Coordinates.Variation.analyticPeriodClosure_of_compactLifts
+#print axioms ZilberPink.Coordinates.Variation.analyticPeriodClosure_of_proper
+#print axioms ZilberPink.Coordinates.Variation.domainGeometry_of_proper_of_compact_singular
+#print axioms ZilberPink.Coordinates.Variation.dense_regular_domainPeriodImage_of_closed
+#print axioms ZilberPink.Coordinates.Variation.pullback_period_dimension_of_closed
+#print axioms ZilberPink.DyadicOrbit.clear_operator
+#print axioms ZilberPink.DyadicOrbit.Action.uniform_index
+#print axioms ZilberPink.Coordinates.Variation.FullMonodromyLie.polynomial_dyadic_index
+#print axioms ZilberPink.Coordinates.Variation.FullMonodromyLie.index_of_extension
+#print axioms ZilberPink.Coordinates.Variation.FullMonodromyLie.index_of_kernel
+#print axioms ZilberPink.Coordinates.Variation.FullMonodromyLie.subpower_shift
+#print axioms ZilberPink.DyadicOrbit.MatrixRows.closedGroup_mark
+#print axioms ZilberPink.DyadicOrbit.Action.OriginalBounds.weight_add_log_index
+#print axioms ZilberPink.DyadicOrbit.log_volume_le
+#print axioms ZilberPink.Coordinates.Jets.independent_integral
+#print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_shifted_packets
+#print axioms ZilberPink.DyadicOrbit.ShortRows.Frame.adapted
+#print axioms ZilberPink.DyadicOrbit.ShortRows.Candidate.long_characters
+#print axioms ZilberPink.DyadicOrbit.ShortRows.InvariantDetection.orbit_estimate
+#print axioms ZilberPink.DyadicOrbit.ShortRows.OrbitBasis.fraction_field
+#print axioms ZilberPink.DyadicOrbit.ShortRows.DetectionAtRaisedScales.polynomial_estimate
+#print axioms ZilberPink.DyadicOrbit.ShortRows.InvariantDetection.vanishing_shift
+#print axioms ZilberPink.DyadicOrbit.ShortRows.detection_of_generated
+#print axioms ZilberPink.DyadicOrbit.ShortRows.DenseWords.generated
+#print axioms ZilberPink.DyadicOrbit.ShortRows.raised_detection_of_generated
+#print axioms ZilberPink.Coordinates.ProjectiveModel.exists_boundary_cover_of_crossings
+#print axioms ZilberPink.Coordinates.ProjectiveModel.hasCrossingCharts_curve
+#print axioms ZilberPink.Coordinates.ProjectiveModel.BoundaryChart.sectorDecay
+#print axioms ZilberPink.Coordinates.ProjectiveModel.exists_sector_samples
+#print axioms ZilberPink.Coordinates.Variation.exists_bounded_path_samples
+#print axioms ZilberPink.Coordinates.Variation.hasSectorGerms_of_strips
+#print axioms ZilberPink.Coordinates.Jets.finrank_integralPolynomials
+#print axioms ZilberPink.Coordinates.Jets.exists_integral_basis
+#print axioms ZilberPink.Coordinates.Jets.mem_integralPolynomials_iff
+#print axioms ZilberPink.Coordinates.Jets.log_volume_le
+#print axioms ZilberPink.Coordinates.Jets.dormant_eq_of_step_eq
+#print axioms ZilberPink.Coordinates.Jets.dormant_eq_exp_eigenspaces
+#print axioms ZilberPink.Coordinates.Jets.firstPiece_total
+#print axioms ZilberPink.Coordinates.Jets.firstPiece_independent
+#print axioms ZilberPink.Coordinates.Jets.polynomialConjugation_integral
+#print axioms ZilberPink.Coordinates.Jets.polynomialConjugation_opposite
+#print axioms ZilberPink.Coordinates.LogPolynomial.coefficients_zero
+#print axioms ZilberPink.Coordinates.LogPolynomial.Growth.of_log
+#print axioms ZilberPink.Coordinates.Variation.LogFrameAt.boundedWitness_of_anisotropic
+#print axioms ZilberPink.Coordinates.Variation.LogFrameAt.exists_fixed_of_exponential
+#print axioms ZilberPink.Coordinates.Variation.finite_orbitLocus_curve_of_logWitnesses
+#print axioms ZilberPink.Coordinates.Variation.closedTransported_of_logWitnesses
 #print ZilberPink.Coordinates.FullLieRepresentability
 #print ZilberPink.Coordinates.FullLieArithmeticOn
 #print ZilberPink.Coordinates.CompactJetEstimates

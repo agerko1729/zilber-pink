@@ -1,5 +1,7 @@
 # What the Lean files establish
 
+The [short guide](POWERS.md) traces the finite-union conjecture from its Lean statement back to the open hypotheses. A test of arithmetic finiteness on ordinary powers suffices for the optimality step.
+
 See the [jet tests](JETS.md) for the rank equivalence and the dyadic lattice calculation. The [boundary guide](SECTORS.md) covers descent from arithmetic competitors, polynomial growth in a sector marking and the remaining affine comparison hypothesis. Some [noncompact product cases](QUOTIENT.md#noncompact-products-with-constant-periods-on-the-fibers) satisfy the required period geometry.
 
 Section numbers refer to the [manuscript](../integral-zilber-pink.pdf). The [review](../REVIEW.md) and Appendix B give the sources of the mathematical arguments.
@@ -33,6 +35,8 @@ The [§8 guide](COMPARISON.md) and [§9 guide](GEOMETRY.md) trace the arithmetic
 The [ordinary graph obstruction](ZilberPink/AffineObstruction.lean) explains the orbit-drop condition on the auxiliary arithmetic model. The [test of the stronger graph premise for curve inputs](ZilberPink/GraphCurve.lean) and [family construction for points](ZilberPink/PointComparison.lean) delineate cases where comparison data can be supplied. The [§8 guide](COMPARISON.md) describes these tests in detail.
 
 ## Geometric target
+
+At the chosen level, [AtypicalLocusConjecture](ZilberPink/AtypicalLocus.lean) asks for a finite union in the combined class. The stronger target above also includes separate numerical finiteness and properness of both unions. The auxiliary proposition `StrongFiniteness` discussed below uses a different quantifier. It allows an arbitrary Zariski-closed subset of the base in place of the particular singular preimage.
 
 The Lean statement has been written in coordinates so it can be inspected without assuming an arithmetic realization of the variation.
 

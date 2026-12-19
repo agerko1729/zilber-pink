@@ -27,7 +27,7 @@ Appendix B gives a more detailed account of the inputs. The paper does not repro
 | Proposition 4.1 | Specialization must remove inertia on a single integral model at every dyadic level. The purity argument needs an absolutely irreducible restriction and preservation of the residue field. |
 | Lemmas 5.2 and 5.4 | The seed construction starts with Betti and étale data. The comparison must be done on input flags with constant step dimensions before taking the image whose rank jumps. Invoking a theorem that required a de Rham model at this stage would be circular. |
 | Proposition 6.1 and Proposition 7.1 | Orbit sizes on successive approximating curves may be unbounded. The proof uses an algebraic point in a local Hodge locus, restarts the differential equation and transfers the arithmetic action on the whole parameter space. Extension to the complex total space precedes arithmetic realization of its moving Lie algebra. |
-| Theorem 8.1 and §9 | Descent of the optimal subvarieties on algebraic inputs precedes the size estimate. The argument in complex fibers uses joint Mumford–Tate groups. Fixed factors are handled through a fiber of the moving variation. The singularity test uses the reduced period image in the original quotient. |
+| Theorem 8.1 and §9 | Descent of the optimal subvarieties on algebraic inputs precedes the size estimate. The argument in complex fibers uses joint Mumford–Tate groups. Fixed factors are handled through a fiber of the moving variation. The singularity test uses the reduced closure of the period image in the original quotient. |
 
 These rows describe arguments offered in the manuscript that need verification. They are separate from the adopted preprint results.
 

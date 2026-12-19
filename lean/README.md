@@ -4,7 +4,9 @@
 
 ## Statement and hypotheses
 
-The [period guide](PERIOD.md) starts with the [three open premises for the general theorem](ZilberPink/ABARealization.lean). It also explains the [conditional compact theorem](ZilberPink/ABFEstimate.lean) using a polynomial height estimate, low comparison sections and a linear upper bound on mean order of vanishing. Existence of arithmetic patches and these estimates remains open.
+Begin with the [finite-union conjecture and unconditional cases](ZilberPink/AtypicalLocus.lean), the [conditional implications](ZilberPink/AtypicalLocusReduction.lean), and [their hypotheses](POWERS.md). The latter use only ordinary powers on the bases chosen to realize the moving adjoint.
+
+The [period guide](PERIOD.md) explains another route with [three open premises](ZilberPink/ABARealization.lean). It also explains the [conditional compact theorem](ZilberPink/ABFEstimate.lean) using a polynomial height estimate, low comparison sections and a linear upper bound on mean order of vanishing. Existence of arithmetic patches and these estimates remains open.
 
 See the [jet tests](JETS.md) for the rank equivalence and the dyadic lattice calculation. The [boundary guide](SECTORS.md) covers descent from arithmetic competitors, polynomial growth in a sector marking and the remaining affine comparison hypothesis. Some [noncompact product cases](QUOTIENT.md#noncompact-products-with-constant-periods-on-the-fibers) satisfy the required period geometry.
 

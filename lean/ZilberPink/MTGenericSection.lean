@@ -4,9 +4,10 @@ import ZilberPink.GenericProjection
 /-!
 # Generic sections of maps regular in affine charts
 
-Over a relatively open piece of the image closure, every point lifts
-in the prescribed subvariety. The source coordinates of the lift extend
-holomorphically to the ambient target chart.
+On a dense Zariski open of the source subvariety, each point
+lies on a local section over the image closure. The affine
+coordinates of the section extend holomorphically to the
+ambient target chart.
 -/
 
 namespace ZilberPink.Coordinates.ProjectiveModel
@@ -54,8 +55,9 @@ private theorem prime_ratios {I : Type} {i : Fin m} {U : Set T} {Y : Subvariety 
 
 variable {X : Type} [TopologicalSpace X] {n : ℕ} {M : ProjectiveModel X n} {f : T → X}
 
-theorem RegularInCharts.exists_chart_section (hf : N.RegularInCharts M f) (Y : Subvariety T) :
-    ∃ y ∈ (Y : Set T), ∃ (i : Fin m) (j : Fin n) (q : Vec n → Vec m),
+theorem RegularInCharts.generic_chart_section (hf : N.RegularInCharts M f) (Y : Subvariety T) :
+    ∃ E : Set T, IsClosed E ∧ ¬ (Y : Set T) ⊆ E ∧ ∀ y ∈ (Y : Set T), y ∉ E →
+      ∃ (i : Fin m) (j : Fin n) (q : Vec n → Vec m),
       N.rep y i ≠ 0 ∧ M.rep (f y) j ≠ 0 ∧ AnalyticAt ℂ q (M.chart j (f y)) ∧
       q (M.chart j (f y)) = N.chart i y ∧
       M.Near (f y) (fun b => b ∈ (hf.imageClosure Y : Set X) → M.rep b j ≠ 0 ∧
@@ -65,18 +67,31 @@ theorem RegularInCharts.exists_chart_section (hf : N.RegularInCharts M f) (Y : S
   let w (t : T) := Sum.elim (N.chart i t) (M.chart j (f t))
   let G := w '' ((Y : Set T) ∩ U)
   have hne : ((Y : Set T) ∩ U).Nonempty := ⟨a, ha, haU⟩
-  have hG : (MvPolynomial.vanishingIdeal ℂ G).IsPrime := by
-    apply prime_ratios ho hne (fun t ht => (hr t ht).1)
+  have hw : ∀ k, ∃ p q : MvPolynomial (Fin m) ℂ, ∀ t ∈ U,
+      eval (N.chart i t) q ≠ 0 ∧ w t k = eval (N.chart i t) p / eval (N.chart i t) q := by
     rintro (k | k)
     · exact ⟨MvPolynomial.X k, 1, fun t _ => by simp [w]⟩
     · exact ⟨P k, D k, fun t ht => (hr t ht).2.2 k⟩
+  have hG : (MvPolynomial.vanishingIdeal ℂ G).IsPrime := prime_ratios ho hne (fun t ht => (hr t ht).1) hw
   let l : Fin m → Fin m ⊕ Fin n := Sum.inl
   let r : Fin n → Fin m ⊕ Fin n := Sum.inr
   obtain ⟨p, hp, hsec⟩ := Elimination.generic_section hG r Sum.inr_injective
   rw [mem_vanishingIdeal_iff] at hp
   push Not at hp
-  obtain ⟨_, ⟨y, hy, rfl⟩, hp⟩ := hp
-  obtain ⟨L, hL, h₀, he⟩ := hsec (w y) ⟨y, hy, rfl⟩ hp
+  obtain ⟨_, ⟨b, hb, rfl⟩, hp⟩ := hp
+  obtain ⟨c, d, hcd⟩ := ratio_of_polynomial U (N.chart i) w hw p
+  let E := Uᶜ ∪ {t | N.rep t i ≠ 0 → eval (N.chart i t) c = 0}
+  have hn : ¬ (Y : Set T) ⊆ E := by
+    intro h
+    have hc := (h hb.1).resolve_left (fun h => h hb.2)
+    change eval (w b) p ≠ 0 at hp
+    exact hp (by rw [(hcd b hb.2).2, hc (hr b hb.2).1, zero_div])
+  refine ⟨E, ho.isClosed_compl.union (N.isClosed_chart_equation i c), hn, fun y hy' hyE => ?_⟩
+  have hy : y ∈ (Y : Set T) ∩ U := ⟨hy', Classical.byContradiction (fun h => hyE (.inl h))⟩
+  have hpy : eval (w y) p ≠ 0 := by
+    rw [(hcd y hy.2).2]
+    exact div_ne_zero (fun h => hyE (.inr (fun _ => h))) (hcd y hy.2).1
+  obtain ⟨L, hL, h₀, he⟩ := hsec (w y) ⟨y, hy, rfl⟩ hpy
   have hd := subset_closure_inter_of_isPreirreducible_of_isOpen Y.isIrreducible.2 ho hne
   have htarg (b : X) (hb : b ∈ (hf.imageClosure Y : Set X)) (hj : M.rep b j ≠ 0) :
       M.chart j b ∈ MvPolynomial.zeroLocus ℂ (MvPolynomial.vanishingIdeal ℂ ((fun x => x ∘ r) '' G)) := by
@@ -124,12 +139,22 @@ theorem RegularInCharts.exists_chart_section (hf : N.RegularInCharts M f) (Y : S
     hq₀ ▸ hq.continuousAt.tendsto
   obtain ⟨W, hW, hu⟩ := (N.near_of_isOpen ho hy.2).in_chart hi
   have hnear := he.and (hqt.eventually ((N.eventually_affinePiece i Y hY hi).and hW))
-  refine ⟨y, hy.1, i, j, q, hi, hj, hq, hq₀, j, hj, _, hnear, fun b hbj hh hb => ?_⟩
+  refine ⟨i, j, q, hi, hj, hq, hq₀, j, hj, _, hnear, fun b hbj hh hb => ?_⟩
   obtain ⟨hL, hLb⟩ := hh.1 (htarg b hb hbj)
   obtain ⟨t, ht, hti, hte⟩ := hh.2.1 (hsrc _ hL)
   have htU := hu t hti (hte.symm ▸ hh.2.2)
   exact ⟨hbj, t, ht, hti, hte,
     eq_of_chart_eq (hr t htU).2.1 hbj ((hgraph _ hL t htU hte).trans hLb)⟩
+
+theorem RegularInCharts.exists_chart_section (hf : N.RegularInCharts M f) (Y : Subvariety T) :
+    ∃ y ∈ (Y : Set T), ∃ (i : Fin m) (j : Fin n) (q : Vec n → Vec m),
+      N.rep y i ≠ 0 ∧ M.rep (f y) j ≠ 0 ∧ AnalyticAt ℂ q (M.chart j (f y)) ∧
+      q (M.chart j (f y)) = N.chart i y ∧
+      M.Near (f y) (fun b => b ∈ (hf.imageClosure Y : Set X) → M.rep b j ≠ 0 ∧
+        ∃ a ∈ (Y : Set T), N.rep a i ≠ 0 ∧ N.chart i a = q (M.chart j b) ∧ f a = b) := by
+  obtain ⟨E, _, hn, he⟩ := hf.generic_chart_section Y
+  obtain ⟨y, hy, hy'⟩ := Set.not_subset.mp hn
+  exact ⟨y, hy, he y hy hy'⟩
 
 theorem RegularInCharts.exists_near_image (hf : N.RegularInCharts M f) (Y : Subvariety T) :
     ∃ x ∈ (hf.imageClosure Y : Set X),

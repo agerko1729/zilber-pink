@@ -53,7 +53,7 @@ theorem germAnalytic_of_hodgeHolomorphic {u : X} {f : DomainQuotient Γ (V.hodge
   V.germAnalytic_of_quotientHolomorphic hs hΓ hQ hI (V.hodgeDomain_locallySaturated hQ hN hs)
     (V.period_mem_hodgeDomain hΓ hs) hf
 
-private structure CompactPiece (S : Set (Vec k)) (p : ℕ) where
+structure CompactPiece (S : Set (Vec k)) (p : ℕ) where
   B : AnalyticImageMap k p
   K : Set (Vec B.d)
   compact : IsCompact K
@@ -62,7 +62,7 @@ private structure CompactPiece (S : Set (Vec k)) (p : ℕ) where
   full : ∀ t ∈ B.U, ∃ᶠ u in 𝓝 t, finrank ℂ (fderiv ℂ B.f u).toLinearMap.range = p
 
 include hs in
-private theorem exists_compact_piece {u : X} {F : X → Vec k} {S : Set (Vec k)}
+theorem exists_compact_piece {u : X} {F : X → Vec k} {S : Set (Vec k)}
     (hn : M.Near u (fun y => M.GermAnalytic F y ∧ M.Near y (fun t => F t = F y ↔ t ∈ V.flagFiber y y)))
     (hm : M.Near u (fun y => F y ∈ S)) :
     ∃ B : CompactPiece S (V.data.p (whole X)).toNat, M.Near u (fun y => F y ∈ B.B.f '' B.K) := by

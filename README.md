@@ -8,7 +8,9 @@
 
 [Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Local dimension in §9](lean/GEOMETRY.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
-**The general conjecture remains unproved in Lean.** The [sector argument](lean/SECTORS.md) bounds marked tensor height in terms of intrinsic height and logarithmic depth. The [jet argument](lean/JETS.md) proves equivalence to a local rank test and a lattice estimate for translates. The arithmetic construction and size estimates remain open.
+**The general conjecture remains unproved in Lean.** Start with the [finite-union statement and unconditional cases](lean/ZilberPink/AtypicalLocus.lean), the [conditional theorems](lean/ZilberPink/AtypicalLocusReduction.lean) and the [guide to their exact hypotheses](lean/POWERS.md). There is a checked reduction to ordinary powers on a chosen realization of the moving adjoint. The auxiliary parameter variety can be omitted.
+
+The [sector argument](lean/SECTORS.md) bounds marked tensor height in terms of intrinsic height and logarithmic depth. The [jet argument](lean/JETS.md) proves equivalence to a local rank test and a lattice estimate for translates. The arithmetic construction and size estimates remain open.
 
 The library proves the following cases and implications in a coordinate model of integral variations.
 
