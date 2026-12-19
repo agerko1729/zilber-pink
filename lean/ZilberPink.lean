@@ -129,6 +129,31 @@ import ZilberPink.TensorDetector
 import ZilberPink.Trace
 import ZilberPink.VeryGeneralGroup
 import ZilberPink.WeightTwoComparison
+import ZilberPink.YACompatible
+import ZilberPink.YARealization
+import ZilberPink.YARectangle
+import ZilberPink.YAScale
+import ZilberPink.YDMeasured
+import ZilberPink.YDRadialCutoff
+import ZilberPink.YDSquaredConvergence
+import ZilberPink.YDSubarc
+import ZilberPink.YDVariationLimit
+import ZilberPink.YFUniform
+import ZilberPink.YHSize
+import ZilberPink.YPEnergy
+import ZilberPink.YPVariation
+import ZilberPink.YRFlatIdeal
+import ZilberPink.YRLieComparison
+import ZilberPink.YRRecovery
+import ZilberPink.YUMeridian
+import ZilberPink.YUPeriods
+import ZilberPink.YUSplitting
+import ZilberPink.YWFamily
+import ZilberPink.YWGap
+import ZilberPink.YWMarking
+import ZilberPink.YWPrecision
+import ZilberPink.YYCarry
+import ZilberPink.YYSwap
 
 /-!
 # Partial Lean formalization of the integral Zilber–Pink argument
