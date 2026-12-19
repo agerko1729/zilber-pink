@@ -146,6 +146,157 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.IntegralZilberPink
+#print ZilberPink.Coordinates.StalkVariation
+#print ZilberPink.Coordinates.StalkVariation.atlas
+#print ZilberPink.Coordinates.StalkVariation.Splits
+#print ZilberPink.Coordinates.LatticeSheaf.LocalSystem
+#print ZilberPink.Coordinates.LatticeSheaf.ConstantOn
+#print ZilberPink.Coordinates.LatticeSheaf.Frames
+#print ZilberPink.Coordinates.LatticeSheaf.ComplexStalk
+#print ZilberPink.Coordinates.HorizontalSteps
+#print ZilberPink.Coordinates.SheafVariation
+#print ZilberPink.Coordinates.StalkOneLevel
+#print ZilberPink.Coordinates.NumericalNonDensity
+#print ZilberPink.Coordinates.ImmersiveNonDensity
+#print ZilberPink.Coordinates.Variation.NonDenseOnSlices
+#print ZilberPink.Coordinates.Variation.OpenOrbitBound
+#print ZilberPink.Coordinates.MovingGenericBound
+#print ZilberPink.Coordinates.MovingJetTests
+#print ZilberPink.Coordinates.MovingImmersiveTests
+#print ZilberPink.Coordinates.Variation.ContractsWith
+#check ZilberPink.Coordinates.integralZilberPink_iff_stalk
+#print axioms ZilberPink.Coordinates.integralZilberPink_iff_stalk
+#check ZilberPink.Coordinates.integralZilberPink_iff_moving
+#print axioms ZilberPink.Coordinates.integralZilberPink_iff_moving
+#check ZilberPink.Coordinates.integralZilberPink_of_jets
+#print axioms ZilberPink.Coordinates.integralZilberPink_of_jets
+#check ZilberPink.Coordinates.integralZilberPink_small_or_full
+#print axioms ZilberPink.Coordinates.integralZilberPink_small_or_full
+#check ZilberPink.Coordinates.stalkZilberPink_iff
+#print axioms ZilberPink.Coordinates.stalkZilberPink_iff
+#check ZilberPink.Coordinates.stalkZilberPink_iff_one_level
+#print axioms ZilberPink.Coordinates.stalkZilberPink_iff_one_level
+#check ZilberPink.Coordinates.sheafZilberPink_iff
+#print axioms ZilberPink.Coordinates.sheafZilberPink_iff
+#check ZilberPink.Coordinates.zilberPink_iff_numerical_nondensity
+#print axioms ZilberPink.Coordinates.zilberPink_iff_numerical_nondensity
+#check ZilberPink.Coordinates.zilberPink_iff_immersive_nondensity
+#print axioms ZilberPink.Coordinates.zilberPink_iff_immersive_nondensity
+#check ZilberPink.Coordinates.zilberPink_iff_moving_generic_bound
+#print axioms ZilberPink.Coordinates.zilberPink_iff_moving_generic_bound
+#check ZilberPink.Coordinates.zilberPink_of_moving_jets
+#print axioms ZilberPink.Coordinates.zilberPink_of_moving_jets
+#check ZilberPink.Coordinates.LatticeSheaf.localSystem_iff_frames
+#print axioms ZilberPink.Coordinates.LatticeSheaf.localSystem_iff_frames
+#check ZilberPink.Coordinates.LatticeSheaf.Frames.iso
+#print axioms ZilberPink.Coordinates.LatticeSheaf.Frames.iso
+#check ZilberPink.Coordinates.LatticeSheaf.Frames.complex_change
+#print axioms ZilberPink.Coordinates.LatticeSheaf.Frames.complex_change
+#check ZilberPink.Coordinates.horizontalFrame_iff_sections
+#print axioms ZilberPink.Coordinates.horizontalFrame_iff_sections
+#check ZilberPink.Coordinates.Variation.toSheaf_variation
+#print axioms ZilberPink.Coordinates.Variation.toSheaf_variation
+#check ZilberPink.Coordinates.SheafVariation.latticeIso
+#print axioms ZilberPink.Coordinates.SheafVariation.latticeIso
+#check ZilberPink.Coordinates.SheafVariation.toStalk_charts
+#print axioms ZilberPink.Coordinates.SheafVariation.toStalk_charts
+#check ZilberPink.Coordinates.StalkVariation.exists_splitting
+#print axioms ZilberPink.Coordinates.StalkVariation.exists_splitting
+#check ZilberPink.Coordinates.StalkVariation.steps_recovered
+#print axioms ZilberPink.Coordinates.StalkVariation.steps_recovered
+#check ZilberPink.Coordinates.StalkVariation.form_recovered
+#print axioms ZilberPink.Coordinates.StalkVariation.form_recovered
+#check ZilberPink.Coordinates.StalkVariation.splitting_level
+#print axioms ZilberPink.Coordinates.StalkVariation.splitting_level
+#check ZilberPink.Coordinates.StalkVariation.splitting_period
+#print axioms ZilberPink.Coordinates.StalkVariation.splitting_period
+#check ZilberPink.Coordinates.StalkVariation.splitting_orbit
+#print axioms ZilberPink.Coordinates.StalkVariation.splitting_orbit
+#check ZilberPink.Coordinates.StalkVariation.splitting_singular
+#print axioms ZilberPink.Coordinates.StalkVariation.splitting_singular
+#check ZilberPink.Coordinates.StalkVariation.splitting_atypical
+#print axioms ZilberPink.Coordinates.StalkVariation.splitting_atypical
+#check ZilberPink.Coordinates.Variation.exists_open_fiber_bound
+#print axioms ZilberPink.Coordinates.Variation.exists_open_fiber_bound
+#check ZilberPink.Coordinates.Variation.finiteOptima_iff_nondense_pieces
+#print axioms ZilberPink.Coordinates.Variation.finiteOptima_iff_nondense_pieces
+#check ZilberPink.Coordinates.Variation.finiteOptima_iff_nondense_slices
+#print axioms ZilberPink.Coordinates.Variation.finiteOptima_iff_nondense_slices
+#check ZilberPink.Coordinates.Variation.period_eq_iff_same_contractions
+#print axioms ZilberPink.Coordinates.Variation.period_eq_iff_same_contractions
+#check ZilberPink.Coordinates.Variation.period_eq_of_loop_trace
+#print axioms ZilberPink.Coordinates.Variation.period_eq_of_loop_trace
+#check ZilberPink.Coordinates.Variation.MonodromySplit.moving_period
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.moving_period
+#check ZilberPink.Coordinates.Variation.MonodromySplit.bound_of_samples
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.bound_of_samples
+#check ZilberPink.Coordinates.Variation.MonodromySplit.finiteOptima_of_movingRealization
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.finiteOptima_of_movingRealization
+#check ZilberPink.Coordinates.AffineLine.dyadicCharacter_meridian
+#print axioms ZilberPink.Coordinates.AffineLine.dyadicCharacter_meridian
+#check ZilberPink.Coordinates.AffineLine.invariant_rank_two
+#print axioms ZilberPink.Coordinates.AffineLine.invariant_rank_two
+#check ZilberPink.Coordinates.AffineLine.finite_traceOrbit_of_index
+#print axioms ZilberPink.Coordinates.AffineLine.finite_traceOrbit_of_index
+#check ZilberPink.Coordinates.AffineLine.exists_arithmeticAdjoint_of_index
+#print axioms ZilberPink.Coordinates.AffineLine.exists_arithmeticAdjoint_of_index
+#check ZilberPink.Coordinates.AffineLine.exists_arithmeticAdjoint_rank_two
+#print axioms ZilberPink.Coordinates.AffineLine.exists_arithmeticAdjoint_rank_two
+#check ZilberPink.Coordinates.AffineLine.invariant_of_reflection
+#print axioms ZilberPink.Coordinates.AffineLine.invariant_of_reflection
+#check ZilberPink.Coordinates.AffineLine.exists_arithmeticAdjoint_of_reflection
+#print axioms ZilberPink.Coordinates.AffineLine.exists_arithmeticAdjoint_of_reflection
+#check ZilberPink.Coordinates.AffineLine.exists_arithmeticAdjoint_of_rigid_tensor
+#print axioms ZilberPink.Coordinates.AffineLine.exists_arithmeticAdjoint_of_rigid_tensor
+#check ZilberPink.Scott.Circuit.similar
+#print axioms ZilberPink.Scott.Circuit.similar
+#check ZilberPink.Scott.finite_similarity
+#print axioms ZilberPink.Scott.finite_similarity
+#check ZilberPink.Scott.exists_meridianCircuit
+#print axioms ZilberPink.Scott.exists_meridianCircuit
+#check ZilberPink.Reflection.moments
+#print axioms ZilberPink.Reflection.moments
+#check ZilberPink.Tannakian.finite_traceOrbit_iff_fg
+#print axioms ZilberPink.Tannakian.finite_traceOrbit_iff_fg
+#check ZilberPink.Tannakian.TensorSubquotient.character_mem
+#print axioms ZilberPink.Tannakian.TensorSubquotient.character_mem
+#check ZilberPink.Coordinates.Variation.finite_dyadic_of_character
+#print axioms ZilberPink.Coordinates.Variation.finite_dyadic_of_character
+#check ZilberPink.Coordinates.Variation.finite_dyadic_of_regular
+#print axioms ZilberPink.Coordinates.Variation.finite_dyadic_of_regular
+#check ZilberPink.Coordinates.Variation.finite_dyadic_of_tensor
+#print axioms ZilberPink.Coordinates.Variation.finite_dyadic_of_tensor
+#check ZilberPink.Coordinates.Variation.no_chartSectorJets_of_optimal
+#print axioms ZilberPink.Coordinates.Variation.no_chartSectorJets_of_optimal
+#check ZilberPink.Coordinates.Variation.HasDisplacedJets.chartSectorJets
+#print axioms ZilberPink.Coordinates.Variation.HasDisplacedJets.chartSectorJets
+#check ZilberPink.Coordinates.Variation.WindowGraph.displaced
+#print axioms ZilberPink.Coordinates.Variation.WindowGraph.displaced
+#check ZilberPink.Coordinates.DiskMetric.exists_grade_distance
+#print axioms ZilberPink.Coordinates.DiskMetric.exists_grade_distance
+#check ZilberPink.Coordinates.ModelObj.finite_descent_of_displaced_jets
+#print axioms ZilberPink.Coordinates.ModelObj.finite_descent_of_displaced_jets
+#check ZilberPink.Coordinates.atypicalLocus_of_sheet_jets
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_sheet_jets
+#check ZilberPink.Coordinates.atypicalLocus_of_point_witness_jets
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_point_witness_jets
+#check ZilberPink.Precision.DiskObstruction.exists_threshold
+#print axioms ZilberPink.Precision.DiskObstruction.exists_threshold
+#check ZilberPink.Precision.DiskObstruction.no_small_section
+#print axioms ZilberPink.Precision.DiskObstruction.no_small_section
+#check ZilberPink.Precision.DiskObstruction.exists_projective_saving
+#print axioms ZilberPink.Precision.DiskObstruction.exists_projective_saving
+#check ZilberPink.Precision.DiskMoments.exists_moments
+#print axioms ZilberPink.Precision.DiskMoments.exists_moments
+#check ZilberPink.Precision.Locus.MaximalSystem.exists_fineDegree
+#print axioms ZilberPink.Precision.Locus.MaximalSystem.exists_fineDegree
+#check ZilberPink.Precision.Locus.MaximalSystem.disk_returns_of_realization
+#print axioms ZilberPink.Precision.Locus.MaximalSystem.disk_returns_of_realization
+#check ZilberPink.Precision.Locus.MaximalSystem.exists_affine_cover_returns
+#print axioms ZilberPink.Precision.Locus.MaximalSystem.exists_affine_cover_returns
+#check ZilberPink.Precision.Locus.MaximalSystem.moderate_affine_cover_returns
+#print axioms ZilberPink.Precision.Locus.MaximalSystem.moderate_affine_cover_returns
 #print ZilberPink.Coordinates.ZilberPinkConjecture
 #print ZilberPink.Coordinates.Variation.atypicalByDimension
 #print ZilberPink.Coordinates.Variation.GeometricDefect

@@ -163,6 +163,8 @@ import ZilberPink.DirichletVariation
 import ZilberPink.DirichletWeightedComparison
 import ZilberPink.DirichletWeightedCriterion
 import ZilberPink.DirichletWeightedJet
+import ZilberPink.DiskMomentsSheet
+import ZilberPink.DiskObstructionProjective
 import ZilberPink.DivisorGeometryTransverse
 import ZilberPink.DomainEquations
 import ZilberPink.DomainHeights
@@ -219,6 +221,7 @@ import ZilberPink.HeightCost
 import ZilberPink.HorizontalCoverMoving
 import ZilberPink.ImageCurves
 import ZilberPink.InertProbes
+import ZilberPink.IntegralZilberPink
 import ZilberPink.JointCuspVariation
 import ZilberPink.JointDominanceSimple
 import ZilberPink.JointDominanceTargets
@@ -251,6 +254,8 @@ import ZilberPink.MetricCompleteSwap
 import ZilberPink.MetricVolumeSwap
 import ZilberPink.MixedCuspStrict
 import ZilberPink.MotionUniform
+import ZilberPink.MovingSamplesLinear
+import ZilberPink.MovingSamplesTest
 import ZilberPink.MultisectionSolvable
 import ZilberPink.NPPropagation
 import ZilberPink.NonDensity
@@ -270,13 +275,18 @@ import ZilberPink.PeriodFactorFlat
 import ZilberPink.PeriodFactorIndex
 import ZilberPink.PeriodFactorRealization
 import ZilberPink.PeriodFiniteness
+import ZilberPink.PeriodOrderLoops
 import ZilberPink.PeriodQuotient
 import ZilberPink.PeriodRationalModel
 import ZilberPink.PeriodSource
 import ZilberPink.PointComparison
+import ZilberPink.PointSectorComparison
+import ZilberPink.PointSectorPowers
 import ZilberPink.PointedSpread
 import ZilberPink.PolarizedQuotient
 import ZilberPink.Presentations
+import ZilberPink.ProjectPacketAffine
+import ZilberPink.ProjectPacketBranch
 import ZilberPink.ProjectiveChow
 import ZilberPink.PropagationHypotheses
 import ZilberPink.ProperSingularCover
@@ -326,6 +336,7 @@ import ZilberPink.SurjectiveConjecture
 import ZilberPink.TSArithmetic
 import ZilberPink.TSVariation
 import ZilberPink.Tangents
+import ZilberPink.TannakianAdjoint
 import ZilberPink.TateType
 import ZilberPink.TensorDetector
 import ZilberPink.ThermalConstant

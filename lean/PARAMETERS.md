@@ -376,3 +376,189 @@ Useful names in `Precision.Locus.MaximalSystem` include
 `fiberBound_of_finite_fiber` and `exists_cover_returns`. The probe
 result is
 `Coordinates.Variation.ArithmeticPatch.Representative.FineData.exists_branch_probes`.
+
+## Simultaneous approximation on covers and polydisks
+
+### A cover given by an affine variety
+
+[CurveCoverLocus](ZilberPink/CurveCoverLocus.lean) allows any
+nonempty open subset of an affine variety defined by a prime ideal
+over E. Its coordinates retain those of the original low locus,
+and the parameter is the selected projected coordinate. Require
+that all its points project into the low locus, the projection
+onto the original tuple has finite fibers of at most b points,
+and every point of the chosen inverse branch has a lift. These
+are the fields of `FineSheet.AffineCover`. The hypothesis is
+compatible with a variety that splits after extending E to ℂ.
+
+For a moderate representative with one bounded independent
+projected coordinate, `exists_affine_cover_returns` gives a
+nonempty cluster on that branch. Its size can exceed any prescribed
+bound. Every lift of every clustered point can be used as the
+initial lift, and the target lift at each clustered point can be
+chosen independently. With h bounding the heights of the original
+tuple, the absolute embedding fraction μ for these choices satisfies
+
+    h + u^ε ≤ b k^(1−ε) μ.
+
+In particular the same height and the same saving work for all
+prescribed choices, including choices along different sheets.
+The two exponents are chosen before E and the cover. E must
+contain ℚ(i) and satisfy the permitted degree bound. There is no
+bound on the number, degrees or sizes of the equations for the
+cover or the heights of the auxiliary coordinates.
+
+The proof [embeds the function field](ZilberPink/CurveCoverGeneric.lean)
+in ℂ over E to produce a generic complex point of the affine
+open. The low locus has [finite projected fibers](ZilberPink/CurveCoverProjection.lean)
+outside a finite set, by the equations of its coordinates. A
+transcendental parameter has an infinite orbit under automorphisms
+fixing E. It therefore has finite fiber whenever all but finitely
+many parameters do. At the generic point, each cover coordinate
+has a finite orbit over E and the parameter and hence satisfies a
+[polynomial equation](ZilberPink/CurveCoverOrbit.lean). Genericity
+extends the equations to the whole open and proves the required
+primality of its vanishing ideal.
+
+This is a coordinate theorem. An application from a geometric
+cover requires the corresponding affine description and surjectivity
+over the prescribed inverse branch. It does not choose or algebraize
+a topological cover.
+
+Useful names include `Specialization.exists_point_of_prime`,
+`Precision.LineApprox.LocalPacket.Cluster.Curve.AffineOver.presentation_of_cofinite`,
+and `Precision.Locus.MaximalSystem.exists_affine_cover_returns`.
+
+### Allowing a moving, unbounded coordinate
+
+The restriction to a bounded projection is removed in
+[`moderate_branch_returns`](ZilberPink/ProjectPacketBranch.lean)
+and [`moderate_affine_cover_returns`](ZilberPink/ProjectPacketAffine.lean).
+Both are in `Precision.Locus.MaximalSystem`. The hypotheses on the
+moderate tuple, independence of the **single** projected residue
+coordinate, and the scale exponents remain. The affine cover need
+only satisfy the fiber conditions outside a finite exceptional set
+of projected parameters. The bound b on the number of lifts is
+needed only over the selected branch inside the fine disk.
+
+When the parameter has norm greater than one, reverse the two
+coprime integer polynomials used for approximation and invert
+their nearby roots. This preserves coefficient bounds and
+coprimality. The new target has norm at most one. Approximate
+in this chart at twice the original logarithmic depth. Moderateness
+and independence control the [loss on returning to the original
+chart](ZilberPink/ProjectPacketRadius.lean). Absolute heights
+are unchanged by inversion. To transform the curve equations,
+[clear the powers of the parameter](ZilberPink/ProjectPacketWitness.lean)
+in relations at a generic complex point. Every clustered point
+is algebraic. A prescribed exceptional point of algebraic degree
+smaller than the number of clustered conjugates therefore cannot
+belong to the cluster. This avoids an arbitrary finite exceptional
+set without a uniform complexity bound on it.
+
+These results verify the one-coordinate affine version of the
+fine packet estimate with the full underlying tuple height. They
+do not give a simultaneous return to a polydisk in several
+independent residue coordinates or construct the arithmetic
+comparison required at the returned point.
+
+### Shrinking polydisks in arbitrary dimension
+
+[`DiskObstruction.exists_threshold`](ZilberPink/DiskObstructionThreshold.lean)
+applies to any moderate tuple with independent residue coordinates.
+For a fixed $\kappa>g$ it supplies $\eta>0$. Eventually, for **all**
+$H\ge u^\kappa$, positive integers $m$ and nonzero integral polynomials
+$P$ of degree at most $m$ with
+$\log\|P\|_{0,1}\le m u^\eta$, one has
+$$
+-\log\|P\|_{x,\exp(-H)}\le mH/u^\eta.
+$$
+The norm here is the supremum on the indicated closed polydisk.
+The degree may grow arbitrarily along the ultrafilter.
+
+The [induction](ZilberPink/DiskObstructionStep.lean) follows the
+resultant descent of [*Monodromy and algebraic relations among
+periods*, Lemma 2.4](https://github.com/openai/math/blob/main/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/paper.pdf)
+as adapted in EZP §14.1. [Product bounds](ZilberPink/DiskObstructionProducts.lean)
+control the passage to irreducible factors. A small degree in the
+first variable permits direct descent via the leading coefficient.
+Otherwise the [derivative resultant](ZilberPink/DiskObstructionResultant.lean)
+is nonzero. After translation to the moving center, the first rows
+of its [Sylvester matrix](ZilberPink/DiskObstructionMatrix.lean)
+give a gain large enough to dominate the other rows and the
+determinant expansion. The argument includes specializations where
+the degree drops.
+
+Two consequences are uniform in $u^\kappa\le k\le u^K$ for fixed
+$g<\kappa\le K$. [`exists_projective_saving`](ZilberPink/DiskObstructionProjective.lean)
+excludes a loss of $m k^{1-\xi}$ from the maximum coefficient modulus
+to the supremum on the polydisk of radius $\exp(-2k\log k)$.
+The [height hypothesis](ZilberPink/DiskObstructionGaussian.lean)
+uses a single scaling to Gaussian integral coefficients of modulus
+at most $\exp(m u^\xi)$. Lean does not identify this condition with
+an adelic projective height. [`no_small_section`](ZilberPink/DiskObstructionSection.lean)
+verifies directly the integral polynomial contradiction used in
+the divisor argument of EZP §14.1, for every nonnegative cutoff
+equal to one on the inner polydisk.
+
+The exclusion of small sections does not itself produce an
+algebraic point or simultaneous packets on a cover. The manuscript
+uses arithmetic positivity and simultaneous approximation of heights
+for this further step.
+
+### Supporting moments and a common point on a cover
+
+The [integral test](ZilberPink/DiskMomentsEffective.lean)
+for a cutoff $f$ and numbers $v,c$ asks for some $m\ge 1$
+and a nonzero polynomial $p\in\mathbb Z[X_1,\ldots,X_d]$
+of degree at most $m$ satisfying, for all complex $z$,
+$$
+|p(z)|\le (1+\|z\|_2^2)^{m/2}\exp(m(c-v f(z))).
+$$
+If one such test fails, powers and products of polynomials
+give a [supporting line](ZilberPink/DiskMomentsSupport.lean).
+There are $M\ge0$ and $0\le\rho\le1$ such that
+$v\rho\le M+c$ for **every** affirmative test and equality
+holds for the specified failed test.
+
+[`DiskMoments.exists_moments`](ZilberPink/DiskMomentsLocal.lean)
+is unconditional under the moderate independent center and scale
+hypotheses above. It gives $\rho>0$ and
+$M+u^\xi=2k^{1-\xi}\rho$. The test function $f$ is the average
+of a continuous cutoff $\psi$ and its complex conjugate pullback.
+The [support of $\psi$](ZilberPink/DiskMomentsCutoff.lean)
+is compact inside the *open* polydisk of radius $\exp(-k\log k)$
+with the zeros of **any** prescribed nonzero integral polynomial
+removed. A large power of this auxiliary polynomial compensates
+for removing that part of the cutoff. The exponent $\xi$ is
+independent of the removed hypersurface.
+
+The remaining [`Realizes` hypothesis](ZilberPink/DiskMomentsRealization.lean)
+asks for one algebraic tuple with projected absolute coordinate
+heights at most $M$ up to arbitrary tolerance. In the chosen
+embedding of the constants, the average of $\psi$ on *each*
+listed sheet must reach $\rho/e$ up to the same tolerance.
+The denominator counts **all** embeddings. The number $e$ should
+bound the absolute degree, including constants. The tests are sets
+of tuples. The definition does not assert a cover exists or
+satisfies this hypothesis.
+
+The [conditional return](ZilberPink/DiskMomentsReturns.lean)
+uses a single algebraic point, [marks it](ZilberPink/DiskMomentsPoint.lean)
+on any chosen sheet and preserves the bound in all larger data
+fields. [`disk_returns_of_realization`](ZilberPink/DiskMomentsSheet.lean)
+lifts the estimate to the full low locus. It supplies a
+[subpower bound $D$](ZilberPink/DiskMomentsDegree.lean)
+for every fiber over the fine ball. For an embedded number field
+$E\supseteq\mathbb Q(i)$ of degree at most $u^\delta$ it allows
+$0<e\le bD[E:\mathbb Q]$. The resulting bound
+$h+u^\epsilon\le b k^{1-\epsilon}\mu$ holds for each listed
+sheet with the same height budget $h$ for the underlying coordinates.
+$\mu$ counts embeddings fixing $E$. The exponents are independent
+of the cover degree $b$ and the number of tests.
+
+The arithmetic approximation problem is related to
+[Szachniewicz's simultaneous approximation theorem](https://arxiv.org/abs/2306.06275).
+Neither its application to these tests on a generically finite
+cover nor `Realizes` itself for such covers follows from the
+scalar supporting-line argument.

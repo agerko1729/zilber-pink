@@ -4,15 +4,17 @@
 
 ## Statement and hypotheses
 
-The [dimension formulation](ZilberPink/ZilberPinkConjecture.lean) is equivalent to the [earlier rank formulation](ZilberPink/AtypicalLocus.lean). Lean proves `zilberPink_of_jets : CurveAndHigherJetTests → ZilberPinkConjecture`. **The premise is open.** It asks for a [moving adjoint realization](REALIZATION.md) and [interior, height and boundary estimates](ZilberPink/HorizontalJetConclusion.lean) on ordinary powers of that same realization. It suffices to test nonconstant curves in period dimension one. The [geometric inputs](QUOTIENT.md#period-closures-on-arbitrary-smooth-bases) now hold at every domain level without a compactification hypothesis.
+The [integral conjecture](ZilberPink/IntegralZilberPink.lean) uses a [sheaf of free integral lattices](SHEAVES.md) and a filtration on its complexified stalks. It is equivalent to the [coordinate statement](ZilberPink/ZilberPinkConjecture.lean). One [equivalent open problem](NONDENSITY.md) is a codimension bound on a nonempty open of each generically immersive base. The bound tests the case of full monodromy Lie algebra in weight zero and keeps possible interactions with constant Hodge structures.
+
+Lean proves `integralZilberPink_of_jets : MovingJetTests → IntegralZilberPink`. **The premise is unproved.** It asks for a [moving adjoint realization](REALIZATION.md) and [interior, height and boundary estimates](ZilberPink/MovingImmersiveTests.lean) on ordinary powers of that same realization. The [analytic geometry in period coordinates](QUOTIENT.md#period-closures-on-arbitrary-smooth-bases) holds at every domain level.
 
 For an irreducible subvariety $Y$ of $X$, let $a(Y)$ be the dimension of its generic Mumford–Tate domain and $p(Y)$ the dimension of the closure of its period image. Write $\delta(Y)=a(Y)-p(Y)$. A special $Y$ is [atypical](ZilberPink/AtypicalByDimension.lean) if either $\delta(Y)<\delta(X)$ or its **entire** period image lies in the singular part of the closure of the period image of $X$. The level is fixed in both tests. The conjecture says that the union of all such $Y$ equals the union of finitely many of them. This includes $p(Y)=0$.
 
-The target follows [Baldi, Klingler and Ullmo, Definition 2.2 and Conjecture 2.5](https://arxiv.org/pdf/2107.08838#page=4), with the closure convention of [the manuscript](../main.tex). The [scope guide](SCOPE.md#comparison-still-needed) explains which identifications with the conventional sheaf and analytic-space formulation are still missing.
+The target follows [Baldi, Klingler and Ullmo, Definition 2.2 and Conjecture 2.5](https://arxiv.org/pdf/2107.08838#page=4), with the closure convention of [the manuscript](../main.tex). The [scope guide](SCOPE.md#comparison-still-needed) explains which comparisons with the conventional analytic and algebraic period image are still missing.
 
 ## Results without the general comparison hypotheses
 
-The [unconditional theorem](ZilberPink/ZilberPinkConjecture.lean) applies when the variation has rank at most three, $p(X)=0$, $a(X)\le 1$ or $p(X)=a(X)$. Other strong special cases concern the [moving orbit](ZilberPink/SMDomain.lean).
+The [unconditional theorem](ZilberPink/IntegralZilberPink.lean) applies when the variation has rank at most three, $p(X)=0$, $a(X)\le 1$ or $p(X)=a(X)$. Other strong special cases concern the [moving orbit](ZilberPink/SMDomain.lean).
 
 | Result | Starting point |
 | --- | --- |
@@ -28,7 +30,7 @@ The [curve criterion](CURVES.md) tests finiteness of distinct exceptional period
 
 ## Energy and arithmetic realization
 
-On marked punctured planes the [Weil metric](ENERGY.md#weil-energy-on-marked-punctured-planes) attains the energy infimum in the specified differentiable class. On a fixed projected arithmetic curve the moving extension is equivalent to a [residue test on short words](TRACE.md#a-finite-arithmetic-test-on-a-fixed-curve). Producing enough arithmetic matches is open. The [power criterion](POWERS.md) also needs a realization on a family and quantitative comparisons on powers.
+On marked punctured planes the [Weil metric](ENERGY.md#weil-energy-on-marked-punctured-planes) attains the energy infimum in the specified differentiable class. On a fixed projected arithmetic curve the moving extension is equivalent to a [residue test on short words](TRACE.md#a-finite-arithmetic-test-on-a-fixed-curve). The arithmetic trace criterion holds in [rigid and reflection cases](TRACE.md#ordinary-rigidity-implies-arithmetic-realization) and under specified operations on their monodromy representations. Producing enough arithmetic matches in general is open. The [power criterion](POWERS.md) also needs a realization on a family and quantitative comparisons on powers.
 
 - §§2–4 cover [traces](TRACE.md), [energy](ENERGY.md), [Galois actions on curves](COVERS.md) and [realization](REALIZATION.md).
 - §§5–7 cover [filtered descent](DESCENT.md), [complex parameters](PARAMETERS.md) and [powers](POWERS.md).

@@ -8,11 +8,11 @@
 
 [Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Galois action on curves](lean/COVERS.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Local dimension in §9](lean/GEOMETRY.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
-**The general conjecture remains unproved in Lean.** The [target and conditional theorem](lean/ZilberPink/ZilberPinkConjecture.lean) use complex dimensions in a coordinate model. Lean proves the geometric inputs for smooth bases, including algebraicity of the inverse image of the singular locus. The [open arithmetic premise](lean/ZilberPink/HorizontalJetConclusion.lean) asks for a realization and for estimates on its powers. The [scope guide](lean/SCOPE.md#comparison-still-needed) identifies the remaining comparisons with conventional Hodge-theoretic objects.
+**The general conjecture remains unproved in Lean.** The [integral statement](lean/ZilberPink/IntegralZilberPink.lean) uses a [lattice sheaf and filtered complexified stalks](lean/SHEAVES.md) on a smooth complex coordinate model. It is equivalent to a [non-density problem](lean/NONDENSITY.md). A separate [sufficient arithmetic premise](lean/ZilberPink/MovingImmersiveTests.lean) asks for a realization and quantitative estimates on its powers. See the [scope guide](lean/SCOPE.md#comparison-still-needed) for the remaining comparison with the algebraic period image.
 
 | Where to look | What Lean checks |
 | --- | --- |
-| [Unconditional cases](lean/ZilberPink/ZilberPinkConjecture.lean) | Rank at most three, period dimension zero, orbit dimension at most one, or period dimension equal to the full generic orbit dimension |
+| [Unconditional cases](lean/ZilberPink/IntegralZilberPink.lean) | Rank at most three, period dimension zero, orbit dimension at most one, or period dimension equal to the full generic orbit dimension |
 | [Period dimension one](lean/CURVES.md) | Algebraicity of the equal-period relation, a projective curve classifying periods on a dense open, and a test of finiteness on any smooth curve with nonconstant period |
 | [Period images](lean/QUOTIENT.md#period-closures-on-arbitrary-smooth-bases) | Analytic image closures of every irreducible subvariety, including singular ones. For the base, the singular preimage is Zariski closed and proper at the chosen level. |
 | [Dirichlet energy](lean/ENERGY.md#the-reciprocal-sign-for-the-whole-energy-infimum) | Weak subharmonicity of $-1/E$ for positive $C^1$ energy infima on moving punctured planes, without assuming harmonic minimizers exist |

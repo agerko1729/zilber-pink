@@ -333,3 +333,67 @@ At precision $m=2(q+1)n$, call an embedding successful when **each** tested resi
 [Passage to a larger data field](ZilberPink/WeilPacketLift.lean) preserves a lower frequency bound. One [geometric sufficient condition](ZilberPink/WeilPacketReturns.lean) allows an independent nearby Hodge character of fixed comparison rank for each selected embedding and tested word. For each comparison let $k$ bound the number of punctures, logarithmic configuration size and separation, and word length in an [alphabet with bounded access paths](ZilberPink/YXGenerators.lean). [Its trace](ZilberPink/WeilPacketGrowth.lean) has magnitude at most $2^{N(r')(k+1)^4}$ at comparison rank $r'$. A common $k$ with $(k+1)^5\le n$ suffices eventually. A [separate test on the direct image](ZilberPink/WeilResidueArithmetic.lean) uses a positive proportion of matches to nearby Hodge traces on one fixed marked plane.
 
 **The required arithmetic frequency or geometric residue matches have not been proved in general.** This criterion uses the digit argument of [§2](../main.tex#L289) and elementary counting. It does not realize the thermal Hodge states of the manuscript's comparison argument, prove the transport estimates for varying parameters, or construct a filtered de Rham realization in §5.
+
+## Arithmetic extensions on punctured spheres
+
+### Galois translates of puncture loops
+
+For the arithmetic comparison in [§§2 and 5](../main.tex), [`dyadicCharacter_meridian`](ZilberPink/InertiaTrace.lean) gives an exact equality. Let $P$ be a finite set of algebraic numbers, $x$ an algebraic mark of $\mathbb C\setminus P$, and $V$ an integral polarized variation there. For each Galois element $g$ fixing the mark and permuting $P$, take a meridian $a$ at $b$ and a meridian $d$ at $g b$. Write $\eta$ for passage to the profinite completion, $\rho$ for integral monodromy and $\chi$ for its completed 2-adic trace. Then
+
+$$
+\chi(g(\eta(a^n)))=\operatorname{tr}\rho(d^n)\quad(n\geq 0).
+
+$$
+The ordinary integer on the right has absolute value at most the rank. [`peripheral_reading`](ZilberPink/InertiaPacket.lean) gives a single permutation of the punctures for all these readings of any one reduced character. [`Meridian`](ZilberPink/InertiaMeridian.lean) includes infinity. The large circle there has positive orientation in the affine coordinate, hence negative orientation in the reciprocal coordinate.
+
+Here is how the proof handles an automorphism of $\mathbb C$ that need not be continuous. Existence of a fixed sheet is equivalent to existence of a [section on a punctured end](ZilberPink/InertiaFixed.lean). A separating coordinate satisfies a polynomial equation. After clearing poles, [successive substitutions](ZilberPink/InertiaRoot.lean) reduce its analytic branch to a simple root. Conjugating the finite polynomial data and applying the implicit function theorem [recovers a branch](ZilberPink/InertiaConjugate.lean). Applied to permutation actions on cosets, this proves [conjugacy to a power](ZilberPink/InertiaProfinite.lean) in each finite quotient, with exponent prime to the order there. The proof does not identify a cyclotomic exponent. [Trace congruences and polynomial growth](ZilberPink/InertiaFermat.lean) remove the exponent from the character. This argument alone gives no comparison on arbitrary mixed words.
+
+### Rank two on the thrice punctured sphere
+
+For $P=\{0,1\}$, [$a,b$ generate the loop group](ZilberPink/FrickeGenerators.lean) and $a,b,ab$ are meridians at $1,0,\infty$. All three places are fixed. [Five traces](ZilberPink/FrickeCharacters.lean) determine the trace on every word for invertible two-by-two matrices over an integral domain of characteristic zero. The traces of the squares determine the two determinants. The remaining traces are those of $a,b,ab$. For the classical unimodular identities see [Vogt, first part, §2](https://www.numdam.org/item/10.24033/asens.331.pdf#page=6) and [Goldman, Theorem A](https://arxiv.org/pdf/0901.1404#page=3).
+
+Consequently [`invariant_rank_two`](ZilberPink/FrickeHodge.lean) proves that the entire completed character is fixed. The same file gives `finite_traceOrbit_rank_two` and `hodgeReturns_rank_two`. There is no irreducibility hypothesis. On a pointed arithmetic curve projected to this plane the [pullback](ZilberPink/FrickeProjection.lean) has finite trace orbit and satisfies the arithmetic adjoint condition for every supplied monodromy splitting. The [passage to the moving adjoint](ZilberPink/FrickeMoving.lean) works in any rank once the original trace orbit is finite. This pullback statement by itself does not establish arithmetic comparison for unrelated systems on the covering curve.
+
+### Ordinary rigidity implies arithmetic realization
+
+Consider an integral polarized variation $V$ of rank $r$ on $\mathbb C\setminus P$ with algebraic punctures and an algebraic mark $x$. Let $M_b$ be its ordinary complex monodromy around $b$, including infinity. Write
+
+$$
+c_b=\operatorname{rank}_{\mathbb C}(X\mapsto M_bX-XM_b),\qquad
+i(V)=2r^2-\sum_{b\in P\cup\{\infty\}}c_b.
+
+$$
+The rank is taken on all $r$-by-$r$ matrices. [`localCodimension_eq`](ZilberPink/ScottIndex.lean) permits any choice of meridian. If the ordinary monodromy has no proper nonzero invariant complex subspace and $i(V)>0$, [`finite_traceOrbit_of_index`](ZilberPink/ScottIndex.lean) gives a finite Galois orbit of the entire completed 2-adic character. The same file gives `hodgeReturns_of_index`. There is no premise about the arithmetic translates.
+
+The [cut planes](ZilberPink/ScottGenerators.lean) supply a generating tuple with product one, using the inverse orientation where needed. The partial products act on the space of linear maps between two representations. When both spaces of global intertwiners vanish, [Scott's dimension argument](ZilberPink/ScottCircuit.lean) bounds twice the dimension of that space by the sum of the local ranks. Thus matching local similarity classes and positive index force [one global similarity](ZilberPink/ScottRigid.lean) when the source is irreducible. See [Scott, *Matrices and cohomology*, Theorem 1](https://annals.math.princeton.edu/1977/105-3/p03) and [Katz, *Rigid Local Systems*, Theorem 1.1.2 and its proof](https://web.math.princeton.edu/~nmk/wholebookRLScorr.pdf#page=17). Lean uses the sufficient matrix criterion. It does not prove Katz's cohomological characterization or the converse.
+
+[Quasi-unipotence and the inertia comparison](ZilberPink/ScottMeridian.lean) give a common annihilating polynomial and bound each translated codimension by the one at the permuted puncture. [Smith normal form](ZilberPink/ScottSimilarity.lean) gives finitely many local similarity types. The [global orbit argument](ZilberPink/ScottOrbit.lean) therefore applies. An [abstract field embedding](ZilberPink/ScottOrdinary.lean) transfers the ordinary irreducibility and codimension tests using integral matrices. No continuity of that embedding is used.
+
+For the realization in [§§2 and 4](../main.tex), [`exists_arithmeticAdjoint_of_index`](ZilberPink/ScottRealization.lean) constructs a monodromy splitting and proves [`HasAdjoint`](ZilberPink/ScottLine.lean). The moving adjoint extends to an open finite-index subgroup of the pointed Galois semidirect product containing the entire geometric group. On that subgroup the bracket-preserving extension is unique, continuous, takes values in the polynomial closure of the geometric image and preserves a full finitely generated 2-adic lattice. This conclusion concerns the moving adjoint. It does not give an extension of the original integral system or a filtration over a number field. The [projected curve results](ZilberPink/ScottAdjoint.lean) apply to pullbacks of qualifying systems and to systems whose finite direct image qualifies.
+
+### A reflection suffices in any rank
+
+On $\mathbb C\setminus\{0,1\}$ with an algebraic mark, [`HasReflection`](ZilberPink/ReflectionMeridian.lean) asks for one ordinary meridian matrix $B$, at any of the three punctures, with $\operatorname{rank}(B-I)\leq1$. It allows $B=I$. For every integral polarized variation satisfying this condition, [`invariant_of_reflection`](ZilberPink/ReflectionHodge.lean) proves **equality of the entire completed character** with each Galois translate. Neither irreducibility nor positivity of the rigidity index is needed. [`exists_arithmeticAdjoint_of_reflection`](ZilberPink/ReflectionAdjoint.lean) gives the moving adjoint realization. The same file includes the arithmetic curve results for pullbacks and qualifying direct images.
+
+Here is the calculation. Put $R=B-I$. For every matrix $X$,
+
+$$
+RXR=\operatorname{tr}(XR)R.
+
+$$
+This [identity](ZilberPink/ReflectionMatrix.lean) survives taking powers of $B$, conjugating and [passing to limits](ZilberPink/ReflectionLimits.lean). The peripheral comparison gives the traces of the powers of a second generator $A$, of $B$, and of $AB$. The [recursions](ZilberPink/ReflectionRecursion.lean) recover each $\operatorname{tr}(A^jR)$. At the first possible disagreement of degree $j>0$, the difference in the traces of $(AB)^j$ would be $j$ times that disagreement. [Characteristic zero rules this out](ZilberPink/ReflectionMoments.lean). The contraction then reduces [positive words](ZilberPink/ReflectionWords.lean), which are [dense](ZilberPink/ReflectionCompact.lean) in the profinite completion.
+
+For an example of the local rank condition in the literature, see [Beukers and Heckman, Proposition 2.10 and Theorem 3.5](https://math.uchicago.edu/~drinfeld/Hypergeometric_motives/Beukers-Heckman.pdf#page=6) on hypergeometric monodromy. The Lean argument starts with a variation and the stated local matrix condition. It does not construct a variation from a differential equation or assert integral polarizability for arbitrary hypergeometric parameters.
+
+### Tensor subquotients and regular functions of monodromy
+
+Let $V,W$ be two integral polarized variations, possibly of different ranks and weights, on the same smooth irreducible base. Write $\rho,\tau$ for their complex monodromy representations at one point. Take any family of automorphisms of the profinite completion of the ordinary fundamental group. Suppose the continuous dyadic character of $V$ has only finitely many distinct composites with these automorphisms.
+
+[`finite_dyadic_of_character`](ZilberPink/TannakianVariation.lean) gives the same finiteness for $W$ if the function $g\mapsto\operatorname{tr}\tau(g)$ is a polynomial with complex coefficients in the entries of $\rho(g)$ and $\rho(g^{-1})$. One polynomial must work for every ordinary loop. Two sufficient tests use only complex monodromy.
+
+* [Regular factorization](ZilberPink/TannakianRegular.lean) allows $\tau(g)=F(\rho(g))$ with entries of $F$ regular on the algebraic monodromy group of $V$. The determinant clears denominators there. This includes a regular group homomorphism.
+* [Tensor subquotients](ZilberPink/TannakianTensor.lean) allow $\tau$ to act on a quotient of an invariant subspace of any finite expression in $\rho$, its dual, trivial representations, direct sums and tensor products. The injection and projection can be arbitrary complex linear maps. No compatibility with Hodge filtrations is required. For the tensor-generator terminology see [Deligne and Milne, *Tannakian Categories*, Proposition 2.20](https://www.jmilne.org/math/xnotes/tc2018.pdf#page=25).
+
+The [change of field](ZilberPink/TannakianDescent.lean) uses integer-valued functions on ordinary loops and a rational linear retraction on scalars. [Continuity and density](ZilberPink/TannakianTransport.lean) extend the resulting polynomial identity over $\mathbb Q_2$ to the completion. [Intertwiners for equal characters](ZilberPink/TannakianOrbit.lean) give finite-dimensional spans for the translated matrix entries. Sums and products preserve this property. For the target character, [Cayley–Hamilton and separation by the trace pairing](ZilberPink/TannakianAnnihilator.lean) then supply a common annihilating polynomial at each group element. This gives finitely many possible traces there. Finitely many evaluations determine the character in its finite-dimensional span. [The resulting equivalence](ZilberPink/TannakianTrace.lean) requires separation by the trace pairing, which holds here for both variations.
+
+[Arithmetic applications](ZilberPink/TannakianAdjoint.lean) construct the target moving adjoint on an open subgroup of finite index containing the geometric group. The source can meet the positive rigidity-index and irreducibility test on an algebraically punctured line, or the reflection or rank-two test on the three-punctured sphere. A projected arithmetic curve can use any source with finite arithmetic trace orbit. These results provide additional cases of the adjoint input to [the manuscript, §§4–5](../main.tex). They require a qualifying source and the stated relation between ordinary monodromy representations. They do not produce such a source for an arbitrary variation.
