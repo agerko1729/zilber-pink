@@ -2,6 +2,8 @@
 
 **Partial. The general Zilber–Pink conjecture is unproved here.** This library uses complex projective coordinates, locally constant changes of integral lattice basis and polarized horizontal Hodge filtrations. OpenAI’s Codex was used to write and check the files.
 
+**[One equivalent open problem](PROJECTIONS.md)** concerns points alone. On affine hypersurface complements of dimension $d$, for each generically immersive weight-zero system satisfying the specified monodromy conditions, find a nonzero polynomial vanishing at all $x$ with $a(x)+d<a(X)$. [Lean proves the equivalence](ZilberPink/PolynomialZilberPink.lean). The existence of that polynomial in general is unproved. A separate [arithmetic test](ZilberPink/AffineRationalTest.lean) uses all optima on whole rational affine complements. For period dimension at most one on stable bases, it suffices to test [the thrice-punctured sphere](CURVES.md#one-arithmetic-base-for-period-dimension-at-most-one).
+
 ## Statement and hypotheses
 
 The [analytic formulation](ZilberPink/AnalyticZilberPink.lean) uses reduced locally ringed spaces on the period closures as well as an integral local system. It is equivalent to the integral conjecture. [Worked elliptic examples](EXAMPLES.md) include a [rank-four system](ZilberPink/LegendreLiouville.lean) with a nonempty atypical locus satisfying the finite-union assertion. [Algebraicity of quadratic Legendre parameters](ZilberPink/LegendreAlgebraicity.lean) gives the result for every transcendental slope in that family.

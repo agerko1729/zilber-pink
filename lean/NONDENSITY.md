@@ -13,6 +13,8 @@
 
 Here $p$ is the period dimension and $a$ the generic Mumford–Tate domain dimension. See [Baldi, Klingler and Ullmo, Definition 2.2 and Conjecture 2.5](https://arxiv.org/pdf/2107.08838#page=4) for the atypical-locus problem. The chosen-level closure convention is explained in [Scope](SCOPE.md#comparison-still-needed).
 
+**[One equivalent open problem](PROJECTIONS.md)** concerns points alone. On affine hypersurface complements of dimension $d$, for each generically immersive weight-zero system satisfying the specified monodromy conditions, find a nonzero polynomial vanishing at all $x$ with $a(x)+d<a(X)$. [Lean proves the equivalence](ZilberPink/PolynomialZilberPink.lean). The existence of that polynomial in general is unproved. A separate [arithmetic test](ZilberPink/AffineRationalTest.lean) uses all optima on whole rational affine complements. For period dimension at most one on stable bases, it suffices to test [the thrice-punctured sphere](CURVES.md#one-arithmetic-base-for-period-dimension-at-most-one).
+
 ## Why non-density suffices
 
 At a **single** level, finite union implies numerical non-density because every member is proper, including every member contributed by the singularity test. For the converse, one must apply the hypothesis on other smooth bases as well.
@@ -43,7 +45,7 @@ The open may depend on the list. On a curve this includes the problem of ruling 
 
 The [moving adjoint](ZilberPink/PeriodOrderMoving.lean) preserves $p(Y)$ for every $Y$. More generally these dimensions are determined by the [contracted algebraic subvarieties](ZilberPink/PeriodOrderRanks.lean). They agree for systems with the same [loop trace character](ZilberPink/PeriodOrderLoops.lean) at one point, even across different weights. This alone gives no such agreement of all the orbit dimensions.
 
-To retain possible interactions with the fixed factor, the proof uses the minimum in [§9 of the manuscript](../main.tex#L5383). For a given constant summand $C$, at most $\dim\operatorname{Lie}\mathrm{MT}(C)$ frozen fibers suffice. Then removing $C$ shifts all orbit dimensions by the same constant. Forgetting extra moving slots can only decrease an orbit codimension. [PeriodFrozenDrop](ZilberPink/PeriodFrozenDrop.lean) transfers the bound back to the original system.
+[Section 9.1 of the manuscript](../main.tex#L5383) chooses one witnessing fiber per relevant simple factor. The [Lean proof](MOVING.md) minimizes the dimension of a Lie algebra kernel. For a given constant summand $C$, at most $\dim\operatorname{Lie}\mathrm{MT}(C)$ frozen fibers suffice. Then removing $C$ shifts all orbit dimensions by the same constant. Forgetting extra moving slots can only decrease an orbit codimension. [PeriodFrozenDrop](ZilberPink/PeriodFrozenDrop.lean) transfers the bound back to the original system.
 
 ## A sufficient arithmetic premise
 

@@ -249,3 +249,65 @@ realization is required shrink to curves in period dimension one.
 Their stable total spaces and the ordinary powers requiring
 comparison estimates may have higher dimension. These hypotheses
 remain unproved in general.
+
+## One arithmetic base for period dimension at most one
+
+The test curve is the affine line with 0 and 1 deleted, or the projective
+line with 0, 1 and infinity deleted. `ThreePointOptima` asks for finitely
+many optimal subvarieties of the whole curve for every integral polarized
+variation of weight zero on it. The defect uses the dimension of the
+source. `threePointOptima_iff_arithmetic_curves` identifies this test with
+optimal finiteness for **every** smooth irreducible arithmetic curve,
+every weight, and every complex closed input. More generally
+`threePointOptima_iff_arithmetic_period_one` gives the same equivalence
+on smooth irreducible arithmetic bases of any dimension, for variations
+of period dimension at most one. Arithmetic means stability of the
+model over the algebraic numbers. There is no arithmetic assumption on
+the variation or its periods.
+
+The proof includes the [polynomial case](ZilberPink/BelyiLine.lean) of [Belyĭ’s construction](https://www.mathnet.ru/eng/sm633). Starting
+from any finite set of algebraic inputs, it lowers their degrees by
+applying minimal polynomials, including the critical values at each
+step. On a set of rational values with at least three elements, it merges
+two values using a polynomial proportional to
+$(X-a)^m(X-b)^n$, with positive exponents chosen so a prescribed
+intermediate rational value is a critical point mapping to 1. The result
+is a nonconstant rational polynomial taking all the original inputs and
+all its critical points into $\{0,1\}$. Removing the **entire** inverse
+image gives a surjective regular map with finite fibers and a classical
+covering map. It may delete extra points.
+
+Taking endomorphisms preserves the defect and gives weight zero. Induction
+along a finite covering and the local Hodge quotient back to the original
+system transfer finiteness. Deleting finitely many points causes no loss
+on a curve. A curve carrying the monodromy detects finiteness in period
+dimension one. In period dimension zero the orbit dimension is constant.
+
+Equivalently, one tests points where orbit dimension drops by at least
+two. One may restrict to systems of period dimension one, generic orbit
+dimension at least two, and rank and monodromy dimension at least four.
+Another equivalent test uses moving systems with full monodromy Lie
+algebra and monodromy dimension equal to rank, with **arbitrary finite
+lists of frozen fibers of the same system** added before testing for
+drops. The cubic $3z^2-2z^3$ sends the slope-one-half Legendre example
+to the test curve. After induction, the fiber over $1/2$ is exceptional
+and the system satisfies the rank and dimension restrictions of the point
+test.
+
+`rationalWholeTest_iff_threePoint_and_higher` splits the rational affine
+test into the three-point test and the original rational test for
+variations of period dimension at least two. Neither finiteness test is
+proved here. The construction does not give a Belyi map on the original
+complete curve or establish arithmetic descent of exceptional points.
+
+### Declarations to check
+
+- `ZilberPink.Belyi.exists_polynomial`
+- `ZilberPink.Coordinates.AffineLine.exists_belyi`
+- `ZilberPink.Coordinates.AffineLine.exists_belyi_projection`
+- `ZilberPink.Coordinates.threePointOptima_iff_arithmetic_curves`
+- `ZilberPink.Coordinates.threePointOptima_iff_arithmetic_period_one`
+- `ZilberPink.Coordinates.threePointOptima_iff_exceptions`
+- `ZilberPink.Coordinates.threePointOptima_iff_samples`
+- `ZilberPink.Coordinates.rationalWholeTest_iff_threePoint_and_higher`
+- `ZilberPink.Legendre.Dilation.three_point_witness`

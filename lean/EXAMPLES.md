@@ -126,3 +126,93 @@ The proof uses two fundamental matrices $A,B$ of elliptic periods and derivative
 A second version, `Legendre.Corresponds.conjugate`, starts instead with a polynomial relation with nonzero vertical derivative and an automorphism fixing the algebraic numbers. `Legendre.Corresponds.recenter` produces such a simple branch whenever the graph satisfies a nonzero polynomial. It preserves the entire ideal of the germ.
 
 `Legendre.RationalCorresponds.recover` propagates a rational match from any sufficiently close translated center by integral chart changes and analytic uniqueness. `Legendre.PeriodSquare.Graph.rational_from_simple` therefore reduces rationality on an algebraic matched germ to rationality on simple germs with the same hull. `Legendre.PeriodSquare.Graph.exists_conjugate_rational` and `Legendre.PeriodSquare.exceptional_conjugate` in `LegendreAutDiagonal` take rationality on simple branches as an explicit argument. The second result uses a nondiagonal rational correspondence through the diagonal to detect quadratic periods at the conjugate parameter. The matrix implementing the match there can differ from the matrix at the original point.
+
+## Elliptic period correspondences
+
+For a nonsingular two-by-two matrix $T$, [`Matches T u v`](ZilberPink/LegendreMatch.lean) says $T_{00}u+T_{01}=v(T_{10}u+T_{11})$. At one point, a match by an invertible rational matrix identifies the two weight-one Hodge filtrations. The joint orbit has the same dimension as the first orbit, at most one. [`Matches.marked_orbit_eq` and `Matches.pointRank_le`](ZilberPink/CorrespondenceRankMarked.lean) allow independent choices of marking.
+
+Suppose two upper half-plane period charts on a smooth irreducible base satisfy a single nonsingular complex match near a point and the first period is nonconstant there. [`MatchGerm.rational`](ZilberPink/CorrespondenceRankRational.lean) proves that the matching matrix is a nonzero complex multiple of a rational matrix. The match [continues along paths](ZilberPink/CorrespondenceRankPath.lean) with both markings transported. Three distinct values determine a projective transformation. On returning around a loop, the two monodromy matrices have determinant one, so [the intertwining equation holds up to sign](ZilberPink/CorrespondenceRankSign.lean). These signed equations are rational. Irreducibility of the first rank-two monodromy makes their nonsingular solutions [unique up to scalar](ZilberPink/CorrespondenceRankSchur.lean).
+
+For Legendre parameters $a,b$, let $x$ be a point where $a$ is not locally constant and $b=y(a-a(x))$ near $x$. If the germ $t\mapsto (a(x)+t,y(t))$ has a complex period match, [`rational_of_corresponds`](ZilberPink/CorrespondenceRank.lean) gives a rational match of the same germ and `domain_le_of_corresponds` bounds the joint orbit dimension on the whole base by one. [`PlaneGraph.graph_of_equation`](ZilberPink/CorrespondenceRankEquation.lean) verifies the local graph hypothesis when both pairs solve the same polynomial equation, agree at the center, and the partial derivative in the second coordinate is nonzero there.
+
+## Orbit ranks and special subvarieties of the Legendre square
+
+The [pointwise criterion](ZilberPink/CorrespondencePoint.lean) requires no period relation on a neighborhood. The joint orbit has dimension zero if both marked periods are imaginary quadratic. In all other cases, it has dimension one if either period is quadratic or an invertible rational matrix matches the two periods. The dimension is two otherwise. To prove necessity when neither period is quadratic, the joint Lie algebra [projects strictly](ZilberPink/CorrespondencePointRelation.lean) with equal filtered rank. Its lowering entries are proportional. Commutators with the grading and with a lowering direction give an [intertwiner of the traceless parts](ZilberPink/CorrespondencePointLie.lean). The space of intertwiners [descends to the rationals](ZilberPink/CorrespondencePointDescent.lean). If both periods vary along a plot and the rank stays at most one, [one rational matrix works on a neighborhood](ZilberPink/CorrespondencePointGerm.lean) by the Baire category theorem and analytic continuation.
+
+For the twice-punctured Legendre line, [a rational match at one pair of parameters extends to a rationally matched graph germ](ZilberPink/CorrespondencePointGraph.lean) by local inversion of the second period function. The [conjugate graph theorem](ZilberPink/LegendreAlgebraicity.lean) implies [invariance of the joint orbit dimension](ZilberPink/CorrespondencePointArithmetic.lean) under simultaneous field conjugation of the parameters. It does not require conjugating the numerical values of the periods or keeping the same matching matrix.
+
+[`PeriodSquare.special_iff`](ZilberPink/CorrespondencePointClassification.lean) classifies the special subvarieties. They are the whole square, the vertical and horizontal lines with one fixed quadratic period, the Zariski closures of rational period correspondences, and the points where both periods are quadratic. The classification uses countability of special subvarieties and avoidance of countably many proper closed sets.
+
+[Every special subvariety of the square and every optimum of an arithmetic closed input is defined over the algebraic numbers](ZilberPink/CorrespondencePointDefined.lean). The same descent holds for two Legendre parameters on any smooth irreducible stable model when both parameters commute with automorphisms fixing the algebraic numbers. In general [invariance of pointwise orbit dimension](ZilberPink/CorrespondencePointSpecial.lean) suffices for this descent. The results do not bound the number of simultaneous quadratic points on a nonspecial curve.
+
+## Arithmetic equations and values of elliptic correspondences
+
+For a rationally matched germ, `Legendre.PeriodSquare.Graph.dimension_special` shows that its Zariski closure in the product of two twice-punctured lines is a proper special curve. `Graph.finite_slice` gives finite fibers for both projections. The local matching equation and the two nonzero Wronskians rule out constant projections. The countable family of proper special subvarieties contains all conjugates of the curve under automorphisms fixing the algebraic numbers. Hence `Graph.definedOverAlgebraics` gives equations over the algebraic numbers in the given Segre model. By `Graph.algebraic_of_mem_hull`, at every point of the curve, either coordinate is algebraic when the other is. `Legendre.PeriodMatch.algebraic_iff` applies this at any pair of nonsingular elliptic parameters whose periods are related by a rational fractional linear map.
+
+`Graph.algebraic_derivatives` also proves that every Taylor derivative of a rationally matched branch over an algebraic parameter is algebraic. In fact every automorphism fixing the algebraic numbers gives another rational match at the same center with the conjugate derivatives. The second period function has locally invertible derivative, so a fixed matching matrix determines the germ uniquely. There are only countably many rational matrices. This handles a possible singularity of the plane model at the center.
+
+## Elliptic Hodge maps in differential coordinates
+
+Let $F_x$ and $F_y$ be the fundamental matrices whose columns are the two component period vector and its derivative at the respective parameter. `Legendre.algebraic_deRhamMap` proves that if an invertible rational matrix $T$ sends the first period line at $x$ to the first period line at $y$, then
+
+$$
+ F_y^{-1} T F_x
+
+$$
+has algebraic entries whenever $x$ is algebraic. Here $x,y\ne 0,1$.
+
+The matching extends to a germ with algebraic derivatives. Conjugating the initial matrices by an automorphism fixing the algebraic numbers leaves the branch unchanged. The nonconstancy of the first period function forces any two matrices inducing the match on this branch to be proportional. `Legendre.PlaneGraph.MatchCurve.conjugate_proportional` therefore gives arithmetic invariance of the de Rham line. `Legendre.Patch.weighted_det` and `Legendre.det_deRhamMap` compute the determinant of the comparison as
+
+$$
+ \det(T)\,\frac{y(1-y)}{x(1-x)}.
+
+$$
+It is nonzero and algebraic. The scalar relating the conjugate comparison to the original has square one, giving every entry a finite orbit.
+
+`Legendre.Parameter.algebraic_hodgeMap` allows an arbitrary rational linear map, including zero, sending $F^1$ into $F^1$ at two parameters in any valid local markings. `Legendre.Parameter.algebraic_eulerMap` gives the result in the logarithmic differential frames when both elliptic parameters are algebraic. These conclusions concern actual comparisons of Hodge maps. They do not bound degrees or heights, give algebraicity of the period matrices, or imply finiteness of simultaneous quadratic periods.
+
+## Absolute elliptic Hodge endomorphisms and quadratic fields
+
+`Legendre.Absolute.twist` sends an elliptic Betti matrix $T$ at parameters $x,y\notin\{0,1\}$ to the Betti matrix at $\sigma x,\sigma y$ obtained by applying the field automorphism $\sigma$ to the differential comparison $F_y^{-1}TF_x$. This uses the actual fundamental matrices at the conjugate parameters. Here $\sigma$ is any automorphism of $\mathbb C$, and neither parameter has to be algebraic.
+
+If $T$ is rational and sends the source period line into the target period line, `Legendre.Absolute.hom` proves that the twisted map preserves the corresponding conjugate period lines and is a scalar multiple of a rational matrix. The weighted Wronskian yields `det_twist`, so the scalar has rational square. If $x=y$, a nonzero trace gives a rational scalar. Adding the identity settles the case of zero trace. Thus `endomorphism` and `hodge_endomorphism` prove rationality and equivariance for the Hodge torus of the actual conjugated elliptic endomorphism.
+
+For arbitrary pairs, `tensor_product` proves rationality and Hodge compatibility of the tensor product of **any two** such twisted maps between the same fibers. A nonzero rational elliptic Hodge map is an isomorphism. The ratio of the two maps is therefore handled by the endomorphism theorem. `adjoint` identifies conjugation on endomorphisms with that of a rational period match between the conjugate fibers. The proof for individual homomorphisms between different elliptic parameters leaves open whether the scalar itself is rational.
+
+For a quadratic period parameter $x$, `cmField_finrank` gives the degree two of the field generated by its local period ratio. By `endomorphism_field`, its elements are exactly the eigenvalues on the first Hodge line of rational Hodge endomorphisms, with a unique endomorphism for each element. `conjugate_eigenvalue` and `conjugate_slope` apply absolute comparison to an endomorphism whose eigenvalue is the period ratio. They give a rational affine relation between the conjugate of that ratio and the actual ratio at $\sigma x$. `affine_slope` removes the conjugation on the original ratio by its quadratic equation. Thus `cmField_conjugate` identifies the two fields inside $\mathbb C$. `periodMatch_conjugate` gives a rational period match at $x,\sigma x$. `periodMatch_iff_field_eq` characterizes matching of a quadratic period in terms of these fields. No statement here identifies an integral endomorphism order or bounds the discriminant.
+
+## Finite products of elliptic systems
+
+For a finite tuple of elliptic Hodge lines write $\tau_i$ for their slopes in the upper half-plane. Discard the positions with quadratic slope over $\mathbb Q$. On the remaining positions take the equivalence relation
+
+$$
+ i\sim j \quad\Longleftrightarrow\quad
+ \tau_j=\frac{a\tau_i+b}{c\tau_i+d}
+ \quad\text{for some }a,b,c,d\in\mathbb Q,\ ad-bc\ne0.
+
+$$
+The point orbit dimension of the direct sum is the number of these classes. [The formula](ZilberPink/EllipticFactorTuple.lean) holds in any local markings, also for an empty list or repeated factors. More generally [the proof](ZilberPink/EllipticFactorRank.lean) applies to a weight-one system with compatible rational elliptic quotients that jointly detect the flag stabilizer in its point Lie algebra. [Projection to any pair](ZilberPink/EllipticFactorProjection.lean) identifies which coordinates of a lowering direction must vanish together. [Iterated Lie brackets](ZilberPink/EllipticFactorIntersection.lean) produce a direction whose support is the intersection of two given supports. One can therefore isolate each class separately.
+
+For Legendre parameters $t_i\in\mathbb C\setminus\{0,1\}$, the [class count](ZilberPink/EllipticFactorParameters.lean) uses the slopes of the specified local period charts. Conjugating all **parameters** by any field automorphism of $\mathbb C$ preserves the count. On a smooth irreducible model stable over the algebraic numbers, suppose the parameter tuple commutes with automorphisms fixing $\overline{\mathbb Q}$ pointwise. Then every special subvariety and every optimal subvariety of an input defined over $\overline{\mathbb Q}$ is [defined over $\overline{\mathbb Q}$](ZilberPink/EllipticFactorDescent.lean). This holds [on all external powers](ZilberPink/EllipticFactorPower.lean) with a stable parameter model. It gives no bound on the number, degrees or heights of the optima.
+
+### Recognizing special subvarieties
+
+Suppose each parameter comes from a regular map $f_i$ to the twice-punctured line. A tuple $u$ specifies [constraints on an irreducible subvariety $Y$](ZilberPink/EllipticFactorPattern.lean). Each position with quadratic period at $u_i$ has constant parameter $u_i$ on $Y$. For each pair of matching periods at $u$, the image of $Y$ by $(f_i,f_j)$ lies in the Zariski closure of a local rational period correspondence. The [generic orbit dimension $a(Y)$](ZilberPink/EllipticFactorDomain.lean) is the minimum class count among such tuples. It is attained by the parameters at a point of $Y$.
+
+Take the product of any smooth irreducible parameter model $D$ with $k$ copies of the [elliptic line](ZilberPink/EllipticFactorLine.lean) or [elliptic square](ZilberPink/EllipticFactorProduct.lean). The variation is the sum of the systems in the $k$ slots. For either product,
+
+$$
+ Y\text{ is special}\quad\Longleftrightarrow\quad \dim Y=\dim D+a(Y).
+
+$$
+Equivalently, there exists a tuple satisfying the constraints with class count $\dim Y-\dim D$. The upper dimension bound follows from [finite fibers](ZilberPink/EllipticFactorFiber.lean) after retaining the $D$ coordinate and one representative per class. The converse dimension bound for special subvarieties uses the codimension inequality. The [period calculation](ZilberPink/EllipticFactorFull.lean) gives $p(Y)=a(Y)$ for special $Y$, and the ambient period and orbit dimensions are both $k$ for the line or $2k$ for the square. Hence the numerical atypical class of the ambient product is empty. [For an ordinary power](ZilberPink/EllipticFactorPeriod.lean), with $D$ a point, $p(Y)=\dim Y$ on every irreducible subvariety.
+
+### What finiteness would require
+
+[The reduction](ZilberPink/EllipticFactorReduction.lean) gives an equivalence. Finiteness of optima on every closed input for every smooth model carrying regular elliptic parameters as above is equivalent to finiteness on every $\overline{\mathbb Q}$-defined input of every ordinary power of the elliptic line. Testing powers of the square is equivalent as well. [The proof](ZilberPink/EllipticFactorTransfer.lean) uses the external-power transfer, repeats coordinates along the diagonal when passing to the square, and identifies source defects by the point formula. Finiteness on those arithmetic inputs remains open here. An empty numerical class on the ambient product does not establish finiteness on its subvarieties.
+
+## Arbitrary pullbacks of the Legendre pair
+
+On the square, [proper_optimum_iff](ZilberPink/PeriodSquareOptima.lean) describes every proper optimum on an irreducible closed input. The input must be a curve of generic orbit dimension two, and the optimum is a point where both parameters have quadratic period ratios. If there are infinitely many such points, [the curve is defined over the algebraic numbers](ZilberPink/PeriodSquareArithmetic.lean).
+
+Consequently, asking for finitely many such points on each arithmetic curve of generic orbit dimension two is [equivalent](ZilberPink/PeriodSquareFiniteness.lean) to the finite-union conclusion at all arithmetic levels for every regular pullback of the pair to a smooth base. This arithmetic test is **unproved here**. The [case of image contained in a curve not defined over the algebraic numbers](ZilberPink/PeriodSquarePullback.lean) is unconditional. For any fixed variation, [finiteness for all regular pullbacks](ZilberPink/PullbackZilberPink.lean) is equivalent to finiteness of source optima on all its closed inputs.

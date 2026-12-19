@@ -87,6 +87,7 @@ import ZilberPink.AVSProjectAction
 import ZilberPink.AVSWeightZero
 import ZilberPink.AYExtension
 import ZilberPink.AdjointTraceTotal
+import ZilberPink.AffineArithmeticRealization
 import ZilberPink.AffineObstruction
 import ZilberPink.AnalyticZilberPinkReduction
 import ZilberPink.ArbitraryCoordinates
@@ -103,6 +104,10 @@ import ZilberPink.AtypicalLocusHigher
 import ZilberPink.AtypicalLocusReduction
 import ZilberPink.AtypicalLocusResidual
 import ZilberPink.AtypicalLocusSpread
+import ZilberPink.BelyiArithmetic
+import ZilberPink.BelyiSamples
+import ZilberPink.BelyiSplit
+import ZilberPink.BelyiWitness
 import ZilberPink.BoundaryCounts
 import ZilberPink.BoxHilbertCoarse
 import ZilberPink.CFArithmeticInputs
@@ -139,6 +144,7 @@ import ZilberPink.ComplexPaths
 import ZilberPink.ConnectedDomain
 import ZilberPink.Constant
 import ZilberPink.ConstantPacketReturns
+import ZilberPink.CorrespondencePointGerm
 import ZilberPink.CountableCurve
 import ZilberPink.CountableFlagOrbits
 import ZilberPink.CountableOptima
@@ -180,6 +186,8 @@ import ZilberPink.DyadicIndexBound
 import ZilberPink.DyadicIndexConclusion
 import ZilberPink.DyadicIndexSpecial
 import ZilberPink.EAConclusion
+import ZilberPink.EllipticFactorFull
+import ZilberPink.EllipticFactorReduction
 import ZilberPink.Energy
 import ZilberPink.Entropy
 import ZilberPink.EqualPeriodCurve
@@ -234,9 +242,12 @@ import ZilberPink.JointDominanceTargets
 import ZilberPink.JointRanks
 import ZilberPink.KummerProbes
 import ZilberPink.LatticeNaturality
+import ZilberPink.LegendreAbsoluteCM
+import ZilberPink.LegendreAbsoluteHodge
 import ZilberPink.LegendreAnalyticExample
 import ZilberPink.LegendreArithmeticFiniteness
 import ZilberPink.LegendreAutDescent
+import ZilberPink.LegendreAutHodge
 import ZilberPink.LegendreComplexAffine
 import ZilberPink.LegendreConjugate
 import ZilberPink.LegendreLiouville
@@ -267,6 +278,7 @@ import ZilberPink.MetricVolumeSwap
 import ZilberPink.MixedCuspStrict
 import ZilberPink.MotionUniform
 import ZilberPink.MovingPicardGraph
+import ZilberPink.MovingPrimeField
 import ZilberPink.MovingSamplesLinear
 import ZilberPink.MovingSamplesTest
 import ZilberPink.MultisectionSolvable
@@ -292,11 +304,13 @@ import ZilberPink.PeriodOrderLoops
 import ZilberPink.PeriodQuotient
 import ZilberPink.PeriodRationalModel
 import ZilberPink.PeriodSource
+import ZilberPink.PeriodSquarePullback
 import ZilberPink.PointComparison
 import ZilberPink.PointSectorComparison
 import ZilberPink.PointSectorPowers
 import ZilberPink.PointedSpread
 import ZilberPink.PolarizedQuotient
+import ZilberPink.PolynomialZilberPink
 import ZilberPink.Presentations
 import ZilberPink.ProjectPacketAffine
 import ZilberPink.ProjectPacketBranch
@@ -313,6 +327,7 @@ import ZilberPink.QuotientExtension
 import ZilberPink.QuotientFiniteness
 import ZilberPink.RHConnection
 import ZilberPink.RTGraded
+import ZilberPink.ReachableReturns
 import ZilberPink.ReadingTangentLower
 import ZilberPink.RealLieArc
 import ZilberPink.RealOrbit
@@ -333,6 +348,7 @@ import ZilberPink.SMDomain
 import ZilberPink.SampleFlagTests
 import ZilberPink.SchottkyParameter
 import ZilberPink.SectorJetBands
+import ZilberPink.SheetReturnsFine
 import ZilberPink.SmallMovingEveryLevel
 import ZilberPink.SmoothCover
 import ZilberPink.SmoothCurves
