@@ -242,3 +242,80 @@ These calculations prove the finite Euclidean coordinate conversion and gate com
 The [Hermitian field estimate](ZilberPink/GramFieldTransport.lean) is independent of the circle test. Fix a connected finite regular covering of the punctured plane with an arithmetic frame, and a compact set of allowed base parameters. Let $H$ be an equivariant $C^1$ Hermitian metric in a permutation register of dimension $r$. Write $E$ for the integral over the base of its [Cartan energy density](ZilberPink/YHGradient.lean). Assume this density is integrable and the metric is constant on two fixed neighborhoods of lifts $x,y$, with respective unit balls $X,Y$. Then the leak of Cauchy transport, divided by $dr$ when $d,r>0$, is bounded by $L\sqrt{E}+B+(4d+2l)C$. The proof compares [disk averages](ZilberPink/GramFieldScalar.lean) of log norms, bounds the [expansion of each deck permutation](ZilberPink/GramFieldOrbit.lean), and reads the group-algebra coefficients of the operator in the [regular permutation representation](ZilberPink/GramLeakRegular.lean). The [gate estimate](ZilberPink/GramFieldGate.lean) requires only one constant neighborhood. Its explicit changes of labels must come from the deck group. No shortness or assumption on the correspondence between the two words is needed.
 
 Here $C$ depends only on the punctures and compact set, $B$ can also depend on the cover and arithmetic frame, and $L$ depends on the cover and chosen neighborhoods. The bound uses the ordinary Hermitian Dirichlet integral of a supplied metric with the specified constants. It gives no uniform estimate for growing covering degree or shrinking neighborhoods.
+
+### Hermitian energy per register dimension
+
+An independent finite-dimensional argument improves the dependence on the dimension in the preceding ordinary-energy bounds. Write $H$ for the $C^1$ equivariant Hermitian metric, $r$ for the register dimension, and $E$ for the integral of its Dirichlet density on the punctured plane. The density must be integrable. On the specified neighborhoods of the lifted centers the metric must be constant and equal to $(XX^*)^{-1}$ for the corresponding ellipsoid $X$.
+
+For every constant positive semidefinite matrix $B$, [Jacobi’s formula](ZilberPink/GramVolumeJacobi.lean) and the [gradient bound](ZilberPink/GramVolumeGradient.lean) give
+
+$$
+  \left\|D\left(\tfrac12\log\det(H+B)\right)\right\|
+       \le \sqrt{r\,\operatorname{density}(H)} .
+
+$$
+[Overlapping lifted disks](ZilberPink/GramVolumeField.lean) thus bound endpoint differences uniformly in $B$. In a singular basis one can use $B=0$ on expanding directions and let $B$ grow on the remaining directions. These [spectral tests](ZilberPink/GramVolumeTest.lean) recover the positive singular logarithms with arbitrarily small total error. The [two-way displacement](ZilberPink/GramVolumeDisplacement.lean) of any deck permutation at $X$ is at most $L\sqrt{r E}$, where $L$ may depend on the connected regular covering and the chosen neighborhood. There is no additive term in this displacement bound.
+
+For the actual operators, [summing the deck translates](ZilberPink/GramVolumeAnchor.lean) of $XX^*$ gives an auxiliary ellipsoid with invariant covariance. [Changing to and from this ellipsoid](ZilberPink/GramVolumeBridge.lean) costs only once for the entire operator. For $r,d>0$, centers in a fixed compact subset of the punctured plane, and registers carrying permutation representations of the finite deck group, this gives the following bounds.
+
+* The leak of [Cauchy transport](ZilberPink/GramVolumeTransport.lean) divided by $dr$ is at most $L\sqrt{E/r}+B+(4d+2l)C$.
+* For distinct centers with a fixed lower separation bound, bounded coordinate radii and $d\le l$, the leak of the [meromorphic circle operator](ZilberPink/GramVolumeMeromorphic.lean) divided by $lr$ is at most $L\sqrt{E/r}+B+(6d+7l)C$.
+* For two words of length at most $k$ with explicit relabelings in the deck image, the common forward and inverse leak of the [doubled gate](ZilberPink/GramVolumeGate.lean) at the repeated initial ellipsoid, divided by $2dr$, is at most
+
+$$
+    L\sqrt{E/r} + (1+k)B + 3k(4d+2l)C .
+
+$$
+Thus both normalized leaks multiplied by $a\ge0$ [tend to zero](ZilberPink/GramVolumeDecay.lean) if $a(1+k)(1+d+l)\to0$ and $a^2 E/r\to0$, for one covering, arithmetic frame and neighborhood. Neither short paths nor accurate inverse words are required here. In each bound $C$ depends only on the punctures and the compact region, with the separation and radii allowed for the circle operator. $B$ can also depend on the covering and arithmetic frame. $L$ can depend on the covering and the chosen neighborhoods, and is independent of the word lengths, register, modes and field.
+
+There is also a version allowing the covering to vary. Fix a based punctured plane, a neighborhood of the constant path in its universal cover, and a finite alphabet of loops. Require the metric to equal the prescribed matrix on the image of this neighborhood under path lifting from the chosen point. For any word $v$, the displacement of the permutation associated to its [lifted endpoint](ZilberPink/GramVolumeMonodromy.lean) is at most $|v| L\sqrt{rE}$, with $L$ chosen before the covering. A [generating alphabet](ZilberPink/GramVolumeShortWord.lean) reaches any point of a fiber of size $e$ in fewer than $e$ steps. For arbitrary doubled gates with relabelings from the deck group, [the absolute difference](ZilberPink/GramVolumeComparison.lean) between the leak at the repeated $X$ and the leak at the ordinary Euclidean ball, divided by $2dr$, is at most
+
+$$
+       (1+e)\,\log(2)/2 + e^2 L\sqrt{E/r}.
+
+$$
+Here $L$ depends only on the based punctured plane and fixed neighborhood. This comparison does not bound the ordinary leak uniformly across arbitrary frames.
+
+These are estimates for ordinary Hermitian fields and finite Euclidean states. They do not prove the [meromorphic transport inequality (C7)](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L7230) in ADC’s limiting spaces. Uniform bounds for shrinking neighborhoods, construction of the required fields from arithmetic data, and comparison with the degree-normalized limiting transport energy remain open in this argument.
+
+### Shrinking disks and the Dirichlet infimum
+
+The estimates above can be sharpened to track a shrinking neighborhood. Fix a closed Euclidean disk $A$ of positive radius centered at the marked point and contained in the punctured plane. Let $A_j$ have the same center and radius $2^{-j}\operatorname{rad}(A)$. The covering degree $e$, label dimension $r$, arithmetic frame and depth $j$ can all vary. [Control](ZilberPink/GramRadiusField.lean) with error $c$ requires that, for every lifted disk and every constant positive semidefinite matrix $B$, the oscillation from the center of $\frac12\log\det(H+B)$ on $A_j$ is at most $c$. Two [sufficient conditions](ZilberPink/GramRadiusDensity.lean) are available.
+
+* If the field is constant on $A_j$ in one lift then $c=0$ works.
+* If $j>0$ and the base density of $H$ is at most $b$ on $A_j$, one can take $c=2^{-j}\operatorname{rad}(A)\sqrt{rb}$.
+
+For an ordinary $C^1$ metric with integrable density of integral $E$, the [nested disk inequality](ZilberPink/GramRadiusNested.lean) bounds the difference between the means on $A$ and $A_j$ by $64\sqrt{(j+1)rE}$, uniformly in the test matrix. The proof uses the [quadratic deficit](ZilberPink/GramRadiusMoment.lean) between consecutive disks. For a fixed finite alphabet of loops the [displacement of a word](ZilberPink/GramRadiusMonodromy.lean) of length $m$ is at most $(mL+256\sqrt{j+1})\sqrt{rE}+4c$. The dependence on $j$ occurs only at the two ends.
+
+For the operators one can obtain linear dependence on the degree. Choose a finite generating alphabet. Its action on a fiber is transitive. [Contracting a spanning tree](ZilberPink/GramRadiusTree.lean) bounds the change in log determinant when all the precision matrices $H$ of that fiber are replaced by copies of the one at the marked lift. A positive weight on a contracted vertex can be absorbed by rescaling the auxiliary test matrix. The [sum of precision matrices](ZilberPink/GramRadiusAnchor.lean) defines an invariant norm. The sum of the costs of changing to this norm and back is [at most](ZilberPink/GramRadiusInvariant.lean)
+
+$$
+  F(e,j,r,E,c)=
+   \tfrac{r}{2}\log(2(1+e))+
+   e\big[(L+128\sqrt{j+1})\sqrt{rE}+2c\big],
+
+$$
+where $L$ depends only on the punctured plane and the original marked disk. The [absolute change in leak](ZilberPink/GramRadiusGate.lean) of the actual doubled gate, from the Euclidean ball to the repeated marked ellipsoid, is at most $2dF$. Forward and inverse leaks agree. Relabelings must be in the deck image. Gate paths, lengths and truncations are unrestricted. A [separate bound](ZilberPink/GramRadiusRelabel.lean) allows arbitrary relabelings, charging their one-way positive singular logarithms at the marked ellipsoid and charging the change of norm on each path step.
+
+On a compact part of the punctured plane, the [short-path estimate](ZilberPink/GramRadiusShort.lean) chooses a uniform shortness radius and a mode ratio $m$. If all continuations are short, relabelings belong to the deck image and $l=md$, then the common leak divided by $2dr$ for $d,r>0$ is at most $(1+k)B+F/r$ for words of length at most $k$. Here $B$ may depend on the arithmetic frame and covering. There is no residual growth with $d$ or requirement that the intended permutations be inverse.
+
+For a second fixed disk and prescribed ellipsoid with depth $k$ and error $b'$, [the two-center comparison](ZilberPink/GramRadiusTransport.lean) adds
+
+$$
+   G=\big[L'+64(\sqrt{j+1}+\sqrt{k+1})\big]\sqrt{rE}+c+b',
+
+$$
+where $L'$ can depend on both original disks. The leak is at most its ordinary Euclidean value plus $d(F+G)$ for Cauchy transport and $\max(d,l)(F+G)$ for the meromorphic circle operator. The expansion centers of the operators may differ from the centers at which the states are prescribed. Thus one can use the same state comparison when the Taylor centers move. Growth of the ordinary operators is a separate issue. For algebraic expansion centers, [the conjugate gate theorem](ZilberPink/GramRadiusConjugate.lean) applies the same estimate to the conjugate entries of the gate and its inverse, using a separately supplied metric on the conjugate cover. No metric or path is pushed through a field automorphism.
+
+[The Dirichlet version](ZilberPink/GramRadiusDirichlet.lean) allows $E$ in both comparisons to be the boundary energy infimum on a compact region plus the energy of the reference metric outside it. The region must lie in the punctured plane, have frontier of area zero and have interior disjoint from the smaller disks. The [passage to the infimum](ZilberPink/GramRadiusBoundary.lean) uses global competitors agreeing with the reference near the frontier. It needs no minimizing metric.
+
+With $a\ge0$, $d,r>0$, the forward and inverse leaks times $a/(2dr)$ [converge to zero](ZilberPink/GramRadiusDecay.lean) if the ordinary leak in the same units converges to zero and
+
+$$
+ a\log(2(1+e))\to0,\qquad
+ (ae)^2(j+1)E/r\to0,\qquad aec/r\to0 .
+
+$$
+[An upper bound on the ordinary norm](ZilberPink/GramRadiusOrdinary.lean) of the form $\exp N$ suffices for the ordinary leak hypothesis when $N\ge0$, $a\to0$ and $aN\to0$.
+
+This argument uses explicit finite-dimensional Hermitian metrics. The degree loss and the ordinary operator term remain. It does not establish the degree-independent limiting calibration in [ADC (C7) and §H4b](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L14830) or the existence of arithmetic fields satisfying these estimates in the required range.

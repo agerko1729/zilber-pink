@@ -35,24 +35,24 @@ theorem ZerosAt.finiteDimensional {f : E → F} {a : E} (h : AnalyticAt ℂ f a)
   rw [map_zero]
   exact Finsupp.ext fun i => @he i
 
-theorem equations_compact_projection {g : E × V → F} {q : E × V → G}
-    (hg : ∀ b, AnalyticAt ℂ g (0,b)) (hq : ∀ b, AnalyticAt ℂ q (0,b))
+theorem zeros_compact_projection {g : E × V → F} {S : Set (E × V)}
+    (hg : ∀ b, AnalyticAt ℂ g (0,b)) (hq : ∀ b, ZerosAt S (0,b))
     (hr : ∀ b, g (0,b) = 0 → ∃ u : E → V, AnalyticAt ℂ u 0 ∧ u 0 = b ∧
       ∀ᶠ y in 𝓝 ((0:E),b), g y = 0 → u y.1 = y.2) {K : Set V} (hK : IsCompact K) :
     ∃ A : Set E, ZerosAt A 0 ∧ ∀ᶠ x in 𝓝 0,
-      (∀ b ∈ K, g (x,b) = 0 → q (x,b) = 0 → x ∈ A) ∧ (x ∈ A → ∃ b, g (x,b) = 0 ∧ q (x,b) = 0) := by
+      (∀ b ∈ K, g (x,b) = 0 → (x,b) ∈ S → x ∈ A) ∧ (x ∈ A → ∃ b, g (x,b) = 0 ∧ (x,b) ∈ S) := by
   classical
-  have aux (b : V) : ∃ A : Set E, ZerosAt A 0 ∧ (∀ x ∈ A, ∃ c, g (x,c) = 0 ∧ q (x,c) = 0) ∧
-      ∀ᶠ y in 𝓝 ((0:E),b), g y = 0 → q y = 0 → y.1 ∈ A := by
+  have aux (b : V) : ∃ A : Set E, ZerosAt A 0 ∧ (∀ x ∈ A, ∃ c, g (x,c) = 0 ∧ (x,c) ∈ S) ∧
+      ∀ᶠ y in 𝓝 ((0:E),b), g y = 0 → y ∈ S → y.1 ∈ A := by
     by_cases hb : g (0,b) = 0
     · obtain ⟨u,hu,hu',he⟩ := hr b hb
       let t := fun x => (x,u x)
       have ht : AnalyticAt ℂ t 0 := analyticAt_id.prod hu
       have ht' : t 0 = (0,b) := by simp only [t,hu']
       refine ⟨_,(ZerosAt.finiteDimensional ((hg b).comp_of_eq ht ht')).inter
-        (ZerosAt.finiteDimensional ((hq b).comp_of_eq ht ht')),fun x hx => ⟨u x,hx⟩,?_⟩
+        ((hq b).preimage ht ht'),fun x hx => ⟨u x,hx⟩,?_⟩
       filter_upwards [he] with y he h₁ h₂
-      change g (y.1,u y.1) = 0 ∧ q (y.1,u y.1) = 0
+      change g (y.1,u y.1) = 0 ∧ (y.1,u y.1) ∈ S
       rw [he h₁,Prod.eta]
       exact ⟨h₁,h₂⟩
     exact ⟨∅,ZerosAt.empty,fun _ h => h.elim,((hg b).continuousAt.eventually_ne hb).mono fun _ h he => (h he).elim⟩
@@ -69,5 +69,13 @@ theorem equations_compact_projection {g : E × V → F} {q : E × V → G}
   intro h
   obtain ⟨b,_,hb⟩ := mem_iUnion₂.mp h
   exact he b x hb
+
+theorem equations_compact_projection {g : E × V → F} {q : E × V → G}
+    (hg : ∀ b, AnalyticAt ℂ g (0,b)) (hq : ∀ b, AnalyticAt ℂ q (0,b))
+    (hr : ∀ b, g (0,b) = 0 → ∃ u : E → V, AnalyticAt ℂ u 0 ∧ u 0 = b ∧
+      ∀ᶠ y in 𝓝 ((0:E),b), g y = 0 → u y.1 = y.2) {K : Set V} (hK : IsCompact K) :
+    ∃ A : Set E, ZerosAt A 0 ∧ ∀ᶠ x in 𝓝 0,
+      (∀ b ∈ K, g (x,b) = 0 → q (x,b) = 0 → x ∈ A) ∧ (x ∈ A → ∃ b, g (x,b) = 0 ∧ q (x,b) = 0) := by
+  exact zeros_compact_projection hg (fun b => ZerosAt.finiteDimensional (hq b)) hr hK
 
 end ZilberPink.ComplexGerms

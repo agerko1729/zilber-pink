@@ -146,6 +146,129 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.DominantPresentations
+#print ZilberPink.Coordinates.Variation.FreeDominant
+#print ZilberPink.Coordinates.Variation.FreeCrossingPullback
+#print ZilberPink.Coordinates.PeriodCompanion
+#print ZilberPink.Coordinates.ProjectiveModel.FiniteLoopRealization
+#print ZilberPink.Coordinates.CuspSymmetry.AnalyticTest
+#print ZilberPink.Coordinates.CuspSymmetry.Good
+#check ZilberPink.Coordinates.atypicalLocus_of_jets_and_presentations
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_jets_and_presentations
+#check ZilberPink.Coordinates.atypicalLocus_of_sectors_and_presentations
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_sectors_and_presentations
+#check ZilberPink.Coordinates.arithmeticFiniteness_of_jets_and_presentations
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_jets_and_presentations
+#check ZilberPink.Coordinates.DominantPresentations.imageGeometry
+#print axioms ZilberPink.Coordinates.DominantPresentations.imageGeometry
+#check ZilberPink.Coordinates.DominantPresentations.of_realizations
+#print axioms ZilberPink.Coordinates.DominantPresentations.of_realizations
+#check ZilberPink.Coordinates.properSingularGeometry
+#print axioms ZilberPink.Coordinates.properSingularGeometry
+#check ZilberPink.Coordinates.Variation.FreeDominant.geometry
+#print axioms ZilberPink.Coordinates.Variation.FreeDominant.geometry
+#check ZilberPink.Coordinates.Variation.FreeDominant.conclusion
+#print axioms ZilberPink.Coordinates.Variation.FreeDominant.conclusion
+#check ZilberPink.Coordinates.Variation.domainGeometry_free
+#print axioms ZilberPink.Coordinates.Variation.domainGeometry_free
+#check ZilberPink.Coordinates.Variation.thirdKernel_index
+#print axioms ZilberPink.Coordinates.Variation.thirdKernel_index
+#check ZilberPink.Coordinates.Variation.free_of_thirdKernel
+#print axioms ZilberPink.Coordinates.Variation.free_of_thirdKernel
+#check ZilberPink.Coordinates.Variation.isClosed_singular_compactLifts
+#print axioms ZilberPink.Coordinates.Variation.isClosed_singular_compactLifts
+#check ZilberPink.Coordinates.Variation.isClosed_orderThreshold_of_exactCrossing
+#print axioms ZilberPink.Coordinates.Variation.isClosed_orderThreshold_of_exactCrossing
+#check ZilberPink.Coordinates.ProjectiveModel.full_of_proper_match
+#print axioms ZilberPink.Coordinates.ProjectiveModel.full_of_proper_match
+#check ZilberPink.Coordinates.CuspSymmetry.bound
+#print axioms ZilberPink.Coordinates.CuspSymmetry.bound
+#check ZilberPink.Coordinates.CuspSymmetry.finite_tuples
+#print axioms ZilberPink.Coordinates.CuspSymmetry.finite_tuples
+#check ZilberPink.Coordinates.Tensor.exists_commutation_code
+#print axioms ZilberPink.Coordinates.Tensor.exists_commutation_code
+#check ZilberPink.Coordinates.Variation.PowerCusp.same_tensor_pencil
+#print axioms ZilberPink.Coordinates.Variation.PowerCusp.same_tensor_pencil
+#check ZilberPink.Coordinates.Variation.PowerCusp.symmetry_zeros
+#print axioms ZilberPink.Coordinates.Variation.PowerCusp.symmetry_zeros
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.FineData.exists_simultaneous_probes
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.FineData.exists_simultaneous_probes
+#check ZilberPink.Precision.LineApprox.exists_simultaneous_returns
+#print axioms ZilberPink.Precision.LineApprox.exists_simultaneous_returns
+#check ZilberPink.Precision.LineApprox.rational_equivariant
+#print axioms ZilberPink.Precision.LineApprox.rational_equivariant
+#check ZilberPink.Precision.LineApprox.exists_simultaneous_returns_over
+#print axioms ZilberPink.Precision.LineApprox.exists_simultaneous_returns_over
+#check ZilberPink.Precision.LineApprox.fixedAut_relative
+#print axioms ZilberPink.Precision.LineApprox.fixedAut_relative
+#check ZilberPink.ComplexGerms.LocalBranch.graph_of_frequent
+#print axioms ZilberPink.ComplexGerms.LocalBranch.graph_of_frequent
+#check ZilberPink.GramVolume.derivative_logdet
+#print axioms ZilberPink.GramVolume.derivative_logdet
+#check ZilberPink.GramVolume.gradient
+#print axioms ZilberPink.GramVolume.gradient
+#check ZilberPink.GramVolume.field_variation
+#print axioms ZilberPink.GramVolume.field_variation
+#check ZilberPink.GramVolume.exists_anchor
+#print axioms ZilberPink.GramVolume.exists_anchor
+#check ZilberPink.GramVolume.leak_metric
+#print axioms ZilberPink.GramVolume.leak_metric
+#check ZilberPink.GramVolume.bridge
+#print axioms ZilberPink.GramVolume.bridge
+#check ZilberPink.GramVolume.positive_of_tests
+#print axioms ZilberPink.GramVolume.positive_of_tests
+#check ZilberPink.GramVolume.energy_transport
+#print axioms ZilberPink.GramVolume.energy_transport
+#check ZilberPink.GramVolume.energy_circle
+#print axioms ZilberPink.GramVolume.energy_circle
+#check ZilberPink.GramVolume.energy_gate
+#print axioms ZilberPink.GramVolume.energy_gate
+#check ZilberPink.GramVolume.decay
+#print axioms ZilberPink.GramVolume.decay
+#check ZilberPink.GramVolume.displacement_bound
+#print axioms ZilberPink.GramVolume.displacement_bound
+#check ZilberPink.GramVolume.displacement_decay
+#print axioms ZilberPink.GramVolume.displacement_decay
+#check ZilberPink.GramVolume.word_displacement
+#print axioms ZilberPink.GramVolume.word_displacement
+#check ZilberPink.GramVolume.degree_displacement
+#print axioms ZilberPink.GramVolume.degree_displacement
+#check ZilberPink.GramVolume.degree_accuracy
+#print axioms ZilberPink.GramVolume.degree_accuracy
+#check ZilberPink.GramRadius.deficit
+#print axioms ZilberPink.GramRadius.deficit
+#check ZilberPink.GramRadius.nested
+#print axioms ZilberPink.GramRadius.nested
+#check ZilberPink.GramRadius.control_of_constant
+#print axioms ZilberPink.GramRadius.control_of_constant
+#check ZilberPink.GramRadius.control_of_density
+#print axioms ZilberPink.GramRadius.control_of_density
+#check ZilberPink.GramRadius.word_displacement
+#print axioms ZilberPink.GramRadius.word_displacement
+#check ZilberPink.GramRadius.sum_bound
+#print axioms ZilberPink.GramRadius.sum_bound
+#check ZilberPink.GramRadius.fiber_bound
+#print axioms ZilberPink.GramRadius.fiber_bound
+#check ZilberPink.GramRadius.exists_invariant
+#print axioms ZilberPink.GramRadius.exists_invariant
+#check ZilberPink.GramRadius.gate_bound
+#print axioms ZilberPink.GramRadius.gate_bound
+#check ZilberPink.GramRadius.conjugate_gate
+#print axioms ZilberPink.GramRadius.conjugate_gate
+#check ZilberPink.GramRadius.short_gate
+#print axioms ZilberPink.GramRadius.short_gate
+#check ZilberPink.GramRadius.mixed_gate
+#print axioms ZilberPink.GramRadius.mixed_gate
+#check ZilberPink.GramRadius.transport_bound
+#print axioms ZilberPink.GramRadius.transport_bound
+#check ZilberPink.GramRadius.boundary_gate
+#print axioms ZilberPink.GramRadius.boundary_gate
+#check ZilberPink.GramRadius.boundary_transport
+#print axioms ZilberPink.GramRadius.boundary_transport
+#check ZilberPink.GramRadius.ordinary_limit
+#print axioms ZilberPink.GramRadius.ordinary_limit
+#check ZilberPink.GramRadius.gate_decay
+#print axioms ZilberPink.GramRadius.gate_decay
 #print ZilberPink.Coordinates.HigherImageGeometry
 #print ZilberPink.Coordinates.Variation.ResidualImageGeometry
 #print ZilberPink.Coordinates.ProjectiveModel.HasExactCrossingCover

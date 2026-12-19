@@ -69,19 +69,20 @@ private theorem homogeneous_bilinearWord (A : Slot r 2 → Mat r) :
 
 /-- The bound is the same for every family of integral isometries.
 No frame or base point enters its choice. -/
-theorem exists_commutation_word (hn : Q.det ≠ 0) :
-    ∃ K : ℕ, ∀ E : Slot r 2 → Mat r, (∀ c, FixedSpan.Integral (E c)) →
+theorem exists_commutation_code (hn : Q.det ≠ 0) :
+    ∃ (P : Mat r) (K : ℕ), IsUnit P ∧ ∀ E : Slot r 2 → Mat r, (∀ c, FixedSpan.Integral (E c)) →
       (∀ c v u, pairing Q ((E c).mulVec v) ((E c).mulVec u) = pairing Q v u) →
-      ∃ v : Word r 2 1 → ℂ, IntegralVec v ∧ (pair 2 1 Q v v).re ≤ K ∧
+      let v := bilinearWord (fun c => E c * P)
+      IntegralVec v ∧ (pair 2 1 Q v v).re ≤ K ∧
         ∀ (w : ℤ) (a : Fin r → ℤ) (B : Mat r), Polarized w a Q B →
           (Balanced w a B v ↔ ∀ T ∈ pointGroup w a B, ∀ c, Commute T (E c)) := by
   obtain ⟨P, hP, hu, he⟩ := exists_dual hn
   let u := bilinearWord (fun _ => P)
   obtain ⟨K, hK⟩ := exists_nat_ge (pair 2 1 Q u u).re
-  refine ⟨K, fun E hi hQ => ?_⟩
+  refine ⟨P, K, hu, fun E hi hQ => ?_⟩
   let v := bilinearWord (fun c => E c * P)
   have hv := integral_mul_word hP hi
-  refine ⟨v, hv, ?_, fun w a B hB => ?_⟩
+  refine ⟨hv, ?_, fun w a B hB => ?_⟩
   · rw [show pair 2 1 Q v v = pair 2 1 Q u u from pair_bilinearWord_of_isometry P E hQ]
     exact hK
   have hu' : u ∈ hodgeVectors w a B 2 1 (w * 2) := by
@@ -123,5 +124,16 @@ theorem exists_commutation_word (hn : Q.det ≠ 0) :
     apply congrArg bilinearWord
     funext j
     rw [← mul_assoc T, (h _ ht j).eq, mul_assoc (E j), mul_assoc (E j), he', mul_smul_comm]
+
+/-- The bound is the same for every family of integral isometries.
+No frame or base point enters its choice. -/
+theorem exists_commutation_word (hn : Q.det ≠ 0) :
+    ∃ K : ℕ, ∀ E : Slot r 2 → Mat r, (∀ c, FixedSpan.Integral (E c)) →
+      (∀ c v u, pairing Q ((E c).mulVec v) ((E c).mulVec u) = pairing Q v u) →
+      ∃ v : Word r 2 1 → ℂ, IntegralVec v ∧ (pair 2 1 Q v v).re ≤ K ∧
+        ∀ (w : ℤ) (a : Fin r → ℤ) (B : Mat r), Polarized w a Q B →
+          (Balanced w a B v ↔ ∀ T ∈ pointGroup w a B, ∀ c, Commute T (E c)) := by
+  obtain ⟨P,K,_,hP⟩ := exists_commutation_code hn
+  exact ⟨K,fun E hi hQ => ⟨_,hP E hi hQ⟩⟩
 
 end ZilberPink.Coordinates.Tensor

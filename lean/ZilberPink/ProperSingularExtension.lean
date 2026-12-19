@@ -1,3 +1,5 @@
+import ZilberPink.PeriodCompanionPull
+import ZilberPink.PeriodDomainCrossing
 import ZilberPink.ProperSingularGeometry
 import ZilberPink.ExactPresentations
 import ZilberPink.GOMonodromy
@@ -18,13 +20,13 @@ variable {X T : Type} [TopologicalSpace X] [TopologicalSpace T]
 
 variable [IrreducibleSpace X] {U : Set X} [IrreducibleSpace U] {ho : IsOpen U}
 
-theorem Variation.domainGeometry_of_free_extension (V : Variation (M.restrictOpen ho) r)
+theorem Variation.geometry_and_companion_of_extension (V : Variation (M.restrictOpen ho) r)
     (hs : M.Smooth) (hk : M.ClassicallyCompact) (ht : M.CoordinateBoundary U)
-    (hp : ProperSingularGeometry) (hc : CrossingPresentations)
+    (hp : ProperSingularGeometry)
     {z : U} (hΓ : V.monodromyGroup z ≤ Γ)
     (hl : V.DomainLevel (M.smooth_restrictOpen ho hs) z Γ)
     (hfree : ∀ e ∈ V.monodromyGroup z, IsOfFinOrder e → e = 1) :
-    V.DomainGeometry hΓ := by
+    V.DomainGeometry hΓ ∧ V.HasPeriodCompanion hΓ := by
   let B := {x | V.FiniteMonodromyAt x}
   obtain ⟨hb,hu,hi,W,he,hp'⟩ := V.exists_proper_variation_extension hs hk ht z hfree
   letI : IrreducibleSpace B := hi
@@ -45,9 +47,22 @@ theorem Variation.domainGeometry_of_free_extension (V : Variation (M.restrictOpe
   have G := (W.pullback_monodromyGroup_eq hf hb' hi' hi'' z) ▸ H
   have L := (W.pullback_domainLevel_iff hf hb' ho' (hf.denseRange_of_points hd) z Γ).mp
     (by rwa [he])
-  have R := hp.applies W hb' (hc ⟨_,_,_,hb'⟩) G L (hp' _ Γ G L)
+  have hc := V.exactCrossing_finiteMonodromy ho' hΓ hl ht
+  have R := hp.applies W hb' (hc.hasExactCrossingCover hb hs hk) G L (hp' _ Γ G L)
   have h := W.pullback_domainGeometry hf hb' ho' G H hd R
-  simpa only [he] using h
+  have h' := W.proper_pullback_companion hf hb' ho' (hf.denseRange_of_points hd) G H (hp' _ Γ G L) R
+  constructor
+  · simpa only [he] using h
+  simpa only [he] using h'
+
+theorem Variation.domainGeometry_of_free_extension (V : Variation (M.restrictOpen ho) r)
+    (hs : M.Smooth) (hk : M.ClassicallyCompact) (ht : M.CoordinateBoundary U)
+    (hp : ProperSingularGeometry)
+    {z : U} (hΓ : V.monodromyGroup z ≤ Γ)
+    (hl : V.DomainLevel (M.smooth_restrictOpen ho hs) z Γ)
+    (hfree : ∀ e ∈ V.monodromyGroup z, IsOfFinOrder e → e = 1) :
+    V.DomainGeometry hΓ :=
+  (V.geometry_and_companion_of_extension hs hk ht hp hΓ hl hfree).1
 
 end
 end ZilberPink.Coordinates

@@ -63,13 +63,10 @@ private theorem guard_count (hm : f.Monic) {x : Vec n} {k : ℕ} (hx : eval x (g
   exact (rootTest_degree (hm.map _) (hm.natDegree_map _) (fun _ =>
     ((Polynomial.natDegree_iterate_derivative _ k).trans (Nat.sub_le _ _)).trans_eq (hm.natDegree_map _))).symm
 
-theorem exists_good_equation (hm : f.Monic) (ha : Covariant f) :
-    ∃ p : Poly n, p ≠ 0 ∧ (∀ (σ : ArithmeticAut) x, eval (σ ∘ x) p = σ (eval x p)) ∧
-      ∀ x, eval x p ≠ 0 → x ∈ good f := by
+private theorem good_prod_guard (hm : f.Monic) :
+    ∀ x, eval x (∏ k : Fin f.natDegree, guard f k.val) ≠ 0 → x ∈ good f := by
   let p := ∏ k : Fin f.natDegree, guard f k.val
-  refine ⟨p, Finset.prod_ne_zero_iff.mpr (fun k _ => guard_ne f k.val),?_,?_⟩
-  · intro σ x
-    simp only [p,map_prod,guard_map f ha]
+  change ∀ x, eval x p ≠ 0 → _
   intro x hx
   have h (y : Vec n) (hy : eval y p ≠ 0) (k : Fin f.natDegree) : eval y (guard f k.val) ≠ 0 := by
     unfold p at hy
@@ -78,6 +75,18 @@ theorem exists_good_equation (hm : f.Monic) (ha : Covariant f) :
   apply good_of_missed hm
   filter_upwards [p.continuous_eval.continuousAt.eventually_ne hx] with y hy k
   rw [guard_count f hm (h y hy k),guard_count f hm (h x hx k)]
+
+theorem exists_good_open (hm : f.Monic) :
+    ∃ p : Poly n, p ≠ 0 ∧ ∀ x, eval x p ≠ 0 → x ∈ good f :=
+  ⟨∏ k : Fin f.natDegree, guard f k.val,Finset.prod_ne_zero_iff.mpr (fun k _ => guard_ne f k.val),good_prod_guard f hm⟩
+
+theorem exists_good_equation (hm : f.Monic) (ha : Covariant f) :
+    ∃ p : Poly n, p ≠ 0 ∧ (∀ (σ : ArithmeticAut) x, eval (σ ∘ x) p = σ (eval x p)) ∧
+      ∀ x, eval x p ≠ 0 → x ∈ good f := by
+  let p := ∏ k : Fin f.natDegree, guard f k.val
+  refine ⟨p,Finset.prod_ne_zero_iff.mpr (fun k _ => guard_ne f k.val),?_,good_prod_guard f hm⟩
+  intro σ x
+  simp only [p,map_prod,guard_map f ha]
 
 end
 end ZilberPink.PathCover.PolynomialOpen

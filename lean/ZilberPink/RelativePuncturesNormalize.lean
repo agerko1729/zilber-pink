@@ -13,7 +13,7 @@ noncomputable section
 
 variable {d k : ℕ} {g : Polynomial (Poly (d+k))} {U : Set (Vec d)}
 
-private theorem normalize_eval (x : Vec (d+k)) (z : ℂ) (h : eval x g.leadingCoeff ≠ 0) :
+theorem normalize_eval_iff {n : ℕ} {g : Polynomial (Poly n)} (x : Vec n) (z : ℂ) (h : eval x g.leadingCoeff ≠ 0) :
     g.integralNormalization.eval₂ (eval x) (eval x g.leadingCoeff * z) ≠ 0 ↔ g.eval₂ (eval x) z ≠ 0 := by
   by_cases hd : g.natDegree = 0
   · obtain ⟨a,rfl⟩ : ∃ a, g = Polynomial.C a := ⟨_,Polynomial.eq_C_of_natDegree_eq_zero hd⟩
@@ -22,6 +22,10 @@ private theorem normalize_eval (x : Vec (d+k)) (z : ℂ) (h : eval x g.leadingCo
     simp [Polynomial.integralNormalization_C ha,h]
   rw [Polynomial.integralNormalization_eval₂_leadingCoeff_mul (Nat.one_le_iff_ne_zero.mpr hd),
     mul_ne_zero_iff,and_iff_right (pow_ne_zero _ h)]
+
+private theorem normalize_eval (x : Vec (d+k)) (z : ℂ) (h : eval x g.leadingCoeff ≠ 0) :
+    g.integralNormalization.eval₂ (eval x) (eval x g.leadingCoeff * z) ≠ 0 ↔ g.eval₂ (eval x) z ≠ 0 :=
+  normalize_eval_iff x z h
 
 variable (h : ∀ x ∈ base U k, eval x g.leadingCoeff ≠ 0)
 
