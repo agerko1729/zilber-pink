@@ -127,6 +127,7 @@ import ZilberPink.DominatingSheet
 import ZilberPink.EAConclusion
 import ZilberPink.Energy
 import ZilberPink.Entropy
+import ZilberPink.EqualPeriodCurve
 import ZilberPink.ExceptionalPeriods
 import ZilberPink.FFRealization
 import ZilberPink.Filtered
@@ -147,6 +148,7 @@ import ZilberPink.HeightCost
 import ZilberPink.ImageCurves
 import ZilberPink.JointRanks
 import ZilberPink.LatticeNaturality
+import ZilberPink.LieDescentExistence
 import ZilberPink.LieSubpower
 import ZilberPink.LocalLattice
 import ZilberPink.LowDomainOptima
@@ -163,6 +165,8 @@ import ZilberPink.MUBracket
 import ZilberPink.MXProjection
 import ZilberPink.Main
 import ZilberPink.MarkedLieDescent
+import ZilberPink.MarkingHomotopyEnergy
+import ZilberPink.MotionUniform
 import ZilberPink.NPPropagation
 import ZilberPink.NonDensity
 import ZilberPink.OBModel
@@ -178,6 +182,7 @@ import ZilberPink.PeriodFiniteness
 import ZilberPink.PeriodQuotient
 import ZilberPink.PeriodSource
 import ZilberPink.PointComparison
+import ZilberPink.PointedSpread
 import ZilberPink.PolarizedQuotient
 import ZilberPink.Presentations
 import ZilberPink.ProjectiveChow
@@ -197,6 +202,7 @@ import ZilberPink.RegularRelations
 import ZilberPink.RepresentationTrace
 import ZilberPink.SMDomain
 import ZilberPink.SampleFlagTests
+import ZilberPink.SchottkyParameter
 import ZilberPink.SmallMovingEveryLevel
 import ZilberPink.SmoothCover
 import ZilberPink.SmoothCurves

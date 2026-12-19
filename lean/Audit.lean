@@ -146,6 +146,84 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Energy.Motion.Markings
+#print ZilberPink.Energy.Motion.Nearby
+#print ZilberPink.Energy.Motion.Punctures
+#print ZilberPink.Energy.Motion.gradientCost
+#print ZilberPink.Coordinates.PointedSpread
+#print ZilberPink.Energy.Cutoff.CuspScale
+#check ZilberPink.Energy.Motion.Markings.with_cutoff
+#print axioms ZilberPink.Energy.Motion.Markings.with_cutoff
+#check ZilberPink.Energy.Motion.Markings.gradient_disk
+#print axioms ZilberPink.Energy.Motion.Markings.gradient_disk
+#check ZilberPink.Energy.Motion.Punctures.log_energy_disk
+#print axioms ZilberPink.Energy.Motion.Punctures.log_energy_disk
+#check ZilberPink.Energy.Motion.Punctures.lift_disk
+#print axioms ZilberPink.Energy.Motion.Punctures.lift_disk
+#check ZilberPink.Energy.Motion.Extends.motions
+#print axioms ZilberPink.Energy.Motion.Extends.motions
+#check ZilberPink.Energy.Motion.extends_unit
+#print axioms ZilberPink.Energy.Motion.extends_unit
+#check ZilberPink.Coordinates.ModelObj.exists_pointedSpread
+#print axioms ZilberPink.Coordinates.ModelObj.exists_pointedSpread
+#check ZilberPink.Coordinates.PointedSpread.regular_iff
+#print axioms ZilberPink.Coordinates.PointedSpread.regular_iff
+#check ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.dimension_gain_envelope
+#print axioms ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.dimension_gain_envelope
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_solution_of_mem_closure
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_solution_of_mem_closure
+#check ZilberPink.Specialization.exists_arithmeticAut
+#print axioms ZilberPink.Specialization.exists_arithmeticAut
+#check ZilberPink.Coordinates.Variation.isClosed_period_relation_one
+#print axioms ZilberPink.Coordinates.Variation.isClosed_period_relation_one
+#check ZilberPink.Coordinates.Variation.diskTest_equal_period
+#print axioms ZilberPink.Coordinates.Variation.diskTest_equal_period
+#check ZilberPink.Coordinates.Variation.isClosed_equal_period_one
+#print axioms ZilberPink.Coordinates.Variation.isClosed_equal_period_one
+#check ZilberPink.Coordinates.Variation.degreeCut_period_fibers_one
+#print axioms ZilberPink.Coordinates.Variation.degreeCut_period_fibers_one
+#check ZilberPink.Coordinates.Variation.bound_period_fibers_one
+#print axioms ZilberPink.Coordinates.Variation.bound_period_fibers_one
+#check ZilberPink.Coordinates.Variation.bound_period_component_sections_one
+#print axioms ZilberPink.Coordinates.Variation.bound_period_component_sections_one
+#check ZilberPink.Coordinates.Variation.exists_dominant_period_curve
+#print axioms ZilberPink.Coordinates.Variation.exists_dominant_period_curve
+#check ZilberPink.Coordinates.Variation.MonodromySplit.eq_one_of_local_bracket
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.eq_one_of_local_bracket
+#check ZilberPink.Fuchsian.unique_of_moving
+#print axioms ZilberPink.Fuchsian.unique_of_moving
+#check ZilberPink.Fuchsian.Horizontal.conjugate_equation
+#print axioms ZilberPink.Fuchsian.Horizontal.conjugate_equation
+#check ZilberPink.Fuchsian.arithmetic_of_logarithmic_moving
+#print axioms ZilberPink.Fuchsian.arithmetic_of_logarithmic_moving
+#check ZilberPink.Fuchsian.exists_arithmetic_filtered_lie_iso
+#print axioms ZilberPink.Fuchsian.exists_arithmetic_filtered_lie_iso
+#check ZilberPink.Schottky.norm_deriv_le
+#print axioms ZilberPink.Schottky.norm_deriv_le
+#check ZilberPink.Schottky.norm_secant_sub_le
+#print axioms ZilberPink.Schottky.norm_secant_sub_le
+#check ZilberPink.Schottky.exists_punctured_disk
+#print axioms ZilberPink.Schottky.exists_punctured_disk
+#check ZilberPink.Energy.Motion.consistent_deriv
+#print axioms ZilberPink.Energy.Motion.consistent_deriv
+#check ZilberPink.Energy.Motion.consistent_of_punctured_disk
+#print axioms ZilberPink.Energy.Motion.consistent_of_punctured_disk
+#check ZilberPink.Energy.Cut.MarkedMotion.marked_base
+#print axioms ZilberPink.Energy.Cut.MarkedMotion.marked_base
+#check ZilberPink.Energy.Cut.wholeEnergy_moveCover_eq
+#print axioms ZilberPink.Energy.Cut.wholeEnergy_moveCover_eq
+#check ZilberPink.Energy.Cutoff.CuspScale.area
+#print axioms ZilberPink.Energy.Cutoff.CuspScale.area
+#check ZilberPink.Energy.Cutoff.CuspScale.exists_planarCutoff
+#print axioms ZilberPink.Energy.Cutoff.CuspScale.exists_planarCutoff
+#check ZilberPink.Energy.Cutoff.CuspScale.nonempty_of_nonempty
+#print axioms ZilberPink.Energy.Cutoff.CuspScale.nonempty_of_nonempty
+#check ZilberPink.Energy.Cutoff.CuspScale.exists_uniform_disk
+#print axioms ZilberPink.Energy.Cutoff.CuspScale.exists_uniform_disk
+#check ZilberPink.Energy.Cutoff.CuspScale.uniform_area
+#print axioms ZilberPink.Energy.Cutoff.CuspScale.uniform_area
+#check ZilberPink.Energy.Cutoff.CuspScale.exists_uniform_cutoff
+#print axioms ZilberPink.Energy.Cutoff.CuspScale.exists_uniform_cutoff
 #print ZilberPink.Coordinates.HigherPeriodGeometry
 #print ZilberPink.Coordinates.SplitLimit.GradedEnd
 #print ZilberPink.Coordinates.SplitLimit.GradedEnd.Tests

@@ -178,13 +178,55 @@ for $\|d\log E\|\le b$ is that, at each center $a$ and for every
 $R>b(a)/2$, nearby points $s$ admit marked motions with Beltrami
 bound $R|s-a|$. This requires positive energies.
 
-The cutoff construction gives a local Lipschitz constant that can depend
-on the configuration. The sharp bound by the hyperbolic metric in
-[the manuscript](../main.tex) would require a uniform motion estimate,
-such as the cited holomorphic motion theorem of Słodkowski, and
-an energy comparison for quasiconformal maps of weaker regularity.
-The local construction does not establish the second variation
-inequality or assemble the global family of marked characters.
+The elementary bump construction gives a local Lipschitz constant depending on the configuration. Below we obtain a polynomial bound independent of the configuration for the logarithmic derivative. We do not prove the sharp metric inequality of [the manuscript](../main.tex) based on Słodkowski's theorem. The second variation inequality and the family of marked characters require separate arguments.
+
+### Disk derivatives and transport of the marking
+
+For every holomorphic $f$ on the unit disk omitting $0$ and $1$, [Schottky](ZilberPink/Schottky.lean) proves
+
+$$|f'(0)|\le16000|f(0)|(1+|\log |f(0)||).$$
+
+The proof [lifts](ZilberPink/SchottkyLift.lean) the logarithm divided by $2\pi i$ through the hyperbolic cosine. The lifted map omits values [within distance ten](ZilberPink/SchottkyOmit.lean) of every complex number. [SchottkyGrowth](ZilberPink/SchottkyGrowth.lean) bounds its derivative using Schwarz's estimate on a holomorphic square root. Applying the result to a ratio of moving puncture differences [compares two secants](ZilberPink/SchottkySecant.lean) of their velocities. [SchottkyMotion](ZilberPink/SchottkyMotion.lean) compares even disjoint pairs by joining them with an edge of controlled length. The velocity is divided by $320000$ in the consistency condition.
+
+[MarkingHomotopy](ZilberPink/MarkingHomotopy.lean) transports a supplied equivariant marking to an alternative smooth plane diffeomorphism. The original and new plane maps must agree off the domain, and their real derivatives must differ from the identity by at most $1/16$ everywhere in operator norm. [MarkingHomotopyEnergy](ZilberPink/MarkingHomotopyEnergy.lean) proves equality of the sets of energies on the two transported coverings under the same bounds and agreement, assuming only differentiability of the plane homeomorphisms. This uses continuous lifts of a straight homotopy, with equivariance from uniqueness of path lifts.
+
+### A smooth infinitesimal extension
+
+Here is how the proof avoids a loss proportional to the inverse separation of two moving punctures. At a point $x$ distinct from all sites $p_i$, put $r_i=|x-p_i|$, $R^2=(\sum_i r_i^{-2})^{-1}$ and $w_i=R^2/r_i^2$. Clearing denominators [extends the weights smoothly](ZilberPink/MotionWeights.lean) across the sites. For each ordered pair $i\ne j$ use the secant of the normalized velocity $u$, and put
+$$
+B_{ij}=\frac{r_i^2+r_j^2}{R\,|p_i-p_j|}.
+$$
+For each real component $s_{ij}$ of the secants, use the smooth estimate
+$$
+-\log\left(e^{-\sum|s_{ij}|}+\sum B_{ij}^{-2} e^{-s_{ij}}\right).
+$$
+The Schottky comparison [controls the error](ZilberPink/MotionApprox.lean) for each pair. The derivative of the estimate has norm at most $6/R$. Combine the two components into $S$ and take the [velocity field](ZilberPink/MotionField.lean)
+$$
+W(x)=\sum_i w_i(x)\big(u_i+S(x)(x-p_i)\big).
+$$
+Subtract the fit of a nearest puncture when differentiating the weights. The identity $w_i r_i^2=R^2$ [cancels the small-distance factors](ZilberPink/MotionDifferential.lean). The resulting bound on $dW-S$ is polynomial in the number of sites. The size of $S$ itself is bounded for a fixed configuration. A [smooth correction with vanishing parameter derivative](ZilberPink/MotionCorrection.lean) gives the exact displacements. Thus [small plane diffeomorphisms](ZilberPink/MotionHomeomorph.lean) realize the motion with controlled dilatation.
+
+### Test disks and cusp area
+
+For $n\ge 1$ finite planar punctures $P$, choose $0<\varepsilon\le R$ with $3\varepsilon$ at most the distance between any two distinct punctures and $|p|\le R/2$ for every $p\in P$. Such scales always exist. Write $d$ for the distance from $x$ to the nearest puncture. [MotionCuspScale](ZilberPink/MotionCuspScale.lean) takes the reciprocal of the largest of $d$, $2d\log(\varepsilon/d)$ and $2|x|\log(|x|/R)$. The reciprocal is zero at a puncture. [MotionCusp](ZilberPink/MotionCusp.lean) bounds the integral of its square on the plane by $400(1+\log(R/\varepsilon))(n+1)$.
+
+[MotionCuspGaps](ZilberPink/MotionCuspGaps.lean) also takes the maximum over $p\in P$ of
+
+$$|x-p|\min_{q\in P}|\log |x-p|-\log |q-p||,$$
+
+with $\log 0=0$ in this formula. Let $\rho$ be the reciprocal of the enlarged speed, again zero on $P$. It is measurable and positive and continuous off $P$. At each $x\notin P$ a [holomorphic disk](ZilberPink/MotionCuspAnnulus.lean) in the complement has center $x$ and derivative of magnitude $1/\rho(x)$ at zero. [MotionCuspUniform](ZilberPink/MotionCuspUniform.lean) proves $\int_{\mathbb C}\rho^2\le160n^2$ by summing integrable profiles over ordered pairs of punctures. For every $T,K>0$ it gives a cutoff equal to one at depth up to $T$ and supported at depth up to $2T$, with variation in this larger region against $K\rho$ at most $2\pi K(n+1)/T$. The area bound is independent of separation. These are explicit estimates for the disk comparison and cutoff arguments of [§3](../main.tex). No identification of $\rho$ with the hyperbolic metric or sharp extension theorem for holomorphic motions is asserted.
+
+### Energy on a covering of the parameter plane
+
+Let $q\ge1$ be the number of finite punctures on the moving line, and set
+$$K(q)=1280000q\big(12+16(q^2+3)\big).$$
+The [disk bound](ZilberPink/MotionGradient.lean) applies to the energy infimum in the class of equivariant $C^1$ metrics of integrable density. At a parameter $a$ with positive energy it gives
+$$
+\|d\log E(a)\|\le K(q)/|T'(0)|
+$$
+for every holomorphic disk $T$ into the parameter domain with $T(0)=a$ and $T'(0)\ne0$. The differential is in the coordinate of the parameter atlas, at points of differentiability. [Local Lipschitz continuity](ZilberPink/MotionAtlas.lean) makes the bound applicable almost everywhere. Branches of the punctures can permute around the parameter punctures. The [test disk lifts](ZilberPink/MotionLift.lean) to single-valued branches with the specified central values. A marking includes the local covering spaces, their representations, nonempty energy classes, a motion close to the identity inducing the indicated marking and identification of the energy germ with the infima.
+
+[For positive energies](ZilberPink/MotionUniform.lean), the density $K(q)\rho$ with $\rho$ as above yields the required gradient and exponential cutoff estimates on a parameter plane with any nonempty finite puncture set. The area estimate after scaling is $160 K(q)^2 n^2$. These bounds assume the marked family. They leave the weak sign condition for $-1/E$, the arithmetic bound on the reduced degree and the lifted paths to be proved.
 
 ## Arbitrary planar coverings in §3.3
 
@@ -224,7 +266,7 @@ reciprocal distance to the punctures.
 
 Applying these results to the manuscript still requires constructing
 the family of character covers and minimizing energies, proving the
-variation and metric bounds, comparing the scalar energies with those
+second variation and verifying the marking hypotheses for the gradient bound, comparing the scalar energies with those
 on the parameter cover and supplying the short lifted generator paths.
 
 ## Conditional lifting
