@@ -1045,6 +1045,18 @@ example {n : ℕ} (x : Vec n) : ∃ (d : ℕ) (c : Specialization.Chart x d), c.
 #check ZilberPink.Scalar.algebraic_of_weight_comparison
 #check ZilberPink.FiberPower.uniform_fiber_optima
 #check ZilberPink.Fixed.retained_quotient
+#check ZilberPink.OrbitDescent.configurationRatios_iff_algebraic
+#check ZilberPink.OrbitDescent.wedgeComparison_iff
+#check ZilberPink.OrbitDescent.exists_algebraic_diagram
+#check ZilberPink.OrbitDescent.Jet.rational_jet_line
+#check ZilberPink.OrbitDescent.Jet.section_iff_jets
+#check ZilberPink.OrbitDescent.Jet.germ_map_of_comparison
+#check ZilberPink.OrbitDescent.Spread.System.invariant_iff_model
+#check ZilberPink.Separation.Curve.TangentFrame.exists_separatedOn_closure
+#check ZilberPink.Separation.FollowsRational.multiplicityBound
+#check ZilberPink.Coordinates.Variation.MonodromySplit.rational_orbit_iff_square
+#check ZilberPink.Coordinates.Variation.MonodromySplit.padic_orbit_iff_geometric
+#check ZilberPink.Coordinates.Variation.MonodromySplit.BettiSquareExtension.absolute_weight_zero
 
 open Lean Elab Command in
 run_cmd do

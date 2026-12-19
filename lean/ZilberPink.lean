@@ -2,6 +2,9 @@ import ZilberPink.AKIntegral
 import ZilberPink.AMCriterion
 import ZilberPink.AOCurve
 import ZilberPink.ASCriterion
+import ZilberPink.AVSCriterion
+import ZilberPink.AVSProjectAction
+import ZilberPink.AVSWeightZero
 import ZilberPink.AYExtension
 import ZilberPink.AffineObstruction
 import ZilberPink.ArbitraryCoordinates
@@ -79,6 +82,11 @@ import ZilberPink.Main
 import ZilberPink.MarkedLieDescent
 import ZilberPink.NPPropagation
 import ZilberPink.NonDensity
+import ZilberPink.OBModel
+import ZilberPink.ODReverse
+import ZilberPink.OGComparison
+import ZilberPink.OJLinearMap
+import ZilberPink.OPDescent
 import ZilberPink.OrbitGerm
 import ZilberPink.OrbitSpread
 import ZilberPink.PatchComparison
@@ -91,6 +99,7 @@ import ZilberPink.PolarizedQuotient
 import ZilberPink.Presentations
 import ZilberPink.ProjectiveChow
 import ZilberPink.ProperZeroProjection
+import ZilberPink.QCLeaf
 import ZilberPink.QPGeneric
 import ZilberPink.QTAffineField
 import ZilberPink.QTRationalArc
