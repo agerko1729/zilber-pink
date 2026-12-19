@@ -1,5 +1,7 @@
 # What the two graph comparisons prove
 
+**[Two singleton criteria](POINTS.md).** On complex affine opens the library’s analytic conjecture is equivalent to finiteness of maximal atypical singletons for embedded weight-one systems. On rational affine opens finiteness of optimal singletons suffices for all complex closed inputs on arithmetic bases. A separate [pointwise matching hypothesis](ZilberPink/PointRealizationTest.lean) would extend the rational result to general complex bases. The singleton estimates and the matching hypothesis remain open.
+
 The [period guide](PERIOD.md) gives the smaller weight-zero tests with full monodromy Lie algebra and the compact theorem in terms of height, sections and mean jet order. The [general reduction](ZilberPink/ABARealization.lean) separates representability on a cover from arithmetic finiteness on stable bases.
 
 **The general integral Zilber–Pink claim is open in this Lean project.** The key arithmetic deduction is [`OptimalGraphEstimates.finite_defined`](ZilberPink/OptimalGraphEstimates.lean). On a smooth ambient model stable over the algebraic numbers, given the specified graph and size estimates, it proves that a closed arithmetic input has only finitely many optimal subvarieties and that each is defined over the algebraic numbers. The hypotheses concern a particular variation on a fixed base. Defining the base over the algebraic numbers alone does not justify arithmetic descent for arbitrary variations.

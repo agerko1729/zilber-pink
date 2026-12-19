@@ -111,6 +111,8 @@ import ZilberPink.AtypicalLocusSpread
 import ZilberPink.BBTLegendreFactor
 import ZilberPink.BBTPoint
 import ZilberPink.BBTProductDescent
+import ZilberPink.BBTSquareExact
+import ZilberPink.BBTSquareFull
 import ZilberPink.BelyiArithmetic
 import ZilberPink.BelyiSamples
 import ZilberPink.BelyiSplit
@@ -359,6 +361,8 @@ import ZilberPink.QuotientExtension
 import ZilberPink.QuotientFiniteness
 import ZilberPink.RHConnection
 import ZilberPink.RTGraded
+import ZilberPink.RationalPointDescent
+import ZilberPink.RationalPointMatches
 import ZilberPink.RationalPowerCountable
 import ZilberPink.ReachableReturns
 import ZilberPink.ReadingTangentLower
@@ -374,6 +378,7 @@ import ZilberPink.RelativeRootDistance
 import ZilberPink.RelativeTailGaussian
 import ZilberPink.RepresentationTrace
 import ZilberPink.ResolvedComparisons
+import ZilberPink.RestrictedLevelZilberPink
 import ZilberPink.RiemannArithmeticEquivariant
 import ZilberPink.RiemannArithmeticMarkedCurve
 import ZilberPink.RiemannCurveChange

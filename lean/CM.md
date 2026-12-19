@@ -1,5 +1,7 @@
 # Complex multiplication in the Legendre family
 
+[Two full period images](#two-ordered-modular-period-images) give an example where the singular-image clause accounts for every atypical point. The computations here use the full ordered modular level.
+
 [Examples and their Hodge loci](EXAMPLES.md) · [Conjecture and scope](SCOPE.md) · [Axiom audit](Audit.lean)
 
 The [shifted pair](#the-shifted-legendre-pair) and the [fractional linear pair](#a-rational-curve-with-exactly-two-numerical-exceptions) satisfy the analytic Zilber–Pink conclusion in this library. A [criterion for equations in two modular invariants](#two-equations-at-infinity) gives more examples. In each case the arithmetic step is finiteness of simultaneous complex multiplication (CM). This is a special case of the classical André–Oort theory for modular curves. See André's result for the modular square and [Pila's theorem for arbitrary powers](https://annals.math.princeton.edu/2011/173-3/p11). The Lean arguments below prove the stated cases directly. They give no proof for arbitrary products of modular curves or arbitrary integral variations.
@@ -170,7 +172,7 @@ x\longmapsto j(x)=256(1-x+x^2)^3/(x^2(1-x)^2).
 $$
 The second is a [homeomorphism onto the domain quotient](ZilberPink/BBTLegendreParameter.lean). [`analytic_extensions`](ZilberPink/BBTLegendreCharts.lean) proves both local holomorphic extension equations in an arbitrary quotient embedding chart. In particular the factorization works at the elliptic branch values $0$ and $1728$.
 
-A [polarized filtration frame](ZilberPink/BBTLegendreSlope.lean) gives a slope in the upper half-plane. The [one-dimensional real domain](ZilberPink/BBTLegendreDomain.lean) contains all such flags. The modular function $\Delta.J+768$ in the library’s normalization [separates the integral orbits](ZilberPink/BBTLegendreClasses.lean) and [agrees with the rational $j$-function after any path transport](ZilberPink/BBTLegendrePeriod.lean). The inverse preserves holomorphic germs by [descent through a locally open analytic map of curves](ZilberPink/BBTLegendreDescent.lean). This uses the analytic inverse function theorem off isolated critical points and the removable singularity theorem at the center.
+A [polarized filtration frame](ZilberPink/BBTLegendreSlope.lean) gives a slope in the upper half-plane. The [real identity orbit of complex dimension one](ZilberPink/BBTLegendreDomain.lean) contains all such flags. The modular function $\Delta.J+768$ in the library’s normalization [separates the integral orbits](ZilberPink/BBTLegendreClasses.lean) and [agrees with the rational $j$-function after any path transport](ZilberPink/BBTLegendrePeriod.lean). The inverse preserves holomorphic germs by [descent through a locally open analytic map of curves](ZilberPink/BBTLegendreDescent.lean). This uses the analytic inverse function theorem off isolated critical points and the removable singularity theorem at the center.
 
 [`usualPeriodIso`](ZilberPink/BBTLegendreFactor.lean) identifies the reduced locally ringed spaces for each irreducible image closure. The algebraic atypical family is [empty when the target is smooth and its dimension equals the generic domain dimension](ZilberPink/BBTLegendreFull.lean). Both dimensions are one here. This constructs one positive-dimensional instance of the [algebraic model requirement](ZilberPink/AlgebraicZilberPink.lean). It makes no assertion about existence at arbitrary levels.
 
@@ -191,3 +193,34 @@ For the forward implication, isolate the traceless Lie directions of each non-CM
 For the converse, the cusp pole of the modular invariant bounds the imaginary part in a reduced marking by the log size of the invariant. The explicit Weil form gives coordinate bounds from intrinsic lengths. A bounded detecting line yields an integral Lie basis. Four-variable linear equations for a nonzero intertwiner then give an integral match of bounded positive determinant. Repeating the first parameter gives a triple with orbit rank at most one, so the point drop is at least two.
 
 **Remaining conditions.** `DeterminantBound.bits` implies the weaker subpower bound on the bit length of the match index. This weaker condition suffices for `standard_power_witnesses` and `square_power_witnesses`. `DeterminantBits.regularParametersFinite` still requires `HasDropJetPatches` and `MotionEscapeTest` on every arithmetic closed input of every ordinary power of the line. The polynomial equivalences concern point heights, not the necessity of the estimate for finiteness or for the more flexible witness condition. The code uses period correspondences throughout. It does not construct algebraic elliptic-curve isogenies or formalize an isogeny theorem.
+
+## Two ordered modular period images
+
+### The ordered modular square and two period curves
+
+Take the level [$\mathrm{SL}_2(\mathbb Z)\times\mathrm{SL}_2(\mathbb Z)$](ZilberPink/BBTSquareGroup.lean) acting on the two lattices in their given order. For a pair of Legendre parameters on a smooth irreducible base with generic orbit dimension two, it [contains monodromy and satisfies `ArithmeticLevel`](ZilberPink/BBTSquareDomain.lean) at every reference point. The quotient of the real identity orbit [has a global analytic chart](ZilberPink/BBTSquareCharts.lean) onto $\mathbb C^2$. Its coordinates on the base are the [ordered pair of modular invariants](ZilberPink/BBTSquarePeriod.lean). The inverse preserves holomorphic germs even over elliptic branch values. The proof uses [openness in each variable](ZilberPink/BBTSquareParameter.lean) and [extension across thin critical values](ZilberPink/BBTProductDescent.lean).
+
+A [regular value map](ZilberPink/BBTSquareFactor.lean) gives an algebraic period factor through the affine plane. [Restriction to the reduced Zariski image closure](ZilberPink/BBTSquareRestriction.lean) gives a dominant factor with the same holomorphic germ tests. The [full Legendre square](ZilberPink/BBTSquareFull.lean) maps onto the plane and has empty atypical family. The [two curve models](ZilberPink/BBTSquareModels.lean) map onto their entire algebraic images. They give explicit tests on local rings in any projective chart. The comparisons below use this particular level.
+
+* For $y=(2x-1)/(x+1)$, the image of the five-punctured line is the smooth hyperbola $(j_1-1728)(j_2-1728)=1728^2$. The [singular locus is empty](ZilberPink/BBTSquareReciprocal.lean). The numerical and combined atypical classes both consist of the two point subvarieties $x=(1\pm i\sqrt3)/2$.
+* For $y=x-1$, the [numerical class is empty](ZilberPink/CMShiftExactLocus.lean). The [whole image](ZilberPink/BBTSquareQuarticImage.lean) is the [quartic](ZilberPink/BBTSquareQuartic.lean)
+
+$$
+  c^2-(u-5)ce+2e^2=0,\qquad
+  u=\frac{j_1+j_2}{512},\quad v=\frac{j_1-j_2}{512},
+  \quad c=2u-19,\quad e=v^2-u+5.
+
+$$
+  It has [exactly three singular classes](ZilberPink/BBTSquareShifted.lean), with values $(2048,2048)$ and both orderings of $2432\pm384\sqrt2$. Writing $s=y+1/y$ and $t=s^2-4$ gives $u=t+5+2/t$, $v=s(t-1)/t$. [Off the three points](ZilberPink/BBTSquareQuarticInverse.lean), $s=vc/(c-e)$. [At each crossing](ZilberPink/BBTSquareQuarticBranches.lean), two holomorphic branches have linearly independent velocities, which excludes regularity in dimension one.
+
+There are [twelve parameters](ZilberPink/BBTSquareShiftCount.lean) above the shifted singular values, with [explicit quadratic coordinates](ZilberPink/BBTSquareShiftCoordinates.lean). Neither elliptic parameter is exceptional at any of them. Indeed the two $j$-values are conjugate, so exceptionality of one would force simultaneous exceptionality. A point there is [special exactly when its two periods are related by a rational invertible fractional linear transformation](ZilberPink/BBTSquareShiftTest.lean). This holds over $(2048,2048)$ by equality of the modular invariants. The [reduction of a modular correspondence modulo seven](ZilberPink/NodeHeckeReduction.lean) preserves the condition of reducing to $1728$ for algebraic integers. [Exactly one of the two distinct conjugate values satisfies this condition](ZilberPink/NodeHeckeExclusion.lean), ruling out rational matching. Thus **the singularity clause contributes exactly four points despite an empty numerical class**. [The complete atypical locus](ZilberPink/BBTSquareExact.lean) consists of $x=(1\pm\sqrt5)/2$ and $x=(3\pm\sqrt5)/2$. The eight other parameters map to singular values but are not special.
+
+### The elliptic value modulo seven
+
+The two values `2432 ± 384√2` admit **no** positive-determinant Hecke correspondence, and the Legendre periods above them admit no rational match. The obstruction works for every determinant, including multiples of seven.
+
+The general statement concerns any two algebraic-integer values `x,y` linked by an integral matrix of positive determinant `N` acting on the upper half-plane. In any simultaneous reduction of the algebraic integers to a domain of characteristic seven, `x` reduces to `1728` exactly when `y` does. For the two indicated values the product `(x − 1728)(y − 1728)` is `7·28672`, while the sum `(x − 1728) + (y − 1728)` is `7·201 + 1`. Precisely one of them therefore reduces to `1728`.
+
+Here is the modular calculation. The library identifies the classical `j = Delta.J + 768` by proving `j − 1728 = E₆²/Δ`, with Mathlib’s normalized Eisenstein series and modular discriminant. The principal parts agree and the value at `i` fixes the constant. The nonconstant coefficients of `E₆` are multiples of `504`. The product of the discriminants on all determinant-`N` triangular sheets divided by the original discriminant to the sheet count is a modular function whose leading coefficient is an algebraic unit. Its cusp order must be zero since a positive or negative order would force it or its reciprocal to vanish identically. Integral Laurent expansions then give the Hecke product at `1728` congruent modulo seven to a unit times a power of `1728 − j`. Divided differences of this product remain integral after specialization. The adjugate reverses the correspondence.
+
+The proof treats the analytic modular correspondence and the Legendre Hodge structures directly. It does not require a formal comparison with morphisms or special fibers of algebraic elliptic curves.
