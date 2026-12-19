@@ -94,6 +94,7 @@ import ZilberPink.Atlas
 import ZilberPink.AtypicalLocusComparison
 import ZilberPink.AtypicalLocusHigher
 import ZilberPink.AtypicalLocusReduction
+import ZilberPink.AtypicalLocusResidual
 import ZilberPink.AtypicalLocusSpread
 import ZilberPink.BoundaryCounts
 import ZilberPink.CFArithmeticInputs
@@ -104,6 +105,7 @@ import ZilberPink.CharacterArithmeticCurve
 import ZilberPink.CharacterDescent
 import ZilberPink.CharacterIndexPull
 import ZilberPink.CharacterProfiniteDegree
+import ZilberPink.CharacterRootImage
 import ZilberPink.CharacterZero
 import ZilberPink.ChosenConclusion
 import ZilberPink.ClassAlgebraicity
@@ -127,8 +129,10 @@ import ZilberPink.CurveCriterion
 import ZilberPink.CurveOptima
 import ZilberPink.CurveReduction
 import ZilberPink.DirichletBoundaryEnergy
+import ZilberPink.DirichletHarmonicWhole
 import ZilberPink.DirichletNormalization
 import ZilberPink.DirichletVariation
+import ZilberPink.DivisorGeometryTransverse
 import ZilberPink.DomainEquations
 import ZilberPink.DomainHeights
 import ZilberPink.DomainImageDimension
@@ -155,6 +159,7 @@ import ZilberPink.GridSampling
 import ZilberPink.GroupTransport
 import ZilberPink.HCSubobject
 import ZilberPink.HeightCost
+import ZilberPink.HorizontalCoverMoving
 import ZilberPink.ImageCurves
 import ZilberPink.JointRanks
 import ZilberPink.LatticeNaturality
@@ -177,6 +182,7 @@ import ZilberPink.Main
 import ZilberPink.MarkedLieDescent
 import ZilberPink.MarkingHomotopyEnergy
 import ZilberPink.MotionUniform
+import ZilberPink.MultisectionSolvable
 import ZilberPink.NPPropagation
 import ZilberPink.NonDensity
 import ZilberPink.OBModel
@@ -186,6 +192,7 @@ import ZilberPink.OJLinearMap
 import ZilberPink.OPDescent
 import ZilberPink.OrbitGerm
 import ZilberPink.OrbitSpread
+import ZilberPink.ParameterImageCurve
 import ZilberPink.PatchComparison
 import ZilberPink.PathContinuation
 import ZilberPink.PeriodFactorComparison
@@ -227,6 +234,7 @@ import ZilberPink.SmoothOrbit
 import ZilberPink.SmoothPeriod
 import ZilberPink.SmoothSpecial
 import ZilberPink.SpecialComponent
+import ZilberPink.SplitCharactersSpread
 import ZilberPink.SpreadExact
 import ZilberPink.StableLift
 import ZilberPink.TSArithmetic

@@ -146,6 +146,121 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.RemainingRealizations
+#print ZilberPink.Coordinates.ArithmeticPowerComparisons
+#print ZilberPink.Coordinates.HigherGeometryBeyondFiniteBoundary
+#print ZilberPink.Coordinates.ModelObj.HasDominantTarget
+#print ZilberPink.Coordinates.Variation.FiniteKernelImage
+#print ZilberPink.Coordinates.Variation.HasFiniteBoundaryPullback
+#print ZilberPink.Energy.Characters.Family.HasRoundHarmonic
+#print ZilberPink.Energy.Characters.Equation.System
+#print ZilberPink.Energy.Characters.Equation.System.Labels
+#print ZilberPink.Energy.Characters.Equation.System.Labels.FiniteNear
+#print ZilberPink.Energy.Characters.NearTrace
+#check ZilberPink.Coordinates.ModelObj.exists_exact_spread_map
+#print axioms ZilberPink.Coordinates.ModelObj.exists_exact_spread_map
+#check ZilberPink.Coordinates.ModelObj.spreadsMap_of_injective
+#print axioms ZilberPink.Coordinates.ModelObj.spreadsMap_of_injective
+#check ZilberPink.Coordinates.FaithfulSpread.DeckRetraction.on_fiber
+#print axioms ZilberPink.Coordinates.FaithfulSpread.DeckRetraction.on_fiber
+#check ZilberPink.Coordinates.ModelObj.exists_cover_horizontal_spread
+#print axioms ZilberPink.Coordinates.ModelObj.exists_cover_horizontal_spread
+#check ZilberPink.Trace.SplitExact.exists_primitive_inclusion
+#print axioms ZilberPink.Trace.SplitExact.exists_primitive_inclusion
+#check ZilberPink.Coordinates.FaithfulSpread.finite_iff_primitive
+#print axioms ZilberPink.Coordinates.FaithfulSpread.finite_iff_primitive
+#check ZilberPink.Coordinates.Variation.finite_spread_iff_stableBetti
+#print axioms ZilberPink.Coordinates.Variation.finite_spread_iff_stableBetti
+#check ZilberPink.Coordinates.ModelObj.exists_virtual_spread
+#print axioms ZilberPink.Coordinates.ModelObj.exists_virtual_spread
+#check ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.exists_multisection
+#print axioms ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.exists_multisection
+#check ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.finiteIndex_of_denseRange
+#print axioms ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.finiteIndex_of_denseRange
+#check ZilberPink.Coordinates.Variation.MonodromySplit.finiteKernel_iff_betti
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.finiteKernel_iff_betti
+#check ZilberPink.Coordinates.Variation.MonodromySplit.finiteKernel_iff_hodge
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.finiteKernel_iff_hodge
+#check ZilberPink.Coordinates.Variation.MonodromySplit.exists_dominant_comparison
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.exists_dominant_comparison
+#check ZilberPink.Coordinates.Variation.finiteKernelImage_of_solvable
+#print axioms ZilberPink.Coordinates.Variation.finiteKernelImage_of_solvable
+#check ZilberPink.Coordinates.Variation.FiniteKernelImage.exists_realization
+#print axioms ZilberPink.Coordinates.Variation.FiniteKernelImage.exists_realization
+#check ZilberPink.Coordinates.ModelObj.exists_dominant_spread
+#print axioms ZilberPink.Coordinates.ModelObj.exists_dominant_spread
+#check ZilberPink.Energy.Dirichlet.Trial.localMinimum
+#print axioms ZilberPink.Energy.Dirichlet.Trial.localMinimum
+#check ZilberPink.Energy.Dirichlet.MinimizingMotion.stationaryAt
+#print axioms ZilberPink.Energy.Dirichlet.MinimizingMotion.stationaryAt
+#check ZilberPink.Energy.Dirichlet.StationaryAt.variation_shift
+#print axioms ZilberPink.Energy.Dirichlet.StationaryAt.variation_shift
+#check ZilberPink.Energy.Dirichlet.MinimizingExhaustion.stationaryApprox
+#print axioms ZilberPink.Energy.Dirichlet.MinimizingExhaustion.stationaryApprox
+#check ZilberPink.Energy.Characters.Family.sign_of_minimizing_exhaustions
+#print axioms ZilberPink.Energy.Characters.Family.sign_of_minimizing_exhaustions
+#check ZilberPink.Energy.Dirichlet.round_exhausts
+#print axioms ZilberPink.Energy.Dirichlet.round_exhausts
+#check ZilberPink.Energy.Dirichlet.exists_deformation
+#print axioms ZilberPink.Energy.Dirichlet.exists_deformation
+#check ZilberPink.Energy.Dirichlet.SmoothSolutions.motion
+#print axioms ZilberPink.Energy.Dirichlet.SmoothSolutions.motion
+#check ZilberPink.Energy.Characters.Family.wholeEnergy_deformation
+#print axioms ZilberPink.Energy.Characters.Family.wholeEnergy_deformation
+#check ZilberPink.Energy.Characters.Family.exists_round_data
+#print axioms ZilberPink.Energy.Characters.Family.exists_round_data
+#check ZilberPink.Energy.Characters.Family.sign_of_round_solutions
+#print axioms ZilberPink.Energy.Characters.Family.sign_of_round_solutions
+#check ZilberPink.Energy.Dirichlet.Comparison.tension_eq
+#print axioms ZilberPink.Energy.Dirichlet.Comparison.tension_eq
+#check ZilberPink.Energy.Dirichlet.Comparison.lower
+#print axioms ZilberPink.Energy.Dirichlet.Comparison.lower
+#check ZilberPink.Energy.Dirichlet.Comparison.differential_bound
+#print axioms ZilberPink.Energy.Dirichlet.Comparison.differential_bound
+#check ZilberPink.Energy.Dirichlet.Comparison.Pair.energy_nonneg
+#print axioms ZilberPink.Energy.Dirichlet.Comparison.Pair.energy_nonneg
+#check ZilberPink.Energy.Dirichlet.HarmonicMetric.minimum
+#print axioms ZilberPink.Energy.Dirichlet.HarmonicMetric.minimum
+#check ZilberPink.Energy.Dirichlet.wholeEnergy_eq_of_harmonic
+#print axioms ZilberPink.Energy.Dirichlet.wholeEnergy_eq_of_harmonic
+#check ZilberPink.Energy.Dirichlet.Deformation.RoundHarmonic.roundSolutions
+#print axioms ZilberPink.Energy.Dirichlet.Deformation.RoundHarmonic.roundSolutions
+#check ZilberPink.Energy.Characters.Family.sign_of_round_harmonic
+#print axioms ZilberPink.Energy.Characters.Family.sign_of_round_harmonic
+#check ZilberPink.Coordinates.atypicalLocus_of_remaining_inputs
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_remaining_inputs
+#check ZilberPink.Coordinates.atypicalLocus_of_comparison_and_boundary
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_comparison_and_boundary
+#check ZilberPink.Coordinates.Variation.trivialLocalMonodromy_iff
+#print axioms ZilberPink.Coordinates.Variation.trivialLocalMonodromy_iff
+#check ZilberPink.Coordinates.Variation.geometry_of_codimension
+#print axioms ZilberPink.Coordinates.Variation.geometry_of_codimension
+#check ZilberPink.Coordinates.Variation.TorsionLocalMonodromy.geometry
+#print axioms ZilberPink.Coordinates.Variation.TorsionLocalMonodromy.geometry
+#check ZilberPink.Coordinates.ProjectiveModel.coordinateBoundary_iff_transverse
+#print axioms ZilberPink.Coordinates.ProjectiveModel.coordinateBoundary_iff_transverse
+#check ZilberPink.Coordinates.higherPeriodGeometry_iff_beyond_finite_boundary
+#print axioms ZilberPink.Coordinates.higherPeriodGeometry_iff_beyond_finite_boundary
+#check ZilberPink.Energy.Characters.Family.stabilizer_relabel
+#print axioms ZilberPink.Energy.Characters.Family.stabilizer_relabel
+#check ZilberPink.Energy.Characters.Family.near_trace
+#print axioms ZilberPink.Energy.Characters.Family.near_trace
+#check ZilberPink.Energy.Characters.Equation.Slice.small
+#print axioms ZilberPink.Energy.Characters.Equation.Slice.small
+#check ZilberPink.Energy.Characters.Equation.SmallEquation.branch
+#print axioms ZilberPink.Energy.Characters.Equation.SmallEquation.branch
+#check ZilberPink.Energy.Characters.Equation.System.component
+#print axioms ZilberPink.Energy.Characters.Equation.System.component
+#check ZilberPink.Energy.Characters.Equation.System.algebraic
+#print axioms ZilberPink.Energy.Characters.Equation.System.algebraic
+#check ZilberPink.Energy.Characters.Equation.System.smooth_dim
+#print axioms ZilberPink.Energy.Characters.Equation.System.smooth_dim
+#check ZilberPink.Energy.Characters.Equation.System.image_dimension
+#print axioms ZilberPink.Energy.Characters.Equation.System.image_dimension
+#check ZilberPink.Energy.Characters.Equation.eventually_fixed_near
+#print axioms ZilberPink.Energy.Characters.Equation.eventually_fixed_near
+#check ZilberPink.Energy.Characters.Equation.eventually_finite_on_image
+#print axioms ZilberPink.Energy.Characters.Equation.eventually_finite_on_image
 #print ZilberPink.Coordinates.CurveAndHigherComparisons
 #print ZilberPink.Coordinates.InducedCurveAndHigherComparisons
 #print ZilberPink.Coordinates.FaithfulSpread.MovingLift.HasFlags

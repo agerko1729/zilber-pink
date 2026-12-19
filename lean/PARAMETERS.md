@@ -70,3 +70,31 @@ For separation, assume the starting point and the field coefficients are algebra
 ## Scope
 
 The leaf theorem supplies the dense trajectory, its multiplicity bound and the separated parameter. Applying it to the Hodge locus in [§§6.2–6.3](../main.tex) still requires the leaf chart, the regular tangent and image data, the algebraic starting presentation and the identification of the image germ's algebraic closure with the desired parameter space. The theorem does not construct those presentations or transport the arithmetic fundamental group action.
+
+## The auxiliary curves in §7.1
+
+[§7.1 of the manuscript](../main.tex) applies the character argument of §3 to the parameter problem of §6. It uses the fine and coarse sheets in [OpenAI, *Monodromy and algebraic relations among periods*, §4.1](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Monodromy-and-algebraic-relations-among-periods-December-11-2026/build/main.tex#L1668-L1778). The results below start with plane equations and a marked root tuple. The prior construction of those data with the required congruence is still open in Lean.
+
+### Specialization and deletions
+
+[Slice.value](ZilberPink/ParameterSlice.lean) identifies a polynomial in the root, the parameter and $d$ more coordinates with a plane equation after fixing the last $d$ coordinates. [Slice.small](ZilberPink/ParameterSliceCost.lean) uses the arithmetic test of [the affine guide](AFFINE.md) and bounds on the fixed coordinates. It gives polynomial bounds for the bidegree, the field degree, the logarithm of a common denominator and the logarithms of conjugate sizes. The exponent can depend on $d$. These bounds suffice for the later subpower limit. They do not assert the sharper asymptotics in the manuscript.
+
+Call the common bound $k$. [Clearing a tuple](ZilberPink/ParameterTuple.lean) gives bounds on projective field height. The [discriminant estimate](ZilberPink/ParameterDiscriminant.lean) uses the determinant of the modified Sylvester matrix. Expansion by rows gives polynomial bit bounds. There are at most $k+2k^2$ distinct [deletions](ZilberPink/ParameterBranch.lean) from the leading coefficient and the discriminant of one equation. For a covering we require positive degree and nonzero discriminant **after** specialization. The empty root multiset of the zero polynomial would not justify removing only finitely many values. A [Bézout identity](ZilberPink/ParameterSeparable.lean) proves constant degree and separability off the deletions.
+
+### The component through the center
+
+[System](ZilberPink/ParameterRootSpace.lean) takes $n$ equations and a finite set of deleted values containing all the required deletions. Over the remaining plane, the usual topology on the [space of tuples](ZilberPink/ParameterSystemCover.lean) gives a covering. The size of the full fiber is exactly the product of the degrees. The path component through a prescribed tuple covers the whole remaining plane with degree at most $k^n$.
+
+Simple roots give holomorphic local coordinates. [Analytic continuation](ZilberPink/ParameterRootIdentity.lean) propagates polynomial equations from a neighborhood of the marked tuple throughout the component. Its vanishing ideal is prime. [Classical connectedness of the principal open](ZilberPink/ParameterRootAlgebraic.lean) in the zero locus gives the reverse inclusion, so this principal open consists of exactly the chosen component. [System.curveModel](ZilberPink/ParameterCurveModel.lean) constructs a smooth irreducible model of dimension one. Its classical points are homeomorphic to the component, with the specified parameter and root coordinates. No degree or height bound for equations isolating this component is used.
+
+Choose indices for the sites and inverse pairwise differences. [Labels](ZilberPink/ParameterGapSystem.lean) asks for each inverse relation as a **germ** at the center. Equality at the center alone would not suffice. The relations continue and give distinct holomorphically varying sites with the required equation bounds everywhere on the component.
+
+### Invariance on the curve and finite orbit on its image
+
+[SmallTest](ZilberPink/CharacterRootPrecision.lean) lists the bounds on the equations, additional deleted values, marked parameter and initial energy. It also requires a positive character with integral realization. For fixed rank and fixed numbers of equations and sites, [the precision bound](ZilberPink/ParameterSmallBudget.lean) works eventually whenever the integer bound $k$ is subpower in $m$. This means that $k^a\le m$ eventually for each fixed natural number $a$ as $m\to\infty$.
+
+The two energy bounds, positivity and trace realization follow [uniformly near one positive integral character](ZilberPink/CharacterEnergyNear.lean). Being near here means transport by a small smooth change of pointed plane with smooth inverse. This condition holds on a neighborhood in the character cover. The proof compares the two infima within a factor of two.
+
+[The lifting theorem](ZilberPink/CharacterRootNearby.lean) gives integral invariance from invariance modulo $2^m$, given the indicated analytic hypothesis. [The image theorem](ZilberPink/CharacterRootImage.lean) uses smooth harmonic families and a regular map from the algebraic curve into a smooth model. The pointed planes on the curve must agree with the pullback of the family on the target. Only the planes and their marks must agree. The local orders of the sites may differ.
+
+On a [smooth open of the image closure](ZilberPink/ParameterImageCore.lean) the source can be restricted to give a surjective regular map. [Dominance gives finite index](ZilberPink/MultisectionIndex.lean) on fundamental groups. The initial character can be transported by arbitrarily little on the source to give a finite orbit on this open. The bound is the index, which need not be uniform. [For a nonconstant map](ZilberPink/ParameterImageCurve.lean) the image closure has dimension one. This result does not give finite orbit on the entire parameter base.

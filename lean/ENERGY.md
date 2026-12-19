@@ -345,6 +345,54 @@ On a compact region $D$ inside the base, [Trial](ZilberPink/DirichletCollarTrial
 #print axioms ZilberPink.Energy.Dirichlet.boundaryEnergy_tendsto
 ```
 
+### The reciprocal sign for minimizing families
+
+[Trial.localMinimum](ZilberPink/DirichletCriterionMinimum.lean) proves local minimality of a smooth representative in any open sheet of a compact Dirichlet minimizer on a free right deck cover. A replacement on a closed disk that agrees near its frontier extends equivariantly to every translate of the sheet. This supplies the local variation tests and thus the harmonic equation without taking the latter as a hypothesis.
+
+[MinimizingMotion](ZilberPink/DirichletCriterionMotion.lean) describes a family of compact Dirichlet problems near a parameter. The spatial motion is a homeomorphism of the plane, smooth near the compact region and holomorphic in the parameter, and centered at the identity. The local matrix representatives are jointly smooth in these coordinates with constant invertible changes of frame as germs. Their values on the frontier are fixed in the parameter. For each nearby parameter, an admissible trial must attain the boundary infimum, and the smooth representatives on the interior must give this metric in local sheets.
+
+[MinimizingExhaustion](ZilberPink/DirichletCriterionLimit.lean) requires such families on a common parameter neighborhood for a sequence of compact subsets exhausting the base at each parameter. Each frontier must have area zero and the reference must have finite energy. [Positive regularization](ZilberPink/DirichletCriterionShift.lean) permits individual truncations to have zero energy. [sign_of_minimizing_exhaustions](ZilberPink/DirichletCriterionCharacter.lean) proves the distributional reciprocal sign for a positive character given these families locally in its reference markings. This result derives the differential inequalities and the convergence to the whole energy. It leaves existence and smooth parameter dependence of the minimizing metrics open.
+
+```lean
+#print axioms ZilberPink.Energy.Dirichlet.Trial.localMinimum
+#print axioms ZilberPink.Energy.Dirichlet.MinimizingMotion.stationaryAt
+#print axioms ZilberPink.Energy.Dirichlet.StationaryAt.variation_shift
+#print axioms ZilberPink.Energy.Dirichlet.MinimizingExhaustion.stationaryApprox
+#print axioms ZilberPink.Energy.Characters.Family.sign_of_minimizing_exhaustions
+```
+
+The criterion also has a formulation on a single fixed path cover. [A small deformation](ZilberPink/DirichletCriterionBumps.lean) moves the labeled punctures, is smooth in the plane and holomorphic in the parameter near the central parameter. [Comparison of markings](ZilberPink/DirichletCriterionBranches.lean) identifies the whole energy in any such deformation with the germ of the character energy. Starting with radii $R,\epsilon$, the [round truncations](ZilberPink/DirichletCriterionRound.lean) at index $n$ impose $|z|\le 4(n+R)$ and $|z-p|\ge\epsilon/(2(n+1))$ at every puncture. For $\epsilon>0$ they exhaust the plane minus its punctures and so do their images in the moved plane. Their frontiers have area zero.
+
+[exists_round_data](ZilberPink/DirichletCriterionFamily.lean) produces a local deformation, a representation of the chosen positive character and an equivariant reference metric of finite energy. For [sign_of_round_solutions](ZilberPink/DirichletCriterionFamily.lean) one must be able to make these choices and choose radii so that, at every nearby parameter and each index, there are [smooth solutions](ZilberPink/DirichletCriterionSolutions.lean). The solutions must attain the boundary infimum. In the original flat sheets their values must depend smoothly on the parameter and spatial point with a positive equivariant extension through the frontier. [The proof](ZilberPink/DirichletCriterionExhaustion.lean) derives the centered moving coordinates, transitions, fixed boundary values, stationary inequalities and pointwise convergence used in the preceding criterion.
+
+```lean
+#print axioms ZilberPink.Energy.Dirichlet.round_exhausts
+#print axioms ZilberPink.Energy.Dirichlet.exists_deformation
+#print axioms ZilberPink.Energy.Dirichlet.SmoothSolutions.motion
+#print axioms ZilberPink.Energy.Characters.Family.wholeEnergy_deformation
+#print axioms ZilberPink.Energy.Characters.Family.exists_round_data
+#print axioms ZilberPink.Energy.Characters.Family.sign_of_round_solutions
+```
+
+## Harmonic metrics and minimality
+
+[HarmonicMetric](ZilberPink/DirichletHarmonicMetric.lean) describes an equivariant matrix field on the cover. In each flat sheet it is smooth and positive definite near the compact region. Its [tension](ZilberPink/DirichletHarmonicDivergence.lean) is the divergence of $H^{-1}dH$ and vanishes on the interior. For a region with frontier of area zero, [HarmonicMetric.minimum](ZilberPink/DirichletHarmonicMinimum.lean) proves that a solution matching the reference on the frontier realizes the Dirichlet infimum. On a plane with finitely many punctures, [wholeEnergy_eq_of_harmonic](ZilberPink/DirichletHarmonicWhole.lean) proves that a smooth harmonic flat metric with integrable density realizes the whole infimum, with the factor $1/16$.
+
+The comparison uses a [matrix pencil](ZilberPink/DirichletHarmonicPencil.lean) joining the harmonic metric $H$ to a global $C^1$ competitor $K$. For $0<s\le 1$, let $J=(1-s)H+sK$, $a=J^{-1}H$ and $b=J^{-1}K$. For each real coordinate derivative, let $A=H^{-1}\partial H$ and $B=K^{-1}\partial K$. [Two trace squares](ZilberPink/DirichletHarmonicSquare.lean) bound $2\operatorname{Re}\operatorname{tr}(A\,\partial(b-a))$ by $\operatorname{Re}\operatorname{tr}((B^2-A^2)ab)$. Summing over the two coordinates gives a [divergence](ZilberPink/DirichletHarmonicField.lean) on the left. The flux [agrees in overlapping frames](ZilberPink/DirichletHarmonicChange.lean) and vanishes on the frontier. The identity $\partial_s(sb)=ab$ [integrates the right side](ZilberPink/DirichletHarmonicTime.lean) to the density difference. [Integration on the compact region](ZilberPink/DirichletHarmonicPair.lean) and [collar approximation](ZilberPink/DirichletBoundaryEnergy.lean) then give the bound for all trials.
+
+For the moving problem of [§3.1](../main.tex), [HarmonicSolutions](ZilberPink/DirichletHarmonicFamily.lean) requires a locally parameterized solution on a fixed cover. The boundary values are prescribed in the original coordinates, the equation is imposed in the moved coordinates, and joint smoothness is tested in flat sheets up to the frontier. [sign_of_round_harmonic](ZilberPink/DirichletHarmonicSign.lean) deduces the reciprocal sign if each character sheet admits such solutions on all round truncations, locally at each parameter of a common open neighborhood, with one integrable reference. The criterion does not assume minimality. Existence and smooth parameter dependence of these solutions remain open. The integrable reference supplied by positivity of the character is initially only $C^1$. The comparison proves minimality in the library’s $C^1$ trial class and does not identify its infimum with the manuscript’s Sobolev infimum.
+
+```lean
+#print axioms ZilberPink.Energy.Dirichlet.Comparison.tension_eq
+#print axioms ZilberPink.Energy.Dirichlet.Comparison.lower
+#print axioms ZilberPink.Energy.Dirichlet.Comparison.differential_bound
+#print axioms ZilberPink.Energy.Dirichlet.Comparison.Pair.energy_nonneg
+#print axioms ZilberPink.Energy.Dirichlet.HarmonicMetric.minimum
+#print axioms ZilberPink.Energy.Dirichlet.wholeEnergy_eq_of_harmonic
+#print axioms ZilberPink.Energy.Dirichlet.Deformation.RoundHarmonic.roundSolutions
+#print axioms ZilberPink.Energy.Characters.Family.sign_of_round_harmonic
+```
+
 ## Conditional lifting
 
 An earlier, abstract formulation uses independent family assumptions. [`fiber_estimates`](ZilberPink/YWFamily.lean) supplies the fiber alphabet, generation and size estimates in [`FamilyData`](ZilberPink/Energy/Family.lean) once the marked configuration and scalar energies have the indicated bounds. The base data, degree estimate, actual transported energy paths and their measured chains remain separate premises. [`eventual_variable_lifting`](ZilberPink/YWPrecision.lean) allows the initial energy and its reciprocal to grow polynomially in the subpower scale. Under these bounds and the family hypotheses the integral and reduced stabilizers coincide eventually, and the orbits are finite with the same cardinality.
@@ -366,3 +414,5 @@ A [configuration](ZilberPink/CharacterUnmarkedHeight.lean) has locally holomorph
 For the marked parameter and the deleted values, [pairwise separation](ZilberPink/ParameterPair.lean) works with individual fields of bounded degree and individual bounds on conjugates and denominators. In particular, let a nonzero polynomial of degree at most $d$ over a field of degree $r$ have multiplicative projective field height at most $2^h$. [Each root](ZilberPink/ParameterRootHeight.lean) satisfies the clearing test in degree $rd$ with exponent $2d+h(d+1)$. Here the field height is taken before the root of order $r$ used to normalize the absolute height. The pairwise estimates need no field containing all the punctures simultaneously.
 
 [The resulting test on a curve](ZilberPink/CharacterArithmeticCurve.lean) gives integral invariance when the reduced trace is fixed. It requires a positive integral character, the energy limit test, the equation and parameter bounds, and sufficient precision relative to the degree and the initial energy. The arithmetic construction of curves and equations satisfying all these bounds simultaneously remains open.
+
+See the [auxiliary-curve argument](PARAMETERS.md#the-auxiliary-curves-in-71) for the specialization and discriminant estimates, construction of the algebraic curve and transfer to an open of its image under these bounds.

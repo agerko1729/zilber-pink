@@ -33,17 +33,18 @@ private theorem test_integrable {V : Set ℂ} (hv : IsOpen V) {ν : Measure ℂ}
   by_contra hn
   exact hz (by rw [test,fderiv_of_notMem_tsupport ℝ hn,ContinuousLinearMap.zero_apply])
 
-theorem LocalLimits.sign (h : LocalLimits U e) (he : LocallyLipschitzOn U e) (hm : Measurable e)
-    (hp : ∀ z ∈ U, 0 < e z) {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f) (hc : HasCompactSupport f)
+theorem sign_of_local_laplacian
+    (h : ∀ x ∈ U, ∃ V : Set ℂ, x ∈ V ∧ IsOpen V ∧ ∃ ν, Weak.Laplacian V (Weak.reciprocal ∘ e) ν)
+    {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f) (hc : HasCompactSupport f)
     (ht : tsupport f ⊆ U) (hn : ∀ z, 0 ≤ f z) :
     (∫ z, fderiv ℝ f z (gradient (Weak.reciprocal ∘ e) z)) ≤ 0 := by
   classical
   have hd (x : U) : ∃ b : ContDiffBump x.val, ∃ V : Set ℂ, tsupport b ⊆ V ∧ IsOpen V ∧
       ∃ ν, Weak.Laplacian V (Weak.reciprocal ∘ e) ν := by
-    obtain ⟨V,hx,hv,hvu,hs⟩ := h x.val x.2
+    obtain ⟨V,hx,hv,hs⟩ := h x.val x.2
     obtain ⟨r,hr,hb⟩ := nhds_basis_closedBall.mem_iff.mp (hv.mem_nhds hx)
     let b : ContDiffBump x.val := ⟨r/2,r,half_pos hr,half_lt_self hr⟩
-    exact ⟨b,V,b.tsupport_eq ▸ hb,hv,hs.laplacian hv (he.mono hvu) hm fun y hy => hp y (hvu hy)⟩
+    exact ⟨b,V,b.tsupport_eq ▸ hb,hv,hs⟩
   choose b V hb hv ν hν using hd
   let S (x : U) := interior {y | b x y = 1}
   obtain ⟨s,hs⟩ := hc.elim_finite_subcover S (fun _ => isOpen_interior)
@@ -92,6 +93,15 @@ theorem LocalLimits.sign (h : LocalLimits U e) (he : LocallyLipschitzOn U e) (hm
     refine ⟨hi'.add hi,?_⟩
     simp only [Pi.add_apply,integral_add hi' hi]
     exact add_nonpos (neg_nonneg.mp hn') hl
+
+theorem LocalLimits.sign (h : LocalLimits U e) (he : LocallyLipschitzOn U e) (hm : Measurable e)
+    (hp : ∀ z ∈ U, 0 < e z) {f : ℂ → ℝ} (hf : ContDiff ℝ ∞ f) (hc : HasCompactSupport f)
+    (ht : tsupport f ⊆ U) (hn : ∀ z, 0 ≤ f z) :
+    (∫ z, fderiv ℝ f z (gradient (Weak.reciprocal ∘ e) z)) ≤ 0 := by
+  refine sign_of_local_laplacian ?_ hf hc ht hn
+  intro x hx
+  obtain ⟨V,hx,hv,hvu,hs⟩ := h x hx
+  exact ⟨V,hx,hv,hs.laplacian hv (he.mono hvu) hm fun y hy => hp y (hvu hy)⟩
 
 end
 end ZilberPink.Energy.Dirichlet

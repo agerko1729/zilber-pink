@@ -8,15 +8,16 @@
 
 [Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Local dimension in §9](lean/GEOMETRY.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
-**The general conjecture remains unproved in Lean.** The [target](lean/ZilberPink/AtypicalLocus.lean) is a finite-union assertion in a coordinate model. The [general reduction](lean/ZilberPink/AtypicalLocusHigher.lean) uses explicit hypotheses about arithmetic realization, comparison on powers of the base, and higher-dimensional period images. The [scope guide](lean/SCOPE.md) also explains the limits of the coordinate model.
+**The general conjecture remains unproved in Lean.** The [target](lean/ZilberPink/AtypicalLocus.lean) is a finite-union assertion in a coordinate model. The [general reduction](lean/ZilberPink/AtypicalLocusResidual.lean) uses explicit hypotheses about arithmetic realization, comparison on powers of the base, and higher-dimensional period images. The [scope guide](lean/SCOPE.md) also explains the limits of the coordinate model.
 
 | Where to look | What Lean checks |
 | --- | --- |
 | [Unconditional cases](lean/README.md#results-without-the-general-comparison-hypotheses) | Small rank, zero period dimension, small orbit dimension and compact bases of full period rank |
 | [Period dimension one](lean/CURVES.md) | Algebraicity of the equal-period relation, a projective curve classifying periods on a dense open, and a test of finiteness on any smooth curve with nonconstant period |
-| [Dirichlet energy](lean/ENERGY.md#stationary-families-on-compact-truncations) | Second variation for supplied families and convergence of the boundary infima on a punctured plane |
+| [Higher-dimensional period images](lean/QUOTIENT.md#finite-local-monodromy-at-divisor-crossings) | Algebraicity and properness with finite local monodromy at a boundary with normal crossings |
+| [Dirichlet energy](lean/ENERGY.md#stationary-families-on-compact-truncations) | Minimality of smooth harmonic metrics, second variation and convergence of the boundary infima on a punctured plane |
 | [Character covers](lean/ENERGY.md#the-character-cover-and-its-reduction) | A polynomial precision test for an integral character and its reduction to have the same stabilizer, under an energy inequality and degree and height bounds |
-| [Trace](lean/TRACE.md), [descent](lean/DESCENT.md) and [realization](lean/REALIZATION.md) | Uniqueness of filtered comparisons and construction of the total variation given finite trace orbit and horizontal flags |
+| [Trace](lean/TRACE.md), [descent](lean/DESCENT.md) and [realization](lean/REALIZATION.md) | Filtered comparison and a criterion for descent of the moving representation by a dominant map |
 | [Powers](lean/POWERS.md), [heights](lean/HEIGHT.md), [jets](lean/JETS.md) and [sectors](lean/SECTORS.md) | Conditional arithmetic estimates and the deductions from them |
 
 The [axiom audit](lean/Audit.lean) allows only `propext`, `Classical.choice` and `Quot.sound`. It checks every project declaration. The workflow also replays the safe, nonpartial declarations in the import closure in a fresh kernel. **An axiom audit does not discharge theorem hypotheses.**

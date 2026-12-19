@@ -305,3 +305,191 @@ Audit endpoints include
 `ZilberPink.Coordinates.ModelObj.exists_cover_spread`
 and
 `ZilberPink.Coordinates.DirectImage.Charts.finiteOptima`.
+
+### Horizontal extensions on covers of stable targets
+
+[HorizontalCoverGraph](ZilberPink/HorizontalCoverGraph.lean)
+gives the entire smooth source a second model in the
+coordinates of an ambient graph. Projection to the old
+coordinates recovers a local injective projection of the
+required dimension.
+[HorizontalCoverSpread](ZilberPink/HorizontalCoverSpread.lean)
+extends **any** regular map to a stable target throughout
+a pointed arithmetic spread of its source. The sequence of
+classical fundamental groups is split and exact in the
+middle. If the original map is injective on fundamental
+groups the spread is faithful. There is no restriction to
+a dense piece in these statements.
+
+Suppose in addition the original regular map is a
+covering on classical points with a finite fiber. Its
+source and the map itself can have arbitrary complex
+coefficients. [HorizontalCoverPath](ZilberPink/HorizontalCoverPath.lean)
+identifies the two based path covers by a homeomorphism.
+Compose the map of path covers from the spread with
+the inverse of this homeomorphism. The result
+[retracts onto the path cover of the marked fiber](ZilberPink/HorizontalCoverGroup.lean)
+and is equivariant for the subgroup of loops lifting
+to loops on the selected sheet. This subgroup contains
+the fiber group and has finite index.
+
+[HorizontalCoverRetraction](ZilberPink/HorizontalCoverRetraction.lean)
+uses injective plot lifting to show that this retraction
+takes lifted holomorphic plots to holomorphic plots.
+It supplies actual polarized horizontal flags, with
+exact agreement on the path cover of the entire marked
+fiber. The same choice of spread and subgroup works for
+all variations on the source. Their trace orbits are
+finite. For each moving system,
+[HorizontalCoverMoving](ZilberPink/HorizontalCoverMoving.lean)
+identifies the action with the unique bracket-preserving
+extension. Here the lattice change is the identity.
+The existence of an appropriate covering for a general
+source and the arithmetic estimates for the resulting
+systems remain open.
+
+Audit endpoints include
+`ZilberPink.Coordinates.ModelObj.exists_exact_spread_map`,
+`ZilberPink.Coordinates.ModelObj.spreadsMap_of_injective`,
+`ZilberPink.Coordinates.FaithfulSpread.DeckRetraction.on_fiber`
+and
+`ZilberPink.Coordinates.ModelObj.exists_cover_horizontal_spread`.
+
+### The integral character criterion on a given spread
+
+[SplitCharactersSamples](ZilberPink/SplitCharactersSamples.lean)
+uses nondegeneracy of the trace pairing to transfer
+linear relations between translates with the same
+character. A finite orbit gives one finite sample of
+group elements interpolating all the translates.
+[SplitCharactersAction](ZilberPink/SplitCharactersAction.lean)
+forms the integral span of translated vector valued
+matrix coefficients. Evaluation on the sample embeds
+[this lattice](ZilberPink/SplitCharactersLattice.lean)
+in a finite free abelian group. Evaluation at the
+identity is an integral left inverse to the inclusion
+of the original lattice. In
+[finite coordinates](ZilberPink/SplitCharactersMatrix.lean)
+the inclusion intertwines the kernel action.
+Equivariance of the left inverse is not asserted.
+
+For every variation in the given fiber,
+[SplitCharactersSpread](ZilberPink/SplitCharactersSpread.lean)
+shows that a finite trace orbit, an integral inclusion
+with an integral left inverse, an integral inclusion
+and a complex inclusion are equivalent. The ambient
+representation in each case is of the **whole**
+classical fundamental group of the total space.
+No horizontal filtration is obtained from this
+equivalence.
+
+[HorizontalCoverMap](ZilberPink/HorizontalCoverMap.lean)
+keeps an arbitrary map to a stable target on a new
+faithful spread using just one existing faithful spread.
+Consequently, when such a spread exists, finding a
+spread with finite trace orbit is equivalent to finding
+any regular map to a stable model with a complex
+representation whose pullback contains the given
+representation. See
+[HorizontalCoverBetti](ZilberPink/HorizontalCoverBetti.lean)
+and the general equivalence in
+[SplitCharactersSpread](ZilberPink/SplitCharactersSpread.lean).
+A retraction on a finite-index overgroup of the loop
+image suffices for all variations at once. Another
+[sufficient criterion](ZilberPink/HorizontalCoverInclusion.lean)
+is a finite-index image and trivial action of the
+kernel on the given representation.
+
+Audit endpoints include
+`ZilberPink.Trace.SplitExact.exists_primitive_inclusion`,
+`ZilberPink.Coordinates.FaithfulSpread.finite_iff_primitive`,
+`ZilberPink.Coordinates.Variation.finite_spread_iff_stableBetti`
+and
+`ZilberPink.Coordinates.ModelObj.exists_virtual_spread`.
+
+### Hodge realization along a dominant regular map
+
+Let $f\colon A\to B$ be a regular map of smooth irreducible
+complex models with Zariski-dense image. Fix any source point
+$z$, a polarized integral variation $V$ on $A$, and a
+moving adjoint $E$ at $z$.
+[MultisectionHodge](ZilberPink/MultisectionHodge.lean)
+proves the equivalence of the following conditions.
+
+* The monodromy of $V$ sends the kernel of
+  $f_*\colon\pi_1(A,z)\to\pi_1(B,f(z))$ to a finite set.
+* The moving representation embeds in the pullback of
+  a complex representation of the target group.
+* It embeds in the pullback of the monodromy representation
+  of a **polarized integral weight-zero variation on all of**
+  $B$.
+
+The inclusion is complex linear. The loop comparison
+then gives a local Hodge representation of the moving
+system. The argument does not assert that the original
+variation itself descends to $B$.
+
+[MultisectionMinimal](ZilberPink/MultisectionMinimal.lean)
+selects a minimal dominant closed subset and a smooth
+open piece lying in one affine chart. No proper closed
+condition there can still dominate. If adjoining an
+affine coordinate to the map had dense image in
+$B\times\mathbb A^1$, the image would contain a
+nonempty open set. Slicing at a fixed coordinate
+would contradict minimality. Hence over a dense open
+only finitely many values of each coordinate occur in
+each fiber. See
+[MultisectionFinite](ZilberPink/MultisectionFinite.lean).
+The common projection of the graph gives a
+[finite covering](ZilberPink/MultisectionCover.lean)
+over a possibly smaller open. This proves
+[existence of multisections](ZilberPink/MultisectionDominant.lean)
+and [finite index of the image on loops](ZilberPink/MultisectionIndex.lean).
+
+[MultisectionKernel](ZilberPink/MultisectionKernel.lean)
+shows that a normal subgroup has finite image precisely
+when the moving adjoint kills it. For a system killing
+the kernel,
+[MultisectionInduction](ZilberPink/MultisectionInduction.lean)
+and [MultisectionGeometry](ZilberPink/MultisectionGeometry.lean)
+first produce a variation on the open by induction
+from the multisection.
+[MultisectionProjection](ZilberPink/MultisectionProjection.lean)
+raises loop matrices to a common power that kills the
+permutation of sheets. The complex span of these
+powers is a [rational Hodge subspace](ZilberPink/MultisectionSpan.lean)
+of endomorphisms. The conjugation action on this
+space kills the kernel of the map from open to ambient
+loops. The associated integral subsystem therefore
+[extends across the entire algebraic boundary](ZilberPink/MultisectionExtension.lean).
+Projection onto the distinguished diagonal block
+[covers the monodromy Lie algebra](ZilberPink/MultisectionAdjoint.lean).
+Semisimplicity gives an
+[intertwining inclusion](ZilberPink/MultisectionInclusion.lean).
+The [comparison](ZilberPink/MultisectionRealization.lean)
+and the [bracket identification](ZilberPink/MultisectionMarking.lean)
+work at any marked source point.
+
+[MultisectionIdeal](ZilberPink/MultisectionIdeal.lean)
+shows that the Lie algebra of the closure of the monodromy
+of any normal subgroup is perfect. A
+[virtually solvable kernel](ZilberPink/MultisectionSolvable.lean)
+therefore has finite image for every variation.
+When the target is stable over the algebraic numbers,
+[MultisectionArithmetic](ZilberPink/MultisectionArithmetic.lean)
+gives the arithmetic realization with the identity
+source cover. No arithmeticity of the map, the source,
+or the open used for induction is required. Finiteness
+of optima still requires arithmetic estimates on
+the comparing systems. The existence of an appropriate
+dominant map for arbitrary variations is open.
+
+Audit endpoints in `ZilberPink.Coordinates` include
+`ProjectiveModel.RegularInCharts.exists_multisection`,
+`ProjectiveModel.RegularInCharts.finiteIndex_of_denseRange`,
+`Variation.MonodromySplit.finiteKernel_iff_betti`,
+`Variation.MonodromySplit.finiteKernel_iff_hodge`,
+`Variation.MonodromySplit.exists_dominant_comparison`,
+`Variation.finiteKernelImage_of_solvable`,
+`Variation.FiniteKernelImage.exists_realization`
+and `ModelObj.exists_dominant_spread`.
