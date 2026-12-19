@@ -80,17 +80,17 @@ For precision $m$, the stabilizer of the reduced pointed system in $\mathrm{Gal}
 
 For any further finite data field $L\supseteq K_m$ inside $\overline{\mathbb Q}$, take all complex embeddings of $L$ extending the identity embedding of $K_m$, and all those extending the restriction of a selected $g\in\mathrm{Gal}(\overline{\mathbb Q}/E)$. The [two packets](ZilberPink/GaloisPacketPair.lean) are disjoint whenever their reduced systems differ. They both lie over the original embedding of $E$ and have the same [exact mass](ZilberPink/GaloisPacketMass.lean)
 
-$
+$$
 \delta=\frac{1}{[E:\mathbb Q]D'}.
-$
+$$
 
 This is a fraction of **all** complex embeddings of $L$. For any lift fixing $E$, membership of its restriction in a given packet is equivalent to equality of its translated reduced system with the prescribed one.
 
 Put $b=|U|d^2+d$, let $c$ be the valuation of the nonzero trace Gram determinant, and fix $0<\theta$ with $2b\theta<1$. For $s=\lfloor\theta\log_2 k\rfloor$, [failure of finiteness](ZilberPink/GaloisPacketLogarithm.lean) gives, for all sufficiently large $k$, a word from a single finite list, a translate, and a first differing digit $t$ with $s\le t\le s+c$. At $m=t+s$ the packets above exist, $D'\le2^{b(c+2s)}$, and the [cost estimate](ZilberPink/GaloisPacketCost.lean) makes
 
-$
+$$
 \frac{1+h+\log k+m}{\delta k}
-$
+$$
 
 arbitrarily small for any fixed nonnegative height bound $h$. The translate and data field may vary with $k$. On any ultrafilter along which $k\to\infty$, the [same word](ZilberPink/GaloisPacketWord.lean) can be used throughout. The choices of word, translates and fields then precede the choice of error tolerance.
 
@@ -131,16 +131,20 @@ Let $v$ be the increasing valuation and $a[s]$ the shift, adding $s$ to volume. 
 
 In a [pointed ultralimit](ZilberPink/MetricFamily.lean) of such lattices, Lean proves [the swap inequality](ZilberPink/MetricVolumeSwap.lean) whenever a positive radius tends to zero, the displacement and product assumptions hold, the indicated gaps vanish and the two reference laws have small quadratic tails. A [threshold split](ZilberPink/RelativeTailSplit.lean) bounds the tail above $4L$ by eight times the sum of two tails above $L$. [Bounded support](ZilberPink/RelativeTailExponential.lean) and [Gaussian laws](ZilberPink/RelativeTailGaussian.lean) with bounded means and variances supply two starting cases from [ADC’s tail argument](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L14264-L14311).
 
-The construction starts with a valuation and ordered shifts. It does not prove that local thermal functionals on the arithmetic operands produce that structure. The general extension of the relative laws to completed spaces in Wasserstein distance, the product laws of the readings and the Hodge data entering the experiment are outside these results.
+The construction starts with a valuation and ordered shifts. It does not prove that local thermal functionals on the arithmetic operands produce that structure. [Completion of the laws](ZilberPink/VolumeLawsComplete.lean) gives an extension with exact second moments, reversal and the directed triangle inequalities. Chebyshev’s bound gives weak compactness along a convergent sequence of pairs. The triangle inequalities applied through a fixed approximating pair give uniform quadratic tails, ruling out loss of second moment. Real positive-part tests determine the law and give uniqueness. This statement uses no Wasserstein topology. The [swap theorem](ZilberPink/MetricCompleteSwap.lean) applies to these completed spaces.
+
+[Dyadic midpoint rescaling](ZilberPink/TangentLimit.lean) gives a distance limit and a realization of that limit in a pointed ultralimit. Under an [order bound on the difference of two actions](ZilberPink/VolumePerturbation.lean), those actions agree on a band about the origin. Repeated halving of ordered bounds and density show that each dyadic direction has the same image under the two actions. The actual endpoint separation therefore dominates the ideal tangent separation. This is the part of ADC §H3b used in the trace test.
+
+[Reading planes](ZilberPink/ReadingPlane.lean) prescribe Euclidean distances for independent uniform coordinates. [Refinement distances](ZilberPink/ReadingRefinement.lean) imply the two-sided entropy estimate of ADC (D1) by the triangle inequality. [The separation estimate](ZilberPink/ReadingTangentLower.lean) then applies to the perturbed shear. The construction of these planes and refinements on arithmetic operands, the order estimate for arithmetic errors and the Hodge data entering the experiment are open.
 
 ## Mean absolute error of a constant matrix test
 
 [Appendix A of the manuscript](../main.tex) uses [OpenAI, Adelic comparison, §§A9–A10](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L1839-L2011). For a matrix of $q$ blocks of $d$ rows, with distinct identity pivot columns, [§A.1's conclusion](ZilberPink/ThermalMean.lean) follows from [specified prices](ZilberPink/ThermalPrices.lean), [box measurements](ZilberPink/ThermalConstant.lean) and hub bounds. The normalized local values converge pointwise to $V$. There is one real center $E$ such that, for every $g>0$,
-$
+$$
 \mathbb E_\infty |V-E|
 \le 2\tau\bar b+\tfrac12\tau\log q+2g c_f+
                    (\log 2)\tau^2\log d/(2g).
-$
+$$
 The expectation samples all infinite places and their local functionals. The budget $\bar b$ includes finite places.
 
 * [Matrix powers](ZilberPink/ThermalMatrices.lean) split by flag counts. Scoring each column by a real exponential scales each sector by one scalar. [Local projection and exponential addition](ZilberPink/ThermalLocal.lean) bound the error from taking a maximum. [Pigeonhole counting](ZilberPink/ThermalPivots.lean) supplies a pivot sector with the required entropy. Lean uses the [supremum over all positive powers and nonzero sectors](ZilberPink/ThermalSpectrum.lean) at each hub, then the infimum over hubs. This proves the existence of a common center. Equality with the manuscript's definition by a limsup over powers is not required or asserted.
@@ -156,7 +160,7 @@ The existence of ADC's stationary tensor prices remains open in this development
 
 The proof follows the splitting and principal ideal domain argument of ADC. [Interpolation on each orbit](ZilberPink/ArithmeticFrameMonomials.lean) and averaging produce families of equivariant columns and dual rows of full rank. Their pairings descend to polynomials in the plane parameter. [Factorization over the one-variable polynomial ring](ZilberPink/ArithmeticFramePID.lean) gives global frame columns in each matrix factor. [The split group algebra](ZilberPink/ArithmeticFrameAlgebra.lean) assembles these into a single frame.
 
-[`Frame.number_field` and `Frame.polynomial_bound`](ZilberPink/ArithmeticFrameFamily.lean) give finitely many regular quotient formulas over one number field for all coefficients of $F$ and $F^{-1}$, and a common algebraic polynomial denominator $q(t)$ whose zeros are confined to the punctures. The absolute value of each coefficient is at most $C(1+|t|)^N/|q(t)|$ on every sheet. [`Frame.bounded_registers`](ZilberPink/ArithmeticFrameRegister.lean) gives a Euclidean operator norm bound on every compact subset of the punctured plane simultaneously for all finite permutation representations and both matrices. [`permute_nonarchimedean`](ZilberPink/ArithmeticFrameOperator.lean) bounds the entries after applying a permutation representation over a valued field by any common bound on the group-algebra coefficients. These bounds may depend on the fixed cover and frame. The construction does not estimate the cost as the finite level grows, construct the Cauchy transport between different points, or bound its error.
+[`Frame.number_field` and `Frame.polynomial_bound`](ZilberPink/ArithmeticFrameFamily.lean) give finitely many regular quotient formulas over one number field for all coefficients of $F$ and $F^{-1}$, and a common algebraic polynomial denominator $q(t)$ whose zeros are confined to the punctures. The absolute value of each coefficient is at most $C(1+|t|)^N/|q(t)|$ on every sheet. [`Frame.bounded_registers`](ZilberPink/ArithmeticFrameRegister.lean) gives a Euclidean operator norm bound on every compact subset of the punctured plane simultaneously for all finite permutation representations and both matrices. [`permute_nonarchimedean`](ZilberPink/ArithmeticFrameOperator.lean) bounds the entries after applying a permutation representation over a valued field by any common bound on the group-algebra coefficients. These bounds may depend on the fixed cover and frame. The estimates below also treat transport between distinct points. Control of the frame cost as the finite level grows remains open.
 
 ## Remaining arithmetic estimates
 
@@ -166,3 +170,41 @@ To apply these results to Proposition 2.3, the following work remains. ADC and M
 2. Construct the arithmetic endpoint matrices and their local thermal functionals. Establish all inputs to the conditional mean absolute error estimate for those matrices, including the bridge of ADC Proposition A.12 and the distinct bounds for all bits and heated bits. Establish the template probabilities and the interpretations of the cloud limits.
 3. Construct and calibrate the Hodge field of ADC Theorems E.15 and G.12. Control leakage under the change of curve and the assembled gates, and bound the explicit relative-law tails. Prove the tangent estimates and realize the limit spaces, relative laws, distances and vanishing gaps required to use Lemma H.6 and Proposition H.7 of ADC. Shannon entropy alone does not give either bound for thermal states.
 4. Identify when the fixed-group hypothesis holds in the fully separated parameter case. Finite arithmetic orbit on a general base is not a conclusion of these modules.
+
+### Cauchy transport and finite places
+
+[ADC §§H4a–H4b](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L14769) supply the jet-transport formula used in [Appendix A.2](../main.tex#L5969). [`Frame.cauchyTransport_apply`](ZilberPink/FrameTaylorTransport.lean) verifies the formula for any two lifts with respective plane parameters $p,q$. It writes the input polynomial in the global frame by multiplying by $F^{-1}$ and retaining its first $d$ Taylor coefficients at $p$. It multiplies this polynomial by $F$ in the flat chart at $q$, keeps the first $l$ terms there, and translates the result back to powers of $z-p$ truncated to length $d$. The [translation matrices](ZilberPink/FrameTaylorTruncation.lean) involve binomial coefficients and nonnegative powers of the differences. In particular, the formula also works at coincident parameters.
+
+Fix the arithmetic frame and any finite set of algebraic parameters. [`Frame.transport_denominator`](ZilberPink/FrameTaylorTransport.lean) supplies a single number field $L$ and positive integer $N$ such that every entry of every resulting operator belongs to $L$ and becomes an algebraic integer after multiplication by $N^{2(d+l)}$. The choice works simultaneously for every pair of lifts over the prescribed parameters, all finite permutation registers, and all $d,l$. At each finite place $v$ the entries are bounded by $|N|_v^{-2(d+l)}$. Only finitely many places can have $|N|_v\ne 1$. No quantitative bound on $N$ as the parameter set or level varies is asserted.
+
+The denominator estimate uses an elementary proof of the [simple-root case of Eisenstein’s theorem on algebraic power series](ZilberPink/FrameTaylorImplicit.lean). Recentering gives an equation $u=tP(t,u)+u^2R(t,u)$. After rescaling, convolution determines each new integral Taylor coefficient from earlier ones. [A polynomial separating a selected lift](ZilberPink/FrameTaylorRoot.lean) removes possible collisions among sheet values. [`Regular.eisenstein`](ZilberPink/FrameTaylorLocal.lean) then applies to every regular scalar on an arithmetic finite covering model, including disconnected covers. [`uniform_taylor`](ZilberPink/FrameTaylorCenters.lean) takes finitely many functions and all lifts of finitely many algebraic centers. In every local inverse branch, the order-$j$ Taylor coefficient, including division by $j!$, has denominator dividing $N^{j+1}$. These results alone give no estimate on leakage between distant points.
+
+### Accuracy along short paths
+
+[`uniform_short_paths`](ZilberPink/CauchyJetPaths.lean) proves the short-path estimate of [ADC §H4a](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L14807). Fix the punctured plane and a compact subset $K$ of it. There are $\delta>0$ and an integer $m>0$ that work for every connected arithmetic finite covering model with a finite deck group acting freely and transitively on each fiber. Fix any arithmetic frame on that model. There is a constant $C\ge0$ such that, for every finite permutation register and every lifted path whose endpoint projects to $q\in K$ and whose entire projection lies within $\delta$ of $q$, the Cauchy transport of lengths $d,md$ differs from the identity by at most $C2^{-d}$ in Euclidean operator norm. The identity compares flat coordinates along this lift. The disk radius and length ratio are independent of the level when the punctures and compact set stay fixed. The prefactor may depend on the cover and frame.
+
+The proof follows the Cauchy estimates in ADC. On a common chart containing the closed disk of radius $r$ at $q$, suppose $|p-q|\le r/4$, both frame matrices have operator norm at most $M$ on the required disks, and $R\ge\max(1,2r,4/r)$. [The error with arbitrary second length $l$](ZilberPink/CauchyJetEstimate.lean) is at most $2M^2(2R)^{4d}2^{-l}$ times the norm of the input. [Choosing $(2R)^4 2^{-m}\le1/2$](ZilberPink/CauchyJetDecay.lean) gives exponential decay. The proof applies [the Banach-valued Taylor remainder bound](ZilberPink/CauchyJetTail.lean) directly to vectors, so the size of the register contributes no factor.
+
+The global [section numerator](ZilberPink/CauchyJetSection.lean) is equivariant, holomorphic, and polynomially bounded in the plane parameter. Dividing by $(z-p)^d$ gives [the prescribed principal part](ZilberPink/CauchyJetPrincipal.lean). The jet at the second lift recovers the Cauchy operator. [Changing either lift](ZilberPink/CauchyJetRelabel.lean) relabels its register, and the construction [commutes with restriction along an equivariant map](ZilberPink/CauchyJetNatural.lean). For the normalized frame it is [exact on invariant input coefficients](ZilberPink/CauchyJetFixed.lean) whenever $d\le l$. These results leave open the leakage estimate for distant points in ADC §H4b.
+
+### Products and the doubled operator
+
+[CauchyGateMatrix](ZilberPink/CauchyGateMatrix.lean) verifies the doubled matrix in [ADC §H4d](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/build/main.tex#L15005). For any square matrices $A,B$ of the same size over a commutative ring, the matrix
+
+$$
+U=\begin{pmatrix}2A-ABA&AB-1\\1-BA&B\end{pmatrix}
+$$
+
+has determinant one. Its inverse exchanges the two rows and the two columns of blocks simultaneously. Neither input has to be invertible.
+
+[A step](ZilberPink/CauchyGateSteps.lean) is a permutation of the labels or a Cauchy transport between specified lifts. Its ideal action is the permutation or the identity in the coordinates of the lifted path. Matrices act on column vectors, so the last entry of the list acts first. The estimates apply to any such lists. To model a particular loop one must choose the endpoint identifications consistently.
+
+Fix a compact subset of the punctured plane. [The short-path theorem for products](ZilberPink/CauchyGatePaths.lean) chooses a projected path radius and a second jet length $md$ before the covering and frame. A path must end over this compact set and stay within the chosen radius of the projection of its endpoint. At a fixed connected arithmetic covering and frame, a product of $k$ short steps has Euclidean operator error at most $(C^k-1)2^{-d}$, with $C\ge 1$ independent of the register. Given two lists of at most $k$ steps with inverse ideal permutations, [the doubled operator and its inverse](ZilberPink/CauchyGateEstimate.lean) have errors bounded by
+
+$$
+\big[3(C^k-1)+2(C^{2k}-1)+(C^{3k}-1)\big]2^{-d}.
+$$
+
+[Convergence](ZilberPink/CauchyGateConvergence.lean) holds even when the finite register and the two lists vary with $d$. Both errors and both unscaled logarithmic norms tend to zero.
+
+For arbitrary centers in a fixed compact subset of the punctured plane, [the absolute logarithmic norms](ZilberPink/CauchyGateGrowth.lean) are at most $\log 8+3k[E+(4d+2l)C']$. The two jet lengths are $d,l$. The constant $C'$ depends only on the compact set and punctures. The intercept $E$ may depend on the frame and cover. For a fixed finite set of algebraic centers, [the arithmetic bound](ZilberPink/CauchyGateArithmetic.lean) gives a number field and an integer $N>0$ such that $N^{6(d+l)k}$ clears every entry of $U$ and its inverse into the ring of integers. These two bounds need neither shortness nor inverse ideal permutations. They establish neither the leakage estimate in §H4b nor invariance of the assigned states.

@@ -146,6 +146,116 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.CurveAndHigherSectorMeasurements
+#print ZilberPink.Coordinates.HigherResidualGeometry
+#print ZilberPink.Coordinates.Variation.ResidualBoundaryGeometry
+#print ZilberPink.Coordinates.Variation.SectorJetData
+#print ZilberPink.Transport.RelativeLaws
+#print ZilberPink.Transport.Volume.Action
+#print ZilberPink.Transport.Volume.GatePair
+#print ZilberPink.Transport.Volume.SmallDifference
+#print ZilberPink.Entropy.ReadingPlanes
+#print ZilberPink.Entropy.ReadingPlanes.Refinements
+#check ZilberPink.Coordinates.atypicalLocus_of_sectors_and_residual_geometry
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_sectors_and_residual_geometry
+#check ZilberPink.Coordinates.arithmeticFiniteness_of_jets_and_residual_geometry
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_jets_and_residual_geometry
+#check ZilberPink.Coordinates.higherGeometry_iff_residual
+#print axioms ZilberPink.Coordinates.higherGeometry_iff_residual
+#check ZilberPink.Transport.RelativeLaws.unique_extension
+#print axioms ZilberPink.Transport.RelativeLaws.unique_extension
+#check ZilberPink.Transport.Volume.completed_laws
+#print axioms ZilberPink.Transport.Volume.completed_laws
+#check ZilberPink.Transport.MetricFamily.complete_swap
+#print axioms ZilberPink.Transport.MetricFamily.complete_swap
+#check ZilberPink.Transport.Volume.band_approx
+#print axioms ZilberPink.Transport.Volume.band_approx
+#check ZilberPink.Transport.Volume.smallDifference_gatePair
+#print axioms ZilberPink.Transport.Volume.smallDifference_gatePair
+#check ZilberPink.Transport.Volume.ideal_le_actual
+#print axioms ZilberPink.Transport.Volume.ideal_le_actual
+#check ZilberPink.Trace.Rectangle.HasMidpoints.log_converges
+#print axioms ZilberPink.Trace.Rectangle.HasMidpoints.log_converges
+#check ZilberPink.Trace.Rectangle.HasMidpoints.Plane.log_square
+#print axioms ZilberPink.Trace.Rectangle.HasMidpoints.Plane.log_square
+#check ZilberPink.Entropy.ReadingPlanes.perturbed_lower
+#print axioms ZilberPink.Entropy.ReadingPlanes.perturbed_lower
+#check ZilberPink.Entropy.ReadingPlanes.Refinements.upper
+#print axioms ZilberPink.Entropy.ReadingPlanes.Refinements.upper
+#check ZilberPink.FrameTaylor.eisenstein_of_simple_root
+#print axioms ZilberPink.FrameTaylor.eisenstein_of_simple_root
+#check ZilberPink.ArithmeticFrame.Regular.eisenstein
+#print axioms ZilberPink.ArithmeticFrame.Regular.eisenstein
+#check ZilberPink.ArithmeticFrame.uniform_taylor
+#print axioms ZilberPink.ArithmeticFrame.uniform_taylor
+#check ZilberPink.ArithmeticFrame.Frame.cauchyTransport_apply
+#print axioms ZilberPink.ArithmeticFrame.Frame.cauchyTransport_apply
+#check ZilberPink.ArithmeticFrame.Frame.transport_denominator
+#print axioms ZilberPink.ArithmeticFrame.Frame.transport_denominator
+#check ZilberPink.ArithmeticFrame.Frame.transport_finite_places
+#print axioms ZilberPink.ArithmeticFrame.Frame.transport_finite_places
+#check ZilberPink.ArithmeticFrame.uniform_short_paths
+#print axioms ZilberPink.ArithmeticFrame.uniform_short_paths
+#check ZilberPink.ArithmeticFrame.Frame.short_transport
+#print axioms ZilberPink.ArithmeticFrame.Frame.short_transport
+#check ZilberPink.ArithmeticFrame.Frame.prescribed_principal_part
+#print axioms ZilberPink.ArithmeticFrame.Frame.prescribed_principal_part
+#check ZilberPink.ArithmeticFrame.Frame.cauchyTransport_numerator
+#print axioms ZilberPink.ArithmeticFrame.Frame.cauchyTransport_numerator
+#check ZilberPink.ArithmeticFrame.Frame.transport_relabel
+#print axioms ZilberPink.ArithmeticFrame.Frame.transport_relabel
+#check ZilberPink.ArithmeticFrame.Frame.transport_restrict
+#print axioms ZilberPink.ArithmeticFrame.Frame.transport_restrict
+#check ZilberPink.ArithmeticFrame.Frame.transport_fixed
+#print axioms ZilberPink.ArithmeticFrame.Frame.transport_fixed
+#check ZilberPink.CauchyGate.det_gate
+#print axioms ZilberPink.CauchyGate.det_gate
+#check ZilberPink.CauchyGate.inv_gate
+#print axioms ZilberPink.CauchyGate.inv_gate
+#check ZilberPink.CauchyGate.uniform_products
+#print axioms ZilberPink.CauchyGate.uniform_products
+#check ZilberPink.CauchyGate.uniform_gates
+#print axioms ZilberPink.CauchyGate.uniform_gates
+#check ZilberPink.CauchyGate.ideal_eq_perm
+#print axioms ZilberPink.CauchyGate.ideal_eq_perm
+#check ZilberPink.CauchyGate.convergent_gates
+#print axioms ZilberPink.CauchyGate.convergent_gates
+#check ZilberPink.CauchyGate.uniform_log_growth
+#print axioms ZilberPink.CauchyGate.uniform_log_growth
+#check ZilberPink.CauchyGate.gate_denominator
+#print axioms ZilberPink.CauchyGate.gate_denominator
+#check ZilberPink.MixedFiltrations.front_eq
+#print axioms ZilberPink.MixedFiltrations.front_eq
+#check ZilberPink.MixedFiltrations.independent
+#print axioms ZilberPink.MixedFiltrations.independent
+#check ZilberPink.MixedFiltrations.Morphism.map_front
+#print axioms ZilberPink.MixedFiltrations.Morphism.map_front
+#check ZilberPink.MixedFiltrations.Morphism.cut_level
+#print axioms ZilberPink.MixedFiltrations.Morphism.cut_level
+#check ZilberPink.Coordinates.WeightEstimate.Chains.LimitFiltration.mixed
+#print axioms ZilberPink.Coordinates.WeightEstimate.Chains.LimitFiltration.mixed
+#check ZilberPink.Coordinates.JointCusp.Pencils.exists_faceSystem
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.exists_faceSystem
+#check ZilberPink.Coordinates.JointCusp.FaceSystem.real_strings
+#print axioms ZilberPink.Coordinates.JointCusp.FaceSystem.real_strings
+#check ZilberPink.Coordinates.JointCusp.FaceSystem.exists_integral_adapted
+#print axioms ZilberPink.Coordinates.JointCusp.FaceSystem.exists_integral_adapted
+#check ZilberPink.Coordinates.JointCusp.Pencils.tower_upper
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.tower_upper
+#check ZilberPink.Coordinates.JointCusp.Pencils.tower_norm
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.tower_norm
+#check ZilberPink.Coordinates.JointCusp.Pencils.strip_norm
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.strip_norm
+#check ZilberPink.Coordinates.rank_le_of_lowering
+#print axioms ZilberPink.Coordinates.rank_le_of_lowering
+#check ZilberPink.Coordinates.Variation.SectorJetData.comparison_rank
+#print axioms ZilberPink.Coordinates.Variation.SectorJetData.comparison_rank
+#check ZilberPink.Coordinates.Variation.SectorJetData.measuredJets_of_sectorBands
+#print axioms ZilberPink.Coordinates.Variation.SectorJetData.measuredJets_of_sectorBands
+#check ZilberPink.Coordinates.ModelObj.finite_descent_of_sector_measurements
+#print axioms ZilberPink.Coordinates.ModelObj.finite_descent_of_sector_measurements
+#check ZilberPink.Coordinates.atypicalLocus_of_sector_measurements
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_sector_measurements
 #print ZilberPink.Coordinates.CurveAndHigherJetTests
 #print ZilberPink.Coordinates.CurveAndHigherScaledMeasurements
 #print ZilberPink.Coordinates.ModelObj.ScaledMeasurementPowers

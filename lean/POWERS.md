@@ -1,6 +1,8 @@
 # From ordinary powers to the atypical Hodge locus
 
-**The general conjecture is open in this library.** The two implications below are the closest formal counterparts to the argument of §§7–9. Their hypotheses are ordinary arguments of Lean theorems. The axiom audit does not establish those hypotheses.
+**The general conjecture is open in this library.** The implications below are the closest formal counterparts to the argument of §§7–9. Their hypotheses are ordinary arguments of Lean theorems. The axiom audit does not establish those hypotheses.
+
+The [criterion using sectors](ZilberPink/CommonGeometryConclusion.lean) has two remaining hypotheses. [Arithmetic realization with measurements on powers](ZilberPink/SectorJetPowers.lean) asks for interior measurements and [jet tests near escaping optima](SECTORS.md#jet-tests-for-escaping-arithmetic-optima). [Residual geometry](ZilberPink/CommonGeometryReduction.lean) asks for algebraicity of the singular preimage and transported loci in the remaining higher-dimensional cases. For a presentation with common face weights, only the singular preimage requires checking, and only below full orbit rank. The [norm bounds for arbitrary face weights](QUOTIENT.md#sharp-hodge-norm-bounds-at-unequal-rates) do not yet settle these geometric tests.
 
 The [jet criterion](ZilberPink/HorizontalJetConclusion.lean) proves the general finite-union implication from two hypotheses. The first asks for arithmetic realizations on whose ordinary powers [one finite-order jet test](JETS.md#one-order-test-for-a-drop-in-orbit-rank) suffices at each interior rank drop, together with height and boundary estimates for arithmetic optima. The second asks for higher-dimensional geometry beyond finite boundary monodromy. **Neither premise has been proved in general.**
 
