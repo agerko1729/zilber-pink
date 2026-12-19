@@ -32,7 +32,7 @@ theorem linear_pullback (L : Vec n →ₗ[ℂ] Vec d) (p : MvPolynomial (Fin d) 
   rw [h₁, h₂]
   rfl
 
-private theorem line_polynomial (p : MvPolynomial (Fin n) ℂ) (y v : Vec n) :
+theorem line_polynomial (p : MvPolynomial (Fin n) ℂ) (y v : Vec n) :
     ∃ q : Polynomial ℂ, ∀ z, q.eval z = eval (y + z • v) p := by
   let g := fun i => Polynomial.C (y i) + Polynomial.X * Polynomial.C (v i)
   refine ⟨eval₂ Polynomial.C g p, fun z => ?_⟩

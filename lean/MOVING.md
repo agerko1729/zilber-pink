@@ -1,6 +1,6 @@
 # Separating the moving and fixed parts
 
-The main [Lean implication](ZilberPink/EAConclusion.lean) is
+One [Lean implication](ZilberPink/EAConclusion.lean) is
 
 ```lean
 arithmeticFiniteness_of_moving :
@@ -37,6 +37,20 @@ In the reference markings consider all subspaces of the derived space arising fr
 
 **Unconditional cases.** If $a_W(S)\le1$, then all closed inputs have finitely many optima and the original numerical class is empty. At an arithmetic level on a smooth compact base [both finiteness conclusions follow](ZilberPink/EAFinite.lean). More generally, a [period-zero quotient](ZilberPink/EALow.lean) whose orbit dimension is within one of that of the whole system suffices. For example, one may add a period-zero summand of arbitrary rank to a moving variation of the same weight and rank at most three. The bound follows from the spread of the point orbit dimensions. It needs no independence of the two systems.
 
+## Algebraic monodromy
+
+Write $H$ for the [full Zariski closure in GL](ZilberPink/MOMatrixGroup.lean) of the loop matrices in the reference fiber. We use $\mathfrak h=\operatorname{Lie}H$. The [finite-index argument](ZilberPink/MHIndex.lean) gives $\mathfrak h\subseteq\mathfrak g$ on every smooth base. [Inclusion in the derived Lie algebra](ZilberPink/MDMonodromy.lean) also holds without compactness. On any invariant subspace the determinant of an integral isometry in $G$ has absolute value one, by polarization. The same holds on all conjugate subspaces. The polynomial determinant thus takes only finitely many values, by a rational spanning argument. Differentiating gives trace zero on the invariant subspaces. These traces detect the central complement to $[\mathfrak g,\mathfrak g]$. Neither inclusion requires $H\subseteq G$.
+
+On a smooth compact base the [fixed part theorem for individual vectors](ZilberPink/FAFixedPart.lean) holds in every weight. For a vector with finite monodromy orbit, taking its component of type $(p,w-p)$ commutes with transport along every path. To prove it, maximize the signed polarization energy of the projection to $F^p$ over all transported splittings. Locally there are only finitely many transported vectors. On a holomorphic arc the first nonconstant terms of normalized sections of the two opposed steps must be in the adjacent layers, by transversality. In the [energy identity](ZilberPink/FAEnergy.lean) the quadratic error then has strictly positive leading sign, uniformly in phase. A maximum would force the real part of a holomorphic function to have a strict local maximum. This proves [local constancy at the maximum](ZilberPink/FAArc.lean), which propagates along paths. This argument concerns Hodge projections. It does not prove the separate estimate on filtered connections in §3 of the manuscript.
+
+[Normalization](ZilberPink/MONormal.lean) uses only the weight-zero fixed-vector property. Apply it to the square of an integral line detector for $H$, projected into a weight-zero tensor variation. Monodromy acts on the line by signs. The projected square is fixed and retains the squares of all detector coordinates. Along the Hodge circle continuity recovers the signs. The radial part acts by scalars. Rationality of the normalizer and change of marking give $G\subseteq N(H)$.
+
+[Split the adjoint variation](ZilberPink/MOSplit.lean) into integral subsystems on $\mathfrak h$ and its orthogonal complement in $\mathfrak g$. The complement is invariant under monodromy. Its bracket with $\mathfrak h$ lies in both spaces, hence vanishes. [Commutation](ZilberPink/MAFiniteCriterion.lean) is equivalent to finite monodromy on the subsystem, using finiteness of the components of $H$. On a compact base this gives period rank zero. The two subsystems together recover the original orbit dimensions, optimality defect and special subvarieties. Their individual dimensions need not add on subvarieties.
+
+On the first subsystem, the [generic and monodromy Lie algebras agree](ZilberPink/MOFull.lean). Indeed the complement commutes with $\mathfrak h$, so both infinitesimal actions on $\mathfrak h$ have the same image. The [image comparison](ZilberPink/MIFull.lean) and finite-index inclusion give equality. We retain the original quotient when testing singularity.
+
+**Small monodromy.** The moving lattice has rank $\dim\mathfrak h$. If this is at most three, its orbit dimension is at most one. Thus [both conclusions hold](ZilberPink/MOSmall.lean) on every smooth compact base at every allowed level. The same conclusions [hold on a Zariski open](ZilberPink/MOExtension.lean) with a specified compact extension of the variation. [Loop transport on the open](ZilberPink/GOMonodromy.lean) gives the same monodromy group. The closure of the image in the common quotient also agrees. [Full period dimension on such an open](ZilberPink/GOCompactExtension.lean) therefore suffices, even when the open maps only densely to the quotient.
+
 ## Why finitely many constant samples suffice
 
 In general $a_{W\oplus C}(Z)-a_W(Z)$ can depend on $Z$. First [replace](ZilberPink/FFPeriodZero.lean) a period-zero summand by a constant fiber $C_z$ for the local quotient argument. For a finite list $L$ of source points, form the constant sum $W_L$ of the fibers of $W$ at those points. Consider the [subspace](ZilberPink/FFAxes.lean)
@@ -67,8 +81,21 @@ Two geometric routes can supply the hypothesis in [`MovingInputs`](ZilberPink/EA
 
 When there is a single map into $B$, [a separate sufficient condition](ZilberPink/FFArithmetic.lean) uses `ArithmeticPowerFinite` on the product of the ambient projective space of the source with $k+1$ copies of $B$. Here $k$ bounds $\dim\operatorname{Lie}\mathrm{MT}(C_z)$. That condition still tests high powers of this product.
 
+A second [implication](ZilberPink/TRConclusion.lean) weakens the required quotient to a [local representation](ZilberPink/TRRepresentation.lean). The ambient and target weights may differ. Near each point a single rational regular group homomorphism intertwines all the tori. [Adjoining the target](ZilberPink/TRProjection.lean) preserves the orbit dimensions of the larger system. Forgetting the other slots gives inclusion of optima in the required direction.
+
+[Explicit tensor constructions](ZilberPink/TSGenerated.lean) can use arbitrary finite sums and products, duals, Tate twists and repeated rational subquotients. The [local version](ZilberPink/TSVariation.lean) gives a local representation. A [pointwise version](ZilberPink/TSArithmetic.lean) transfers finiteness to an already given polarized pure variation. For a list of weights the estimate on the joint powers is equivalent to the one for the sum of the individual endomorphism variations. No construction of the target variation from a connection or general theorem about Tannakian categories is implicit.
+
+A third [implication](ZilberPink/MOConclusion.lean) uses the split on the actual monodromy Lie algebra.
+
+```lean
+arithmeticFiniteness_of_fullLie :
+  FullLieArithmetic → NoncompactFixedPart → NoncompactGeometry → ArithmeticFiniteness
+```
+
+The first premise asks for a realization on a cover and the arithmetic estimate for each weight-zero system of rank at least four and orbit dimension at least two whose generic and monodromy Lie algebras agree. The second asks for [two consequences of the fixed part theorem](ZilberPink/MOFixedPart.lean) on each noncompact base. The third concerns Hodge loci and period-image singularities. On a compact base only the realization and estimate are needed.
+
 ## Comparison with the manuscript
 
 For normality see [André, §5, Theorem 1](https://www.numdam.org/article/CM_1992__82_1_1_0.pdf#page=11), [EZP, §6.1](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L1404-L1417) on fixed parts and [EZP, Lemma 6.3](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L1602-L1659) on level. Proposition 9.1 of the manuscript uses a decomposition by rational simple factors and particular fibers of the moving adjoint. The argument by shrinking $K_L$ is an alternative proof of the transfer. It does not recover the individual simple-factor quotients.
 
-**There is no general identification** of the moving space above with the Lie algebra of algebraic monodromy realized in Proposition 7.1, no general construction of either arithmetic realization, and no proof of the arithmetic estimate on powers. The full fixed-part and normality results of the cited works and the realization by tensor subquotients in the required generality remain to be formalized. See [the scope table](SCOPE.md) for §§2–7 and [the graph estimates](COMPARISON.md) for §8.
+The general fixed part theorem, an arithmetic realization of the system used in Proposition 7.1 and the required arithmetic estimate on powers remain to be proved here. See the [scope table](SCOPE.md) for §§2–7 and the [graph estimates](COMPARISON.md) for §8.

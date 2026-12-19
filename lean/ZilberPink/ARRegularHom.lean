@@ -58,7 +58,7 @@ theorem det_ne (h : RegularHom G F) (hG : RationalGroup G) {A : Mat r} (hA : A �
   have hh := congrArg Matrix.det he
   simp only [Matrix.det_mul, Matrix.det_one, hz, zero_mul, zero_ne_one] at hh
 
-private theorem rational_closure {S : Set (Mat r)} (h₁ : 1 ∈ S)
+theorem rational_closure {S : Set (Mat r)} (h₁ : 1 ∈ S)
     (hm : ∀ A ∈ S, ∀ B ∈ S, A * B ∈ S)
     (hs : ∀ (σ : ℂ ≃+* ℂ) A, A ∈ S → A.map σ ∈ S) :
     RationalGroup {T | T.det ≠ 0 ∧ T ∈ affine S} := by

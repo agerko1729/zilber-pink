@@ -60,6 +60,10 @@ import ZilberPink.LieSubpower
 import ZilberPink.LocalLattice
 import ZilberPink.LowDomainOptima
 import ZilberPink.LowRank
+import ZilberPink.MDMonodromy
+import ZilberPink.MHFiniteImage
+import ZilberPink.MOConclusion
+import ZilberPink.MOExtension
 import ZilberPink.MXProjection
 import ZilberPink.Main
 import ZilberPink.MarkedLieDescent
@@ -91,6 +95,8 @@ import ZilberPink.SmoothOrbit
 import ZilberPink.SmoothPeriod
 import ZilberPink.SmoothSpecial
 import ZilberPink.SpecialComponent
+import ZilberPink.TSArithmetic
+import ZilberPink.TSVariation
 import ZilberPink.Tangents
 import ZilberPink.TateType
 import ZilberPink.TensorDetector

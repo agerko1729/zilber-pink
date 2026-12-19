@@ -18,13 +18,13 @@ variable {r : ℕ}
 theorem sandwich_entry (A C T : Mat r) (i j : Fin r) :
     sandwich A C T i j = ∑ k, (∑ t, A i t * T t k) * C k j := rfl
 
-theorem RationalGroup.sandwich_lie {S : Set (Mat r)} (hS : RationalGroup S)
-    {A C : Mat r} (hA : A ∈ S) (hC : C ∈ S) (hAC : sandwich A C 1 = 1) :
-    Set.MapsTo (sandwich A C) (lie S) (lie S) := by
+theorem sandwich_lie_of_mapsTo {S U : Set (Mat r)} {A C : Mat r}
+    (hm : Set.MapsTo (sandwich A C) S U) (hAC : sandwich A C 1 = 1) :
+    Set.MapsTo (sandwich A C) (lie S) (lie U) := by
   rintro x ⟨f, h0, hmem, hf⟩
   refine ⟨fun t => sandwich A C (f t), ?_, ?_, ?_⟩
   · exact (congrArg (sandwich A C) h0).trans hAC
-  · exact hmem.mono (fun _ ht => hS.mul_mem _ (hS.mul_mem _ hA _ ht) _ hC)
+  · exact hmem.mono (fun _ ht => hm ht)
   · intro i j
     simp only [sandwich_entry]
     constructor
@@ -38,6 +38,11 @@ theorem RationalGroup.sandwich_lie {S : Set (Mat r)} (hS : RationalGroup S)
       apply HasDerivAt.const_mul
       rw [← (hf t k).2]
       exact (hf t k).1.differentiableAt.hasDerivAt
+
+theorem RationalGroup.sandwich_lie {S : Set (Mat r)} (hS : RationalGroup S)
+    {A C : Mat r} (hA : A ∈ S) (hC : C ∈ S) (hAC : sandwich A C 1 = 1) :
+    Set.MapsTo (sandwich A C) (lie S) (lie S) :=
+  sandwich_lie_of_mapsTo (fun _ ht => hS.mul_mem _ (hS.mul_mem _ hA _ ht) _ hC) hAC
 
 variable {w : ℤ} {a : Fin r → ℤ} {B : Mat r} {S : Set (Mat r)}
 

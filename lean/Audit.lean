@@ -11,6 +11,41 @@ can have the same axiom list as an unconditional theorem.
 /- Explicit signatures catch accidental strengthening of the premises. -/
 open ZilberPink ZilberPink.Coordinates in
 example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (hk : M.ClassicallyCompact) (z : X) :
+    V.genericGroup z ⊆ groupNormalizer (V.algebraicMonodromy z) ∧
+      ∃ D : V.MonodromySplit hs z, D.moving.variation.FullMonodromyLie hs z ∧
+        D.s = V.monodromyDimension z ∧ D.joint.V.data.e = V.data.e ∧ D.joint.V.data.special = V.data.special := by
+  obtain ⟨D⟩ := V.exists_monodromySplit_compact hs z hk
+  exact ⟨V.normalMonodromy_compact hs z hk, D, D.fullLie, D.rank_eq, D.defect, D.special⟩
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (he : V.HasCompactExtension)
+    {z : X} {Γ : Subgroup (RationalChange r)} (hΓ : V.monodromyGroup z ≤ Γ)
+    (hl : V.DomainLevel hs z Γ) (hd : V.monodromyDimension z ≤ 3) :
+    V.FiniteOptima ∧ V.chosenImageNumerical hΓ = ∅ ∧ V.ChosenConclusion hΓ (V.hodgeSingular hΓ) :=
+  V.domainConclusion_extension_of_small_monodromy hs he hΓ hl hd
+
+open ZilberPink.Coordinates in
+example : FullLieArithmetic → NoncompactFixedPart → NoncompactGeometry → ArithmeticFiniteness :=
+  arithmeticFiniteness_of_fullLie
+
+open ZilberPink.Coordinates in
+example : RepresentedInputs → NoncompactGeometry → ArithmeticFiniteness :=
+  arithmeticFiniteness_of_represented
+
+#print ZilberPink.Coordinates.Variation.HasCompactExtension
+#print ZilberPink.Coordinates.ProjectiveModel.FixedPart
+#print ZilberPink.Coordinates.ProjectiveModel.FullLieRealizations
+#print ZilberPink.Coordinates.WeightedVariation.RepresentedOnCover
+#check ZilberPink.Coordinates.Variation.lie_algebraicMonodromy_le_derivedSpan
+#check ZilberPink.Coordinates.Variation.domainConclusion_full_of_extension
+#check ZilberPink.Coordinates.ModelObj.ArithmeticListFinite.tensor
+#check ZilberPink.Coordinates.Variation.transport_hodgeComponent
+#check ZilberPink.Coordinates.Variation.domainConclusion_compact_of_small_monodromy
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
     {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (z : X) :
     ∃ D : V.DerivedSplit hs z, D.fixed.variation.data.p (whole X) = 0 ∧
       D.moving.variation.NoFixedSubsystem ∧ D.joint.V.data.e = V.data.e ∧

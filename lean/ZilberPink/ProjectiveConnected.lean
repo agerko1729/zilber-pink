@@ -23,7 +23,7 @@ variable {X : Type} [TopologicalSpace X] {n : ℕ} (M : ProjectiveModel X n)
     (j : Fin n) (Z : Subvariety X) (h : ∃ x ∈ (Z : Set X), M.rep x j ≠ 0)
 
 /-- Exclude the missing part of the locally closed model. -/
-private theorem exists_affinePiece_equation :
+theorem exists_affinePiece_equation :
     ∃ p : MvPolynomial (Fin n) ℂ, p ∉ (M.chartPrime j Z h).asIdeal ∧
       ∀ w ∈ PrimeChart.locus (M.chartPrime j Z h), eval w p ≠ 0 → w ∈ M.affinePiece j Z := by
   obtain ⟨C, D, hC, hD, hmodel⟩ := M.locallyClosed
