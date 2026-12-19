@@ -4,6 +4,10 @@ import ZilberPink.Arithmetic
 import ZilberPink.ArithmeticReduction
 import ZilberPink.Atlas
 import ZilberPink.BoundaryCounts
+import ZilberPink.CFArithmeticInputs
+import ZilberPink.CFConclusion
+import ZilberPink.CFGraph
+import ZilberPink.CFPower
 import ZilberPink.ChosenConclusion
 import ZilberPink.ClassAlgebraicity
 import ZilberPink.ClassModel
@@ -45,6 +49,7 @@ import ZilberPink.GraphCostAudit
 import ZilberPink.GraphCurve
 import ZilberPink.GridSampling
 import ZilberPink.GroupTransport
+import ZilberPink.HCSubobject
 import ZilberPink.HeightCost
 import ZilberPink.ImageCurves
 import ZilberPink.JointRanks

@@ -30,10 +30,12 @@ theorem chartAnalyticSet_of_isClosed {A : Set X} (h : IsClosed A) : M.ChartAnaly
   exact ⟨hy, (M.cone_chart hy hK).trans hy'⟩
 
 omit [TopologicalSpace X] in
-private theorem ratio_of_polynomial {m : ℕ} (U : Set X) (u : X → Vec n) (v : X → Vec m)
+/-- Polynomial expressions in a tuple of regular fractions are
+again regular fractions on the same set. -/
+theorem ratio_of_polynomial {I : Type} (U : Set X) (u : X → Vec n) (v : X → I → ℂ)
     (h : ∀ i, ∃ P D : MvPolynomial (Fin n) ℂ, ∀ x ∈ U, MvPolynomial.eval (u x) D ≠ 0 ∧
       v x i = MvPolynomial.eval (u x) P / MvPolynomial.eval (u x) D)
-    (p : MvPolynomial (Fin m) ℂ) :
+    (p : MvPolynomial I ℂ) :
     ∃ P D : MvPolynomial (Fin n) ℂ, ∀ x ∈ U, MvPolynomial.eval (u x) D ≠ 0 ∧
       MvPolynomial.eval (v x) p = MvPolynomial.eval (u x) P / MvPolynomial.eval (u x) D := by
   induction p using MvPolynomial.induction_on with

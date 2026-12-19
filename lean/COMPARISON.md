@@ -14,6 +14,61 @@ Write $a(Z)$ for the flag orbit dimension and $e(Z)=a(Z)-\dim Z$ for the defect 
 
 The conclusion about fields of definition is for the auxiliary input. The matching data in [PowerCoordinates](ZilberPink/ArithmeticPower.lean) use a bijection on the indicated point sets and conditions on irreducible loci and their dimensions. The [filtered projection data](ZilberPink/Realization.lean) can use separate linear witnesses for different nested pairs. These interfaces impose no common morphism of variations. Every fiber of the cover lies in a finite group orbit. The group action need not preserve the fiber. No realization of these data for general variations has been supplied.
 
+## Orbit increments and fibers
+
+Here is the pure, common-weight case of the inequality used in §8.3, attributed in the manuscript to [EZP, Lemma 6.2](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L1541-L1588). Let $f$ be a regular map between smooth irreducible models and let $Z\subseteq Y$ be subvarieties of the source. Let $L$ be a finite list of variations on the source. Suppose the pullback of a list $K$ from the target is a sublist of $L$. Write $f_* Z$ for the relative Zariski closure of $f(Z)$. Using the joint point group of each direct sum, [Lean proves](ZilberPink/MTListRanks.lean)
+
+$$
+0\le a_L(Z)-a_K(f_* Z)\le a_L(Y)-a_K(f_* Y).
+$$
+
+More generally, a [local rational Hodge quotient](ZilberPink/MTVariationQuotient.lean) suffices. In local flat coordinates a fixed rational surjection must intertwine the Hodge torus operators throughout a neighborhood. The variation on the target is [pulled back](ZilberPink/MTPullback.lean) before applying this test. No assumption that the map is proper or onto is needed.
+
+- At one point the [Mumford–Tate group and Lie algebra](ZilberPink/MTSurjective.lean) map onto those of the quotient. The group assertion concerns complex points. The inverse image of a rational group is rational in the subgroup preserving the kernel. In the other direction, the image closure contains the Hodge torus. A [local section](ZilberPink/MTLocalSection.lean) at the identity lifts arcs, and connectedness propagates surjectivity. [Strictness](ZilberPink/MTFiltration.lean) follows by projecting to sums of adjoint Hodge eigenspaces. The right inverse used for writing the matrix formulas need not preserve the splitting.
+- Within a local marking, [simultaneous maximal dimensions](ZilberPink/MTGenericProjection.lean) occur arbitrarily close to the chosen center with a fixed generic Lie algebra. [Lower semicontinuity](ZilberPink/MTKernelLimit.lean) applied to the kernel and the projected Lie algebra, together with strictness, realizes all four ranks in one pair of filtrations. This argument allows singular $Z$ and $Y$.
+- A [generic local section](ZilberPink/MTGenericSection.lean) over a nonempty relatively open piece in the classical topology proves [equality of the group, orbit and period dimensions](ZilberPink/MTPullbackRanks.lean) with those on the image closure. [Direct sums](ZilberPink/MTDirectSum.lean) supply actual integral variations and [sublist projections](ZilberPink/MTListSum.lean). The orbit dimension need not be additive across slots.
+
+For any [regular map in projective charts](ZilberPink/DominatingModel.lean) and fixed source subvariety $Y$, every irreducible component $C$ of every fiber of $f|_Y$ satisfies
+
+$$
+\dim C\ge \dim Y-\dim f_*Y.
+$$
+
+The [dimension proof](ZilberPink/UFFiberDimension.lean) isolates a point of $C$ using its regular parameters together with the target coordinates. It uses a differential rank estimate on $Y$. The [number of components](ZilberPink/UFRegularFibers.lean) is bounded uniformly in the target point. Neither result requires smoothness of the ambient models. For the counting argument, [induction on affine families](ZilberPink/UFInduction.lean) drops one variable at a time. Above a projected prime, [passage to its residue field](ZilberPink/UFCounting.lean) bounds the number of incomparable primes by a univariate degree off an exceptional set. Noetherian induction handles the exceptional part. The resulting [affine bound](ZilberPink/UFEquations.lean) works for any number of equations in a fixed number of variables with bounded total degree. A finite cover by [projective charts](ZilberPink/UFChartBounds.lean) transfers it to regular maps. There is **no explicit estimate**. For background see the Stacks Project on [dimensions of fibers](https://stacks.math.columbia.edu/tag/0B2H) and [components of fibers](https://stacks.math.columbia.edu/tag/0553).
+
+These results supply individual geometric laws used by [the fiber power argument](ZilberPink/FiberPower.lean). They give no arithmetic graph estimates or comparison family for an arbitrary variation. The manuscript also considers systems of different weights.
+
+## Powers and complex inputs
+
+The proposition [`ArithmeticPowerFinite`](ZilberPink/CFComplexInputs.lean) makes the remaining arithmetic step explicit. Fix a variation $W$ on a smooth irreducible model $B$ stable under field automorphisms fixing $\overline{\mathbb Q}$. Consider a closed family $A\subseteq D\times B$ for a smooth irreducible parameter model $D$ of dimension $t$. For parameter $d$, write $A_d$ for its fiber. In $D\times B^i$ set
+
+$$
+R_i=\{(d,x_1,\ldots,x_i)\mid x_j\in A_d\text{ for every }j\}.
+$$
+
+The [Segre products](ZilberPink/SPModel.lean) carry the Zariski topology of the product variety. The [joint variation](ZilberPink/SPJointPowers.lean) is the direct sum of the pullbacks of $W$ from the $i$ slots. The parameter has no independent Hodge data. The empty sum, used for $i=0$, has orbit dimension zero.
+
+1. [`uniform_optima_of_power`](ZilberPink/SPFamilyLaws.lean) requires **finiteness of the optima in $R_{t+1}$**. It gives a single upper bound for the number of optima in $A_d$ for all $d$. This theorem needs no stability, field-of-definition or descent premise. Lean constructs all the abstract family laws, using [deletion of slots](ZilberPink/SPDelete.lean), [product dimensions](ZilberPink/SPDimension.lean), the orbit inequality and the [fiber estimates](ZilberPink/SPPowerFibers.lean). The combinatorial argument is adapted from [EZP, Lemma 3.2](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L1029-L1136). See also [Barroero and Dill, §10](https://arxiv.org/pdf/2103.07422v4) for change of ground field in distinguished categories.
+2. The [coefficient family](ZilberPink/CFFamily.lean) realizes any Zariski closed subset of $B$ as $A_d$ for some possibly transcendental parameter. The parameter model is a product of affine lines. For stable $B$ the incidence condition is invariant under simultaneous field automorphisms of the two factors. The [powers](ZilberPink/SPPowerArithmetic.lean) are then defined by equations over $\overline{\mathbb Q}$. Individual fibers need not be.
+3. `ArithmeticPowerFinite` asks for finiteness in the first step only for stable $D$ with $R_{t+1}$ defined over $\overline{\mathbb Q}$. Thus it implies finiteness on **every complex closed input** of $B$. For a class of pure variations on stable models closed under these external powers, [finiteness on arithmetic inputs is equivalent to finiteness on complex inputs](ZilberPink/CFArithmeticInputs.lean). There is no need to assume or conclude descent of the individual optima in this equivalence.
+
+
+[CFPower](ZilberPink/CFPower.lean) also constructs the earlier comparison family from graph estimates on the actual joint power. The estimates are stronger than the finiteness assumption in step 1. There are no graph assumptions on individual fibers.
+
+## Realization on a cover
+
+The separate [realization](ZilberPink/CFRealization.lean) for a given $V$ consists of the following.
+
+- A closed, surjective regular map $f$ from a smooth irreducible model $C$. A finite group acts continuously and any two points of a fiber are related by the action.
+- A regular locally closed embedding $i$ of $C$ into a smooth stable model $B$, and variations $W$ on $B$ and $U$ on $C$ of a common weight. Locally in flat coordinates $U$ is a rational Hodge quotient of $i^*W$.
+- A constant $c$ with $a_{f^*V}(Z)=a_U(Z)+c$ for **every** irreducible subvariety $Z$ of $C$. The weight of $V$ may differ from that of $U$.
+
+The [polarization adjoint](ZilberPink/HCSubobject.lean) turns a local Hodge injection into a quotient in the opposite direction. Thus an actual same-weight local subquotient suffices. From a regular map $g$ into a stable model, [the graph construction](ZilberPink/CFGraph.lean) produces the embedding using a product with the projective space of the original coordinates on $C$. The power hypothesis must then hold for the variation pulled back to **that product**. Stability of $C$ or the graph is unnecessary.
+
+Given this realization and `ArithmeticPowerFinite` for $W$, Lean proves finiteness of the optima on **all** closed inputs of $V$. [CFConclusion](ZilberPink/CFConclusion.lean) deduces both atypical-locus conclusions subject also to [the transport and period hypotheses](QUOTIENT.md) on noncompact bases. Lean proves those hypotheses on compact bases. The universal implication is `arithmeticFiniteness_of_powerInputs`.
+
+**Still open** are the realization with the required arithmetic finiteness, and the geometry at a general noncompact boundary. This formulation gives sufficient hypotheses. An inclusion of Lie algebras by itself does not construct a morphism of variations. The family in step 2 varies the closed input of a *given* variation. Section 6 instead varies the base and Hodge data to construct an arithmetic realization. The coefficient argument does not carry out that construction.
+
 ## Ordinary comparison
 
 The manuscript adapts [Long and Le Blanc, Lemma 2.1 and Proposition 3.1](https://hexagonmath.org/pdf/2612.01663v1#page=5) and uses [Cattani–Deligne–Kaplan, Theorem 1.1](https://arxiv.org/pdf/alg-geom/9402009#page=2). There are now two Lean proofs of the Lie bound needed in §8.2.
@@ -98,4 +153,4 @@ For an arithmetic input of dimension at most one in any smooth stable ambient mo
 
 The construction from a local comparison matrix leaves open the existence of suitable patches for the manuscript’s path-geometric realization. The bounded sheet for sampling, separation of base tests, enlargement containing $Z$, tangent interpretation, and size estimates in the original marking are open. The [low flag tests](ZilberPink/PrecisionFlagTests.lean) need fixed integral coordinate expressions and estimates at the reference frames. The library has no construction of a `PrecisionInput` from an arbitrary variation.
 
-The sampling interface tests a list of equations and lifting conditions. It does not require the affine coordinates of an abstract witness to be those of an arithmetic graph. The auxiliary variation has one pure weight. The manuscript also uses lists with different weights. The costs, family and laws have no general construction from the systems in §§2–7. The [geometry of the regular locus](GEOMETRY.md) now removes the analytic-cover hypothesis even for the possibly singular arithmetic envelope. For the hypotheses on the original base and the comparison with the usual Hodge-theoretic formulation see [SCOPE.md](SCOPE.md).
+The sampling interface tests a list of equations and lifting conditions. It does not require the affine coordinates of an abstract witness to be those of an arithmetic graph. The auxiliary variation has one pure weight. The manuscript also uses lists with different weights. The high-power laws are proved for the pure variations above. The costs and representatives have no general construction from the systems in §§2–7. The [geometry of the regular locus](GEOMETRY.md) now removes the analytic-cover hypothesis even for the possibly singular arithmetic envelope. For the hypotheses on the original base and the comparison with the usual Hodge-theoretic formulation see [SCOPE.md](SCOPE.md).

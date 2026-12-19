@@ -10,6 +10,77 @@ can have the same axiom list as an unconditional theorem.
 
 /- Explicit signatures catch accidental strengthening of the premises. -/
 open ZilberPink ZilberPink.Coordinates in
+example {X T : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    [TopologicalSpace T] [IrreducibleSpace T] {n m : ℕ} {w : ℤ}
+    {M : ProjectiveModel X n} {N : ProjectiveModel T m} {f : X → T}
+    (hf : M.RegularInCharts N f) (hs : M.Smooth) (ht : N.Smooth)
+    (L : List (WeightedVariation M w)) (K : List (WeightedVariation N w))
+    (h : (K.map (WeightedVariation.pullback hf)).Sublist L) (Z Y : Subvariety X) (hle : Z ≤ Y) :
+    let V := (WeightedVariation.sum L).V
+    let W := (WeightedVariation.sum K).V
+    0 ≤ V.data.a Z - W.data.a (hf.imageClosure Z) ∧
+      V.data.a Z - W.data.a (hf.imageClosure Z) ≤ V.data.a Y - W.data.a (hf.imageClosure Y) :=
+  ⟨sub_nonneg.mpr ((WeightedVariation.quotient_of_pullback_sublist hf h).orbit_le_imageClosure ht Z),
+    WeightedVariation.increment_of_pullback_sublist hf hs ht h hle⟩
+
+open ZilberPink ZilberPink.Coordinates in
+example {X T : Type} [TopologicalSpace X] [TopologicalSpace T] {n m : ℕ}
+    {M : ProjectiveModel X n} {N : ProjectiveModel T m} {f : X → T}
+    (hf : M.RegularInCharts N f) (Y : Subvariety X) :
+    ∃ B : ℕ, ∀ t : T,
+      let S := maximalMembers (inside ((Y : Set X) ∩ f ⁻¹' {t}))
+      S.Finite ∧ S.ncard ≤ B ∧ ∀ Z ∈ S, sdim Y - sdim (hf.imageClosure Y) ≤ sdim Z := by
+  obtain ⟨B, hB⟩ := hf.bound_components_fiberIn Y
+  exact ⟨B, fun t => ⟨(hB t).1, (hB t).2, fun _ hZ => hf.fiber_dim hZ⟩⟩
+
+#print ZilberPink.Coordinates.MTQuotient
+#print ZilberPink.Coordinates.MTQuotient.Compatible
+#check ZilberPink.Coordinates.MTQuotient.Compatible.image_pointGroup
+#check ZilberPink.Coordinates.MTQuotient.Compatible.image_lie
+#check ZilberPink.Coordinates.MTQuotient.Compatible.strict_lie
+#print ZilberPink.Coordinates.Variation.LocalHodgeQuotient
+#check ZilberPink.Coordinates.Variation.LocalHodgeQuotient.projectionRanks
+#check ZilberPink.Coordinates.Variation.pullback_ranks
+#check ZilberPink.Coordinates.Variation.pullback_period
+#check ZilberPink.Coordinates.WeightedVariation.projectionRanks_of_pullback_sublist
+#check ZilberPink.Coordinates.WeightedVariation.max_of_pullback_sublist
+#check ZilberPink.PrimeChart.uniform_components
+#check ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.bound_components_fiberIn
+#check ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.fiber_dim
+#check ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.sdim_imageClosure_eq_of_injOn
+
+
+open ZilberPink ZilberPink.Coordinates in
+example (D B : ModelObj) (A : D.X → Set B.X) {w : ℤ} (W : WeightedVariation B.M w)
+    (hc : D.ClosedFamily B A)
+    (h : let m := (Order.height (whole D.X)).toNat + 1
+      (optima (D.joint B W m).V.data.e (inside ((D.packed B).input A m))).Finite) :
+    ∃ N : ℕ, ∀ b, (optima W.V.data.e (inside (A b))).Finite ∧
+      (optima W.V.data.e (inside (A b))).ncard ≤ N :=
+  D.uniform_optima_of_power B A W hc h
+
+open ZilberPink.Coordinates in
+example : PowerInputs → ArithmeticFiniteness := arithmeticFiniteness_of_powerInputs
+
+#print ZilberPink.Coordinates.Variation.LocalHodgeSubobject
+#check ZilberPink.Coordinates.Variation.LocalHodgeQuotient.of_subquotient
+#print ZilberPink.Coordinates.ModelObj.ArithmeticPowerFinite
+#print ZilberPink.Coordinates.ClosedUnderPowers
+#print ZilberPink.Coordinates.Variation.PowerRealization
+#print ZilberPink.Coordinates.Variation.DomainGeometry
+#print ZilberPink.Coordinates.PowerInputs
+#check ZilberPink.Coordinates.ModelObj.power_laws
+#check ZilberPink.Coordinates.ModelObj.exists_coefficient_family
+#check ZilberPink.Coordinates.ModelObj.finiteOptima_of_arithmetic_powers
+#check ZilberPink.Coordinates.ModelObj.comparisonFamily_of_power_estimates
+#check ZilberPink.Coordinates.ModelObj.finiteOptima_pullback
+#check ZilberPink.Coordinates.finiteOptima_iff_arithmetic
+#check ZilberPink.Coordinates.Variation.PowerRealization.ofMap
+#check ZilberPink.Coordinates.Variation.PowerRealization.finiteOptima
+#check ZilberPink.Coordinates.Variation.domainConclusion_of_powerRealization
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_powerInputs
+
+open ZilberPink ZilberPink.Coordinates in
 example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
     {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (hk : M.ClassicallyCompact)
     (z : X) (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
