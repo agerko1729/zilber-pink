@@ -2,6 +2,12 @@
 
 **The general claim is conditional.** See [arithmetic curves](COVERS.md) for the precise scope of finite-cover realization, [height comparison](HEIGHT.md#exact-scope-of-the-height-comparison) for the remaining arithmetic bound, and [smooth divisors](QUOTIENT.md#algebraicity-along-a-smooth-boundary-divisor) for the scope of the bounded-class theorem.
 
+The [result for crossing divisors](QUOTIENT.md#common-face-weights-at-arithmetic-levels) proves the finite-union conclusion when the period rank equals the generic orbit dimension and the original variation admits a regular surjective boundary presentation with common weight filtrations on the faces. This allows unequal rates and infinite-order boundary monodromy. In arbitrary period rank such a presentation gives closedness of the transported loci, leaving the algebraicity of the singular preimage as the remaining geometric test.
+
+The [jet criterion](ZilberPink/HorizontalJetConclusion.lean) proves the general finite-union implication from two hypotheses. The first asks for arithmetic realizations on whose ordinary powers [one finite-order jet test](JETS.md#one-order-test-for-a-drop-in-orbit-rank) suffices at each interior rank drop, together with height and boundary estimates for arithmetic optima. The second asks for higher-dimensional geometry beyond finite boundary monodromy. **Neither premise has been proved in general.**
+
+The [measured-volume criterion](ZilberPink/MeasuredPowerCriterion.lean) derives the [intrinsic height estimate](HEIGHT.md#height-bounds-from-measured-polynomial-lattices) from controlled growth of the measurement scale. Compact inputs need only the interior estimates. In general one also needs the stated affine and volume estimates near the boundary.
+
 The [short guide](POWERS.md) traces the finite-union conjecture from its Lean statement back to the open hypotheses. A test of arithmetic finiteness on ordinary powers suffices for the optimality step.
 
 A [sharper comparison criterion](ZilberPink/PeriodFactorComparison.lean) only needs the arithmetic realization in period dimension one on [curves with nonconstant period](CURVES.md#finiteness-tested-on-one-curve). It still requires estimates on the powers of the chosen realization and the geometry hypotheses in higher period dimension.

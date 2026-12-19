@@ -90,6 +90,7 @@ import ZilberPink.AffineObstruction
 import ZilberPink.ArbitraryCoordinates
 import ZilberPink.Arithmetic
 import ZilberPink.ArithmeticCurveAdjoint
+import ZilberPink.ArithmeticFrameRegister
 import ZilberPink.ArithmeticLineRectangles
 import ZilberPink.ArithmeticPacketComparison
 import ZilberPink.ArithmeticReduction
@@ -140,6 +141,7 @@ import ZilberPink.CurveJetCriterion
 import ZilberPink.CurveOptima
 import ZilberPink.CurvePowerSectors
 import ZilberPink.CurveReduction
+import ZilberPink.CuspLatticeFull
 import ZilberPink.DirichletBoundaryEnergy
 import ZilberPink.DirichletDistanceCompact
 import ZilberPink.DirichletHarmonicWhole
@@ -174,6 +176,7 @@ import ZilberPink.FlagRank
 import ZilberPink.FlatTransport
 import ZilberPink.FullPeriod
 import ZilberPink.FullStabilizerBound
+import ZilberPink.GateTransportSuffices
 import ZilberPink.GenericContainment
 import ZilberPink.GenericPeriodRank
 import ZilberPink.GraphCostAudit
@@ -208,6 +211,8 @@ import ZilberPink.MXProjection
 import ZilberPink.Main
 import ZilberPink.MarkedLieDescent
 import ZilberPink.MarkingHomotopyEnergy
+import ZilberPink.MeasuredPowerCriterion
+import ZilberPink.MetricVolumeSwap
 import ZilberPink.MotionUniform
 import ZilberPink.MultisectionSolvable
 import ZilberPink.NPPropagation
@@ -252,6 +257,8 @@ import ZilberPink.RectangleSwap
 import ZilberPink.RegularMarking
 import ZilberPink.RegularRelations
 import ZilberPink.RelativeLineBetti
+import ZilberPink.RelativeRootDistance
+import ZilberPink.RelativeTailGaussian
 import ZilberPink.RepresentationTrace
 import ZilberPink.RiemannArithmeticEquivariant
 import ZilberPink.RiemannArithmeticMarkedCurve

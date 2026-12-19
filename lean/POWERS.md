@@ -2,6 +2,10 @@
 
 **The general conjecture is open in this library.** The two implications below are the closest formal counterparts to the argument of §§7–9. Their hypotheses are ordinary arguments of Lean theorems. The axiom audit does not establish those hypotheses.
 
+The [jet criterion](ZilberPink/HorizontalJetConclusion.lean) proves the general finite-union implication from two hypotheses. The first asks for arithmetic realizations on whose ordinary powers [one finite-order jet test](JETS.md#one-order-test-for-a-drop-in-orbit-rank) suffices at each interior rank drop, together with height and boundary estimates for arithmetic optima. The second asks for higher-dimensional geometry beyond finite boundary monodromy. **Neither premise has been proved in general.**
+
+The [measured-volume criterion](ZilberPink/MeasuredPowerCriterion.lean) derives the [intrinsic height estimate](HEIGHT.md#height-bounds-from-measured-polynomial-lattices) from controlled growth of the measurement scale. Compact inputs need only the interior estimates. In general one also needs the stated affine and volume estimates near the boundary.
+
 ## Statement
 
 [AtypicalLocusConjecture](ZilberPink/AtypicalLocus.lean) formulates the finite-union conclusion of [Baldi, Klingler and Ullmo, Conjecture 2.5](https://arxiv.org/pdf/2107.08838#page=5) in the project's coordinates. A subvariety qualifies if it is special and either its period defect drops or its **entire** period image lies in the singular locus. The test in Lean is on the classical closure in the chosen connected domain quotient. There is no lower bound on period dimension. [FiniteUnion](ZilberPink/FiniteUnion.lean) proves equivalence with finiteness of the maximal members. [ArithmeticFiniteness](ZilberPink/ArithmeticFiniteness.lean) additionally asks for separate finiteness of the numerical class and for properness of both unions.
