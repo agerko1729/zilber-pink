@@ -89,7 +89,7 @@ The [scope guide](SCOPE.md) includes the other cases and maps the proofs and unp
 
 ### Reducing period dimension one to a curve
 
-At any rational domain level containing monodromy, a single curve mapping to the smooth base has the same period-image closure. The closure and its singular locus have local analytic equations. [The finite-union assertion](CURVES.md) is equivalent to finiteness of optima on the curve, finiteness of its points over singular values where the point group dimension drops, and Zariski closedness of the relevant individual period fibers. On compact bases only the first condition remains.
+At any rational domain level containing monodromy, a single curve mapping to the smooth base has the same period-image closure. The closure and its singular locus have local analytic equations. [Every period fiber is Zariski closed](ZilberPink/ACPFiber.lean). [The finite-union assertion](CURVES.md) is equivalent to finiteness of optima on the curve and finiteness of its points over singular values where the point group dimension drops. On compact bases only the first condition remains.
 
 ## Run the checks
 

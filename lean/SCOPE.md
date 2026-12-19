@@ -38,7 +38,7 @@ The [ordinary graph obstruction](ZilberPink/AffineObstruction.lean) explains the
 
 ## Geometric target
 
-At any rational domain level containing monodromy, a single curve mapping to the smooth base has the same period-image closure. The closure and its singular locus have local analytic equations. [The finite-union assertion](CURVES.md) is equivalent to finiteness of optima on the curve, finiteness of its points over singular values where the point group dimension drops, and Zariski closedness of the relevant individual period fibers. On compact bases only the first condition remains.
+At any rational domain level containing monodromy, a single curve mapping to the smooth base has the same period-image closure. The closure and its singular locus have local analytic equations. [Every period fiber is Zariski closed](ZilberPink/ACPFiber.lean). [The finite-union assertion](CURVES.md) is equivalent to finiteness of optima on the curve and finiteness of its points over singular values where the point group dimension drops. On compact bases only the first condition remains.
 
 At the chosen level, [AtypicalLocusConjecture](ZilberPink/AtypicalLocus.lean) asks for a finite union in the combined class. The stronger target above also includes separate numerical finiteness and properness of both unions. The auxiliary proposition `StrongFiniteness` discussed below uses a different quantifier. It allows an arbitrary Zariski-closed subset of the base in place of the particular singular preimage.
 

@@ -146,6 +146,75 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.ProjectiveModel.PlotPrincipal
+#print ZilberPink.Coordinates.ProjectiveModel.DiskTest
+#print ZilberPink.Coordinates.WeightEstimate.Chains
+#print ZilberPink.Coordinates.WeightEstimate.Chains.normSq
+#print ZilberPink.Coordinates.WeightEstimate.Shift
+#print ZilberPink.Coordinates.Variation.LogDisk.Lift
+#check ZilberPink.Coordinates.Variation.finite_union_iff_two_tests_one
+#print axioms ZilberPink.Coordinates.Variation.finite_union_iff_two_tests_one
+#check ZilberPink.Coordinates.Variation.finite_union_iff_points_one
+#print axioms ZilberPink.Coordinates.Variation.finite_union_iff_points_one
+#check ZilberPink.Coordinates.Variation.finite_numerical_iff_curve_one
+#print axioms ZilberPink.Coordinates.Variation.finite_numerical_iff_curve_one
+#check ZilberPink.Coordinates.Variation.finiteOptima_iff_curve_one
+#print axioms ZilberPink.Coordinates.Variation.finiteOptima_iff_curve_one
+#check ZilberPink.Coordinates.Variation.finiteOptima_iff_numerical_one
+#print axioms ZilberPink.Coordinates.Variation.finiteOptima_iff_numerical_one
+#check ZilberPink.Coordinates.Variation.finite_union_iff_optima_of_closed_singular_one
+#print axioms ZilberPink.Coordinates.Variation.finite_union_iff_optima_of_closed_singular_one
+#check ZilberPink.Coordinates.Variation.isClosed_domain_fiber_one
+#print axioms ZilberPink.Coordinates.Variation.isClosed_domain_fiber_one
+#check ZilberPink.Coordinates.Variation.isClosed_compact_analytic_preimage_one
+#print axioms ZilberPink.Coordinates.Variation.isClosed_compact_analytic_preimage_one
+#check ZilberPink.Coordinates.Variation.principal_domain_preimage
+#print axioms ZilberPink.Coordinates.Variation.principal_domain_preimage
+#check ZilberPink.Coordinates.Variation.exists_domain_equation
+#print axioms ZilberPink.Coordinates.Variation.exists_domain_equation
+#check ZilberPink.Coordinates.Variation.holomorphicDisk_gradedLift
+#print axioms ZilberPink.Coordinates.Variation.holomorphicDisk_gradedLift
+#check ZilberPink.Coordinates.Variation.LogDisk.Lift.norm_comparison
+#print axioms ZilberPink.Coordinates.Variation.LogDisk.Lift.norm_comparison
+#check ZilberPink.Coordinates.Variation.genericLoops_index_le
+#print axioms ZilberPink.Coordinates.Variation.genericLoops_index_le
+#check ZilberPink.Coordinates.Variation.principal_monodromy
+#print axioms ZilberPink.Coordinates.Variation.principal_monodromy
+#check ZilberPink.Coordinates.Variation.GenericMark.geometric_of_relative
+#print axioms ZilberPink.Coordinates.Variation.GenericMark.geometric_of_relative
+#check ZilberPink.Coordinates.Variation.GenericMark.geometric_of_levelFour_pullback
+#print axioms ZilberPink.Coordinates.Variation.GenericMark.geometric_of_levelFour_pullback
+#check ZilberPink.Coordinates.Variation.GenericMark.fixed_dyadic_pullback
+#print axioms ZilberPink.Coordinates.Variation.GenericMark.fixed_dyadic_pullback
+#check ZilberPink.Coordinates.Variation.GenericMark.fiberTests_of_pullback
+#print axioms ZilberPink.Coordinates.Variation.GenericMark.fiberTests_of_pullback
+#check ZilberPink.Coordinates.WeightEstimate.Shift.string_bound
+#print axioms ZilberPink.Coordinates.WeightEstimate.Shift.string_bound
+#check ZilberPink.Coordinates.WeightEstimate.Shift.adjoint_flow
+#print axioms ZilberPink.Coordinates.WeightEstimate.Shift.adjoint_flow
+#check ZilberPink.Coordinates.WeightEstimate.Shift.norm_comparison
+#print axioms ZilberPink.Coordinates.WeightEstimate.Shift.norm_comparison
+#check ZilberPink.Coordinates.WeightEstimate.exists_chains
+#print axioms ZilberPink.Coordinates.WeightEstimate.exists_chains
+#check ZilberPink.Coordinates.ProjectiveModel.PlotPrincipal.isClosed
+#print axioms ZilberPink.Coordinates.ProjectiveModel.PlotPrincipal.isClosed
+#check ZilberPink.Coordinates.ProjectiveModel.CoverProjection.finite_ray
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CoverProjection.finite_ray
+#check ZilberPink.Coordinates.exists_poly_of_radial_finite
+#print axioms ZilberPink.Coordinates.exists_poly_of_radial_finite
+#check ZilberPink.Coordinates.RationalGroup.mem_of_principal
+#print axioms ZilberPink.Coordinates.RationalGroup.mem_of_principal
+#check ZilberPink.PrincipalLevel.AtLevel.fixed
+#print axioms ZilberPink.PrincipalLevel.AtLevel.fixed
+#check ZilberPink.PrincipalLevel.index_levelFour
+#print axioms ZilberPink.PrincipalLevel.index_levelFour
+#print axioms ZilberPink.Coordinates.Radial.Family.exists_branches
+#print axioms ZilberPink.Coordinates.Radial.exists_contact
+#print axioms ZilberPink.Coordinates.Radial.Family.vanishes
+#print axioms ZilberPink.Coordinates.Radial.Family.exists_polynomial
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CoverProjection.projection_equation
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CoverProjection.diskTest_projection
+#print axioms ZilberPink.Coordinates.ProjectiveModel.PlotPrincipal.eq_univ_of_dense
 #print ZilberPink.Coordinates.Variation.combinedPoints
 #print ZilberPink.Coordinates.Variation.groupDrop
 #print ZilberPink.Coordinates.Variation.exceptionalPoints

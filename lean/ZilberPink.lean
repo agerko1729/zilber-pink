@@ -68,6 +68,11 @@ import ZilberPink.ACHApproach
 import ZilberPink.ACIEscape
 import ZilberPink.ACLCriterion
 import ZilberPink.ACMHeight
+import ZilberPink.ACNFiber
+import ZilberPink.ACNIndex
+import ZilberPink.ACNVector
+import ZilberPink.ACPOptima
+import ZilberPink.ACQDisk
 import ZilberPink.AKIntegral
 import ZilberPink.AMCriterion
 import ZilberPink.AOCurve
