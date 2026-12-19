@@ -10,6 +10,82 @@ can have the same axiom list as an unconditional theorem.
 
 /- Explicit signatures catch accidental strengthening of the premises. -/
 open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (z : X) :
+    ∃ D : V.DerivedSplit hs z, D.fixed.variation.data.p (whole X) = 0 ∧
+      D.moving.variation.NoFixedSubsystem ∧ D.joint.V.data.e = V.data.e ∧
+      D.joint.V.data.special = V.data.special ∧ (D.ArithmeticMoving → V.FiniteOptima) := by
+  obtain ⟨D⟩ := V.exists_derivedSplit hs z
+  exact ⟨D, D.zero, D.reduced, D.defect, D.special, D.finiteOptima⟩
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (z : X)
+    (D : V.DerivedSplit hs z) (h : D.moving.variation.data.a (whole X) ≤ 1)
+    (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
+    (hl : V.ArithmeticLevel hs z Γ) (hk : M.ClassicallyCompact) :
+    V.chosenImageNumerical hΓ = ∅ ∧ V.ChosenConclusion hΓ (V.hodgeSingular hΓ) :=
+  ⟨(D.small hΓ h).2.1, (D.small hΓ h).2.2 hl.domain hk⟩
+
+open ZilberPink ZilberPink.Coordinates in
+example {X T : Type} [TopologicalSpace X] [IrreducibleSpace X]
+    [TopologicalSpace T] [IrreducibleSpace T] {n m : ℕ}
+    {M : ProjectiveModel X n} {N : ProjectiveModel T m} {f : X → T}
+    (hf : M.RegularInCharts N f) (hs : M.Smooth) (ht : N.Smooth)
+    (L : List (PureSlot M)) (K : List (PureSlot N))
+    (h : (K.map (PureSlot.pullback hf)).Sublist L) (Z Y : Subvariety X) (hle : Z ≤ Y) :
+    0 ≤ PureSlot.a L Z - PureSlot.a K (hf.imageClosure Z) ∧
+      PureSlot.a L Z - PureSlot.a K (hf.imageClosure Z) ≤ PureSlot.a L Y - PureSlot.a K (hf.imageClosure Y) :=
+  PureSlot.increment hf hs ht h hle
+
+open ZilberPink.Coordinates in
+example : MovingInputs → NoncompactGeometry → ArithmeticFiniteness := arithmeticFiniteness_of_moving
+
+#print ZilberPink.Coordinates.RegularHom
+#print ZilberPink.Coordinates.torusHull
+#check ZilberPink.Coordinates.RegularHom.map_lieSpace_torusHull
+#check ZilberPink.Coordinates.JointFrame.endOrbitRank
+#print ZilberPink.Coordinates.PureSlot.frame
+#check ZilberPink.Coordinates.PureSlot.a_eq_endSum
+#check ZilberPink.Coordinates.Variation.endomorphisms_period
+#check ZilberPink.Coordinates.Variation.endomorphisms_numerical
+#check ZilberPink.Coordinates.Variation.endomorphisms_finiteOptima
+#check ZilberPink.Coordinates.Variation.period_zero_iff_finite_monodromy
+#check ZilberPink.Coordinates.Variation.domainConclusion_compact_low_rank_summand
+#check ZilberPink.Coordinates.Variation.LocalFixedProjection.shift
+#check ZilberPink.Coordinates.Variation.LocalHodgeQuotient.fixed_of_kernel_lower_bound
+#check ZilberPink.Coordinates.WeightedVariation.exists_frozen_axis
+#check ZilberPink.Coordinates.WeightedVariation.exists_frozen_shift
+#check ZilberPink.Coordinates.WeightedVariation.finiteOptima_plus_of_period_zero
+#check ZilberPink.Coordinates.ModelObj.arithmeticJointFinite_iff_ofFn
+#check ZilberPink.Coordinates.ModelObj.finiteOptima_plus_of_arithmetic_power
+#print ZilberPink.Coordinates.IntegralEmbedding
+#print ZilberPink.Coordinates.Variation.Subsystem
+#print ZilberPink.Coordinates.derivedSpan
+#print ZilberPink.Coordinates.Variation.CapturesBrackets
+#check ZilberPink.Coordinates.EndHodge.orbit_rank_of_injection
+#check ZilberPink.Coordinates.Variation.exists_derivedVariation
+#check ZilberPink.Coordinates.Variation.endSubsystem_original
+#print ZilberPink.Coordinates.Variation.NoFixedSubsystem
+#print ZilberPink.Coordinates.Variation.fixedSpaces
+#check ZilberPink.Coordinates.Variation.largestFixed_isGreatest
+#print ZilberPink.Coordinates.Variation.DerivedSplit
+#check ZilberPink.Coordinates.Variation.exists_derivedSplit
+#check ZilberPink.Coordinates.Variation.DerivedSplit.fixed_eq_largest
+#check ZilberPink.Coordinates.Variation.DerivedSplit.reduced_compact
+#check ZilberPink.Coordinates.Variation.DerivedSplit.small
+#check ZilberPink.Coordinates.Variation.FiniteOptima.of_finite_fibers
+#print ZilberPink.Coordinates.ModelObj.ArithmeticJointFinite
+#print ZilberPink.Coordinates.WeightedVariation.MovingRealization
+#print ZilberPink.Coordinates.Variation.AdjointCover
+#check ZilberPink.Coordinates.Variation.AdjointCover.finite_of_realization
+#print ZilberPink.Coordinates.Variation.DerivedSplit.ArithmeticMoving
+#print ZilberPink.Coordinates.MovingInputs
+#print ZilberPink.Coordinates.NoncompactGeometry
+#print axioms ZilberPink.Coordinates.Variation.exists_derivedSplit
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_moving
+
+open ZilberPink ZilberPink.Coordinates in
 example {X T : Type} [TopologicalSpace X] [IrreducibleSpace X]
     [TopologicalSpace T] [IrreducibleSpace T] {n m : ℕ} {w : ℤ}
     {M : ProjectiveModel X n} {N : ProjectiveModel T m} {f : X → T}

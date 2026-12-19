@@ -33,9 +33,11 @@ import ZilberPink.DomainHeights
 import ZilberPink.DomainImageDimension
 import ZilberPink.DomainSlice
 import ZilberPink.DominatingSheet
+import ZilberPink.EAConclusion
 import ZilberPink.Energy
 import ZilberPink.Entropy
 import ZilberPink.ExceptionalPeriods
+import ZilberPink.FFRealization
 import ZilberPink.Filtered
 import ZilberPink.FinitePrecisionLifts
 import ZilberPink.Fixed
@@ -58,6 +60,7 @@ import ZilberPink.LieSubpower
 import ZilberPink.LocalLattice
 import ZilberPink.LowDomainOptima
 import ZilberPink.LowRank
+import ZilberPink.MXProjection
 import ZilberPink.Main
 import ZilberPink.MarkedLieDescent
 import ZilberPink.NonDensity

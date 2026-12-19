@@ -22,7 +22,7 @@ open Set TopologicalSpace
 variable {C X : Type*} [TopologicalSpace C] [TopologicalSpace X]
 
 /-- An irreducible set covered by finitely many closed sets lies in one. -/
-private theorem one_member {I : Type*} [Finite I] {S : Set X} (hs : IsIrreducible S)
+theorem one_member {I : Type*} [Finite I] {S : Set X} (hs : IsIrreducible S)
     (V : I → Set X) (hv : ∀ i, IsClosed (V i)) (hu : ∀ x ∈ S, ∃ i, x ∈ V i) :
     ∃ i, S ⊆ V i := by
   classical
