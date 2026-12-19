@@ -1,5 +1,7 @@
 # Integral lattices and analytic period spaces
 
+**An open point test equivalent to the conjecture.** [Closed period embeddings in weight one](EMBEDDED.md) suffice for universal analytic finiteness. The test asks for one nonzero polynomial per system, independent of any height cutoff. The proof allows arbitrary integer Hodge indices. Lean also proves that universal finiteness for all supplied algebraic period factorizations is equivalent to analytic finiteness, without assuming existence of such a factorization for each system.
+
 Start with [IntegralZilberPink](ZilberPink/IntegralZilberPink.lean). The conjecture is a proposition. The proofs establish [equivalent statements and unconditional special cases](NONDENSITY.md). **The unrestricted proposition has no proof here.**
 
 ## The local system
@@ -36,7 +38,7 @@ The [analytic statement](ZilberPink/AnalyticZilberPink.lean) uses a Mathlib shea
 * [`HasCoordinates`](ZilberPink/AnalyticOpenChart.lean) asks for a homeomorphism of open sets onto an open neighborhood of zero in $\mathbb C^k$. At **every** point of its source, a scalar function germ is a section germ if and only if it becomes holomorphic in those coordinates. [`periodSpace`](ZilberPink/PeriodImageSheaf.lean) carries the locally ringed space structure. The chart condition is equivalent to the earlier period regularity test, in the same dimension. The [ambient version](ZilberPink/AmbientRegularity.lean) treats the local slice of the generic real domain.
 * [`SheafDefect`](ZilberPink/PeriodSheafDefect.lean) tests both dimensions using such coordinates. [`atypicalBySheaf_eq`](ZilberPink/PeriodSheafAtypical.lean) proves equality of the two families of special subvarieties, including those whose entire image consists of singular periods of the base.
 
-These equivalences require no comparison hypothesis. They concern the fixed-level analytic model. A formal comparison with the analytification of the reduced algebraic image closure is still missing. See [the examples](EXAMPLES.md) for an application with a nonempty atypical locus.
+These equivalences require no comparison hypothesis. They concern the fixed-level analytic model. The [comparison below](#algebraic-period-factorizations) uses a regular factorization with a closed analytic immersion. See [the examples](EXAMPLES.md) for an application with a nonempty atypical locus.
 
 ## Algebraic and holomorphic regularity
 
@@ -49,3 +51,40 @@ Take any irreducible closed subvariety $Y$ of a projective coordinate model $M$ 
 For the forward construction, [local generators](ZilberPink/AlgebraicLocalGenerators.lean) for the maximal ideal give [a locally injective linear projection](ZilberPink/AlgebraicLocalProjection.lean). Full-dimensional immersive plots arbitrarily near the point [give holomorphic inverse coordinates](ZilberPink/AlgebraicLocalRegular.lean). Conversely, [high powers of centered normalization coordinates](ZilberPink/AlgebraicLocalTwistSpan.lean) can be perturbed by specified linear functions while retaining finiteness. This makes the projection [transverse at the point](ZilberPink/AlgebraicLocalTransverse.lean). A function separating that point from the other possible coordinate tuples has a [simple root in its specialized minimal polynomial](ZilberPink/AlgebraicLocalSeparated.lean). A second root would persist and lift nearby, contradicting local injectivity and generic separability. The [centered parameters generate the maximal ideal](ZilberPink/AlgebraicLocalFiber.lean).
 
 For [domain and polarized quotient germs](ZilberPink/AlgebraicLocalQuotient.lean), the same algebraic test applies when an algebraic model of the subset germ and a matching holomorphic identification are supplied. The domain result uses a quotient embedding chart and a biholomorphism on the subset germs. The polarized result uses the relative holomorphic functions in `ModelGerm` and the isometry assumption. Neither requires free stabilizer action. The comparison does not construct a global algebraic model of the period-image closure, equate an upstairs ramified slice with the quotient germ, or treat nonreduced structures. The singularity test in the domain quotient continues to use the reduced analytic closure.
+
+## Algebraic period factorizations
+
+[Bakker, Brunebarbe and Tsimerman, Theorem 1.1](https://arxiv.org/pdf/1811.12230#page=1), prove that a period map from a reduced separated complex algebraic space of finite type factors through a dominant algebraic map to a reduced quasi-projective variety followed by a closed analytic immersion. The following is a coordinate comparison for such a factorization. **The general existence theorem has not been formalized.**
+
+At a fixed domain level take [a regular map $f:X\to T$ followed by a closed analytic immersion $i$](ZilberPink/BBTFactor.lean). In local charts of $T$ and the quotient the immersion and its inverse on the image must extend to holomorphic germs in ambient coordinates. Smoothness of $T$ is unnecessary. The hypotheses concern the whole map. Lean proves the comparisons for every irreducible subvariety $Y$ without assuming that any of its images are smooth or that $f$ is proper.
+
+* The classical closure of the periods of $Y$ is the image by $i$ of the complex points of the [Zariski closure](ZilberPink/ABPDescent.lean) of $f(Y)$.
+* On these two closed sets, the [homeomorphism preserves holomorphic scalar germs](ZilberPink/BBTFunctions.lean). Precomposition induces ring isomorphisms on the sections of every open set, compatible with restriction. [The resulting isomorphism in Mathlib's category of locally ringed spaces](ZilberPink/BBTSpaces.lean) has underlying map $i$. On the algebraic side [the analytic function sheaf](ZilberPink/ProjectiveFunctions.lean) uses local extension to projective charts. Its stalks are reduced.
+* [The period dimension](ZilberPink/BBTDimension.lean) is the dimension of the Zariski closure of $f(Y)$. Analytic regularity at a point of the closure agrees with Mathlib's `IsRegularLocalRing` for the **algebraic** coordinate local ring. This compares regularity. It does not identify algebraic and holomorphic functions.
+* If $f$ is dominant, the periods attained by $Y$ all lie in the singular part of the image closure precisely when the Zariski closure of $f(Y)$ lies in the singular part of $T$. [The whole atypical family](ZilberPink/BBTAtypical.lean) is equal for the two tests at the given level.
+
+[AlgebraicZilberPink](ZilberPink/AlgebraicZilberPink.lean) requires existence of such a dominant factorization at every allowed arithmetic level and finiteness for every supplied dominant factorization. In this way, failure to produce any model cannot make the statement vacuous. Lean proves
+
+$$
+\text{AlgebraicZilberPink}
+\quad\Longleftrightarrow\quad
+\text{AlgebraicPeriodModels}\ \land\ \text{PointDegreeBound}.
+$$
+
+Both obligations on the right remain open in Lean. The second [assertion](HEIGHT.md#two-equivalent-open-estimates) is an equivalent form of the analytic conjecture. [A point model](ZilberPink/BBTPoint.lean) exists at every domain level in period dimension zero. Rank at most three, zero period dimension, orbit dimension at most one and full period dimension give finiteness for every supplied dominant model. The library uses complex coordinate models throughout. It does not construct an analytification functor on arbitrary algebraic spaces.
+
+## Classifying periods without a factorization
+
+The [equal-period relation](ZilberPink/SubperiodRelation.lean) at a domain level is Zariski closed in the Segre square in every rank. Using this theorem, [Lean constructs a single map](ZilberPink/PeriodClassPieces.lean) from $X$ to a projective space. Two points have equal coordinates under this map exactly when they have equal periods. The map is regular on the members of a finite cover by smooth locally closed pieces. [One may also choose a regular part](ZilberPink/PeriodClassModel.lean) inside any prescribed nonempty Zariski open of $X$. Its image contains a nonempty relative open of its irreducible projective closure.
+
+The algebraic construction applies to closed equivalence relations. Use [all nonzero affine representatives](ZilberPink/TestProjectiveRelation.lean) of the points of a class. In a constructible family on a line, membership is constant off a [uniformly bounded set](ZilberPink/TestLineDegree.lean) of roots of nonzero polynomial specializations. A [fixed grid](ZilberPink/TestLineSamples.lean) larger than that bound must meet each cofinite fiber. If the fiber meets the grid, keep its intersection with the grid. Otherwise retain the entire finite fiber. Applying this rule to one coordinate projection at a time gives [bounded finite samples](ZilberPink/TestSamples.lean) with constructible membership, nonempty on every nonempty fiber. The samples coincide on equal fibers. Distinct classes are disjoint, so their samples differ. [Polynomial moments](ZilberPink/PeriodRationalRegular.lean) distinguish these finite sets. The resulting map is generically regular on every irreducible subvariety. [Noetherian induction](ZilberPink/SmoothFinitePieces.lean) gives the finite cover.
+
+[Local sections of regular maps](ZilberPink/ImagePeriodCoordinates.lean) and [two period-rank inequalities](ZilberPink/PeriodClassDimension.lean) compare dimensions on the pieces. For every irreducible $Y$, [the greatest dimension](ZilberPink/PeriodCodeDimension.lean) of an irreducible subvariety in the Zariski closure of its coded image equals $p(Y)$. This includes $Y$ disjoint from the first regular open. [One proper closed subset of the base](ZilberPink/PeriodCodeAtypical.lean), the preimage of the actual singular periods, then recovers the singularity clause.
+
+The map may jump between pieces. Its image closure can be reducible, and there is no assertion that its singularities are the period singularities. The construction gives no global closed analytic immersion and no field of definition for the map.
+
+### Missed period classes
+
+For any nonempty Zariski open $U$ of the base, let $H$ consist of points whose period has no representative in $U$. [Every irreducible subvariety in the Zariski closure of $H$ has strictly lower period dimension](ZilberPink/PeriodClassMiss.lean). Finitely many such subvarieties suffice to cover $H$. This can hold even when the deleted subset $X\setminus U$ itself has full period dimension.
+
+A [plot of full rank](ZilberPink/SaturatedPeriod.lean) realizes every nearby period. Hence on any subvariety of full period rank, the represented classes are dense. The algebraic equal-period correspondence then gives a [nonempty relative open of represented points](ZilberPink/PeriodClassOpen.lean). The missed points are dense in each component of their closure, excluding full period rank there.

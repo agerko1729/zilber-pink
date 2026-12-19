@@ -1,5 +1,7 @@
 # A non-density criterion for the integral conjecture
 
+**An open point test equivalent to the conjecture.** [Closed period embeddings in weight one](EMBEDDED.md) suffice for universal analytic finiteness. The test asks for one nonzero polynomial per system, independent of any height cutoff. The proof allows arbitrary integer Hodge indices. Lean also proves that universal finiteness for all supplied algebraic period factorizations is equivalent to analytic finiteness, without assuming existence of such a factorization for each system.
+
 **Open in this library.** The statements below are equivalent. Lean proves the implications, without assuming that any of these statements is true.
 
 | Universal assertion | Lean statement |

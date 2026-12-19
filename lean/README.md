@@ -1,10 +1,14 @@
 # Lean formalization
 
+**An open point test equivalent to the conjecture.** [Closed period embeddings in weight one](EMBEDDED.md) suffice for universal analytic finiteness. The test asks for one nonzero polynomial per system, independent of any height cutoff. The proof allows arbitrary integer Hodge indices. Lean also proves that universal finiteness for all supplied algebraic period factorizations is equivalent to analytic finiteness, without assuming existence of such a factorization for each system.
+
 **Partial. The general Zilber–Pink conjecture is unproved here.** This library uses complex projective coordinates, locally constant changes of integral lattice basis and polarized horizontal Hodge filtrations. OpenAI’s Codex was used to write and check the files.
 
 Lean proves [finiteness at each fixed intrinsic Hodge height](HEIGHT.md#bounded-height-on-smooth-bases) on every smooth irreducible base in the model. Two [equivalent open estimates](HEIGHT.md#two-equivalent-open-estimates) ask for a height-independent degree bound in the point test or a height bound restricted to optimal singletons with fixed factors allowed. The arithmetic test reduces to [countably many assertions](PROJECTIONS.md#rational-bases-and-finitely-many-variations-per-rank).
 
 **[One equivalent open problem](PROJECTIONS.md)** concerns points alone. On affine hypersurface complements of dimension $d$, for each generically immersive weight-zero system satisfying the specified monodromy conditions, find a nonzero polynomial vanishing at all $x$ with $a(x)+d<a(X)$. [Lean proves the equivalence](ZilberPink/PolynomialZilberPink.lean). The existence of that polynomial in general is unproved. A separate [arithmetic test](ZilberPink/AffineRationalTest.lean) uses all optima on whole rational affine complements. For period dimension at most one on stable bases, it suffices to test [the thrice-punctured sphere](CURVES.md#one-arithmetic-base-for-period-dimension-at-most-one).
+
+[The algebraic period-image statement](ZilberPink/AlgebraicZilberPink.lean) is equivalent in Lean to existence of algebraic period factorizations together with a degree bound independent of the height cutoff in the point test. Both are open in the library. Given a factorization, [the reduced analytic spaces are isomorphic](SHEAVES.md#algebraic-period-factorizations) and both atypical families coincide. [A piecewise regular map](SHEAVES.md#classifying-periods-without-a-factorization) classifies period fibers and computes all image dimensions unconditionally.
 
 ## Statement and hypotheses
 

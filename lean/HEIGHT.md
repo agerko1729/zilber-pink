@@ -199,3 +199,7 @@ $$
 (2+\operatorname{chartCost}(Z))^N\operatorname{intrinsicHeight}(Z).
 $$
 A reverse inequality costs a constant independent of $Z$. In particular, polynomial bounds for either notion of height on a family are equivalent. The [boundary atlas](QUOTIENT.md#local-monomialization-and-finite-boundary-atlases) is now available for every such model. [ResolvedComparisons](ZilberPink/ResolvedComparisons.lean) gives sector references and proves equivalence of `ComparedPowers` and `MeasuredPowers` on a stable model. The argument does not bound the intrinsic height itself by the chart cost.
+
+## CM discriminants in the Legendre square
+
+[OptimalHeightBound](ZilberPink/CMHeightOptimal.lean) holds for arithmetic optima on any closed input of the Legendre square. [The height argument](CM.md#discriminants-and-hodge-heights) also controls points on arbitrary powers with all parameters CM. The result is polynomial in the chart cost and gives no absolute bound for that cost.

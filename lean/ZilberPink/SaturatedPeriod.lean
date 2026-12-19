@@ -62,16 +62,14 @@ private theorem dimPointLie_le_of_flagFiber {x y : X} (hx : x ∈ V.patch i)
     (V.orbit_le_transported hx (V.fiber_le_orbit hx hy))
   exact h.trans_eq (V.chart_finrank hx).symm
 
-/-- A subvariety realizing full period rank contains representatives
-of all nearby period classes at some center. -/
-theorem near_periodMap_of_full_rank (hs : M.Smooth) (hfull : V.data.p (whole X) ≤ V.data.p Y)
-    (z : X) : ∃ x ∈ (Y : Set X), M.Near x (fun y => ∃ w ∈ (Y : Set X),
-      V.periodMap z w = V.periodMap z y ∧ V.dimPointLie y = V.dimPointLie w) := by
+/-- A plot attaining full rank represents all nearby period values.
+The prescribed destination can be just a relatively open set. -/
+theorem near_periodMap_of_full_plot (hs : M.Smooth) {S : Set X} {f : Vec d → X} {B : Vec d → Mat r}
+    (hf : M.Plot f) (hy : ∀ᶠ t in 𝓝 0, f t ∈ V.patch i ∧ f t ∈ S)
+    (hB : HorizontalFrame V.label (V.H i ∘ f) B) (hfull : V.data.p (whole X) ≤ (flagRank V.label B : ℤ))
+    (z : X) : M.Near (f 0) (fun y => ∃ w ∈ S, V.periodMap z w = V.periodMap z y ∧
+      V.dimPointLie y = V.dimPointLie w) := by
   classical
-  obtain ⟨i, f, B, hf, hy, hB, hk⟩ :=
-    Nat.findGreatest_spec (Nat.zero_le (r * r)) (V.periodTest_zero Y.isIrreducible.1)
-  have hmax : (flagRank V.label B : ℤ) = V.data.p Y :=
-    congrArg (fun n : ℕ => (n : ℤ)) (flagRank_eq_dim hB.flags.self_of_nhds.1 hk)
   have hi := hy.self_of_nhds.1
   obtain ⟨A⟩ := hs.2.exists_local_plot (f 0)
   obtain ⟨R, ha, _, hm⟩ := V.exists_germ_lower_gauge A hi
@@ -83,8 +81,8 @@ theorem near_periodMap_of_full_rank (hs : M.Smooth) (hfull : V.data.p (whole X) 
   have hq : AnalyticAt ℂ q 0 := A.analytic.comp_of_eq hchart rfl
   have h₀ : q 0 = 0 := A.origin
   have heq : F ∘ q =ᶠ[𝓝 0] pack ∘ R ∘ f := he.mono fun _ h => congrArg (pack ∘ R) h.symm
-  have hdim : (finrank ℂ (fderiv ℂ (F ∘ q) 0).toLinearMap.range : ℤ) = V.data.p Y := by
-    rw [heq.fderiv_eq, V.rank_of_gauge hC hf hB ha hm, hmax]
+  have hdim : (finrank ℂ (fderiv ℂ (F ∘ q) 0).toLinearMap.range : ℤ) = (flagRank V.label B : ℤ) := by
+    rw [heq.fderiv_eq, V.rank_of_gauge hC hf hB ha hm]
   have hev {P : X → Prop} (hp : M.Near (f 0) P) : ∀ᶠ u in 𝓝 0, P (A.g u) :=
     A.plot.eventually_of_near (A.center.symm ▸ hp)
   have hnear := hev (ha.near.and hm.near)
@@ -105,7 +103,7 @@ theorem near_periodMap_of_full_rank (hs : M.Smooth) (hfull : V.data.p (whole X) 
   have ht : Tendsto q (𝓝 0) (𝓝 0) := by simpa only [h₀] using hq.continuousAt.tendsto
   have hb := (ht.eventually hU).and (he.and (hy.and (hf.eventually_of_near hm)))
   have him := ConstantRank.eventually_image_of_full_rank hF hq h₀ hr hb
-  refine ⟨f 0, hy.self_of_nhds.2, A.near_of_eventually ?_⟩
+  apply A.near_of_eventually
   filter_upwards [him, hU, hnear] with u hval hu hh
   obtain ⟨t, ⟨htU, he', hyt, hmt⟩, hsame⟩ := hval
   have hpoint : f t = A.g (q t) := he'
@@ -116,6 +114,18 @@ theorem near_periodMap_of_full_rank (hs : M.Smooth) (hfull : V.data.p (whole X) 
     (V.dimPointLie_le_of_flagFiber hh.2.self.1 ⟨hmt.1, fun p => (hstep p).symm⟩)⟩
   rw [hpoint]
   exact hper (q t) htU u hu (hpoint ▸ hstep)
+
+/-- A subvariety realizing full period rank contains representatives
+of all nearby period classes at some center. -/
+theorem near_periodMap_of_full_rank (hs : M.Smooth) (hfull : V.data.p (whole X) ≤ V.data.p Y)
+    (z : X) : ∃ x ∈ (Y : Set X), M.Near x (fun y => ∃ w ∈ (Y : Set X),
+      V.periodMap z w = V.periodMap z y ∧ V.dimPointLie y = V.dimPointLie w) := by
+  classical
+  obtain ⟨i, f, B, hf, hy, hB, hk⟩ :=
+    Nat.findGreatest_spec (Nat.zero_le (r * r)) (V.periodTest_zero Y.isIrreducible.1)
+  have hmax : (flagRank V.label B : ℤ) = V.data.p Y :=
+    congrArg (fun n : ℕ => (n : ℤ)) (flagRank_eq_dim hB.flags.self_of_nhds.1 hk)
+  exact ⟨f 0, hy.self_of_nhds.2, V.near_periodMap_of_full_plot hs hf hy hB (hfull.trans_eq hmax.symm) z⟩
 
 /-- Full period rank implies full generic point-group dimension. -/
 theorem group_eq_of_full_period (hs : M.Smooth) (hp : V.data.p Y = V.data.p (whole X)) :

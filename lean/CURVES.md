@@ -311,3 +311,7 @@ complete curve or establish arithmetic descent of exceptional points.
 - `ZilberPink.Coordinates.threePointOptima_iff_samples`
 - `ZilberPink.Coordinates.rationalWholeTest_iff_threePoint_and_higher`
 - `ZilberPink.Legendre.Dilation.three_point_witness`
+
+## Classifying periods in higher dimensions
+
+[The piecewise regular construction](SHEAVES.md#classifying-periods-without-a-factorization) applies in every period dimension and recovers all image dimensions. It uses finite samples even for infinite fibers. The curve argument above also gives finite omissions and a curve surjecting on fundamental groups.

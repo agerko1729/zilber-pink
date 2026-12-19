@@ -7,7 +7,7 @@ All the examples below use the analytic Legendre period ratio. Lean constructs t
 | System | Period dimension | Generic domain dimension | Conclusion in Lean |
 | --- | --- | --- | --- |
 | One copy, parameter $t$ | 1 | 1 | [Finite union](ZilberPink/LegendrePair.lean) |
-| Two copies, parameters $t,t-1$ | 1 | 2 | [Finite union and estimates for the moving variation](ZilberPink/LegendreShiftPair.lean) |
+| Two copies, parameters $t,t-1$ | 1 | 2 | [Empty numerical locus](ZilberPink/CMShiftExactLocus.lean). [Finite union](ZilberPink/LegendreShiftPair.lean) for the combined family. |
 | Two copies, $t,(2t-1)/(t+1)$ | 1 | 2 | [Finite union](ZilberPink/LegendreReciprocalCombined.lean). The numerical locus consists of [exactly the two roots](ZilberPink/CMExplicitLocus.lean) of $t^2-t+1$. |
 | Two copies, $t,1/2+c(t-1/2)$ for $c$ outside a countable set of algebraic numbers | 1 | 2 | [Finite union at every arithmetic level](ZilberPink/LegendreAnalyticExample.lean). The numerical locus is $\{1/2\}$. |
 | Same pair with $c=1/2$ | 1 | 2 | [Arithmetic example](ZilberPink/TransvectionWitness.lean) with an atypical point. Finiteness is open here. |

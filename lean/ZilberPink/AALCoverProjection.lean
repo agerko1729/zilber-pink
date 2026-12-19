@@ -36,15 +36,12 @@ private theorem projection_values (P : Spec n) (E : Fin d → Pol n) [Algebra (P
   obtain ⟨g,hg⟩ := exists_character P hx
   exact ⟨g,fun p => by rw [hh,hg,hxt],hg⟩
 
-theorem StableOverAlgebraics.exists_coverProjection [IrreducibleSpace X] (hM : M.StableOverAlgebraics) :
-    ∃ (d : ℕ) (F : M.CoverProjection d), F.Arithmetic hM := by
+theorem StableOverAlgebraics.exists_coverProjection_in_chart [IrreducibleSpace X] (hM : M.StableOverAlgebraics)
+    {j : Fin n} {x : X} (hxj : M.rep x j ≠ 0) :
+    ∃ (d : ℕ) (F : M.CoverProjection d), F.j = j ∧ F.Arithmetic hM := by
   classical
   let Y := whole X
-  obtain ⟨x,hx⟩ := Y.isIrreducible.nonempty
-  obtain ⟨j,hxj⟩ : ∃ j, M.rep x j ≠ 0 := by
-    by_contra! he
-    exact M.nonzero x (funext he)
-  have hj : ∃ x ∈ (Y : Set X), M.rep x j ≠ 0 := ⟨x,hx,hxj⟩
+  have hj : ∃ x ∈ (Y : Set X), M.rep x j ≠ 0 := ⟨x,mem_univ _,hxj⟩
   let P := M.chartPrime j Y hj
   let T := M.affinePiece j Y
   have hT : Invariant T := by
@@ -129,12 +126,21 @@ theorem StableOverAlgebraics.exists_coverProjection [IrreducibleSpace X] (hM : M
     refine (Set.ext_iff.mp (he t) v).trans ((hg' _ _).trans (and_congr_right fun _ => funext_iff))
   let F : M.CoverProjection d := ⟨U,ho,⟨M.value y.val,y.property⟩,Q,hQ,j,hyj,f,h.1,h.2.1,h.2.2,
     E,fun _ _ => rfl,P.asIdeal,hgraph,hm,hf'⟩
-  refine ⟨d,F,hQa,hE,?_⟩
+  refine ⟨d,F,rfl,hQa,hE,?_⟩
   intro σ z hz hn
   obtain ⟨hj',hch⟩ := hM.chart_act σ (hyj z hz)
   have hv := hn hj'
   change MvPolynomial.eval (M.chart j (hM.act σ z)) R = 0 at hv
   rw [hch,eval_arithmetic σ _ (Chow.algebraic_bind₁ hQa hE),map_eq_zero] at hv
   exact hz fun _ => hv
+
+theorem StableOverAlgebraics.exists_coverProjection [IrreducibleSpace X] (hM : M.StableOverAlgebraics) :
+    ∃ (d : ℕ) (F : M.CoverProjection d), F.Arithmetic hM := by
+  obtain ⟨x,_⟩ := (whole X).isIrreducible.nonempty
+  obtain ⟨j,hxj⟩ : ∃ j, M.rep x j ≠ 0 := by
+    by_contra! he
+    exact M.nonzero x (funext he)
+  obtain ⟨d,F,_,hF⟩ := hM.exists_coverProjection_in_chart hxj
+  exact ⟨d,F,hF⟩
 
 end ZilberPink.Coordinates.ProjectiveModel

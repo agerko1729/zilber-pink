@@ -108,6 +108,9 @@ import ZilberPink.AtypicalLocusHigher
 import ZilberPink.AtypicalLocusReduction
 import ZilberPink.AtypicalLocusResidual
 import ZilberPink.AtypicalLocusSpread
+import ZilberPink.BBTLegendreFactor
+import ZilberPink.BBTPoint
+import ZilberPink.BBTProductDescent
 import ZilberPink.BelyiArithmetic
 import ZilberPink.BelyiSamples
 import ZilberPink.BelyiSplit
@@ -119,6 +122,10 @@ import ZilberPink.CFConclusion
 import ZilberPink.CFGraph
 import ZilberPink.CFPower
 import ZilberPink.CMExplicitLocus
+import ZilberPink.CMHeightOptimal
+import ZilberPink.CMIndexClasses
+import ZilberPink.CMIndexPeriods
+import ZilberPink.CMShiftExactLocus
 import ZilberPink.CauchyGateArithmetic
 import ZilberPink.CauchyGateConvergence
 import ZilberPink.CauchyGateGrowth
@@ -168,6 +175,7 @@ import ZilberPink.CurveReduction
 import ZilberPink.CuspLatticeFull
 import ZilberPink.CuspSymmetryFinite
 import ZilberPink.CuspSymmetryStrip
+import ZilberPink.CutReturnNearby
 import ZilberPink.DegreeZilberPink
 import ZilberPink.DirichletBoundaryEnergy
 import ZilberPink.DirichletDistanceCompact
@@ -194,6 +202,9 @@ import ZilberPink.DyadicIndexSpecial
 import ZilberPink.EAConclusion
 import ZilberPink.EllipticFactorFull
 import ZilberPink.EllipticFactorReduction
+import ZilberPink.EmbeddedArithmetic
+import ZilberPink.EmbeddedPeriodCriterion
+import ZilberPink.EmbeddedZilberPink
 import ZilberPink.Energy
 import ZilberPink.Entropy
 import ZilberPink.EqualPeriodCurve
@@ -242,6 +253,8 @@ import ZilberPink.ImageCurves
 import ZilberPink.InducedTraceAdjoint
 import ZilberPink.InertProbes
 import ZilberPink.IntegralZilberPink
+import ZilberPink.IsogenyHeightField
+import ZilberPink.IsogenyHeightWitnesses
 import ZilberPink.JointCuspVariation
 import ZilberPink.JointDominanceSimple
 import ZilberPink.JointDominanceTargets
@@ -306,9 +319,12 @@ import ZilberPink.OrbitLineSmall
 import ZilberPink.OrbitPacketsCoarse
 import ZilberPink.OrbitPacketsFine
 import ZilberPink.OrbitSpread
+import ZilberPink.ParallelAmbient
 import ZilberPink.ParameterImageCurve
 import ZilberPink.PatchComparison
 import ZilberPink.PathContinuation
+import ZilberPink.PeriodClassMiss
+import ZilberPink.PeriodCodeAtypical
 import ZilberPink.PeriodExchangeSquare
 import ZilberPink.PeriodFactorComparison
 import ZilberPink.PeriodFactorFlat
@@ -350,6 +366,7 @@ import ZilberPink.RealLieArc
 import ZilberPink.RealOrbit
 import ZilberPink.RectangleSwap
 import ZilberPink.RegionDepthAmbient
+import ZilberPink.RegionNearUniform
 import ZilberPink.RegularMarking
 import ZilberPink.RegularRelations
 import ZilberPink.RelativeLineBetti
@@ -378,6 +395,7 @@ import ZilberPink.SpecialComponent
 import ZilberPink.SplitCharactersSpread
 import ZilberPink.SpreadExact
 import ZilberPink.StableLift
+import ZilberPink.StalkEmbeddedPoints
 import ZilberPink.SubperiodRelation
 import ZilberPink.SurjectiveConjecture
 import ZilberPink.TSArithmetic

@@ -525,3 +525,72 @@ $$
 Indeed the [ordinary generic loop subgroup](ZilberPink/ShortBandLoops.lean) has index $i\le 3^{r^2}$. On it, the kernel of the action on the full $m$-digit band has index at most $2^{mq^2}$ with [lattice rank](ZilberPink/ShortBandDegree.lean) $q\le(d+1)^{r^2}$. Its [normal core](ZilberPink/ShortBandCore.lean) in the full group has index at most $(i2^{mq^2})^i$. This produces a [finite completed level](ZilberPink/ShortBandLevel.lean) without a denominator bound for the enlarged lattice. For any desired dyadic motion, the [path comparison](ZilberPink/RegionDepthRestriction.lean) selects a label. Paths reaching the corresponding pair of lifts exist. For **any** such pair of paths to the same parameter, following the second and reversing the first gives an ambient loop with the prescribed marking. On any shorter band and any number of copies, identity evaluation after that loop is the desired row.
 
 This verifies a geometric finite-level part of [EZP §16 on transport over short bands](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L12188-L12221). The regions and returned points are on the single curve. The theorem gives no estimate in a prescribed ambient region that misses that curve, and does not identify its finite permutation transport with an arithmetic transport of the full Hodge filtration.
+
+### Cutting a low locus inside the prescribed region
+
+[`MaximalSystem.cut_returns`](ZilberPink/CutReturnPackets.lean) applies in arbitrary ambient and intrinsic dimension. It starts with a tuple sequence on the selected prime whose specified coordinates lie in a fixed locally closed piece over a number field. The prescribed region consists of strict low-height polynomial inequalities in the tuple and its complex conjugate. Only the common scale must tend to infinity. The original centers need no size, gap or independence assumption.
+
+After recentering, the dimension is the minimum of the original dimension and one. The new prime lies over the old ideal. The sheet, the paths to the original tuples and the projected paths stay in the prescribed region and base. The inequalities and invertibility of the completed Jacobian hold on ambient balls of radius $\exp(-r_a)$ for a subpower sequence $r$. At each fixed positive power depth, one saving and one degree budget work simultaneously for all supplied arithmetic coordinate covers within that budget. The proof gives the full `LevelPackets` conclusion on each component of the pullback to the regular open of the cut. In particular it does not require `Adelic.RationalSpecialization`. **A cut can disconnect a covering.** Paths on the original higher-dimensional base need not be realizable on the cut. The theorem does not claim a fine return for every original sheet or full-dimensional independent coordinates.
+
+The [cut](ZilberPink/CutReturnSystem.lean) starts at a low algebraic point reachable from the given tuple. All but one of its completed Jacobian coordinate values are held fixed. A small local perturbation makes the free value transcendental, ruling out a zero-dimensional prime. [Differentiation](ZilberPink/CutReturnDimension.lean) bounds the dimension from above. A [second sampling step](ZilberPink/CutReturnReached.lean) gives moderate coordinates and gap at threshold zero while retaining the original strict tests.
+
+[`cut_returns_nearby`](ZilberPink/CutReturnNearby.lean) confines the full region and the paths to distance $2^{-b_a}$ from the initial tuple when its coordinates are moderate at threshold zero and $b$ is subpower. The [fixed-curve version](ZilberPink/RegionNearUniform.lean) gives deterministic full-fiber return disks within $2^{-b}$ of any center of norm at most $2^b$, with test budget $b\le k^{\epsilon/2}$ at depth $k$. The confinement uses four Gaussian-rational linear inequalities per complex coordinate.
+
+### Moving the curve to a prescribed region of the base
+
+[ParallelAmbient](ZilberPink/ParallelAmbient.lean) gives a uniform estimate in
+every nonempty affine chart of a smooth irreducible model stable over the
+algebraic numbers, provided the model has more than one point.
+`StableOverAlgebraics.exists_chart_bandDisks` fixes an arithmetic projection
+and a family of parallel line restrictions once per chart. For each
+$\tau>0$ there are $\varepsilon>0$ and $k_0\ge1$. At any depth $k\ge k_0$,
+take any finite list of strict positivity tests in the chart coordinates and
+their conjugates from `Precision.tests` of budget at most $k^\varepsilon$.
+Start at any point of the chart satisfying the tests, including points
+outside the projection open.
+
+[ChartDisk](ZilberPink/ParallelChart.lean) selects an arithmetic curve whose
+fundamental group maps onto that of the base. Its algebraic mark has degree
+and logarithmic coordinate height bounded by $k^\tau$. The indicated field
+containing the mark and the fixed family constants also has degree at most
+$k^\tau$. Paths from the starting point to the mark and to the points of
+the resulting disks stay in the test region. The one-dimensional parameter
+disk has radius $\exp(-k\log k)$ and a holomorphic, $2$-Lipschitz lift.
+Closed balls of radius $\exp(-k^\tau)$ around lifted values satisfy the tests
+pulled back by dropping the first coordinate. `ChartBudget.nearby` confines
+the region to distance $2^{-b}$ from the starting chart coordinates if their
+norm is at most $2^b$, the tests have budget $b$, and
+$[\mathbf Q(i):\mathbf Q]+3(b+3)+1\le k^\varepsilon$.
+
+The disk can be selected before specifying the finite group representation.
+For any continuous homomorphism from the completed curve group to a finite
+discrete group with image of order at most $k^\varepsilon$, the field for
+the pointed kernel cover has degree at most $k^{1/\varepsilon}$. For each
+initial label and each nonzero integer parameter polynomial to avoid,
+[PacketBound](ZilberPink/RegionDepthPacket.lean) chooses one algebraic fiber
+for all translations of its labels. In every finite extension of the point
+field, each translation occurs on a set of embeddings of absolute fraction
+$\mu$ with $h+k^\varepsilon\le k^{1-\varepsilon}\mu$, where $h$ bounds the
+logarithmic coordinate heights on the base of the cover. There is no bound
+here on the degree of this final point. The earlier degree bound applies to
+the mark. [ChangedBandDisk](ZilberPink/ParallelChanged.lean) reads the
+dyadic rows for a variation on the original base in any prescribed marking,
+using any path to that marking from the curve mark. As in the fixed-curve
+result, the number of digits allowed by the estimate is logarithmic in $k$.
+
+The [uniform field bound](ZilberPink/ParallelLevel.lean) is
+$[J:\mathbf Q] D! b^t$ for initial field $J$ containing the family constants
+and mark, vertical polynomial degree $D$, and image order $b$.
+[Motion of the punctures](ZilberPink/ParallelTransport.lean) and
+[Schreier generators](ZilberPink/ParallelAlphabet.lean) give a single $t$
+for every good offset. [Selection](ZilberPink/ParallelSelection.lean)
+moves to an algebraic mark within the open region. A second choice along
+the slice gives a [one-dimensional system](ZilberPink/ParallelCenters.lean)
+to which the [simultaneous return estimate](ZilberPink/ParallelRegion.lean)
+applies. [Uniformity](ZilberPink/ParallelUniform.lean) follows by contradiction
+over a sequence of depths.
+
+These paths can leave a prescribed proper algebraic subvariety of the base.
+The estimate for open regions does not place the disks in a separately
+specified locus of polynomial equalities. It also supplies no comparison of
+the Hodge filtrations at conjugate points.

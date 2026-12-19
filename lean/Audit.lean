@@ -146,6 +146,347 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor
+#print ZilberPink.Coordinates.Variation.algebraicAtypical
+#print ZilberPink.Coordinates.AlgebraicPeriodModels
+#print ZilberPink.Coordinates.FactoredZilberPink
+#print ZilberPink.Coordinates.AlgebraicZilberPink
+#print ZilberPink.Coordinates.Variation.GenericPeriodModel
+#print ZilberPink.Coordinates.Variation.PeriodCode
+#print ZilberPink.Legendre.CM.heckeValues
+#print ZilberPink.Legendre.CM.Correspondence
+#print ZilberPink.Coordinates.EmbeddedPointBound
+#print ZilberPink.Coordinates.WeightOnePointBound
+#print ZilberPink.Coordinates.StalkEmbeddedPointBound
+#print ZilberPink.Coordinates.EmbeddedWeightOneNonDensity
+#print ZilberPink.Legendre.IsogenyHeight.FieldEstimate
+#print ZilberPink.Coordinates.EmbeddedRationalTest
+#check ZilberPink.Coordinates.AnalyticFunctions.PreservesGerms.iso
+#print axioms ZilberPink.Coordinates.AnalyticFunctions.PreservesGerms.iso
+#check ZilberPink.Coordinates.algebraicZilberPink_iff_analytic
+#print axioms ZilberPink.Coordinates.algebraicZilberPink_iff_analytic
+#check ZilberPink.Coordinates.algebraicZilberPink_iff_degree
+#print axioms ZilberPink.Coordinates.algebraicZilberPink_iff_degree
+#check ZilberPink.Coordinates.factoredZilberPink_small_or_full
+#print axioms ZilberPink.Coordinates.factoredZilberPink_small_or_full
+#check ZilberPink.Coordinates.ProjectiveModel.generic_quotient
+#print axioms ZilberPink.Coordinates.ProjectiveModel.generic_quotient
+#check ZilberPink.Coordinates.SmoothPiece.finite_cover
+#print axioms ZilberPink.Coordinates.SmoothPiece.finite_cover
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.point_cost_of_chartCost
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.point_cost_of_chartCost
+#check ZilberPink.Coordinates.ProjectiveModel.ScalarEquations.value_cost
+#print axioms ZilberPink.Coordinates.ProjectiveModel.ScalarEquations.value_cost
+#check ZilberPink.Coordinates.Tensor.uniform_basisHeight_of_grade_span
+#print axioms ZilberPink.Coordinates.Tensor.uniform_basisHeight_of_grade_span
+#check ZilberPink.Coordinates.ModelObj.slot_pointBudget
+#print axioms ZilberPink.Coordinates.ModelObj.slot_pointBudget
+#check ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.closure_eq
+#print axioms ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.closure_eq
+#check ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.regular_image
+#print axioms ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.regular_image
+#check ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.regular_iff
+#print axioms ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.regular_iff
+#check ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.period_dimension
+#print axioms ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.period_dimension
+#check ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.defect_eq
+#print axioms ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.defect_eq
+#check ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.singular_iff
+#print axioms ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.singular_iff
+#check ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.image_singular_iff
+#print axioms ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.image_singular_iff
+#check ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.atypical_eq
+#print axioms ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.atypical_eq
+#check ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.homeomorph
+#print axioms ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.homeomorph
+#check ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.preserves
+#print axioms ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.preserves
+#check ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.spaceIso
+#print axioms ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.spaceIso
+#check ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.spaceIso_apply
+#print axioms ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.spaceIso_apply
+#check ZilberPink.Coordinates.Variation.exists_pointFactor
+#print axioms ZilberPink.Coordinates.Variation.exists_pointFactor
+#check ZilberPink.Coordinates.Variation.exists_genericPeriodModel
+#print axioms ZilberPink.Coordinates.Variation.exists_genericPeriodModel
+#check ZilberPink.Coordinates.Variation.GenericPeriodModel.dimension
+#print axioms ZilberPink.Coordinates.Variation.GenericPeriodModel.dimension
+#check ZilberPink.Coordinates.Variation.GenericPeriodModel.target_dim
+#print axioms ZilberPink.Coordinates.Variation.GenericPeriodModel.target_dim
+#check ZilberPink.Coordinates.Variation.GenericPeriodModel.contains_open
+#print axioms ZilberPink.Coordinates.Variation.GenericPeriodModel.contains_open
+#check ZilberPink.Coordinates.Variation.period_dimension_of_classes
+#print axioms ZilberPink.Coordinates.Variation.period_dimension_of_classes
+#check ZilberPink.Coordinates.Variation.exists_periodCode
+#print axioms ZilberPink.Coordinates.Variation.exists_periodCode
+#check ZilberPink.Coordinates.Variation.PeriodCode.finite_cover
+#print axioms ZilberPink.Coordinates.Variation.PeriodCode.finite_cover
+#check ZilberPink.Coordinates.Variation.PeriodCode.greatest
+#print axioms ZilberPink.Coordinates.Variation.PeriodCode.greatest
+#check ZilberPink.Coordinates.Variation.PeriodCode.defect_eq
+#print axioms ZilberPink.Coordinates.Variation.PeriodCode.defect_eq
+#check ZilberPink.Coordinates.Variation.PeriodCode.atypical_eq
+#print axioms ZilberPink.Coordinates.Variation.PeriodCode.atypical_eq
+#check ZilberPink.Coordinates.Variation.PeriodCode.exists_test
+#print axioms ZilberPink.Coordinates.Variation.PeriodCode.exists_test
+#check ZilberPink.Coordinates.Variation.near_periodMap_of_full_plot
+#print axioms ZilberPink.Coordinates.Variation.near_periodMap_of_full_plot
+#check ZilberPink.Coordinates.Variation.dense_represented
+#print axioms ZilberPink.Coordinates.Variation.dense_represented
+#check ZilberPink.Coordinates.Variation.open_represented
+#print axioms ZilberPink.Coordinates.Variation.open_represented
+#check ZilberPink.Coordinates.Variation.period_lt_of_missed
+#print axioms ZilberPink.Coordinates.Variation.period_lt_of_missed
+#check ZilberPink.Coordinates.Variation.missed_period_cover
+#print axioms ZilberPink.Coordinates.Variation.missed_period_cover
+#check ZilberPink.AffineTest.Test.samples
+#print axioms ZilberPink.AffineTest.Test.samples
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.uniform_nearby_disks
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.uniform_nearby_disks
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_coverProjection_in_chart
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_coverProjection_in_chart
+#check ZilberPink.Precision.Locus.MaximalSystem.cut_returns
+#print axioms ZilberPink.Precision.Locus.MaximalSystem.cut_returns
+#check ZilberPink.Precision.Locus.MaximalSystem.cut_returns_nearby
+#print axioms ZilberPink.Precision.Locus.MaximalSystem.cut_returns_nearby
+#check ZilberPink.Legendre.parameterCost_eq
+#print axioms ZilberPink.Legendre.parameterCost_eq
+#check ZilberPink.Legendre.discriminant_parameterCost
+#print axioms ZilberPink.Legendre.discriminant_parameterCost
+#check ZilberPink.Legendre.discriminant_exceptionalCost
+#print axioms ZilberPink.Legendre.discriminant_exceptionalCost
+#check ZilberPink.Legendre.discriminant_chartCost
+#print axioms ZilberPink.Legendre.discriminant_chartCost
+#check ZilberPink.Legendre.Parameter.discriminantBound_of_graph
+#print axioms ZilberPink.Legendre.Parameter.discriminantBound_of_graph
+#check ZilberPink.Legendre.Parameter.intrinsicHeight_discriminant
+#print axioms ZilberPink.Legendre.Parameter.intrinsicHeight_discriminant
+#check ZilberPink.Legendre.usual_point_height
+#print axioms ZilberPink.Legendre.usual_point_height
+#check ZilberPink.Legendre.CM.mem_span_smallIntegral
+#print axioms ZilberPink.Legendre.CM.mem_span_smallIntegral
+#check ZilberPink.Legendre.CM.intrinsicHeight_of_grade
+#print axioms ZilberPink.Legendre.CM.intrinsicHeight_of_grade
+#check ZilberPink.Legendre.Factors.system_point_height
+#print axioms ZilberPink.Legendre.Factors.system_point_height
+#check ZilberPink.Legendre.Factors.standard_power_height
+#print axioms ZilberPink.Legendre.Factors.standard_power_height
+#check ZilberPink.Legendre.PeriodSquare.power_point_height
+#print axioms ZilberPink.Legendre.PeriodSquare.power_point_height
+#check ZilberPink.Legendre.PeriodSquare.optimalHeightBound
+#print axioms ZilberPink.Legendre.PeriodSquare.optimalHeightBound
+#check ZilberPink.Legendre.Delta.norm_nome_index
+#print axioms ZilberPink.Legendre.Delta.norm_nome_index
+#check ZilberPink.Legendre.CM.eq_principal_of_close
+#print axioms ZilberPink.Legendre.CM.eq_principal_of_close
+#check ZilberPink.Legendre.CM.opposite_periods
+#print axioms ZilberPink.Legendre.CM.opposite_periods
+#check ZilberPink.Legendre.CM.opposite_principal_false
+#print axioms ZilberPink.Legendre.CM.opposite_principal_false
+#check ZilberPink.Legendre.neg_not_exceptional
+#print axioms ZilberPink.Legendre.neg_not_exceptional
+#check ZilberPink.Legendre.shifted_not_exceptional
+#print axioms ZilberPink.Legendre.shifted_not_exceptional
+#check ZilberPink.Legendre.simultaneousQuadratic_empty
+#print axioms ZilberPink.Legendre.simultaneousQuadratic_empty
+#check ZilberPink.Legendre.pair_numerical_empty
+#print axioms ZilberPink.Legendre.pair_numerical_empty
+#check ZilberPink.Legendre.pair_numerical_locus_empty
+#print axioms ZilberPink.Legendre.pair_numerical_locus_empty
+#check ZilberPink.Legendre.PeriodSquare.AffineGraph.empty_minus_one
+#print axioms ZilberPink.Legendre.PeriodSquare.AffineGraph.empty_minus_one
+#check ZilberPink.Legendre.CM.PairedLaurent.modular_value
+#print axioms ZilberPink.Legendre.CM.PairedLaurent.modular_value
+#check ZilberPink.Legendre.CM.map_heckeProduct
+#print axioms ZilberPink.Legendre.CM.map_heckeProduct
+#check ZilberPink.Legendre.CM.map_heckeValues
+#print axioms ZilberPink.Legendre.CM.map_heckeValues
+#check ZilberPink.Legendre.CM.correspondence_map_iff
+#print axioms ZilberPink.Legendre.CM.correspondence_map_iff
+#check ZilberPink.Legendre.CM.correspondence_iff_frac
+#print axioms ZilberPink.Legendre.CM.correspondence_iff_frac
+#check ZilberPink.Legendre.CM.correspondence_iff_periods
+#print axioms ZilberPink.Legendre.CM.correspondence_iff_periods
+#check ZilberPink.Legendre.CM.matches_map_iff
+#print axioms ZilberPink.Legendre.CM.matches_map_iff
+#check ZilberPink.Legendre.CM.returns_iff
+#print axioms ZilberPink.Legendre.CM.returns_iff
+#check ZilberPink.Legendre.CM.returns_succ_iff
+#print axioms ZilberPink.Legendre.CM.returns_succ_iff
+#check ZilberPink.Legendre.CM.principal_conjugate_eq
+#print axioms ZilberPink.Legendre.CM.principal_conjugate_eq
+#check ZilberPink.Legendre.Delta.conjugate_primitive_iff
+#print axioms ZilberPink.Legendre.Delta.conjugate_primitive_iff
+#check ZilberPink.Legendre.Delta.primitivePoints_map_iff
+#print axioms ZilberPink.Legendre.Delta.primitivePoints_map_iff
+#check ZilberPink.Legendre.discIndex_eq_iff_conjugate_jInvariant
+#print axioms ZilberPink.Legendre.discIndex_eq_iff_conjugate_jInvariant
+#check ZilberPink.Legendre.discIndex_stable
+#print axioms ZilberPink.Legendre.discIndex_stable
+#check ZilberPink.Legendre.discIndex_of_period
+#print axioms ZilberPink.Legendre.discIndex_of_period
+#check ZilberPink.Legendre.mem_parameterPoints_iff
+#print axioms ZilberPink.Legendre.mem_parameterPoints_iff
+#check ZilberPink.Legendre.parameterPoints_stable
+#print axioms ZilberPink.Legendre.parameterPoints_stable
+#check ZilberPink.Legendre.primitivePoints_of_jInvariant
+#print axioms ZilberPink.Legendre.primitivePoints_of_jInvariant
+#check ZilberPink.Legendre.exists_conjugate_value
+#print axioms ZilberPink.Legendre.exists_conjugate_value
+#check ZilberPink.Legendre.conjugates_jInvariant
+#print axioms ZilberPink.Legendre.conjugates_jInvariant
+#check ZilberPink.Legendre.rootSet_jInvariant
+#print axioms ZilberPink.Legendre.rootSet_jInvariant
+#check ZilberPink.Legendre.degree_jInvariant
+#print axioms ZilberPink.Legendre.degree_jInvariant
+#check ZilberPink.Coordinates.analyticZilberPink_iff_embeddedPoints
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_embeddedPoints
+#check ZilberPink.Coordinates.analyticZilberPink_iff_weightOnePoints
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_weightOnePoints
+#check ZilberPink.Coordinates.analyticZilberPink_iff_embedded
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_embedded
+#check ZilberPink.Coordinates.analyticZilberPink_iff_factored
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_factored
+#check ZilberPink.Coordinates.factoredZilberPink_iff_degree
+#print axioms ZilberPink.Coordinates.factoredZilberPink_iff_degree
+#check ZilberPink.Coordinates.stalkEmbeddedPointBound_iff
+#print axioms ZilberPink.Coordinates.stalkEmbeddedPointBound_iff
+#check ZilberPink.Coordinates.EmbeddedPointBound.weightOne
+#print axioms ZilberPink.Coordinates.EmbeddedPointBound.weightOne
+#check ZilberPink.Coordinates.FactoredZilberPink.variation
+#print axioms ZilberPink.Coordinates.FactoredZilberPink.variation
+#check ZilberPink.Coordinates.EmbeddedWeightOneNonDensity.variation
+#print axioms ZilberPink.Coordinates.EmbeddedWeightOneNonDensity.variation
+#check ZilberPink.Coordinates.Variation.weightOneLift_representation
+#print axioms ZilberPink.Coordinates.Variation.weightOneLift_representation
+#check ZilberPink.Coordinates.Variation.exists_weightOne_point_drops
+#print axioms ZilberPink.Coordinates.Variation.exists_weightOne_point_drops
+#check ZilberPink.Coordinates.Variation.exists_weightOne_increments
+#print axioms ZilberPink.Coordinates.Variation.exists_weightOne_increments
+#check ZilberPink.Coordinates.Variation.openOrbitBound_iff_pullback
+#print axioms ZilberPink.Coordinates.Variation.openOrbitBound_iff_pullback
+#check ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.period_of_identity
+#print axioms ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.period_of_identity
+#check ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.atypical_of_smooth_target
+#print axioms ZilberPink.Coordinates.Variation.AlgebraicPeriodFactor.atypical_of_smooth_target
+#check ZilberPink.Coordinates.AffinePrincipal.Markers.proper_values
+#print axioms ZilberPink.Coordinates.AffinePrincipal.Markers.proper_values
+#check ZilberPink.Coordinates.AffinePrincipal.Markers.Reader.factor
+#print axioms ZilberPink.Coordinates.AffinePrincipal.Markers.Reader.factor
+#check ZilberPink.Coordinates.AffinePrincipal.Markers.exists_identity_factor
+#print axioms ZilberPink.Coordinates.AffinePrincipal.Markers.exists_identity_factor
+#check ZilberPink.Coordinates.AffinePrincipal.Markers.openPointBound_of_markers
+#print axioms ZilberPink.Coordinates.AffinePrincipal.Markers.openPointBound_of_markers
+#check ZilberPink.Coordinates.AffinePrincipal.Markers.openPointBound_of_sum
+#print axioms ZilberPink.Coordinates.AffinePrincipal.Markers.openPointBound_of_sum
+#check ZilberPink.Legendre.Translates.injective
+#print axioms ZilberPink.Legendre.Translates.injective
+#check ZilberPink.Legendre.Translates.inverse
+#print axioms ZilberPink.Legendre.Translates.inverse
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_chart_bandDisks
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_chart_bandDisks
+#check ZilberPink.Coordinates.ProjectiveModel.CoverProjection.ParallelField.ChartBudget.nearby
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CoverProjection.ParallelField.ChartBudget.nearby
+#check ZilberPink.Coordinates.ProjectiveModel.CoverProjection.ParallelField.level_bound
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CoverProjection.ParallelField.level_bound
+#check ZilberPink.Coordinates.ProjectiveModel.CoverProjection.ParallelField.region_packets
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CoverProjection.ParallelField.region_packets
+#check ZilberPink.Coordinates.ProjectiveModel.SurjectiveCurve.readsChangedBand
+#print axioms ZilberPink.Coordinates.ProjectiveModel.SurjectiveCurve.readsChangedBand
+#check ZilberPink.Legendre.IsogenyHeight.matchIndex_le_iff
+#print axioms ZilberPink.Legendre.IsogenyHeight.matchIndex_le_iff
+#check ZilberPink.Legendre.IsogenyHeight.matchIndex_map
+#print axioms ZilberPink.Legendre.IsogenyHeight.matchIndex_map
+#check ZilberPink.Legendre.IsogenyHeight.matchIndex_CM
+#print axioms ZilberPink.Legendre.IsogenyHeight.matchIndex_CM
+#check ZilberPink.Legendre.IsogenyHeight.Presentation.height_bounded_matches
+#print axioms ZilberPink.Legendre.IsogenyHeight.Presentation.height_bounded_matches
+#check ZilberPink.Legendre.IsogenyHeight.determinantBound_iff_fieldEstimate
+#print axioms ZilberPink.Legendre.IsogenyHeight.determinantBound_iff_fieldEstimate
+#check ZilberPink.Legendre.IsogenyHeight.determinantBound_iff_square_drop
+#print axioms ZilberPink.Legendre.IsogenyHeight.determinantBound_iff_square_drop
+#check ZilberPink.Legendre.IsogenyHeight.determinantBound_iff_cube_drop
+#print axioms ZilberPink.Legendre.IsogenyHeight.determinantBound_iff_cube_drop
+#check ZilberPink.Legendre.IsogenyHeight.determinantBound_iff_powers
+#print axioms ZilberPink.Legendre.IsogenyHeight.determinantBound_iff_powers
+#check ZilberPink.Legendre.IsogenyHeight.DeterminantBits.regularParametersFinite
+#print axioms ZilberPink.Legendre.IsogenyHeight.DeterminantBits.regularParametersFinite
+#check ZilberPink.Coordinates.UpperCharts.hodgeDomain_eq_univ
+#print axioms ZilberPink.Coordinates.UpperCharts.hodgeDomain_eq_univ
+#check ZilberPink.Legendre.Modular.mem_level_iff
+#print axioms ZilberPink.Legendre.Modular.mem_level_iff
+#check ZilberPink.Legendre.Modular.jLine
+#print axioms ZilberPink.Legendre.Modular.jLine
+#check ZilberPink.Legendre.Modular.analytic_extensions
+#print axioms ZilberPink.Legendre.Modular.analytic_extensions
+#check ZilberPink.Legendre.Parameter.jFactor
+#print axioms ZilberPink.Legendre.Parameter.jFactor
+#check ZilberPink.Legendre.usual_arithmetic_level
+#print axioms ZilberPink.Legendre.usual_arithmetic_level
+#check ZilberPink.Legendre.usualFactor
+#print axioms ZilberPink.Legendre.usualFactor
+#check ZilberPink.Legendre.usualPeriodIso
+#print axioms ZilberPink.Legendre.usualPeriodIso
+#check ZilberPink.Legendre.surjective_usualFactor
+#print axioms ZilberPink.Legendre.surjective_usualFactor
+#check ZilberPink.Legendre.usualFactor_empty
+#print axioms ZilberPink.Legendre.usualFactor_empty
+#check ZilberPink.Legendre.usualFactor_finite
+#print axioms ZilberPink.Legendre.usualFactor_finite
+#check ZilberPink.Coordinates.WeightedVariation.MarkedProjection.of_mem
+#print axioms ZilberPink.Coordinates.WeightedVariation.MarkedProjection.of_mem
+#check ZilberPink.Coordinates.WeightedVariation.MarkedProjection.maps_generic
+#print axioms ZilberPink.Coordinates.WeightedVariation.MarkedProjection.maps_generic
+#check ZilberPink.Coordinates.WeightedVariation.MarkedProjection.projected_lift
+#print axioms ZilberPink.Coordinates.WeightedVariation.MarkedProjection.projected_lift
+#check ZilberPink.Coordinates.WeightedVariation.MarkedProjection.projectable_sup
+#print axioms ZilberPink.Coordinates.WeightedVariation.MarkedProjection.projectable_sup
+#check ZilberPink.Legendre.Modular.Displays.extension
+#print axioms ZilberPink.Legendre.Modular.Displays.extension
+#check ZilberPink.Legendre.Parameter.exists_modular_coordinate_of_projection
+#print axioms ZilberPink.Legendre.Parameter.exists_modular_coordinate_of_projection
+#check ZilberPink.Legendre.Parameter.exists_modular_coordinate
+#print axioms ZilberPink.Legendre.Parameter.exists_modular_coordinate
+#check ZilberPink.Coordinates.analyticAt_of_comp_open
+#print axioms ZilberPink.Coordinates.analyticAt_of_comp_open
+#check ZilberPink.Coordinates.HodgeProduct.polarized
+#print axioms ZilberPink.Coordinates.HodgeProduct.polarized
+#check ZilberPink.Coordinates.HodgeProduct.horizontalFrame
+#print axioms ZilberPink.Coordinates.HodgeProduct.horizontalFrame
+#check ZilberPink.Coordinates.Variation.tensorProduct
+#print axioms ZilberPink.Coordinates.Variation.tensorProduct
+#check ZilberPink.Coordinates.Variation.inclusion_change
+#print axioms ZilberPink.Coordinates.Variation.inclusion_change
+#check ZilberPink.Coordinates.Variation.pairedTensor_subobject
+#print axioms ZilberPink.Coordinates.Variation.pairedTensor_subobject
+#check ZilberPink.Coordinates.Variation.pairedTensor_pointOrbitRank
+#print axioms ZilberPink.Coordinates.Variation.pairedTensor_pointOrbitRank
+#check ZilberPink.Coordinates.HodgeProduct.pair_kernel
+#print axioms ZilberPink.Coordinates.HodgeProduct.pair_kernel
+#check ZilberPink.Coordinates.Variation.pairedTensor_constant_period
+#print axioms ZilberPink.Coordinates.Variation.pairedTensor_constant_period
+#check ZilberPink.Coordinates.Variation.weightOneRealization_orbit
+#print axioms ZilberPink.Coordinates.Variation.weightOneRealization_orbit
+#check ZilberPink.Coordinates.Variation.weightOneRealization_period
+#print axioms ZilberPink.Coordinates.Variation.weightOneRealization_period
+#check ZilberPink.Coordinates.Variation.weightOneRealization_finiteOptima
+#print axioms ZilberPink.Coordinates.Variation.weightOneRealization_finiteOptima
+#check ZilberPink.Coordinates.Variation.weightOneRealization_special
+#print axioms ZilberPink.Coordinates.Variation.weightOneRealization_special
+#check ZilberPink.Coordinates.Variation.weightOneRealization_numerical
+#print axioms ZilberPink.Coordinates.Variation.weightOneRealization_numerical
+#check ZilberPink.Coordinates.Variation.weightOneRealization_defect
+#print axioms ZilberPink.Coordinates.Variation.weightOneRealization_defect
+#check ZilberPink.Coordinates.AffinePrincipal.Markers.map_cut
+#print axioms ZilberPink.Coordinates.AffinePrincipal.Markers.map_cut
+#check ZilberPink.Coordinates.EmbeddedRationalTest.onCut
+#print axioms ZilberPink.Coordinates.EmbeddedRationalTest.onCut
+#check ZilberPink.Coordinates.EmbeddedRationalTest.arithmetic
+#print axioms ZilberPink.Coordinates.EmbeddedRationalTest.arithmetic
+#check ZilberPink.Coordinates.embeddedRationalTest_iff_rational
+#print axioms ZilberPink.Coordinates.embeddedRationalTest_iff_rational
+#check ZilberPink.Coordinates.analyticZilberPink_iff_embeddedRational
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_embeddedRational
 #print ZilberPink.Legendre.Delta.J
 #print ZilberPink.Legendre.CM.primitivePoints
 #print ZilberPink.Legendre.discIndex

@@ -45,6 +45,15 @@ private theorem open_in_test {A : Set X} {S : Set (Vec n)} (hA : IsIrreducible (
   refine ⟨U i,(hH _ _).isOpen_compl,hn.mono (fun x hx => ⟨subset_closure (hpiece hx),hx.2⟩),?_⟩
   exact fun y hy => hpiece ⟨closure_minimal inter_subset_left (hc i) (hi hy.1),hy.2⟩
 
+/-- A closed correspondence may be reducible. Irreducibility of
+the image closure alone suffices for this consequence of Chevalley. -/
+theorem exists_open_in_snd_image {R : Set (M.Product N)} (hr : IsClosed R)
+    (h : IsIrreducible (closure (Product.snd '' R))) :
+    ∃ U : Set T, IsOpen U ∧ (closure (Product.snd '' R) ∩ U).Nonempty ∧
+      closure (Product.snd '' R) ∩ U ⊆ Product.snd '' R := by
+  obtain ⟨S,hS,he⟩ := M.test_snd_image N hr
+  exact open_in_test (M := N) h hS he
+
 theorem RegularInCharts.exists_open_in_image {f : X → T} (hf : M.RegularInCharts N f) (Y : Subvariety X) :
     ∃ U : Set T, IsOpen U ∧ ((hf.imageClosure Y : Set T) ∩ U).Nonempty ∧
       (hf.imageClosure Y : Set T) ∩ U ⊆ f '' (Y : Set X) := by
