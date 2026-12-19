@@ -89,6 +89,10 @@ import ZilberPink.AYExtension
 import ZilberPink.AdjointTraceTotal
 import ZilberPink.AffineArithmeticRealization
 import ZilberPink.AffineObstruction
+import ZilberPink.AlgebraicLocalAffine
+import ZilberPink.AlgebraicLocalQuotient
+import ZilberPink.AlgebraicLocalRatios
+import ZilberPink.AlgebraicLocalSmooth
 import ZilberPink.AnalyticZilberPinkReduction
 import ZilberPink.ArbitraryCoordinates
 import ZilberPink.Arithmetic
@@ -114,6 +118,7 @@ import ZilberPink.CFArithmeticInputs
 import ZilberPink.CFConclusion
 import ZilberPink.CFGraph
 import ZilberPink.CFPower
+import ZilberPink.CMExplicitLocus
 import ZilberPink.CauchyGateArithmetic
 import ZilberPink.CauchyGateConvergence
 import ZilberPink.CauchyGateGrowth
@@ -251,7 +256,12 @@ import ZilberPink.LegendreAutDescent
 import ZilberPink.LegendreAutHodge
 import ZilberPink.LegendreComplexAffine
 import ZilberPink.LegendreConjugate
+import ZilberPink.LegendreDeltaExamples
 import ZilberPink.LegendreLiouville
+import ZilberPink.LegendreReciprocalCombined
+import ZilberPink.LegendreReciprocalTests
+import ZilberPink.LegendreShiftPair
+import ZilberPink.LevelReturnAllTranslations
 import ZilberPink.LieDescentExistence
 import ZilberPink.LieSubpower
 import ZilberPink.LineApproxProbes
@@ -309,6 +319,7 @@ import ZilberPink.PeriodOrderLoops
 import ZilberPink.PeriodQuotient
 import ZilberPink.PeriodRationalModel
 import ZilberPink.PeriodSource
+import ZilberPink.PeriodSquareJConclusion
 import ZilberPink.PeriodSquarePullback
 import ZilberPink.PointComparison
 import ZilberPink.PointSectorComparison
@@ -338,6 +349,7 @@ import ZilberPink.ReadingTangentLower
 import ZilberPink.RealLieArc
 import ZilberPink.RealOrbit
 import ZilberPink.RectangleSwap
+import ZilberPink.RegionDepthAmbient
 import ZilberPink.RegularMarking
 import ZilberPink.RegularRelations
 import ZilberPink.RelativeLineBetti

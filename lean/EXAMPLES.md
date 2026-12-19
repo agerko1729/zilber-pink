@@ -7,7 +7,8 @@ All the examples below use the analytic Legendre period ratio. Lean constructs t
 | System | Period dimension | Generic domain dimension | Conclusion in Lean |
 | --- | --- | --- | --- |
 | One copy, parameter $t$ | 1 | 1 | [Finite union](ZilberPink/LegendrePair.lean) |
-| Two copies, parameters $t,t-1$ | 1 | 2 | [Rank-six moving input](ZilberPink/LegendreMoving.lean). Finiteness is open here. |
+| Two copies, parameters $t,t-1$ | 1 | 2 | [Finite union and estimates for the moving variation](ZilberPink/LegendreShiftPair.lean) |
+| Two copies, $t,(2t-1)/(t+1)$ | 1 | 2 | [Finite union](ZilberPink/LegendreReciprocalCombined.lean). The numerical locus consists of [exactly the two roots](ZilberPink/CMExplicitLocus.lean) of $t^2-t+1$. |
 | Two copies, $t,1/2+c(t-1/2)$ for $c$ outside a countable set of algebraic numbers | 1 | 2 | [Finite union at every arithmetic level](ZilberPink/LegendreAnalyticExample.lean). The numerical locus is $\{1/2\}$. |
 | Same pair with $c=1/2$ | 1 | 2 | [Arithmetic example](ZilberPink/TransvectionWitness.lean) with an atypical point. Finiteness is open here. |
 
@@ -55,7 +56,7 @@ Let $P\subset\mathbb C$ be finite. On $\mathbb C\setminus P$ take two parameters
 
 Write $E$ for the [elliptic parameters](ZilberPink/LegendreExceptions.lean) whose marked upper half-plane ratio $\tau$ satisfies $\tau^2=u\tau+v$ for some rational $u,v$. For distinct pairs, the numerical locus is exactly $\{t\notin P\mid A(t),B(t)\in E\}$. At every domain level containing monodromy, the full finite-union assertion, including the singular-value clause, holds if and only if this set is finite. The singular-value part of the locus can depend on the level. See [the equivalence](ZilberPink/TransvectionLocus.lean) and [the two examples](ZilberPink/TransvectionExamples.lean).
 
-For $A(t)=t$, $B(t)=1/2+c(t-1/2)$, every $c\ne0,\pm1$ gives these larger ranks and the numerical exception $t=1/2$. The [rational witness](ZilberPink/TransvectionWitness.lean) takes $c=1/2$, $P=\{-1/2,0,1,3/2\}$. It gives an actual stable model, a weight-zero moving system of rank six satisfying the input conditions of [MovingImmersiveTests](ZilberPink/MovingImmersiveTests.lean), and an arithmetic level with an attained atypical point. The generic orbit dimension for this moving system is also two and the orbit dimension at the center is zero. [The result for very general slopes](ZilberPink/LegendreSlopeLocus.lean) proves finiteness outside a countable set. Finiteness of simultaneous exceptions remains open in Lean for the rational witness and for the shifted pair $t,t-1$.
+For $A(t)=t$, $B(t)=1/2+c(t-1/2)$, every $c\ne0,\pm1$ gives these larger ranks and the numerical exception $t=1/2$. The [rational witness](ZilberPink/TransvectionWitness.lean) takes $c=1/2$, $P=\{-1/2,0,1,3/2\}$. It gives an actual stable model, a weight-zero moving system of rank six satisfying the input conditions of [MovingImmersiveTests](ZilberPink/MovingImmersiveTests.lean), and an arithmetic level with an attained atypical point. The generic orbit dimension for this moving system is also two and the orbit dimension at the center is zero. [The result for very general slopes](ZilberPink/LegendreSlopeLocus.lean) proves finiteness outside a countable set. Finiteness of simultaneous exceptions remains open in Lean for the rational witness of slope $1/2$. [The CM argument](CM.md#the-shifted-legendre-pair) gives finiteness for $t,t-1$.
 
 ### Arithmetic extension for the elliptic pair
 
