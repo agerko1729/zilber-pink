@@ -146,6 +146,106 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.HigherPeriodGeometry
+#print ZilberPink.Coordinates.SplitLimit.GradedEnd
+#print ZilberPink.Coordinates.SplitLimit.GradedEnd.Tests
+#print ZilberPink.Coordinates.LogPair.Rigidity
+#check ZilberPink.Coordinates.atypicalLocus_of_comparison_and_higher_geometry
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_comparison_and_higher_geometry
+#check ZilberPink.Coordinates.atypicalLocus_of_adjoint_and_higher_geometry
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_adjoint_and_higher_geometry
+#check ZilberPink.Coordinates.arithmeticFiniteness_of_comparison_and_higher_geometry
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_comparison_and_higher_geometry
+#check ZilberPink.Coordinates.noncompactGeometry_iff_higher
+#print axioms ZilberPink.Coordinates.noncompactGeometry_iff_higher
+#check ZilberPink.Coordinates.Variation.MonodromySplit.small_every_level
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.small_every_level
+#check ZilberPink.Coordinates.Variation.small_monodromy_every_level
+#print axioms ZilberPink.Coordinates.Variation.small_monodromy_every_level
+#check ZilberPink.Coordinates.Variation.domainGeometry_one
+#print axioms ZilberPink.Coordinates.Variation.domainGeometry_one
+#check ZilberPink.Coordinates.Variation.closedTransported_one
+#print axioms ZilberPink.Coordinates.Variation.closedTransported_one
+#check ZilberPink.Coordinates.Variation.boundedComponents_one
+#print axioms ZilberPink.Coordinates.Variation.boundedComponents_one
+#check ZilberPink.Coordinates.Variation.finite_union_iff_curve_optima_one
+#print axioms ZilberPink.Coordinates.Variation.finite_union_iff_curve_optima_one
+#check ZilberPink.Coordinates.Variation.finite_union_iff_exceptional_periods_one
+#print axioms ZilberPink.Coordinates.Variation.finite_union_iff_exceptional_periods_one
+#check ZilberPink.Coordinates.Variation.chosenConclusion_iff_finiteOptima_one
+#print axioms ZilberPink.Coordinates.Variation.chosenConclusion_iff_finiteOptima_one
+#check ZilberPink.Coordinates.Variation.finite_singular_one
+#print axioms ZilberPink.Coordinates.Variation.finite_singular_one
+#check ZilberPink.Coordinates.Variation.isClosed_hodgeSingular_preimage_one
+#print axioms ZilberPink.Coordinates.Variation.isClosed_hodgeSingular_preimage_one
+#check ZilberPink.Coordinates.LogPair.rigidity
+#print axioms ZilberPink.Coordinates.LogPair.rigidity
+#check ZilberPink.Coordinates.SplitLimit.GradedEnd.Match.of_comparable
+#print axioms ZilberPink.Coordinates.SplitLimit.GradedEnd.Match.of_comparable
+#check ZilberPink.Coordinates.SplitLimit.GradedEnd.Match.eq_zero_of_small
+#print axioms ZilberPink.Coordinates.SplitLimit.GradedEnd.Match.eq_zero_of_small
+#check ZilberPink.Coordinates.WeightEstimate.Chains.exists_limitFlag
+#print axioms ZilberPink.Coordinates.WeightEstimate.Chains.exists_limitFlag
+#check ZilberPink.Coordinates.Variation.LogDisk.Lift.exists_leading
+#print axioms ZilberPink.Coordinates.Variation.LogDisk.Lift.exists_leading
+#check ZilberPink.Coordinates.WeightEstimate.Shift.finite_classes
+#print axioms ZilberPink.Coordinates.WeightEstimate.Shift.finite_classes
+#check ZilberPink.Coordinates.Variation.LogDisk.Lift.stable_classes
+#print axioms ZilberPink.Coordinates.Variation.LogDisk.Lift.stable_classes
+#check ZilberPink.Coordinates.SplitLimit.Relations.self
+#print axioms ZilberPink.Coordinates.SplitLimit.Relations.self
+#check ZilberPink.Coordinates.SplitLimit.Relations.opposed
+#print axioms ZilberPink.Coordinates.SplitLimit.Relations.opposed
+#check ZilberPink.Coordinates.SplitLimit.Relations.exists_model
+#print axioms ZilberPink.Coordinates.SplitLimit.Relations.exists_model
+#check ZilberPink.Coordinates.SplitLimit.GradedEnd.opposed
+#print axioms ZilberPink.Coordinates.SplitLimit.GradedEnd.opposed
+#check ZilberPink.Coordinates.Variation.MonodromySplit.existsUnique_filtered_comparison
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.existsUnique_filtered_comparison
+#check ZilberPink.Coordinates.Variation.MonodromySplit.LieComparison.rationalFiltered
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.LieComparison.rationalFiltered
+#check ZilberPink.Coordinates.Variation.MonodromySplit.finite_filtered_comparisons
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.finite_filtered_comparisons
+#check ZilberPink.OrbitDescent.Spread.System.countable_classes_iff_model
+#print axioms ZilberPink.OrbitDescent.Spread.System.countable_classes_iff_model
+#check ZilberPink.OrbitDescent.Spread.System.model_of_moving_comparisons
+#print axioms ZilberPink.OrbitDescent.Spread.System.model_of_moving_comparisons
+#check ZilberPink.Fuchsian.radial_bound
+#print axioms ZilberPink.Fuchsian.radial_bound
+#check ZilberPink.Fuchsian.rational_of_power_bounds
+#print axioms ZilberPink.Fuchsian.rational_of_power_bounds
+#check ZilberPink.Fuchsian.regular_of_residues
+#print axioms ZilberPink.Fuchsian.regular_of_residues
+#check ZilberPink.Fuchsian.Horizontal.regular_of_logarithmicEnds
+#print axioms ZilberPink.Fuchsian.Horizontal.regular_of_logarithmicEnds
+#check ZilberPink.Fuchsian.exists_regular_filtered_lie_iso
+#print axioms ZilberPink.Fuchsian.exists_regular_filtered_lie_iso
+#check ZilberPink.Fuchsian.polynomial_germ_of_lines
+#print axioms ZilberPink.Fuchsian.polynomial_germ_of_lines
+#check ZilberPink.Fuchsian.rational_on_principal_open
+#print axioms ZilberPink.Fuchsian.rational_on_principal_open
+#check ZilberPink.Fuchsian.rational_of_line_growth
+#print axioms ZilberPink.Fuchsian.rational_of_line_growth
+#check ZilberPink.Fuchsian.HorizontalOn.regular
+#print axioms ZilberPink.Fuchsian.HorizontalOn.regular
+#check ZilberPink.Fuchsian.regularOn_of_dlog
+#print axioms ZilberPink.Fuchsian.regularOn_of_dlog
+#check ZilberPink.Coordinates.ProjectiveModel.PlotPrincipal.isClosed_iff_meromorphicDiskTest
+#print axioms ZilberPink.Coordinates.ProjectiveModel.PlotPrincipal.isClosed_iff_meromorphicDiskTest
+#check ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.meromorphicCurveAt
+#print axioms ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.meromorphicCurveAt
+#check ZilberPink.Coordinates.ProjectiveModel.isClosed_scalarGraph
+#print axioms ZilberPink.Coordinates.ProjectiveModel.isClosed_scalarGraph
+#check ZilberPink.Coordinates.ProjectiveModel.meromorphicEnds_of_horizontal
+#print axioms ZilberPink.Coordinates.ProjectiveModel.meromorphicEnds_of_horizontal
+#check ZilberPink.Coordinates.ProjectiveModel.MeromorphicEnds.rational_matrix
+#print axioms ZilberPink.Coordinates.ProjectiveModel.MeromorphicEnds.rational_matrix
+#check ZilberPink.Coordinates.ProjectiveModel.ScalarEquations.ratio_at
+#print axioms ZilberPink.Coordinates.ProjectiveModel.ScalarEquations.ratio_at
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.definedOverAlgebraics_of_countable_orbit
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.definedOverAlgebraics_of_countable_orbit
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.regular_matrix_of_countable_conjugates
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.regular_matrix_of_countable_conjugates
 #print ZilberPink.Coordinates.ProjectiveModel.PlotPrincipal
 #print ZilberPink.Coordinates.ProjectiveModel.DiskTest
 #print ZilberPink.Coordinates.WeightEstimate.Chains

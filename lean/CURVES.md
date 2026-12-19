@@ -10,14 +10,16 @@ $$
 \{x:a(x)+2\leq a(X)\}\ \cup\ \{x:g(x)<g(X),\ \Phi(x)\in T\}.
 $$
 
-Take a regular map $f:C\to X$ from a smooth irreducible curve inducing a surjection on fundamental groups, as supplied by [the curve construction](MONODROMY.md). [`finite_union_iff_two_tests_one`](ZilberPink/ACPCriterion.lean) proves that the finite-union conjecture for this $V$ and $\Gamma$ holds **if and only if** both conditions hold.
+Take any regular map $f:C\to X$ from a smooth irreducible curve inducing a surjection on fundamental groups, as supplied by [the curve construction](MONODROMY.md). [Lean proves the equivalence](ZilberPink/ADFCriterion.lean) of the following statements.
 
-1. The pulled-back variation on $C$ has finitely many optimal subvarieties for the defect $a(Z)-\dim Z$.
-2. Finitely many $t\in C$ satisfy $g(f(t))<g(X)$ and $\Phi(f(t))\in T$.
+1. The combined locus for $V$ and $\Gamma$ is a finite union of its qualifying members.
+2. The points of $X$ where $a(x)+2\leq a(X)$ have only finitely many distinct periods.
+3. On $C$ the variation $f^*V$ has finitely many optima inside $C$ for the defect $a(Z)-\dim Z$.
+4. Inside every Zariski-closed subset of $X$, the variation $V$ has finitely many optima.
 
-On a compact base [condition 1 alone is equivalent](ZilberPink/ACLCriterion.lean) to the conjecture. It also suffices in general given Zariski closedness of the preimage of $T$. The [individual fibers](ZilberPink/ACPFiber.lean) are always Zariski closed under the stated rank and level hypotheses. In all these equivalences numerical finiteness separately and properness of both loci follow from the finite-union assertion. The criterion does not prove condition 1 for arbitrary variations on curves.
+**Lean does not prove these statements in general.** What it proves unconditionally is that [$T$ is finite](ZilberPink/ADFFiniteness.lean). This settles the singularity condition in the [two-test criterion](ZilberPink/ACPCriterion.lean). The [individual fibers](ZilberPink/ACPFiber.lean) are Zariski closed under the stated rank and level hypotheses. Consequently, the finite-union assertion implies separate finiteness of the numerical locus and properness of both loci.
 
-Condition 1 by itself is [equivalent](ZilberPink/ACPOptima.lean) to finite optima inside **every** Zariski-closed input in $X$ and to finiteness of the numerical locus in the sense of finitely many maximal members covering it. Indeed, an optimum strictly inside an irreducible component of its input drops $a$ by at least two. Its special closure contributes to the numerical locus. The optimum is a component of the intersection of this closure with the input.
+[The numerical criterion](ZilberPink/ACPOptima.lean) also proves the equivalence with finite optima on every closed input. Indeed, an optimum strictly inside an irreducible component of its input drops $a$ by at least two. Its special closure contributes to the numerical locus. The optimum is a component of the intersection of this closure with the input.
 
 ## Why one curve suffices
 
@@ -61,8 +63,7 @@ whose smaller punctured disks cover the source. Each can add at
 most one omitted period. Compact analytic targets give continuation
 at each puncture by the identity theorem.
 
-Local isolation of singular classes does not itself give
-finiteness of those classes in a noncompact quotient.
+To obtain global finiteness in the noncompact quotient, we also [compare pairs of disks near their punctures](#singular-periods-near-a-puncture).
 
 ## Algebraicity of period fibers
 
@@ -116,3 +117,39 @@ equation suffices on the entire image germ.
 `Variation.principal_domain_preimage` gives the resulting
 single equation along every holomorphic plot. Compactness
 of the target subset is unnecessary for this local step.
+
+## Singular periods near a puncture
+
+On a smooth irreducible base of period rank at most one, `Variation.exists_periodEndCover` uses the curve surjecting on the fundamental group to express the period closure as the closure of a finite union of images of punctured half-disks. These are genuine holomorphic disks in the base. Their period maps take values in the quotient of the generic Hodge domain at the chosen `DomainLevel`. An escaping disk has no cluster value there at the puncture.
+
+`Variation.finite_singular_iff_compatible_ends` characterizes finiteness of the singular set of the entire closure. Near the escaping punctures, every locally varying disk must have regular one-dimensional image germ, and any two locally varying disks taking the same period must have the same image germ there. The second test includes different parameters of a single disk. The first tests the image in quotient coordinates and permits ramification. The proof treats all nonescaping disks and the portions away from punctures by compactness. Off a compact set the germ of the closure is the union of the incoming image germs. Conversely, a varying arc fills a regular curve germ locally.
+
+The individual test has a separate differential proof. `Variation.LogDisk.Lift.lowers` proves Griffiths transversality for the limiting filtration. The varying flag differential, expressed in the logarithmic coordinate and moving frame, extends holomorphically in the disk parameter. If it vanishes identically, the polarized projectors are constant on a high half-plane and a power of the peripheral monodromy fixes a polarized flag. Finiteness of integral flag stabilizers rules this out at an escaping end. `Variation.LogDisk.Lift.eventually_immersed` gives immersion on all logarithmic branches, and `Variation.LogDisk.Lift.period_moving` identifies the actual period classes there.
+
+`Variation.regularImageGerm_of_flags` descends the local inverse of an immersed flag plot to the quotient whenever the flag stabilizer order has a local minimum along the plot. The proof uses local separation on this stratum and preserves stabilizer counts under a simultaneous change of lattice and polarization. `Variation.eventually_regularImageGerm_of_escapes` applies this to a punctured disk. Consequently `Variation.finite_singular_iff_coincident_ends` needs only the coincidence test if the orders are eventually locally minimal along the escaping disks. `Variation.torsionFree_finite_singular_iff_coincident_ends` supplies the latter hypothesis at torsion-free levels. The pair argument below proves the coincidence test and controls the stabilizer orders even at levels with torsion.
+
+## Comparing two logarithmic periods
+
+The comparison in `LogPair.Rigidity` concerns two lifted disks with nonzero nilpotent logarithms. Their parameters approach the punctures independently along an ultrafilter. Suppose varying integral isometries identify the flags on the principal logarithmic branches. [The rigidity theorem](ZilberPink/ADFRigidity.lean) proves that on this ultrafilter the marking eventually equals one matrix $T$, the nilpotents satisfy $TN_1=cN_2T$ for some positive rational $c$, and the difference $z_2-cz_1$ of the rescaled logarithmic coordinates stays bounded.
+
+`LogPair.eventually_germ_eq` proves the analytic consequence for a fixed marking with that intertwining property. Write $c=a/b$ and substitute $t=u^b$, $s=u^a\exp(2\pi i w)$. The common exponential matrix cancels from the flag test. What remains is a system of holomorphic equations near $(0,w)$ for every finite $w$. By Weierstrass preparation and analytic branching over one scalar parameter, isolated solutions of a plane analytic system cannot accumulate at the center. At any nearby noncentral solution the two original parameters have a locally isolated joint fiber. At least one therefore varies on the solution germ. Its values fill a neighborhood by the scalar open mapping theorem for analytic germs. If both period branches vary, the same applies to the second parameter, giving equality of the two entire period image germs. Compactness makes the argument uniform for bounded $w$. The analytic steps are `ComplexGerms.ZerosAt.nonisolated_plane` and `ComplexGerms.ZerosAt.germ_eq_of_correspondence`.
+
+`LogPair.Rigid.uniform` applies this argument to varying integral markings. For a disk compared with itself at equal parameters, the log-polynomial flag equations of any recurring fixed marking persist on the germ. The resulting `Variation.count_of_pair_rigidity` gives eventual constancy of stabilizer orders along every escaping disk. `Variation.coincidentEnds_of_pair_rigidity` handles distinct parameters, including self-intersections. `Variation.finite_singular_of_pair_rigidity` uses comparison in a single integral presentation to obtain finiteness in the original rational domain quotient at period rank at most one.
+
+### Proof of rigidity
+
+The [two-disk estimates](ZilberPink/ADEWeights.lean) apply the weight-dependent norm bounds to an integral isometry $T_i$ and to $R_i=T_i^{-1}N_2 T_i$. Work along an ultrafilter. If the first logarithmic height divided by the second tends to zero, $R_i$ has weight at most $-3$ eventually. In the [untwisted frame](ZilberPink/ADEReturn.lean), it shifts the limiting filtration by at least $-1$ up to an error tending to zero. [Opposition on each Hom weight](ZilberPink/ADBHom.lean) and reality recover its leading entries from these tests. Discreteness then gives exact vanishing by descent through the weights. This would give $N_2=0$. Interchanging the ends also excludes divergence of the ratio.
+
+For a strictly positive limit, [the markings first stabilize modulo weight $-2$](ZilberPink/ADGCoarse.lean). Choose a representative $T$ there. [The imaginary part at weight $-2$](ZilberPink/ADGLeading.lean) then controls the difference $z_2-cz_1$ of the two logarithms, where $c$ is the reciprocal of the limiting height ratio. The argument uses a nonzero graded entry of $N_2T$. Its existence uses the weight bound for the inverse marking.
+
+Suppose $T_i-T$ and $D=TN_1-cN_2T$ have weight at most $k\leq-2$. Modulo weight $k-1$ the untwisted comparison is
+$$
+\exp(-(z_2-cz_1)N_2)T+(T_i-T)+z_1 D.
+$$
+The first term has a limit. [Opposition](ZilberPink/ADGAligned.lean) gives convergence of the entries of the sum of the last two terms in degree $k$. The imaginary parts force the real entries of $D$ in that degree to vanish. The integral markings thus stabilize in that degree, allowing [induction](ZilberPink/ADGDepth.lean). At the bottom the intertwining is exact. Rationality of both logarithms and of the marking gives [rationality of the multiplier](ZilberPink/ADFRatios.lean).
+
+## Bounded classes in period rank at most one
+
+For any weight-zero variation and any fixed bound on the polarization, `Variation.eventually_classCount_disk` proves that the number of integral Hodge classes of bounded self-pairing stabilizes on every holomorphic punctured disk. This cardinality is independent of the marking. `Variation.exists_classCount_equation` gives a single holomorphic equation locally on any plot in a subvariety of period rank at most one for the count to reach a specified threshold. The proof uses the derivative rank of the lowering gauge, finite tests on a polarized flag and the image of a holomorphic germ of rank at most one.
+
+On a smooth irreducible base of period rank at most one, `Variation.isClosed_classCount_one` proves Zariski closedness of all such thresholds. `Variation.boundedComponents_one` yields a finite cover by sets of marked classes with Zariski-closed images, each connected by chains of `ClassStep` in the sense of `HasBoundedComponents`. `Variation.period_tensorVariation_le` allows this argument for the weight-zero tensors used in `Variation.closedTensorOrbits_one` and `Variation.closedTransported_one` in arbitrary weight. Combining it with the period closure results gives [`Variation.domainGeometry_one`](ZilberPink/ADHGeometry.lean) for every group containing monodromy and satisfying `DomainLevel`. The one-equation argument depends on the period rank. Stabilization on individual disks alone does not prove algebraicity of arbitrary higher-codimension Hodge loci.

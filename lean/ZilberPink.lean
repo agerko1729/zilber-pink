@@ -73,6 +73,11 @@ import ZilberPink.ACNIndex
 import ZilberPink.ACNVector
 import ZilberPink.ACPOptima
 import ZilberPink.ACQDisk
+import ZilberPink.ACRModel
+import ZilberPink.ACXRealization
+import ZilberPink.ACYLogarithmic
+import ZilberPink.ADCDescent
+import ZilberPink.ADFCriterion
 import ZilberPink.AKIntegral
 import ZilberPink.AMCriterion
 import ZilberPink.AOCurve
@@ -87,6 +92,7 @@ import ZilberPink.Arithmetic
 import ZilberPink.ArithmeticReduction
 import ZilberPink.Atlas
 import ZilberPink.AtypicalLocusComparison
+import ZilberPink.AtypicalLocusHigher
 import ZilberPink.AtypicalLocusReduction
 import ZilberPink.BoundaryCounts
 import ZilberPink.CFArithmeticInputs
@@ -191,6 +197,7 @@ import ZilberPink.RegularRelations
 import ZilberPink.RepresentationTrace
 import ZilberPink.SMDomain
 import ZilberPink.SampleFlagTests
+import ZilberPink.SmallMovingEveryLevel
 import ZilberPink.SmoothCover
 import ZilberPink.SmoothCurves
 import ZilberPink.SmoothNumerical

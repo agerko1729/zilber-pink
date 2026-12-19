@@ -1,4 +1,4 @@
-import ZilberPink.ACPLocus
+import ZilberPink.ADCDisk
 
 /-!
 # The projected locus along punctured disks
@@ -25,7 +25,10 @@ theorem holomorphicCurve_lift {s : ℂ → F.region} {z : ℂ} (hc : ContinuousA
   exact ⟨F.j,.of_forall (fun t => F.coord_ne _ (s t).property),
     (hb.comp_of_eq ha rfl).congr ((hc.eventually hl).mono fun _ h => h.symm)⟩
 
-theorem diskTest_projection (hS : M.DiskTest S) {g : ℂ → Vec d} {p : ℂ}
+private theorem disk_projection {g : ℂ → Vec d} {p : ℂ}
+    (hS : ∀ b : ℂ → X, (∀ t ∈ finiteEnd 0 1, M.HolomorphicCurveAt b t) →
+      (MeromorphicAt g p → M.MeromorphicCurveAt b 0) →
+      (∃ᶠ t in 𝓝[≠] (0 : ℂ), b t ∈ S) → ∀ᶠ t in 𝓝[≠] (0 : ℂ), b t ∈ S)
     (hg : ∀ᶠ t in 𝓝[≠] p, AnalyticAt ℂ g t ∧ MvPolynomial.eval (g t) F.p ≠ 0) :
     (∀ᶠ t in 𝓝[≠] p, g t ∈ F.projection S) ∨ (∀ᶠ t in 𝓝[≠] p, g t ∉ F.projection S) := by
   classical
@@ -61,10 +64,23 @@ theorem diskTest_projection (hS : M.DiskTest S) {g : ℂ → Vec d} {p : ℂ}
     apply (((hh _ hv).1).comp (analytic_powerDisk ..)).congr
     filter_upwards [eventually_ne_nhds hn,continuousAt_id.norm.eventually_lt continuousAt_const hu] with w hw hw'
     exact ((hval w hw hw' _).mpr ⟨i,rfl⟩).symm
+  have hmer (i : I) (h : MeromorphicAt g p) : M.MeromorphicCurveAt (B i) 0 := by
+    have h₀ : A 0 = p := powerDisk_zero hm
+    have hh : MeromorphicAt (g ∘ A) 0 := (h₀.symm ▸ h).comp_analyticAt (analytic_powerDisk ..)
+    have hj (z) : M.rep (B i z) F.j ≠ 0 := F.coord_ne _ (L i z).property
+    refine ⟨F.j,.of_forall hj,fun k => ?_⟩
+    obtain ⟨q,hq,hroot⟩ := F.monic k
+    apply Fuchsian.meromorphicAt_of_monic hq hh
+    · filter_upwards [eventually_mem_unitDisk] with z hz
+      exact (analyticAt_pi_iff.mp ((hb i z hz).analytic_chart (hj z)) k).differentiableAt
+    filter_upwards [eventually_mem_unitDisk] with z hz
+    have he' := (hval z (by simpa using hz.1) (by simpa using hz.2) (L i z)).mpr ⟨i,rfl⟩
+    rw [Function.comp_apply,← he']
+    exact hroot (L i z)
   by_cases h : ∃ i, ∃ᶠ z in 𝓝[≠] (0 : ℂ), B i z ∈ S
   · obtain ⟨i,hi⟩ := h
     left
-    filter_upwards [eventually_powerDisk_image (p := p) (half_pos hR) hm (hS (B i) (hb i) hi)] with t ht
+    filter_upwards [eventually_powerDisk_image (p := p) (half_pos hR) hm (hS (B i) (hb i) (hmer i) hi)] with t ht
     obtain ⟨w,hw,hn,hv,rfl⟩ := ht
     exact ⟨L i w,hw,(hval w hn hv _).mpr ⟨i,rfl⟩⟩
   push Not at h
@@ -74,6 +90,17 @@ theorem diskTest_projection (hS : M.DiskTest S) {g : ℂ → Vec d} {p : ℂ}
   obtain ⟨u,hu,hy⟩ := he
   obtain ⟨i,rfl⟩ := (hval w hn hv u).mp hy
   exact hw i hu
+
+theorem diskTest_projection (hS : M.DiskTest S) {g : ℂ → Vec d} {p : ℂ}
+    (hg : ∀ᶠ t in 𝓝[≠] p, AnalyticAt ℂ g t ∧ MvPolynomial.eval (g t) F.p ≠ 0) :
+    (∀ᶠ t in 𝓝[≠] p, g t ∈ F.projection S) ∨ (∀ᶠ t in 𝓝[≠] p, g t ∉ F.projection S) :=
+  F.disk_projection (fun b hb _ => hS b hb) hg
+
+theorem meromorphicDiskTest_projection (hS : M.MeromorphicDiskTest S) {g : ℂ → Vec d} {p : ℂ}
+    (hm : MeromorphicAt g p)
+    (hg : ∀ᶠ t in 𝓝[≠] p, AnalyticAt ℂ g t ∧ MvPolynomial.eval (g t) F.p ≠ 0) :
+    (∀ᶠ t in 𝓝[≠] p, g t ∈ F.projection S) ∨ (∀ᶠ t in 𝓝[≠] p, g t ∉ F.projection S) :=
+  F.disk_projection (fun b hb h => hS b hb (h hm)) hg
 
 end CoverProjection
 

@@ -19,8 +19,8 @@ variable {X : Type} [TopologicalSpace X] {n d : ℕ} {M : ProjectiveModel X n} {
 
 open MvPolynomial
 
-theorem CoverProjection.poly_projection [IrreducibleSpace X] (F : M.CoverProjection d)
-    (h : M.PlotPrincipal S) (hc : IsClosed (M.value ⁻¹' S)) (hd : M.DiskTest S) (hn : S ≠ univ) :
+theorem CoverProjection.poly_projection_meromorphic [IrreducibleSpace X] (F : M.CoverProjection d)
+    (h : M.PlotPrincipal S) (hc : IsClosed (M.value ⁻¹' S)) (hd : M.MeromorphicDiskTest S) (hn : S ≠ univ) :
     ∃ q : MvPolynomial (Fin d) ℂ, q ≠ 0 ∧ ∀ y ∈ F.projection S, eval y q = 0 := by
   obtain ⟨x,hx,he⟩ := F.exists_omitted h.analytic hc hn
   obtain ⟨f,hf,hh⟩ := F.projection_equation h x hx
@@ -28,15 +28,15 @@ theorem CoverProjection.poly_projection [IrreducibleSpace X] (F : M.CoverProject
   have hu : ∀ᶠ y in 𝓝 x, y ∉ F.projection S := by
     filter_upwards [hh,hf.continuousAt.eventually_ne hn'] with y hy hn hv
     exact hn (hy.mp hv)
-  refine exists_poly_of_radial_finite ?_ (F.projection_equation h) hx he (F.finite_ray hd hx hu)
+  refine exists_poly_of_radial_finite ?_ (F.projection_equation h) hx he (F.finite_ray_meromorphic hd hx hu)
   rintro _ ⟨u,_,rfl⟩
   exact (F.proj u).property
 
-theorem PlotPrincipal.eq_univ_of_dense [IrreducibleSpace X] (h : M.PlotPrincipal S)
-    (hc : IsClosed (M.value ⁻¹' S)) (hd : M.DiskTest S) (he : Dense S) : S = univ := by
+theorem PlotPrincipal.eq_univ_of_dense_meromorphic [IrreducibleSpace X] (h : M.PlotPrincipal S)
+    (hc : IsClosed (M.value ⁻¹' S)) (hd : M.MeromorphicDiskTest S) (he : Dense S) : S = univ := by
   by_contra hn
   obtain ⟨k,⟨F⟩⟩ := M.exists_coverProjection
-  obtain ⟨q,hq,hh⟩ := F.poly_projection h hc hd hn
+  obtain ⟨q,hq,hh⟩ := F.poly_projection_meromorphic h hc hd hn
   let p := bind₁ F.equations q
   let C := {x | M.rep x F.j ≠ 0 → eval (M.chart F.j x) p = 0}
   have hc' : IsClosed (F.Uᶜ ∪ C) := F.openU.isClosed_compl.union (M.isClosed_chart_equation F.j p)
@@ -62,5 +62,14 @@ theorem PlotPrincipal.eq_univ_of_dense [IrreducibleSpace X] (h : M.PlotPrincipal
   have hzero := ht (F.coord_ne _ y.property)
   rw [hw,hy] at hzero
   exact mul_eq_zero_of_right _ hzero
+
+theorem CoverProjection.poly_projection [IrreducibleSpace X] (F : M.CoverProjection d)
+    (h : M.PlotPrincipal S) (hc : IsClosed (M.value ⁻¹' S)) (hd : M.DiskTest S) (hn : S ≠ univ) :
+    ∃ q : MvPolynomial (Fin d) ℂ, q ≠ 0 ∧ ∀ y ∈ F.projection S, eval y q = 0 :=
+  F.poly_projection_meromorphic h hc hd.meromorphic hn
+
+theorem PlotPrincipal.eq_univ_of_dense [IrreducibleSpace X] (h : M.PlotPrincipal S)
+    (hc : IsClosed (M.value ⁻¹' S)) (hd : M.DiskTest S) (he : Dense S) : S = univ :=
+  h.eq_univ_of_dense_meromorphic hc hd.meromorphic he
 
 end ZilberPink.Coordinates.ProjectiveModel
