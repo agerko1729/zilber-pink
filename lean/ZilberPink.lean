@@ -86,7 +86,9 @@ import ZilberPink.AVSCriterion
 import ZilberPink.AVSProjectAction
 import ZilberPink.AVSWeightZero
 import ZilberPink.AYExtension
+import ZilberPink.AdjointTraceTotal
 import ZilberPink.AffineObstruction
+import ZilberPink.AnalyticZilberPinkReduction
 import ZilberPink.ArbitraryCoordinates
 import ZilberPink.Arithmetic
 import ZilberPink.ArithmeticCurveAdjoint
@@ -102,6 +104,7 @@ import ZilberPink.AtypicalLocusReduction
 import ZilberPink.AtypicalLocusResidual
 import ZilberPink.AtypicalLocusSpread
 import ZilberPink.BoundaryCounts
+import ZilberPink.BoxHilbertCoarse
 import ZilberPink.CFArithmeticInputs
 import ZilberPink.CFConclusion
 import ZilberPink.CFGraph
@@ -163,6 +166,7 @@ import ZilberPink.DirichletVariation
 import ZilberPink.DirichletWeightedComparison
 import ZilberPink.DirichletWeightedCriterion
 import ZilberPink.DirichletWeightedJet
+import ZilberPink.DiskAdelicReturns
 import ZilberPink.DiskMomentsSheet
 import ZilberPink.DiskObstructionProjective
 import ZilberPink.DivisorGeometryTransverse
@@ -179,6 +183,7 @@ import ZilberPink.EAConclusion
 import ZilberPink.Energy
 import ZilberPink.Entropy
 import ZilberPink.EqualPeriodCurve
+import ZilberPink.EulerDistinction
 import ZilberPink.ExactPresentations
 import ZilberPink.ExceptionalPeriods
 import ZilberPink.FFRealization
@@ -220,6 +225,7 @@ import ZilberPink.HCSubobject
 import ZilberPink.HeightCost
 import ZilberPink.HorizontalCoverMoving
 import ZilberPink.ImageCurves
+import ZilberPink.InducedTraceAdjoint
 import ZilberPink.InertProbes
 import ZilberPink.IntegralZilberPink
 import ZilberPink.JointCuspVariation
@@ -228,6 +234,12 @@ import ZilberPink.JointDominanceTargets
 import ZilberPink.JointRanks
 import ZilberPink.KummerProbes
 import ZilberPink.LatticeNaturality
+import ZilberPink.LegendreAnalyticExample
+import ZilberPink.LegendreArithmeticFiniteness
+import ZilberPink.LegendreAutDescent
+import ZilberPink.LegendreComplexAffine
+import ZilberPink.LegendreConjugate
+import ZilberPink.LegendreLiouville
 import ZilberPink.LieDescentExistence
 import ZilberPink.LieSubpower
 import ZilberPink.LineApproxProbes
@@ -254,6 +266,7 @@ import ZilberPink.MetricCompleteSwap
 import ZilberPink.MetricVolumeSwap
 import ZilberPink.MixedCuspStrict
 import ZilberPink.MotionUniform
+import ZilberPink.MovingPicardGraph
 import ZilberPink.MovingSamplesLinear
 import ZilberPink.MovingSamplesTest
 import ZilberPink.MultisectionSolvable
@@ -345,7 +358,9 @@ import ZilberPink.ThermalPackets
 import ZilberPink.ThermalSelection
 import ZilberPink.TowerProfileNorm
 import ZilberPink.Trace
+import ZilberPink.TransvectionClassification
 import ZilberPink.UniformClassPositive
+import ZilberPink.UpperChartsArithmeticPair
 import ZilberPink.VeryGeneralGroup
 import ZilberPink.VolumePerturbation
 import ZilberPink.WallPlotFull

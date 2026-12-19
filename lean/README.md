@@ -4,6 +4,8 @@
 
 ## Statement and hypotheses
 
+The [analytic formulation](ZilberPink/AnalyticZilberPink.lean) uses reduced locally ringed spaces on the period closures as well as an integral local system. It is equivalent to the integral conjecture. [Worked elliptic examples](EXAMPLES.md) include a [rank-four system](ZilberPink/LegendreLiouville.lean) with a nonempty atypical locus satisfying the finite-union assertion. [Algebraicity of quadratic Legendre parameters](ZilberPink/LegendreAlgebraicity.lean) gives the result for every transcendental slope in that family.
+
 The [integral conjecture](ZilberPink/IntegralZilberPink.lean) uses a [sheaf of free integral lattices](SHEAVES.md) and a filtration on its complexified stalks. It is equivalent to the [coordinate statement](ZilberPink/ZilberPinkConjecture.lean). One [equivalent open problem](NONDENSITY.md) is a codimension bound on a nonempty open of each generically immersive base. The bound tests the case of full monodromy Lie algebra in weight zero and keeps possible interactions with constant Hodge structures.
 
 Lean proves `integralZilberPink_of_jets : MovingJetTests → IntegralZilberPink`. **The premise is unproved.** It asks for a [moving adjoint realization](REALIZATION.md) and [interior, height and boundary estimates](ZilberPink/MovingImmersiveTests.lean) on ordinary powers of that same realization. The [analytic geometry in period coordinates](QUOTIENT.md#period-closures-on-arbitrary-smooth-bases) holds at every domain level.

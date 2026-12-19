@@ -4,6 +4,7 @@
 
 | Universal assertion | Lean statement |
 | --- | --- |
+| Finite union with the integral local system and the analytic function sheaves on the period closures | [AnalyticZilberPink](ZilberPink/AnalyticZilberPink.lean) |
 | The union of the atypical special subvarieties is the union of finitely many of them at each arithmetic level | [IntegralZilberPink](ZilberPink/IntegralZilberPink.lean) |
 | The finite union property holds at some domain level for each system | [StalkOneLevel](ZilberPink/StalkZilberPinkReduction.lean) |
 | The union of the numerically atypical special subvarieties is not Zariski dense | [NumericalNonDensity](ZilberPink/NumericalNonDensity.lean) |

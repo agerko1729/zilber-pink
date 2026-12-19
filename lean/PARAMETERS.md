@@ -562,3 +562,277 @@ The arithmetic approximation problem is related to
 Neither its application to these tests on a generically finite
 cover nor `Realizes` itself for such covers follows from the
 scalar supporting-line argument.
+
+## Specializing a disk distribution on a finite cover
+
+### A probability measure and the product formula
+
+[`Positive.distribution`](ZilberPink/DiskMeasureWeights.lean)
+realizes *every* positive pair of cutoff moments by a conjugation
+invariant probability measure $\mu$ on $\mathbb C^d$ and a
+nonnegative number $b$ at infinity. They satisfy
+$$
+M=b+\tfrac12\int\log(1+\|z\|_2^2)\,d\mu(z),\qquad
+\rho=\int\psi\,d\mu.
+$$
+For every nonzero integral polynomial $p$, its zeros have measure
+zero, $\log|p|$ is integrable, and
+$w_p=b\deg(p)+\int\log|p|\,d\mu\ge0$.
+The theorem `exists_distribution` therefore realizes the
+strict saving above for arbitrary projection dimension.
+
+The proof [extends the positive functional](ZilberPink/DiskMeasureExtend.lean)
+from a cutoff and constants to bounded continuous tests and applies
+the Riesz–Markov–Kakutani theorem. A [tail estimate](ZilberPink/DiskMeasureCompact.lean)
+using the constant polynomial gives total mass one.
+[Truncated logarithms](ZilberPink/DiskMeasureLog.lean)
+control the poles before [symmetrization](ZilberPink/DiskMeasureSymmetry.lean).
+
+The [function field](ZilberPink/DiskMeasureFractions.lean) is the
+fraction field of $\mathbb Z[X_1,\ldots,X_d]$. Almost every $z$
+defines an embedding of this entire field into $\mathbb C$.
+The [other absolute values](ZilberPink/DiskMeasureValuation.lean)
+come from negative total degree and the orders at normalized
+prime factors, including constant primes. For $x\ne0$ only
+finitely many orders are nonzero.
+[`FunctionField.product_formula`](ZilberPink/DiskMeasureFormula.lean)
+proves that the integrated archimedean log and the logs at the
+other places weighted by $b,w_p$ sum to zero.
+The [joint affine coordinate height](ZilberPink/DiskMeasureHeight.lean)
+is at most $M$.
+
+[`approximates_iff`](ZilberPink/DiskMeasureRealization.lean)
+identifies `Realizes` exactly with the corresponding approximation
+problem for these distributions. Existence of algebraic points
+with the simultaneous height and sheet statistics remains a
+separate input.
+
+### Extending the distribution to a finite field extension
+
+[`FieldCover.exists_system`](ZilberPink/DiskLiftSystem.lean)
+lifts the preceding distribution to **any finite extension** $L$
+of the rational function field $K$. At almost every complex
+point it lists every embedding extending the evaluation of $K$
+exactly once. The [enumeration is measurable](ZilberPink/DiskLiftMeasurable.lean)
+simultaneously for all elements of $L$. The proof sorts a tuple
+of embeddings by a Borel real key and uses Lusin–Souslin on the
+resulting injective projection. Each [individual log is integrable](ZilberPink/DiskLiftIntegral.lean)
+by Cauchy's polynomial root bound applied to an element and its inverse.
+
+Over a nonarchimedean place the proof uses
+[an algebraically closed valued field](ZilberPink/DiskLiftClosedField.lean).
+Embeddings into it give a list of absolute values **with multiplicities**.
+[Almost all finite places](ZilberPink/DiskLiftFinite.lean)
+give value one on any given nonzero element at every lift.
+At every base place the product over the list is the absolute
+value of the field norm. This gives the
+[product formula on $L$](ZilberPink/DiskLiftSystem.lean).
+
+[`System.moment_lower`](ZilberPink/DiskLiftMass.lean)
+counts only embeddings inducing the specified inclusion of the number
+field of constants. For any Borel sheet admitting such a lift above
+every generic point in the cutoff region, the normalized weighted
+mass is at least $\rho/[L:K]$. The same distribution works for
+every sheet. [Algebraic extension of fraction fields](ZilberPink/DiskLiftGeneric.lean)
+ensures that evaluation of the coordinate ring over a generic
+point extends to the whole field. The embedding lists describe
+a distribution of complex points. The arithmetic problem still
+requires one algebraic specialization and control of its conjugates.
+
+### Obtaining the extension from affine equations
+
+[`Affine.exists_field`](ZilberPink/DiskCoverDegree.lean) constructs
+the extension for a complex affine prime, an embedded number field
+$E$, and a coordinate projection. Assume the projection covers a
+nonempty open parameter region and that at most $D$ tuples above
+each parameter in it have exactly the prime's polynomial relations
+over $E$. The resulting degree over the rational function field
+is at most $D[E:\mathbb Q]$. If the affine prime is defined by
+equations over $E$, a bound on the complex fibers suffices. Without
+this definability, the count must include tuples on other
+components with the same relations over $E$.
+
+The proof [chooses a generic point](ZilberPink/DiskCoverLocus.lean)
+inside the prescribed region and counts embeddings fixing its
+projection and the constants. Finitely many such embeddings
+[force finite degree](ZilberPink/DiskCoverFinite.lean) by translating
+any transcendental coordinate and extending the embeddings of each
+finite subextension. [Restriction to the constants](ZilberPink/DiskCoverCount.lean)
+accounts for the factor $[E:\mathbb Q]$.
+[`Affine.Projects.moment_lower`](ZilberPink/DiskCoverLift.lean)
+then gives the mass bound for any Borel test meeting the prime
+above each parameter of the cutoff region.
+
+### Recovering all sheet statistics from ordinary tuple heights
+
+[`Heights.realizes_of_samples`](ZilberPink/DiskHeightRealization.lean)
+reduces the simultaneous point and sheet approximation problem to
+[`Heights.Samples`](ZilberPink/DiskHeightComparison.lean).
+Given finitely many tuples of ring elements containing one, and
+a tolerance, this asks for one homomorphism to a number field on
+which their normalized projective heights approximate the heights
+in the constructed system. [`arithmetic_eq`](ZilberPink/DiskHeightTuple.lean)
+identifies the arithmetic heights with Mathlib's `Height.logHeight`
+divided by the absolute field degree. The arithmetic input mentions
+no cutoffs, archimedean neighborhoods or sheets.
+
+Here is why tuple heights can specify a neighborhood.
+Let $t_v$ be the local log height of a tuple containing one at
+place $v$. Adjoining the entry 2 and subtracting $t_v$ gives
+$\max(\log^+|2|_v-t_v,0)$. This is zero at every nonarchimedean
+place. At a complex embedding, the tuple can test proximity to
+any point by scaled differences from Gaussian rationals. Finite
+tests also distinguish the chosen embedding of the constants
+among the embeddings fixing $i$. Taking maxima and rational
+multiples still gives a normalized
+[difference of two tuple heights](ZilberPink/DiskHeightProbe.lean).
+
+An open sheet test paired with its complex conjugate admits a
+[monotone sequence](ZilberPink/DiskHeightSequence.lean) of such
+lower bounds. [Dominated convergence](ZilberPink/DiskHeightIntegral.lean)
+reduces the desired accuracy to finitely many tuples. [Both orientations](ZilberPink/DiskHeightSheets.lean)
+contribute in the lifted system. They have equal arithmetic
+averages, so the marked lower bound remains $\rho/[L:K]$.
+
+[`Affine.realizes`](ZilberPink/DiskHeightCover.lean) applies this
+to finitely many relatively open tests, an embedded number field
+containing $i$, and a prime satisfying the generic fiber bound.
+The open neighborhoods must select the desired sheets among **all**
+points solving the contracted equations in the test region.
+Its `HeightSampling` input asks for tuple height approximation
+on the coordinate ring over the constants for a lifted system
+for each base distribution.
+
+For a moving low locus,
+[`exists_fiberSupport`](ZilberPink/DiskFineFields.lean) constructs
+a number field of subpower degree controlling both the fiber
+size and the local inverse among all tuples satisfying the
+relations over this field. The field need only contain the
+coefficients of the selected chart equations and of one
+dependence relation per coordinate. A
+[`FineSheet.Cover`](ZilberPink/DiskFineRealization.lean) specifies
+a prime above the base, the number $b$ bounding its generic
+fibers, and open neighborhoods selecting the individual lifts.
+The cover may be chosen over any field containing the constructed
+field and satisfying the stated degree bound.
+[`disk_returns_of_heightSampling`](ZilberPink/DiskFineReturns.lean)
+gives the strict saving $h+u^\epsilon\le b k^{1-\epsilon}\mu$
+on every listed sheet at the same specialization. The exponents
+are independent of the number of sheets, auxiliary dimension
+and cover degree. This result allows arbitrary projection
+dimension and is **conditional on height sampling and the cover data**.
+
+The relevant theorem in the literature is
+[Szachniewicz, Theorem B and Claim 3.2.16](https://arxiv.org/pdf/2306.06275#page=43).
+It concerns simultaneous approximate solutions to height equations
+and exact solutions to polynomial equations over globally valued
+fields. See also the [height and adelic descriptions](https://arxiv.org/pdf/2409.04570#page=3)
+by Ben Yaacov, Destic, Hrushovski and Szachniewicz. These theorems
+are not imported as axioms. The Lean reduction does not prove
+the general arithmetic specialization theorem.
+
+### A sufficient arithmetic specialization theorem
+
+[`Adelic.lifted`](ZilberPink/DiskAdelicCurve.lean) puts the complex
+and discrete sheets of the finite extension on one space of places.
+On the complex part each embedding has weight one over the extension
+degree. On the discrete part the analogous weights are multiplied by
+the mass of the base place. Where the complex embeddings are
+undefined, a null set, an absolute value from the fiber over infinity
+is used. The absolute values are measurable, the log of every
+nonzero field element is absolutely integrable, the product formula
+holds, and the height of two is the natural logarithm of two.
+`Adelic.tuple_eq` identifies the heights used for the tests with
+the integral of the log of the largest absolute value in the tuple.
+
+[`Adelic.RationalSpecialization`](ZilberPink/DiskAdelicSpecialization.lean)
+asks for a simultaneous approximation by a number field. The input
+consists of such a normalized adelic curve on a finite extension of
+ℚ(t₁,…,tₙ), finitely many rational polynomial equations with a
+solution in that field and finitely many polynomial tuples each
+containing 1. The output satisfies all the equations exactly and
+approximates each tuple height within a prescribed positive error.
+The number-field heights are divided by the absolute degree.
+The statement allows the number field to depend on the tests.
+It is a restricted specialization problem of the kind treated by
+[Szachniewicz, Theorem B and Claim 3.2.16](https://arxiv.org/pdf/2306.06275#page=43).
+For the adelic and height formulations see
+[Ben Yaacov, Destic, Hrushovski and Szachniewicz](https://arxiv.org/pdf/2409.04570#page=3).
+
+The Lean proof presents the affine ring by finitely many polynomial
+generators and relations over ℚ, then obtains all requested samples
+from this one hypothesis. Consequently
+[`Locus.MaximalSystem.disk_returns_of_specialization`](ZilberPink/DiskAdelicReturns.lean)
+gives the simultaneous strict savings under the same sheet and
+degree conditions as the height-sampling version. The specialization
+theorem itself remains an explicit premise. No result from either
+paper is imported as a Lean axiom.
+
+### Bounded Hilbert points and unconditional coarse packets
+
+[`BoxHilbert.solve`](ZilberPink/BoxHilbertPoint.lean) simultaneously
+specializes finitely many monic irreducibles over E[T₁,…,Tₙ], preserving
+their irreducibility over one number field containing E. It also
+avoids any finite list of nonzero polynomials in the parameters.
+Every parameter is integral with all conjugates of modulus at most
+two. E is any embedded number field. The degree of the specializing
+field can grow without bound.
+
+In one variable use the [cyclotomic specialization](ZilberPink/CycloCover.lean)
+proved by the method of
+[Dvornicich and Zannier](https://arpi.unipi.it/handle/11568/112812).
+Take Q to be the minimal polynomial over E of a root of unity of
+sufficiently large prime order. Perturb Q by another root of unity.
+All the roots of each conjugate of Q have modulus one. At a root
+of the perturbed polynomial, the product of the distances to the
+roots of Q is one. This gives the uniform bound of two.
+
+The passage to several variables uses [interpolation](ZilberPink/BoxHilbertStep.lean).
+On a fixed rational grid in one variable, each monic divisor after
+specialization comes from a finite list over the original ring. The
+degree in the grid variable of any factor is bounded by the degree
+of the equation in that variable. Interpolation therefore gives
+finitely many possible factors before specialization. Distinguishing
+their products from the original equation by nonvanishing tests
+preserves irreducibility. This argument works with varying target
+fields and is applied inductively.
+
+[`BoxHilbert.Box.returns`](ZilberPink/BoxHilbertReturns.lean) uses a
+coordinate projection of a complex affine prime. The parameters run
+over a translated, scaled polydisk with center and scale in E. One
+arbitrary nonzero exceptional equation over E may be deleted. Above
+the polydisk, d must bound the number of tuples with the full
+contracted relation ideal over E. The proof counts field embeddings
+at a generic fiber and specializes enough integer combinations of
+the coordinates to separate all solutions. At that specialization
+they are conjugate over the parameter field.
+
+One can choose a marked point on any prescribed subset projecting
+onto the region. **Every** such subset then receives a packet of
+embeddings of that point fixing E with absolute mass at least
+1/([E:ℚ] d). This holds after further field extension. The bound in
+base-two units on each projected height is the sum of the bounds on
+the center and scale plus two. The [dyadic version](ZilberPink/BoxHilbertBall.lean)
+costs 5m+13 where 2/2ᵐ is smaller than the radius and 2ᵐ exceeds
+the moduli of the center coordinates by at least one. It assumes
+E contains i.
+
+For a moderate gap tuple at exponent zero,
+[`MaximalSystem.exists_coarseBox`](ZilberPink/BoxHilbertBand.lean)
+fits an analytic sheet with subpower budget D inside any prescribed
+displacement exp(−r) for subpower r.
+[`CoarseBox.returns`](ZilberPink/BoxHilbertCoarse.lean)
+gives height at most D(5D+14) on the underlying tuple and inverse
+packet mass at most [E:ℚ] bD on every designated lift, assuming the
+specified maps, generic fiber bound b and lifts of the sheet. Thus
+for subpower [E:ℚ] the height and the inverse mass divided by b are
+subpower. There is no bound here on heights of auxiliary cover
+coordinates or on the degree of the chosen point.
+
+For general g and a disk of exponent κ > g,
+[`MaximalSystem.box_returns`](ZilberPink/BoxHilbertUniform.lean)
+permits any **larger** cost exponent η > κ. This does not give the
+strict saving at that radius. The exponent-zero theorem also does
+not find a moderate gap tuple on every prescribed sector of a
+varying locus. These are distinct requirements in the fine and
+coarse returns of the source's §14.2.

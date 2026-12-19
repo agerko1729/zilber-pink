@@ -1,4 +1,4 @@
-# The integral input to Zilber–Pink
+# Integral lattices and analytic period spaces
 
 Start with [IntegralZilberPink](ZilberPink/IntegralZilberPink.lean). The conjecture is a proposition. The proofs establish [equivalent statements and unconditional special cases](NONDENSITY.md). **The unrestricted proposition has no proof here.**
 
@@ -26,3 +26,14 @@ Extending an adapted basis gives a common holomorphic frame of all steps near th
 [SheafHodgeInverse](ZilberPink/SheafHodgeInverse.lean) recovers all the original atlas data. [StalkVariationInverse](ZilberPink/StalkVariationInverse.lean) recovers the filtration and the form on the complexified stalks. With the markings fixed, all splitting choices give the same [groups](ZilberPink/StalkSplittingGroups.lean), [levels](ZilberPink/StalkSplittingLevels.lean), [period map and singular locus](ZilberPink/StalkSplittingImage.lean), and [atypical subvarieties](ZilberPink/StalkSplittingLocus.lean) at a fixed domain level.
 
 The construction uses the coordinate model of the base, a fixed Hodge type, and marked trivializations. The connection condition is evaluated in germs. The library does not construct an equivalence of categories with filtered analytic vector bundles on arbitrary ringed spaces. For the comparison of the **output** with the reduced algebraic period image, see [Scope](SCOPE.md#comparison-still-needed).
+
+## Functions on period closures
+
+The [analytic statement](ZilberPink/AnalyticZilberPink.lean) uses a Mathlib sheaf on the input and on each period closure. Lean proves `AnalyticZilberPink ↔ IntegralZilberPink`. Both unrestricted assertions are open in this library.
+
+* The [section ring](ZilberPink/HolomorphicSections.lean) on an open set consists of scalar functions locally represented by the indicated germs. For a period closure, [local embedding coordinates](ZilberPink/PeriodFunctions.lean) identify these with restrictions of ambient holomorphic functions. The construction works for a singular subset.
+* The presheaf is a Mathlib sheaf of commutative rings. [Equality in the stalk](ZilberPink/AnalyticGermRing.lean) means equality in some neighborhood. Nonvanishing at the point gives a local inverse. Every stalk is [local and reduced](ZilberPink/AnalyticLocalRing.lean).
+* [`HasCoordinates`](ZilberPink/AnalyticOpenChart.lean) asks for a homeomorphism of open sets onto an open neighborhood of zero in $\mathbb C^k$. At **every** point of its source, a scalar function germ is a section germ if and only if it becomes holomorphic in those coordinates. [`periodSpace`](ZilberPink/PeriodImageSheaf.lean) carries the locally ringed space structure. The chart condition is equivalent to the earlier period regularity test, in the same dimension. The [ambient version](ZilberPink/AmbientRegularity.lean) treats the local slice of the generic real domain.
+* [`SheafDefect`](ZilberPink/PeriodSheafDefect.lean) tests both dimensions using such coordinates. [`atypicalBySheaf_eq`](ZilberPink/PeriodSheafAtypical.lean) proves equality of the two families of special subvarieties, including those whose entire image consists of singular periods of the base.
+
+These equivalences require no comparison hypothesis. They concern the fixed-level analytic model. A formal comparison with the analytification of the reduced algebraic image closure is still missing. See [the examples](EXAMPLES.md) for an application with a nonempty atypical locus.
