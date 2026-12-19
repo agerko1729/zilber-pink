@@ -6,13 +6,18 @@
 
 Begin with the [finite-union conjecture and unconditional cases](ZilberPink/AtypicalLocus.lean), the [conditional implications](ZilberPink/AtypicalLocusReduction.lean), and [their hypotheses](POWERS.md). The latter use only ordinary powers on the bases chosen to realize the moving adjoint.
 
+The [general reduction](ZilberPink/AtypicalLocusHigher.lean) takes three separate inputs. For each smooth pullback it needs a suitable [arithmetic realization of the moving Lie system](REALIZATION.md), [comparison estimates on ordinary powers](POWERS.md) of the chosen realization, and [algebraicity and properness results for period images](ALGEBRAICITY.md) in higher period dimension. [A second reduction](ZilberPink/AtypicalLocusSpread.lean) restricts the realization test to bases with a split exact sequence of fundamental groups in a pointed arithmetic spread. Checking either implication leaves those inputs to be proved.
+
+See [ArithmeticFiniteness.lean](ZilberPink/ArithmeticFiniteness.lean) and the [guide to the chosen quotient](QUOTIENT.md). `ArithmeticFiniteness` is an **open proposition**. On a smooth irreducible quasi-projective base, it tests the singularities of the period-image closure in the connected domain of the generic Mumford–Tate group. The group contains monodromy and is commensurable with the integral generic group preserving the domain. Finite stabilizers are allowed.
+
+<details>
+<summary>Additional formulations, comparisons and proof guides</summary>
+
 The [period guide](PERIOD.md) explains another route with [three open premises](ZilberPink/ABARealization.lean). It also explains the [conditional compact theorem](ZilberPink/ABFEstimate.lean) using a polynomial height estimate, low comparison sections and a linear upper bound on mean order of vanishing. Existence of arithmetic patches and these estimates remains open.
 
 The [height guide](HEIGHT.md) reduces the intrinsic-height estimate to arithmetic tests in a fixed degree. The [punctured-disk theorem](QUOTIENT.md#period-limits-and-local-monodromy) proves extension for finite monodromy and escape from compact sets for infinite-order monodromy.
 
 See the [jet tests](JETS.md) for the rank equivalence and the dyadic lattice calculation. The [boundary guide](SECTORS.md) covers descent from arithmetic competitors, polynomial growth in a sector marking and the remaining affine comparison hypothesis. Some [noncompact product cases](QUOTIENT.md#noncompact-products-with-constant-periods-on-the-fibers) satisfy the required period geometry.
-
-Start with [ArithmeticFiniteness.lean](ZilberPink/ArithmeticFiniteness.lean) and the [guide to the chosen quotient](QUOTIENT.md). `ArithmeticFiniteness` is an **open proposition**. On a smooth irreducible quasi-projective base, it tests the singularities of the period-image closure in the connected domain of the generic Mumford–Tate group. The group contains monodromy and is commensurable with the integral generic group preserving the domain. Finite stabilizers are allowed.
 
 [Local monodromy and fixed-base finiteness](MONODROMY.md) covers holomorphic punctured disks and the rational local systems of fixed-rank variations. [The affine comparison](AFFINE.md) covers dominance, uniform separation on the base, sampling in a fixed analytic patch and the remaining Lie and size hypotheses in §8.
 
@@ -45,7 +50,18 @@ The [algebraicity guide](ALGEBRAICITY.md) proves the first input on smooth proje
 
 There is a shorter route if the finiteness of the optima on the base and on the test input is known. On a smooth base, the [§9 proof](GEOMETRY.md) derives both local dimension inequalities from Zariski closedness of the transported containment loci alone. [`imageConclusion_of_finite_optima`](ZilberPink/ComparisonInputs.lean) uses that closedness and the two finiteness results. Earlier reductions involving analytic branches, dominating models or abstract costs are described in [SCOPE](SCOPE.md).
 
+</details>
+
 ## Results without the general comparison hypotheses
+
+- **[In the generic domain](ZilberPink/DomainFiniteness.lean), both classes are empty** if the rank is at most three, the period dimension is zero, or the domain dimension is at most one. This holds for any arithmetic level above, and more generally with just a finite-index subgroup contained in the integral generic group. The [compact criteria](ZilberPink/DomainCurves.lean) and [height tests](ZilberPink/DomainHeights.lean) hold at the original level.
+- [Moving domain of dimension at most one](ZilberPink/SmallMovingEveryLevel.lean) gives both finiteness and properness conclusions at all arithmetic levels, even if the fixed factor enlarges the full domain.
+- **[Compact bases of full period rank](ZilberPink/CompactFullDomain.lean)** satisfy both finiteness conclusions in every lattice rank. The numerical class is empty. The combined locus is the full preimage of the singular set of the domain quotient. Its irreducible components are special. At [torsion-free level](ZilberPink/CompactFullRank.lean) the preimage is empty.
+
+[LowDomainOptima](ZilberPink/LowDomainOptima.lean) proves **finiteness of the optimal subvarieties** for every closed input on any irreducible base in the coordinate model with $a(S)\le 1$, including all ranks up to three. They are precisely the irreducible components of the input. On a stable model they are defined over the algebraic numbers whenever the input is. This result requires neither smoothness nor analytic covers. On a smooth base with closed transported loci, [`imageConclusion_domain_le_one`](ZilberPink/ComparisonInputs.lean) proves the two conclusions in arbitrary base dimension.
+
+<details>
+<summary>Further results and special cases</summary>
 
 - For every variation in this model, the [period rank](ZilberPink/PeriodRank.lean) is attained and [does not exceed the domain dimension](ZilberPink/PeriodDomain.lean) or [the dimension of the source](ZilberPink/PeriodDimension.lean), even on a singular base. If the period and domain dimensions of the base coincide, the numerical atypical locus is empty.
 - The [lattice covering](ZilberPink/LatticeCover.lean) and the [equivalent statement with local horizontal frames](ZilberPink/LocalLattice.lean) use Mathlib’s topology on bundles and ordinary parallel transport. [Monodromy](ZilberPink/PathContinuation.lean) normalizes the point group at a point of maximal group dimension on a smooth base.
@@ -54,16 +70,12 @@ There is a shorter route if the finiteness of the optima on the base and on the 
 - [SmoothRanks](ZilberPink/SmoothRanks.lean) proves joint attainment of all three maxima on a Zariski dense set of regular points of each subvariety of a smooth base. [SmoothPeriod](ZilberPink/SmoothPeriod.lean) computes the period dimension from any relative open germ, including at a singular point.
 - The entire coordinate conclusion holds for [constant variations](ZilberPink/Constant.lean) and [single Hodge types](ZilberPink/TateType.lean), including rank one.
 - [SmoothNumerical](ZilberPink/SmoothNumerical.lean) proves **emptiness of the numerical atypical class** in ranks at most three, in any dimension on a smooth base. With zero period rank both conclusions hold in every lattice rank and dimension.
-- **[Compact bases of full period rank](ZilberPink/CompactFullDomain.lean)** satisfy both finiteness conclusions in every lattice rank. The numerical class is empty. The combined locus is the full preimage of the singular set of the domain quotient. Its irreducible components are special. At [torsion-free level](ZilberPink/CompactFullRank.lean) the preimage is empty.
-- **[In the generic domain](ZilberPink/DomainFiniteness.lean), both classes are empty** if the rank is at most three, the period dimension is zero, or the domain dimension is at most one. This holds for any arithmetic level above, and more generally with just a finite-index subgroup contained in the integral generic group. The [compact criteria](ZilberPink/DomainCurves.lean) and [height tests](ZilberPink/DomainHeights.lean) hold at the original level.
 - **[In the ambient polarized quotient](ZilberPink/PeriodSingular.lean), both atypical classes are empty** for any group of integral isometries containing monodromy, in ranks at most three or at period dimension zero. Domain dimension at most one suffices in any rank when the group preserves the generic group. The group conditions are automatic for actual monodromy. No image model, arithmetic comparison or compactness is assumed.
 - [On smooth irreducible compact bases](ZilberPink/CompactPeriodSingular.lean) in any rank the singular preimage is proper and [Zariski closed](QUOTIENT.md#local-equations-in-every-period-dimension). If the period dimension is at most one, the singular values are finite. At period dimension one, both conclusions together are [equivalent](ZilberPink/ExceptionalPeriods.lean) to finiteness of the distinct periods where the orbit dimension drops by at least two. **This finiteness is open in general.**
 - [For a prescribed quotient test](ZilberPink/SaturatedConclusion.lean) with proper Zariski closed preimage, both conclusions hold in ranks at most three on every smooth irreducible base, for any rational subgroup containing monodromy. At period rank at most one the combined conclusion adds no finiteness hypothesis to the numerical one.
 - **[On smooth irreducible projective bases](ZilberPink/ProjectiveFiniteness.lean) of any dimension**, both conclusions hold for every Zariski closed input in ranks at most three, or when the pointwise orbit dimensions differ by at most one.
 - **[In ranks at most three](ZilberPink/SmoothCurves.lean), on every smooth irreducible curve, both conclusions hold for every closed input.** No restriction on monodromy, compactness or period rank is imposed. This also gives the statement by paths and germs. [AffineLine](ZilberPink/AffineLine.lean) includes a concrete model for the line minus finitely many points.
 - In every rank, Lean proves [local holomorphic equations](ZilberPink/AnalyticTransport.lean) for the transported containment locus along every plot, and [in ambient charts](ZilberPink/AnalyticZeroSet.lean) on smooth bases. These test finitely many local copies of a single reference [integral tensor](ZilberPink/Detector.lean). [Chow’s theorem](ZilberPink/AnalyticConeChow.lean) gives [Zariski closedness](ZilberPink/ProjectiveClasses.lean) in every rank on smooth projective bases. [Boundary equations](ZilberPink/BoundaryAlgebraicity.lean) characterize the remaining algebraicity question on noncompact bases.
-
-[LowDomainOptima](ZilberPink/LowDomainOptima.lean) proves **finiteness of the optimal subvarieties** for every closed input on any irreducible base in the coordinate model with $a(S)\le 1$, including all ranks up to three. They are precisely the irreducible components of the input. On a stable model they are defined over the algebraic numbers whenever the input is. This result requires neither smoothness nor analytic covers. On a smooth base with closed transported loci, [`imageConclusion_domain_le_one`](ZilberPink/ComparisonInputs.lean) proves the two conclusions in arbitrary base dimension.
 
 [CurveCriterion](ZilberPink/CurveCriterion.lean) gives an exact test in **every rank** on every smooth irreducible curve. For each closed input, both conclusions hold if and only if there are finitely many points where the orbit dimension drops by at least two from the base maximum. **Finiteness of these points in general is open here.** The equivalence also holds on a possibly singular base of dimension at most one with a connected analytic plot cover.
 
@@ -87,13 +99,21 @@ Lean also proves [incidence recovery](ZilberPink/IncidenceRecovery.lean) and [No
 
 The [scope guide](SCOPE.md) includes the other cases and maps the proofs and unproved inputs to the manuscript.
 
+</details>
+
 ### Reducing period dimension one to a curve
 
 At period rank at most one and at any rational domain level containing monodromy, [the singular locus of the entire period-image closure is finite](ZilberPink/ADFFiniteness.lean). [Every period fiber](ZilberPink/ACPFiber.lean) and [every transported containment locus](ZilberPink/ADHAlgebraicity.lean) is Zariski closed. At rank one, [the finite-union assertion](CURVES.md) is equivalent to finiteness of numerical optima on a single smooth curve, even for noncompact bases and levels with torsion. The general numerical finiteness assertion on curves remains open here. [The relation of equal periods](CURVES.md#algebraicity-of-the-equal-period-relation) is algebraic at period rank at most one, with uniform bounds on the equations of all fibers.
 
-[A pointed spread](REALIZATION.md#spreading-a-pointed-complex-base) realizes every smooth pointed model as a fiber of a smooth arithmetic family with a section. [The Lie descent theorem](DESCENT.md#arithmetic-horizontal-lie-isomorphisms-on-a-punctured-line) gives arithmetic horizontal comparisons between supplied moving systems on the same punctured line. [The energy estimate](ENERGY.md#energy-on-a-covering-of-the-parameter-plane) supplies a polynomial gradient bound and cutoffs for a marked family. Constructing the variation on the total space and proving the second variation inequality remain open.
+At period rank one a [projective curve](CURVES.md#a-generic-algebraic-model-of-a-period-curve) classifies the periods by a regular map on a nonempty Zariski open. Only finitely many periods and curve points are missed.
 
 [The general reduction](ZilberPink/AtypicalLocusHigher.lean) therefore requires boundary geometry only in period dimension at least two. It still requires arithmetic realization and estimates, including in period dimension one. [Filtered comparison results](DESCENT.md#the-character-determines-the-moving-lie-system) address uniqueness and algebraicity for existing systems.
+
+## Energy and arithmetic realization
+
+The [character-cover theorem](ENERGY.md#the-character-cover-and-its-reduction) applies to a family of punctured planes and an integral variation of positive period dimension on the initial fiber. Its conclusion is equality of the integral and reduced stabilizers if the negative reciprocal of the energy is subharmonic, and if the reduction precision dominates the specified degree, energy and height bounds. Lean supplies the covers, short lifted paths, local Lipschitz regularity and the gradient bound. The [stationary second-variation inequality](ENERGY.md#stationary-families-on-compact-truncations) holds on compact truncations. Existence and convergence of the required stationary approximations remain open.
+
+A [pointed arithmetic spread](REALIZATION.md#based-loops-in-a-pointed-arithmetic-spread) realizes any smooth pointed model as a fiber and gives a split classical fundamental-group sequence exact at the total group. [Filtered descent](DESCENT.md) proves uniqueness and arithmeticity results for comparisons between existing systems. Construction of the required variation on the total space remains open.
 
 ## Run the checks
 

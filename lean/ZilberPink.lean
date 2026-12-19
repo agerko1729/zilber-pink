@@ -94,11 +94,14 @@ import ZilberPink.Atlas
 import ZilberPink.AtypicalLocusComparison
 import ZilberPink.AtypicalLocusHigher
 import ZilberPink.AtypicalLocusReduction
+import ZilberPink.AtypicalLocusSpread
 import ZilberPink.BoundaryCounts
 import ZilberPink.CFArithmeticInputs
 import ZilberPink.CFConclusion
 import ZilberPink.CFGraph
 import ZilberPink.CFPower
+import ZilberPink.CharacterDescent
+import ZilberPink.CharacterZero
 import ZilberPink.ChosenConclusion
 import ZilberPink.ClassAlgebraicity
 import ZilberPink.ClassModel
@@ -119,6 +122,7 @@ import ZilberPink.CurveComplexity
 import ZilberPink.CurveCriterion
 import ZilberPink.CurveOptima
 import ZilberPink.CurveReduction
+import ZilberPink.DirichletVariation
 import ZilberPink.DomainEquations
 import ZilberPink.DomainHeights
 import ZilberPink.DomainImageDimension
@@ -180,6 +184,7 @@ import ZilberPink.PatchComparison
 import ZilberPink.PathContinuation
 import ZilberPink.PeriodFiniteness
 import ZilberPink.PeriodQuotient
+import ZilberPink.PeriodRationalModel
 import ZilberPink.PeriodSource
 import ZilberPink.PointComparison
 import ZilberPink.PointedSpread
@@ -187,6 +192,7 @@ import ZilberPink.PolarizedQuotient
 import ZilberPink.Presentations
 import ZilberPink.ProjectiveChow
 import ZilberPink.ProperZeroProjection
+import ZilberPink.PunctureTowerSimultaneous
 import ZilberPink.QCLeaf
 import ZilberPink.QPGeneric
 import ZilberPink.QTAffineField
@@ -211,6 +217,7 @@ import ZilberPink.SmoothOrbit
 import ZilberPink.SmoothPeriod
 import ZilberPink.SmoothSpecial
 import ZilberPink.SpecialComponent
+import ZilberPink.SpreadExact
 import ZilberPink.TSArithmetic
 import ZilberPink.TSVariation
 import ZilberPink.Tangents

@@ -1,6 +1,6 @@
 # Energy and integral characters on a punctured line
 
-The [manuscript, §3](../main.tex) uses positivity, short traces, variation of the minimum and a mass estimate to lift characters. Lean proves the marked-fiber estimates below. **Variation of the actual minimum and construction of the global character covers with the required bounds remain open.**
+The [manuscript, §3](../main.tex) uses positivity, short traces, variation of the minimum and a mass estimate to lift characters. Lean constructs the [character cover](#the-character-cover-and-its-reduction) and proves a conditional precision theorem for a varying family of punctured planes. **Subharmonicity of the negative reciprocal of the actual energy, and the required bounds in the arithmetic applications, remain open.**
 
 ## Marked fiber
 
@@ -125,8 +125,7 @@ support, gradient, area, cutoff and path bounds.
 [PathDisks.chain_of_subarc](ZilberPink/YDMeasured.lean) on a general
 covering assumes the global flux and cutoff estimates, local Lipschitz
 and plateau conditions, and comparison of chart and surface Dirichlet
-integrals. Constructing the minimizing energies and verifying the
-analytic and geometric inputs on the character covers remain open.
+integrals. The [specialization to character covers](#the-character-cover-and-its-reduction) supplies the chain and the cutoff.
 
 ## Energy under motion of a punctured plane in §3.1
 
@@ -264,13 +263,44 @@ bound. [Disks of sufficiently small relative radius](ZilberPink/YGAvoiding.lean)
 satisfy the metric bound when $\rho$ is bounded by a constant times
 reciprocal distance to the punctures.
 
-Applying these results to the manuscript still requires constructing
-the family of character covers and minimizing energies, proving the
-second variation and verifying the marking hypotheses for the gradient bound, comparing the scalar energies with those
-on the parameter cover and supplying the short lifted generator paths.
+### Short loops and equality of covering degrees
+
+In [§3.3](../main.tex), take a nonempty finite set of $n$ plane punctures and a base point. Assume $t\ge 0$, all $n+1$ points have modulus at most $\exp(t)$, and distinct points are at least $\exp(-t)$ apart. [EnergyPathWords](ZilberPink/EnergyPathWords.lean) constructs walks for words in [the generators](ZilberPink/YXConclusion.lean) and their inverses. [EnergyPath](ZilberPink/EnergyPath.lean) lifts such a word of length $l$ to any covering from any prescribed lift of the base point. Its endpoint is given by the monodromy action. The cost for the disk chain is at most $1200000(M+1)nl(1+t+\log(n+1))$ for a nonnegative density whose product with distance to the nearest puncture is bounded by $M$. For the [cusp scale](ZilberPink/EnergyPathDepth.lean) used in the energy test, the disks lie where the planar cutoff is one.
+
+[EnergyPathDegree](ZilberPink/EnergyPathDegree.lean) treats a continuous map between two coverings commuting with projection. The [reachable fiber](ZilberPink/EnergyPathOrbit.lean) at a point consists of the points in the same fiber joined to it by a path. Assume the comparison reachable fiber is finite of size at most $d$, with $d\ge 1$. On the source take Euclidean area and a positive locally Lipschitz energy function satisfying the [weak flux estimate](ZilberPink/YGWeakFlux.lean) and a logarithmic gradient bound by $M>0$ times the uniform cusp density. Write $E$ for the energy at the marked lift and $T$ for [the explicit cutoff depth](ZilberPink/EnergyPathConstants.lean). Over the base region of depth $2T$, assume each source fiber has at most $d$ points of energy at most $2T$. Among points mapping to the comparison mark there must be at most one of energy at most $2T$. Then the two reachable fibers are finite and have equal cardinality. The proof uses [short stabilizer words](ZilberPink/EnergyPathSchreier.lean), [the disk estimate](ZilberPink/EnergyPathEndpoint.lean) and [surjectivity on reachable fibers](ZilberPink/EnergyPathImage.lean).
+
+For the gradient multiplier of a motion of $q$ points, [EnergyPathPolynomial](ZilberPink/EnergyPathPolynomial.lean) bounds $T$ by $C(1+q)^{12}(1+n)^6 d^3(1+t)^2(1+4E)^3/E$ with one absolute $C>0$. The covering result requires the regularity, flux and separation properties stated above for the function being tested.
+
+## The character cover and its reduction
+
+The [fixed-precision result](ZilberPink/CharacterCriterion.lean) and its [polynomial form](ZilberPink/CharacterPrecision.lean) apply on a covering $B$ of a plane with $n>0$ points removed. Require the base fiber of this covering to be finite. The fiber over each point of $B$ is equipped with a different plane, with $q>0$ punctures and an ordinary marked point. See [Family](ZilberPink/CharacterFamily.lean) and [Branches](ZilberPink/CharacterBranches.lean). The mark depends continuously on the parameter. The punctures have local holomorphic labels and may be permuted. Punctures on different sheets of $B$ may coincide.
+
+1. [Local diffeomorphisms](ZilberPink/CharacterPatch.lean) identify pointed fibers, moving the punctures and the mark. A [homotopy](ZilberPink/CharacterChangeCoherence.lean) makes their loop maps locally compatible on overlaps. Transport of trace functions gives a [covering](ZilberPink/CharacterCover.lean). Restrict to the [path component](ZilberPink/CharacterConnected.lean) of the initial character. Reduction of all trace values modulo $2^m$ is a continuous surjection onto the component of the reduced character.
+2. For a [variation of positive period dimension](ZilberPink/CharacterVariation.lean) on the initial plane, the character is the trace of both a semisimple complex representation and an [integral representation](ZilberPink/CharacterIntegral.lean). Its energy is positive. [Trace comparison](ZilberPink/CharacterRealization.lean) makes the energy independent of the semisimple representative. [Propagation](ZilberPink/CharacterSystem.lean) extends these energy properties throughout the component. This step needs no extension of the Hodge filtration.
+3. The reduced covering has [finite degree](ZilberPink/CharacterFiniteReduction.lean) over the punctured parameter plane at each fixed modulus. On a path-connected $B$ the [degree formula](ZilberPink/CharacterProduct.lean) multiplies the initial cover degree by the size of the reduced orbit above the mark. Fixed-modulus finiteness gives no subpower bound.
+4. [Local regularity](ZilberPink/CharacterMarkings.lean) and the [gradient estimate](ZilberPink/CharacterGradient.lean) hold for the character energy. The test disk [lifts to one parameter sheet](ZilberPink/CharacterDisk.lean) before its punctures are labeled. Separation of low-energy characters [bounds the low-energy fibers](ZilberPink/CharacterCount.lean). The degree argument above now requires just the flux estimate, a reduced degree bound and the stated short-trace precision.
+5. [ReciprocalSign](ZilberPink/CharacterCriterion.lean) asks for the distributional subharmonicity of $-1/E$ on the full character cover. Under that hypothesis and the numerical bounds below, [stabilizer_of_variation](ZilberPink/CharacterDescent.lean) proves finite equal degrees, a homeomorphism given by reduction, and identical stabilizers in the fundamental group of $B$. The hypothesis concerns the energy defined by the infimum over continuously differentiable metrics.
+
+Write $r$ for the rank, $t$ for the logarithmic size and gap bound on the marked parameter plane, $d$ for any bound on the degree of the reduced covering, and $E_0>0$ for the initial energy. Require
+
+$$K \ge \max\{1+r,1+q,1+n,1+t,d,1+4E_0,1/E_0\}.$$
+
+At every depth $L\ge 0$ the logarithmic size and gap bound on the marked fiber must be at most $K(1+L)$ on the whole truncation and above the projected mark. [UniformAt](ZilberPink/CharacterPrecision.lean) gives the criterion for all such data at once. There is an absolute constant $C>0$ such that $m>C K^{58}$ suffices. Here $m$ is the exponent of 2. [The calculation](ZilberPink/CharacterThreshold.lean) uses a depth bound of order $K^{27}$ and a coarse trace bound quadratic in depth. It gives eventual lifting whenever $m\to\infty$ and $\log K=o(\log m)$. This bound allows the family and rank to vary.
+
+When the initial period dimension is zero, [stabilizer_of_zero](ZilberPink/CharacterZero.lean) needs just $2^m>2r$. Finite monodromy bounds each absolute trace by $r$. This case uses no energy or growth condition.
+
+The [equation test](ZilberPink/ParameterMarked.lean) covers every marked fiber coordinate and every inverse difference of distinct coordinates. It suffices to use plane equations of bidegrees at most $s$ with embedded coefficients of modulus at most $\exp(A)$ and leading scalar of modulus at least $\exp(-A)$. All roots of the leading coefficient in the parameter variable must have been removed. For $A\ge 0$ one can use any $K\ge 2(A+s(1+t+64(n+2)^2))$ for the configuration bound. [Polynomial factorization](ZilberPink/ParameterPolynomial.lean) and a [root estimate](ZilberPink/ParameterEquation.lean) prove the test. Producing such equations with adequate arithmetic bounds is a separate question.
+
+## Stationary families on compact truncations
+
+[Dirichlet.Family](ZilberPink/DirichletFamily.lean) takes local smooth positive definite Hermitian matrices and a smooth Beltrami coefficient, holomorphic in the parameter and zero at the center. The spatial set is compact with boundary of area zero. The metric is harmonic at the central parameter in the interior and has locally constant boundary values in the parameter. Its local descriptions are related by constant frame changes as germs. For this supplied family [DirichletVariation](ZilberPink/DirichletVariation.lean) proves first and mixed variation formulas and, at any center with $E>0$,
+
+$$2\lVert\nabla E\rVert^2 \le E\,\Delta E.$$
+
+The proof differentiates the density in local flat frames and integrates by parts. It uses harmonicity at the center. The result by itself supplies neither a stationary family nor convergence of its energies to the whole-surface infimum. These are essential missing steps in applying the formula to the character energy.
 
 ## Conditional lifting
 
-[`fiber_estimates`](ZilberPink/YWFamily.lean) supplies the fiber alphabet, generation and size estimates in [`FamilyData`](ZilberPink/Energy/Family.lean) once the marked configuration and scalar energies have the indicated bounds. The base data, degree estimate, actual transported energy paths and their measured chains remain separate premises. [`eventual_variable_lifting`](ZilberPink/YWPrecision.lean) allows the initial energy and its reciprocal to grow polynomially in the subpower scale. Under these bounds and the family hypotheses the integral and reduced stabilizers coincide eventually, and the orbits are finite with the same cardinality.
+An earlier, abstract formulation uses independent family assumptions. [`fiber_estimates`](ZilberPink/YWFamily.lean) supplies the fiber alphabet, generation and size estimates in [`FamilyData`](ZilberPink/Energy/Family.lean) once the marked configuration and scalar energies have the indicated bounds. The base data, degree estimate, actual transported energy paths and their measured chains remain separate premises. [`eventual_variable_lifting`](ZilberPink/YWPrecision.lean) allows the initial energy and its reciprocal to grow polynomially in the subpower scale. Under these bounds and the family hypotheses the integral and reduced stabilizers coincide eventually, and the orbits are finite with the same cardinality.
 
 The manuscript compares its analytic argument with the work of Kim, Wan and Zhang on closed surfaces. It uses Słodkowski’s extension theorem for holomorphic motions for the disk Lipschitz estimate. See the [references and review](../REVIEW.md). Neither analytic theorem is assumed as a Lean axiom. The disk argument for short traces above is independent of the variation formula.

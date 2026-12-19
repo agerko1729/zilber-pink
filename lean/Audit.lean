@@ -146,6 +146,112 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.FaithfulComparisons
+#print ZilberPink.Coordinates.FaithfulSpread
+#print ZilberPink.Energy.Dirichlet.Family
+#print ZilberPink.Energy.Dirichlet.Family.energy
+#print ZilberPink.Energy.Dirichlet.Centered
+#print ZilberPink.Energy.Dirichlet.MetricGerm
+#check ZilberPink.Coordinates.ModelObj.exists_faithful_piece
+#print axioms ZilberPink.Coordinates.ModelObj.exists_faithful_piece
+#check ZilberPink.Coordinates.Variation.finiteOptima_iff_faithful_pullbacks
+#print axioms ZilberPink.Coordinates.Variation.finiteOptima_iff_faithful_pullbacks
+#check ZilberPink.Coordinates.FaithfulComparisons.finiteOptima
+#print axioms ZilberPink.Coordinates.FaithfulComparisons.finiteOptima
+#check ZilberPink.Coordinates.arithmeticFiniteness_of_faithful_comparisons
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_faithful_comparisons
+#check ZilberPink.Coordinates.atypicalLocus_of_faithful_comparisons
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_faithful_comparisons
+#check ZilberPink.Energy.Dirichlet.Family.first_variation
+#print axioms ZilberPink.Energy.Dirichlet.Family.first_variation
+#check ZilberPink.Energy.Dirichlet.Family.second_variation
+#print axioms ZilberPink.Energy.Dirichlet.Family.second_variation
+#check ZilberPink.Energy.Dirichlet.Family.variation_inequality
+#print axioms ZilberPink.Energy.Dirichlet.Family.variation_inequality
+#check ZilberPink.PathCover.exists_relative_injective
+#print axioms ZilberPink.PathCover.exists_relative_injective
+#check ZilberPink.PathCover.exists_relative_split
+#print axioms ZilberPink.PathCover.exists_relative_split
+#check ZilberPink.Energy.Characters.Family.stabilizer_of_zero
+#print axioms ZilberPink.Energy.Characters.Family.stabilizer_of_zero
+#print ZilberPink.Energy.Characters.Family
+#print ZilberPink.Energy.Characters.Family.Branches
+#print ZilberPink.Energy.Characters.Positive
+#print ZilberPink.Energy.Characters.Realizes
+#print ZilberPink.Energy.Characters.TraceOver
+#print ZilberPink.Energy.Characters.Family.energy
+#print ZilberPink.Energy.Characters.Family.stabilizer
+#print ZilberPink.Energy.Characters.Family.EnoughPrecision
+#print ZilberPink.Energy.Characters.Family.Separates
+#print ZilberPink.Energy.Characters.ReciprocalSign
+#print ZilberPink.Energy.Characters.Bounds
+#print ZilberPink.Energy.Characters.UniformAt
+#print ZilberPink.Energy.Characters.Family.HeightBound
+#print ZilberPink.Energy.Characters.Equation.Bounded
+#print ZilberPink.Energy.Characters.Equation.Marked
+#print ZilberPink.Coordinates.Variation.PeriodCurveModel
+#check ZilberPink.Energy.Characters.Change.loops_coherent
+#print axioms ZilberPink.Energy.Characters.Change.loops_coherent
+#check ZilberPink.Energy.Characters.Family.exists_chart
+#print axioms ZilberPink.Energy.Characters.Family.exists_chart
+#check ZilberPink.Energy.Characters.Sheets.covering
+#print axioms ZilberPink.Energy.Characters.Sheets.covering
+#check ZilberPink.Energy.Characters.Family.cover_projected
+#print axioms ZilberPink.Energy.Characters.Family.cover_projected
+#check ZilberPink.Energy.Characters.Family.joined_start
+#print axioms ZilberPink.Energy.Characters.Family.joined_start
+#check ZilberPink.Energy.Characters.initial_character
+#print axioms ZilberPink.Energy.Characters.initial_character
+#check ZilberPink.Energy.Characters.integral_character
+#print axioms ZilberPink.Energy.Characters.integral_character
+#check ZilberPink.Energy.Characters.Family.energy_pos
+#print axioms ZilberPink.Energy.Characters.Family.energy_pos
+#check ZilberPink.Energy.Characters.Family.surjective_mapSystem
+#print axioms ZilberPink.Energy.Characters.Family.surjective_mapSystem
+#check ZilberPink.Energy.Characters.Family.finite_reduced
+#print axioms ZilberPink.Energy.Characters.Family.finite_reduced
+#check ZilberPink.Energy.Characters.Family.degree_product
+#print axioms ZilberPink.Energy.Characters.Family.degree_product
+#check ZilberPink.Energy.Characters.Family.Branches.lift_disk
+#print axioms ZilberPink.Energy.Characters.Family.Branches.lift_disk
+#check ZilberPink.Energy.Characters.Family.regular_energy
+#print axioms ZilberPink.Energy.Characters.Family.regular_energy
+#check ZilberPink.Energy.Characters.Family.gradient_disk
+#print axioms ZilberPink.Energy.Characters.Family.gradient_disk
+#check ZilberPink.Energy.Characters.Family.low_fibers
+#print axioms ZilberPink.Energy.Characters.Family.low_fibers
+#check ZilberPink.Energy.Characters.Family.degree_eq_of_flux
+#print axioms ZilberPink.Energy.Characters.Family.degree_eq_of_flux
+#check ZilberPink.Energy.Characters.Family.bijective_of_sign
+#print axioms ZilberPink.Energy.Characters.Family.bijective_of_sign
+#check ZilberPink.Energy.Characters.Equation.Bounded.estimate
+#print axioms ZilberPink.Energy.Characters.Equation.Bounded.estimate
+#check ZilberPink.Energy.Characters.Family.heightBound_of_equations
+#print axioms ZilberPink.Energy.Characters.Family.heightBound_of_equations
+#check ZilberPink.Energy.Characters.uniform_precision
+#print axioms ZilberPink.Energy.Characters.uniform_precision
+#check ZilberPink.Energy.Characters.eventually_uniform
+#print axioms ZilberPink.Energy.Characters.eventually_uniform
+#check ZilberPink.Energy.Characters.Family.stabilizer_of_variation
+#print axioms ZilberPink.Energy.Characters.Family.stabilizer_of_variation
+#check ZilberPink.PathCover.word_disks
+#print axioms ZilberPink.PathCover.word_disks
+#check ZilberPink.PathCover.uniform_word_disks
+#print axioms ZilberPink.PathCover.uniform_word_disks
+#check ZilberPink.PathCover.reachedFiber_of_wordDepth
+#print axioms ZilberPink.PathCover.reachedFiber_of_wordDepth
+#check ZilberPink.PathCover.wordDepth_polynomial
+#print axioms ZilberPink.PathCover.wordDepth_polynomial
+#check ZilberPink.Coordinates.ModelObj.exists_coordinate_cover
+#print axioms ZilberPink.Coordinates.ModelObj.exists_coordinate_cover
+#check ZilberPink.PathCover.exists_relative_exact
+#print axioms ZilberPink.PathCover.exists_relative_exact
+#check ZilberPink.Coordinates.ModelObj.exists_exact_pointedSpread
+#print axioms ZilberPink.Coordinates.ModelObj.exists_exact_pointedSpread
+#check ZilberPink.Coordinates.Variation.finiteOptima_of_dense_covers
+#print axioms ZilberPink.Coordinates.Variation.finiteOptima_of_dense_covers
+#check ZilberPink.Coordinates.Variation.exists_period_curve_model
+#print axioms ZilberPink.Coordinates.Variation.exists_period_curve_model
 #print ZilberPink.Energy.Motion.Markings
 #print ZilberPink.Energy.Motion.Nearby
 #print ZilberPink.Energy.Motion.Punctures

@@ -95,3 +95,52 @@ The first conclusion does **not** supply the second hypothesis. Construction of 
 The [parameter](ZilberPink/SpreadData.lean) records closed equations, the deleted boundary and finitely many [collision tests](ZilberPink/SpreadPairs.lean) on pairs with the same projected coordinates. The [lower dimension bound](ZilberPink/ArithmeticSpreadDimension.lean) comes from descent of the exceptional set for a regular projection. A [generic fiber test](ZilberPink/GenericFibers.lean) uses the Baire theorem and [automorphisms of tuples](ZilberPink/TupleOrbits.lean) with identical algebraic relations. It lets the collision tests control pairs in adjacent fibers. This gives the [upper bound](ZilberPink/SpreadTotal.lean) and holomorphic sections in [combined coordinates](ZilberPink/SpreadProduct.lean). Shrinking by invariant opens retains the whole marked fiber and the section.
 
 The construction concerns the pointed variety in §7. It leaves open the relative compactification with normal crossings, the auxiliary family of curves and extension of the variation. It supplies no measurement estimates.
+
+### Based loops in a pointed arithmetic spread
+
+For each smooth irreducible coordinate model and any marked point,
+[SpreadExact](ZilberPink/SpreadExact.lean) constructs a pointed
+arithmetic spread with split surjection on the classical fundamental
+groups from total space to parameter space. Its kernel is exactly
+the image of the marked fiber's fundamental group. In particular
+that image is normal. The theorem does not assert that the map from
+the fiber group is injective or that an arbitrary representation
+of that group descends through its image.
+
+On a dense open of the total space, fixed projection coordinates
+split into parameter and fiber coordinates. Removing the image
+of the projective graph boundary gives a finite covering over
+a principal affine open by
+[CoordinateCover](ZilberPink/CoordinateCover.lean).
+[RelativePuncturesExact](ZilberPink/RelativePuncturesExact.lean)
+gives vertical loop representatives on the hypersurface complement
+over a smaller parameter open. The marked fiber meets both opens
+by arithmetic minimality of the total variety.
+Lift the vertical representatives through the covering, use local
+injectivity in the parameter chart to keep the parameter fixed,
+and push them forward through the dense open inclusion.
+[SpreadRestriction](ZilberPink/SpreadRestriction.lean)
+uses the section to correct a projected loop that contracts only
+in the larger parameter space. The argument applies to
+nonprojective bases.
+
+Audit endpoints include
+`ZilberPink.Coordinates.ModelObj.exists_coordinate_cover`,
+`ZilberPink.PathCover.exists_relative_exact` and
+`ZilberPink.Coordinates.ModelObj.exists_exact_pointedSpread`.
+
+### Injectivity after refining the total space
+
+[PathCover.exists_relative_injective](ZilberPink/PunctureTowerInjective.lean) starts with a hypersurface complement in the product of two affine spaces, given by an equation over the algebraic numbers. It gives a possibly smaller nonempty principal open in the **total affine space**, defined over the algebraic numbers, on which inclusion of each fiber induces an injection on fundamental groups at every base point. This is a statement about the refined fibers. It does not establish injection for the original complement or the fibers of an arbitrary extension of the family.
+
+The `PunctureTower` modules prove this by induction on the number of fiber coordinates.
+
+* `Slide`, `Sites`, `Square` and `Roots` construct a continuous retraction along a square of moving finite configurations. Disjoint disk displacements carry punctures and the distinguished section. The section is treated as an additional site, and its preimage is controlled separately.
+* `Loops`, `Fiber`, `Diagram` and `Base` use this retraction on a nullhomotopy to prove that vertical injections detect loop classes. Reducing a loop to its vertical class then propagates injectivity from a parameter subset to the corresponding monic family.
+* `Pullback` and `Injective` cut away the bad lines at each stage, using resultants over the whole preceding coordinate block. Shearing back produces a single arithmetic equation. [PunctureTowerSimultaneous](ZilberPink/PunctureTowerSimultaneous.lean) further restricts the parameter space. Its `exists_relative_split` gives middle exactness, fiber injection and a continuous section with constant algebraic fiber coordinates simultaneously over every smaller classically open parameter subset.
+
+[FaithfulPiece](ZilberPink/FaithfulPiece.lean) gives a smooth nonempty Zariski open in any base such that, for each point of the open, there is a [pointed arithmetic spread of that open](ZilberPink/FaithfulSpread.lean) with an injective fiber map and a split exact classical fundamental-group sequence. The open is fixed before choosing the point. The spread may depend on the point.
+
+[DenseOptima](ZilberPink/DenseOptima.lean) explains why shrinking is useful. To prove finiteness of the optima in all closed inputs, it suffices to prove finiteness in the whole base of a smooth dense piece of each smooth regular pullback. One can also use a surjective regular cover with finite fibers of that piece, if finiteness is proved on **all closed inputs** on the cover.
+
+[DenseRealization](ZilberPink/DenseRealization.lean) gives an equivalence for finiteness of all optima. Test only the whole base of each smooth regular pullback admitting a faithful spread at every point. The [resulting implication for the atypical locus](ZilberPink/AtypicalLocusSpread.lean) requires a moving loop realization with comparison estimates on its powers for these bases when the rank and monodromy dimension are at least four and the domain dimension at least two. It also requires the higher-dimensional period geometry. A split exact sequence alone does not produce the requisite comparison system.
