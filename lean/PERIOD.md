@@ -8,6 +8,8 @@ The [general implication](ZilberPink/ABARealization.lean) has **three open premi
 
 With these three premises, Lean proves [`ArithmeticFiniteness`](ZilberPink/ArithmeticFiniteness.lean) for polarizable integral variations of pure Hodge structure in the coordinate model. The proof includes both numerical atypicality and the additional class whose entire period image lies in the singular locus. No instance discharges the three premises.
 
+[FullLieJetEstimates](ZilberPink/ABJCondition.lean) is a sufficient replacement for the second premise. It requires [interior jet estimates](JETS.md) and, at escaping limits only, the [marked affine comparison](SECTORS.md). The latter follows from suitable sector germs by the polynomial growth theorem. For the arithmetic step alone, algebraicity of tensor orbit loci is unnecessary. Displacement and finiteness among arithmetic competitors already imply finiteness and arithmetic descent among all competitors. The third premise above concerns the eventual period conclusion and is still required there.
+
 ## A conditional theorem on compact arithmetic bases
 
 [`CompactJetEstimates.domainConclusion`](ZilberPink/ABFEstimate.lean) gives both finiteness conclusions there at any allowed level. [`CompactJetEstimates.finiteOptima`](ZilberPink/ABFEstimate.lean) also gives finiteness of the optima for **any closed complex input** on such a base. The arithmetic hypotheses concern a smaller class of variations. Only rank at least four, generic domain dimension at least two, weight zero and full monodromy Lie algebra are tested. These tests run over **all** smooth compact stable models in this range, including the required powers. There is no stable-model hypothesis on the input subset.

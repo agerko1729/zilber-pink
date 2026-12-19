@@ -17,10 +17,10 @@ open FiniteMonodromy
 
 variable {r : ℕ}
 
-theorem exists_goodPencil (w : ℤ) (a : Fin r → ℤ) : ∃ D : Pencil w a, D.Good := by
-  obtain ⟨J⟩ := exists_layers w a
+theorem Layers.exists_good_pencil {w : ℤ} {a : Fin r → ℤ} (J : Layers w a) :
+    ∃ e : ℝ, ∃ he : 0 < e, (J.pencil e he).Good := by
   obtain ⟨e, he, ht⟩ := J.exists_tilt
-  refine ⟨J.pencil e he, ?_⟩
+  refine ⟨e,he,?_⟩
   intro Q B hB v hv hn
   constructor
   · rw [J.total_eq he hB hv]
@@ -40,5 +40,10 @@ theorem exists_goodPencil (w : ℤ) (a : Fin r → ℤ) : ∃ D : Pencil w a, D.
       mul_le_mul_of_nonneg_left (weighted_cross_bound hB J.edges (J.coeff e) v g hg) (by linarith)
     _ = ((1 + 2 * e) * X) * (4 * Y) := by ring
     _ < 4 * (J.pencil e he).total Q B v * (4 * Y) := mul_lt_mul_of_pos_right hx (by linarith)
+
+theorem exists_goodPencil (w : ℤ) (a : Fin r → ℤ) : ∃ D : Pencil w a, D.Good := by
+  obtain ⟨J⟩ := exists_layers w a
+  obtain ⟨e,he,h⟩ := J.exists_good_pencil
+  exact ⟨J.pencil e he,h⟩
 
 end ZilberPink.Coordinates.FixedPart

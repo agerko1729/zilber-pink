@@ -6,6 +6,8 @@
 
 The [period guide](PERIOD.md) starts with the [three open premises for the general theorem](ZilberPink/ABARealization.lean). It also explains the [conditional compact theorem](ZilberPink/ABFEstimate.lean) using a polynomial height estimate, low comparison sections and a linear upper bound on mean order of vanishing. Existence of arithmetic patches and these estimates remains open.
 
+See the [jet tests](JETS.md) for the rank equivalence and the dyadic lattice calculation. The [boundary guide](SECTORS.md) covers descent from arithmetic competitors, polynomial growth in a sector marking and the remaining affine comparison hypothesis. Some [noncompact product cases](QUOTIENT.md#noncompact-products-with-constant-periods-on-the-fibers) satisfy the required period geometry.
+
 Start with [ArithmeticFiniteness.lean](ZilberPink/ArithmeticFiniteness.lean) and the [guide to the chosen quotient](QUOTIENT.md). `ArithmeticFiniteness` is an **open proposition**. On a smooth irreducible quasi-projective base, it tests the singularities of the period-image closure in the connected domain of the generic Mumford–Tate group. The group contains monodromy and is commensurable with the integral generic group preserving the domain. Finite stabilizers are allowed.
 
 [Local monodromy and fixed-base finiteness](MONODROMY.md) covers holomorphic punctured disks and the rational local systems of fixed-rank variations. [The affine comparison](AFFINE.md) covers dominance, uniform separation on the base, sampling in a fixed analytic patch and the remaining Lie and size hypotheses in §8.

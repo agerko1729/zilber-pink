@@ -54,7 +54,8 @@ private theorem barrier_le {c : ℝ} (hc : 0 < c) (z : ℂ) : (barrier c z).re �
 
 private theorem barrier_halfplane (hc : ∀ z : ℂ, 0 < z.im → ContinuousAt u z)
     (hn : ∀ z : ℂ, 0 < z.im → u z < 0) (hm : ∀ z : ℂ, 0 < z.im → MaximumGerm u z) :
-    ∃ c : ℝ, 0 < c ∧ ∀ z : ℂ, 1/2 ≤ z.im → 1/4 ≤ dist z pole → u z + (barrier c z).re ≤ 0 := by
+    ∃ c : ℝ, 0 < c ∧ (∃ w ∈ closedBall pole (1/4), c = -u w / 4) ∧
+      ∀ z : ℂ, 1/2 ≤ z.im → 1/4 ≤ dist z pole → u z + (barrier c z).re ≤ 0 := by
   have him (z : ℂ) (hz : z ∈ closedBall pole (1/4)) : 0 < z.im := by
     have hh := Complex.im_le_norm (pole-z)
     rw [← dist_eq_norm,dist_comm pole z,Complex.sub_im] at hh
@@ -64,7 +65,7 @@ private theorem barrier_halfplane (hc : ∀ z : ℂ, 0 < z.im → ContinuousAt u
     ⟨pole,mem_closedBall_self (by norm_num)⟩ (fun z hz => (hc z (him z hz)).continuousWithinAt)
   let c := -u w / 4
   have hp : 0 < c := div_pos (neg_pos.mpr (hn w (him w hw))) (by norm_num)
-  refine ⟨c,hp,fun z hz hz' => ?_⟩
+  refine ⟨c,hp,⟨w,hw,rfl⟩,fun z hz hz' => ?_⟩
   let f := fun z => u z + (barrier c z).re
   change f z ≤ 0
   by_contra! hf
@@ -109,10 +110,47 @@ private theorem barrier_halfplane (hc : ∀ z : ℂ, 0 < z.im → ContinuousAt u
     continuousAt_const.eventually_lt hdist ht] with x hx hx' hx''
   exact ⟨⟨hx.le,hx'.le⟩,hx''.le⟩
 
+/-- This smaller ball is compact and stays away from the real axis. -/
+def anchorBall : Set ℂ := closedBall pole (1/4)
+
+theorem anchorBall_compact : IsCompact anchorBall := isCompact_closedBall _ _
+
+theorem anchorBall_upper {w : ℂ} (hw : w ∈ anchorBall) : 0 < w.im := by
+  have h := Complex.im_le_norm (pole-w)
+  rw [← dist_eq_norm,dist_comm pole w,Complex.sub_im] at h
+  change 1/2-w.im ≤ dist w pole at h
+  linarith [mem_closedBall.mp hw]
+
+/-- Keep the value at an explicit interior point. This
+allows the estimate to be iterated in several coordinates. -/
+theorem bound_at_height (hc : ∀ z : ℂ, 0 < z.im → ContinuousAt u z)
+    (hn : ∀ z : ℂ, 0 < z.im → u z < 0) (hm : ∀ z : ℂ, 0 < z.im → MaximumGerm u z)
+    (z : ℂ) (hz : 1 ≤ z.im) :
+    ∃ w ∈ anchorBall, -u w ≤ (-u z) * (8 * (1 + ‖z‖)^2) := by
+  obtain ⟨c,hc',⟨w,hw,he⟩,hb⟩ := barrier_halfplane hc hn hm
+  have hd : 1/4 ≤ dist z pole := by
+    have ht := Complex.im_le_norm (z-pole)
+    rw [Complex.sub_im,← dist_eq_norm] at ht
+    change z.im-1/2 ≤ dist z pole at ht
+    linarith
+  have hh := hb z (by linarith) hd
+  rw [barrier_eq] at hh
+  have ht : 0 < Complex.normSq (z-pole) := Complex.normSq_pos.mpr
+    (sub_ne_zero.mpr (dist_pos.mp (lt_of_lt_of_le (by norm_num) hd)))
+  have hs : Complex.normSq (z-pole) ≤ (1 + ‖z‖)^2 := by
+    have he := Complex.sq_norm z
+    rw [Complex.normSq_apply] at he
+    simp only [Complex.normSq_apply,Complex.sub_re,Complex.sub_im,pole,sub_zero]
+    nlinarith only [he,hz,norm_nonneg z]
+  have h := (div_le_iff₀ ht).mp (show c * (z.im-1/2) / Complex.normSq (z-pole) ≤ -u z by linarith)
+  have h₁ := mul_le_mul_of_nonneg_left hs (neg_nonneg.mpr (hn z (by linarith)).le)
+  refine ⟨w,hw,?_⟩
+  linarith only [h,h₁,he,mul_le_mul_of_nonneg_left hz hc'.le]
+
 theorem bound_of_halfplane (hc : ∀ z : ℂ, 0 < z.im → ContinuousAt u z)
     (hn : ∀ z : ℂ, 0 < z.im → u z < 0) (hm : ∀ z : ℂ, 0 < z.im → MaximumGerm u z) :
     ∃ c : ℝ, 0 < c ∧ ∀ x : ℝ, u (Complex.I + (x:ℂ)) ≤ -(c / (1+|x|)^2) := by
-  obtain ⟨c,hc',h⟩ := barrier_halfplane hc hn hm
+  obtain ⟨c,hc',_,h⟩ := barrier_halfplane hc hn hm
   refine ⟨c/2,half_pos hc',fun x => ?_⟩
   let z := Complex.I + (x:ℂ)
   have hi : z.im = 1 := by simp [z]

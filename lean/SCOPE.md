@@ -1,5 +1,7 @@
 # What the Lean files establish
 
+See the [jet tests](JETS.md) for the rank equivalence and the dyadic lattice calculation. The [boundary guide](SECTORS.md) covers descent from arithmetic competitors, polynomial growth in a sector marking and the remaining affine comparison hypothesis. Some [noncompact product cases](QUOTIENT.md#noncompact-products-with-constant-periods-on-the-fibers) satisfy the required period geometry.
+
 Section numbers refer to the [manuscript](../integral-zilber-pink.pdf). The [review](../REVIEW.md) and Appendix B give the sources of the mathematical arguments.
 
 [ArithmeticFiniteness](ZilberPink/ArithmeticFiniteness.lean) is the main **open proposition**. The level is commensurable with the integral generic group preserving its connected domain. It preserves that domain and contains monodromy. The [reduction to integral isometries](ZilberPink/ArithmeticReduction.lean) is an equivalence. A level with these properties [always exists](ZilberPink/IntegralDomainGroup.lean). The [small cases and compact height criterion](ZilberPink/DomainFiniteness.lean) also apply when the intersection need only have finite index in the chosen group.

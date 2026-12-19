@@ -1,5 +1,7 @@
 # Affine equations for the two period comparisons
 
+See the [jet tests](JETS.md) for the rank equivalence and the dyadic lattice calculation. The [boundary guide](SECTORS.md) covers descent from arithmetic competitors, polynomial growth in a sector marking and the remaining affine comparison hypothesis. Some [noncompact product cases](QUOTIENT.md#noncompact-products-with-constant-periods-on-the-fibers) satisfy the required period geometry.
+
 This guide describes the deductions from the arithmetic comparison used in [§8 of the manuscript](../main.tex). The cited source for that input is [OpenAI, *Effective Zilber–Pink for mixed Shimura varieties*, Theorem 7.6](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L2831-L2862). For the ensuing finiteness implication and the distinction between the auxiliary arithmetic model and a complex pullback, see [the comparison guide](COMPARISON.md).
 
 See the [period guide](PERIOD.md) for the correction onto the comparison graph and its consequences for compact stable bases.

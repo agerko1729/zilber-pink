@@ -8,7 +8,9 @@
 
 [Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Local dimension in §9](lean/GEOMETRY.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
-**The general conjecture remains unproved in Lean.** The library proves the following cases and implications in a coordinate model of integral variations.
+**The general conjecture remains unproved in Lean.** The [sector argument](lean/SECTORS.md) bounds marked tensor height in terms of intrinsic height and logarithmic depth. The [jet argument](lean/JETS.md) proves equivalence to a local rank test and a lattice estimate for translates. The arithmetic construction and size estimates remain open.
+
+The library proves the following cases and implications in a coordinate model of integral variations.
 
 - [Arithmetic curve and direct image](lean/REALIZATION.md#a-curve-detecting-monodromy-in-4). A curve surjects on the topological fundamental group. On an arithmetic base, one number field contains the indicated equations and marked points. The [integral pointed trace system](lean/TRACE.md#integral-hodge-realization-of-the-pointed-trace) and [analytic descent through a finite cover](lean/DESCENT.md#descent-through-a-finite-cover-of-an-open-set) are also checked. The Galois trace comparison and algebraic realization remain open.
 - [Period comparison and the compact reduction](lean/PERIOD.md). Lean derives both conclusions on smooth compact arithmetic bases from three estimates on weight-zero systems with full monodromy Lie algebra. It proves the reduction to a bound on Hodge heights, low equations for a projective comparison section and a linear upper bound on mean jet order. **The three estimates and the requisite arithmetic patches remain hypotheses.** A [conditional obstruction](lean/COMPARISON.md#an-obstruction-from-a-fixed-factor) shows why arithmetic descent after arbitrary complex pullback needs care.
