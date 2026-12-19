@@ -170,3 +170,100 @@ For curves there is a weaker sufficient condition than bounding every balanced c
 The orbit locus is then the whole base or a classically compact analytic subset. [ACACriterion](ZilberPink/ACACriterion.lean) gives finiteness for a proper such locus on a smooth irreducible curve. In higher dimension the closedness proof also works if the same one-variable description is available at each omitted limit. For transported loci one detector in the prescribed formats per marked point suffices.
 
 A bounded witness follows from a finite isometry orbit or a polarizable limit. [ACACoercive](ZilberPink/ACACoercive.lean) allows auxiliary linear tests that converge and whose limiting real kernel has no nonzero isotropic vector for the tensor pairing. The self-pairing of a copy is fixed, giving a uniform norm bound. Isotropy at a degenerating limit can defeat this argument. For genuine integral polarized variations of weight zero with unipotent local monodromy, [Cattani, Deligne and Kaplan, Theorem 2.5(i)](https://arxiv.org/pdf/alg-geom/9402009#page=6) proves stronger finiteness in a fixed fundamental sector for Hodge classes of bounded self-pairing. The cited theorem is mathematical context. The Lean criterion does not assume it as an axiom, construct the logarithmic chart, or infer the bounded witness from the previously proved polynomial growth estimate alone.
+
+### Recovering a bounded tensor from the weight quotients
+
+The one-variable finiteness argument can start with a polynomial bound on the whole tensor and stronger estimates only modulo negative weights. [ACDModel](ZilberPink/ACDModel.lean) uses integral coordinate maps `J j` on successive weight quotients, complex filtration tests `P j` there and a real infinitesimal action `N` lowering the filtration. On each negative quotient one independence condition separates the real vector and the imaginary multiple of the infinitesimal action. [ACDOpposed](ZilberPink/ACDOpposed.lean) proves that test from conjugate Hodge projections on the graded piece, with the indicated bounds on the first Hodge index.
+
+[ACDStep](ZilberPink/ACDStep.lean) recovers both quotient coordinates by a real linear map. Since the imaginary part of the half-plane parameter tends to infinity, the infinitesimal contribution must vanish in the next quotient. The other coordinate converges and lies in a discrete lattice. Iterating along an ultrafilter, [ACDFinite](ZilberPink/ACDFinite.lean) proves a uniform statement. Beyond some height, integral vectors of weight at most zero with bounded top quotient passing the limiting tests to within a fixed positive tolerance belong to a finite set and satisfy the exact limiting equations, including `N u = 0`.
+
+[ACDError](ZilberPink/ACDError.lean) obtains the required tolerance from differentiability of the untwisted tests and polynomial growth of the vector. [ACDTensors](ZilberPink/ACDTensors.lean) identifies the exponential of the negative infinitesimal generator with the actual inverse tensor twist on these vectors, using its derivative at zero. [ACDWeight](ZilberPink/ACDWeight.lean) applies the result if positive-weight integral coordinates have squared norm of order at most the inverse height, while nonnegative coordinates remain bounded. The former coordinates eventually vanish by integrality. [ACDGrowth](ZilberPink/ACDGrowth.lean) supplies the remaining polynomial bound from a Weil diagonal estimate in the **same** lattice.
+
+A second method avoids hypotheses about estimates on individual integral vectors. [ACDRescale](ZilberPink/ACDRescale.lean) uses a real isometric rescaling with a polarizable limiting flag. [ACDSplit](ZilberPink/ACDSplit.lean) proves the necessary operator inequalities when the action on each graded component is multiplication by the corresponding integral power of the square root of height. [ACDGeometry](ZilberPink/ACDGeometry.lean) requires this data at the omitted limits in just the prescribed detector formats. [ACDClasses](ZilberPink/ACDClasses.lean) uses format (1, 1) alone to prove stabilization of all bounded class lists and algebraicity of bounded class components for weight-zero variations.
+
+The hypotheses reflect specific parts of the classical one-variable argument. For a weight-zero limiting mixed Hodge structure, take the kernels of `J j` to be `W_{-j-1}` and the kernels of `P j` to be the sum of that space with the limiting `F⁰`. Clearing denominators gives integral quotient coordinates. The logarithm lowers weight by two and the limiting filtration step by one. Complex conjugation exchanges the two indices on each pure graded piece. The corresponding weighted norm comparison is discussed in [Cattani, Deligne and Kaplan, §§2.3–2.5 and 3.8–3.9](https://arxiv.org/pdf/alg-geom/9402009#page=17). These are reasons to seek the displayed linear and asymptotic data. The development has not constructed it for a general degenerating variation. In particular, the holomorphic untwisting, opposed graded pieces and rescaled polarizable limit require further proof, with weight shifts checked on the tensor summands. The argument is specific to a single disk parameter.
+
+## Extending a period map across a puncture
+
+The classical result is due to Griffiths. See [Schmid, Corollary 4.11](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/schmid.pdf#page=22).
+
+Suppose a holomorphic curve in the base is defined on a punctured
+disk. If the monodromy around the puncture has finite order, its
+period map extends across the puncture. The theorem does not assume
+the curve has a limit in the base.
+
+* [The marked disk theorem](ZilberPink/ACBExtension.lean)
+  starts with a single rational polarization and a horizontal
+  holomorphic filtration near each point of a punctured disk in
+  one flat marking. The graded projections converge. The extended
+  filtration admits a holomorphic frame that is horizontal at the
+  puncture and a polarized splitting there. Away from the center
+  the holomorphic frame represents the filtration. It need not
+  split the Hodge decomposition.
+* [Extension after a power substitution](ZilberPink/ACBPeripheral.lean)
+  uses the actual transport around a circle of radius $r$ inside
+  the disk about $p$. For any positive $m$ such that the $m$-th
+  power of this transport is the identity, pull back by
+  $t\mapsto p+ir t^m$. The theorem constructs a flat marking
+  throughout the punctured unit disk by paths to any reachable
+  reference point. It gives the marked extension at zero.
+* [The quotient theorem](ZilberPink/ACBPeriod.lean) applies on a
+  smooth irreducible model at any rational domain level containing
+  the monodromy. The map on the **original** disk extends continuously
+  to a value in the closure of the period image. Relative holomorphic
+  scalar germs on any set containing the germ of the extended image
+  pull back to holomorphic germs. No freeness hypothesis is required.
+
+For the marked theorem, comparison with harmonic functions bounds the
+inverse powers of Hodge norms of nonzero real flat vectors away from
+zero. The polarization inequality applied also to pairing duals
+bounds all entries of the graded projections. Each graded squared
+norm of a complex vector satisfies harmonic comparison.
+[A simultaneous maximum principle](ZilberPink/ACBCluster.lean)
+produces one cluster point maximizing all these squared norms.
+Every other cluster point must have the same graded projections by
+kernel inclusion and the direct-sum identities. Lower triangular
+flag coordinates then have removable singularities. The path cover
+and the periodicity of reverse transport supply the marking in the
+finite-order case.
+
+Finite order is stronger than quasi-unipotence. The following result treats punctures of infinite order.
+
+## Period limits and local monodromy
+
+[The disk dichotomy](ZilberPink/ACIEscape.lean) works on a
+smooth irreducible model in the quotient by any rational domain
+level containing the monodromy. If the period map of a
+holomorphic curve on a punctured disk has even one cluster value
+at the puncture, transport around any inner circle has finite
+order. The map extends continuously to that value on the
+original disk, and relative holomorphic scalar germs pull back
+to holomorphic germs there. In the infinite-order case the map
+eventually leaves every compact subset of the quotient. The
+finite-order test from a cluster value also holds in the full
+polarized quotient for integral isometries, without assuming
+smoothness of the ambient model.
+
+The [uniform disk estimate](ZilberPink/ACIDisk.lean) uses a
+constant $L>2$ depending only on the weight and Hodge labels.
+For a horizontal filtration around the closed parameter disk of
+radius $Ls$, the squared Hodge norm of every real flat vector
+throughout radius $s$ is at most $5/4$ of its central value.
+The constant is independent of the polarization and the central
+Hodge metric. A first bound holds on a small disk by continuity.
+Apply harmonic comparison to a vector and its Weil transform at
+the center, then to a negative power of the squared norm on an
+annulus, to double the radius repeatedly.
+
+The resulting estimate on the half plane works for any fixed
+number of successive translates high enough above the real
+axis. Near a class in an integral quotient, only finitely many
+integral matrices can increase squared norms by this factor in
+a representative near the chosen flag. A sufficiently long
+list of powers of peripheral monodromy, conjugated to the
+representative by one group element, must contain a repetition.
+Changing the reference lattice gives the result at rational level.
+
+These arguments concern one complex parameter. They require
+neither a logarithmic extension of the frame nor a compactification
+of the base.

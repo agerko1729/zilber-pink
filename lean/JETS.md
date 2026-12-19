@@ -2,6 +2,8 @@
 
 The [period guide](PERIOD.md) explains why a uniform linear bound on the mean order of vanishing would force full rank. This page describes the converse, a way to move the test to another center, and the part of the arithmetic estimate proved for lattices over the dyadic integers. **The required bound for the comparison map is still open.**
 
+For polynomial bounds on a varying dyadic representation, and a reduction of the intrinsic Hodge height bound to tests on tensor lines, see the [height guide](HEIGHT.md).
+
 ## The rank test is equivalent to the jet test
 
 Assume the comparison takes place at an interior point of a smooth stable model and the representative satisfies the [group containment condition](ZilberPink/ABJRank.lean). The jet bound, the rank bound and negligible displacement in the group then imply one another. At the level of a variation [the two tests are equivalent](ZilberPink/ABJCondition.lean) with the same intrinsic height and low section hypotheses. This holds on noncompact bases too. Interior tests do not address sequences escaping to the boundary.

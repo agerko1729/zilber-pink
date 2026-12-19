@@ -16,12 +16,13 @@ namespace ZilberPink.Coordinates.Tensor
 
 variable {r m k : ℕ} {G : Set (Mat r)}
 
-theorem hull_columns (m : ℕ) (hG : RationalGroup G) :
+theorem hull_columns_of_map (m : ℕ)
+    (hG : ∀ (σ : ℂ ≃+* ℂ) (X : Square r m), X ∈ hull m G → X.map σ ∈ hull m G) :
     ∃ k, ∃ A : Matrix (Slot r m × Slot r m) (Fin k) ℂ,
       FixedSpan.Integral A ∧ LinearIndependent ℂ A.col ∧
         ∀ X, Stack.flatten X ∈ Submodule.span ℂ (Set.range A.col) ↔ X ∈ hull m G := by
   obtain ⟨k, b, hli, hb, hi⟩ :=
-    FixedSpan.integral_basis (hull m G) (fun σ _ h => map_mem_hull m hG σ h)
+    FixedSpan.integral_basis (hull m G) hG
   let A : Matrix (Slot r m × Slot r m) (Fin k) ℂ := fun ij l => b l ij.1 ij.2
   let e := Stack.flatten (I := Slot r m)
   have he : A.col = e.toLinearMap ∘ b := rfl
@@ -35,7 +36,13 @@ theorem hull_columns (m : ℕ) (hG : RationalGroup G) :
       exact e.injective heq ▸ hY
     · exact fun h => ⟨X, h, rfl⟩
 
-private theorem line_iff {A : Matrix (Slot r m × Slot r m) (Fin k) ℂ}
+theorem hull_columns (m : ℕ) (hG : RationalGroup G) :
+    ∃ k, ∃ A : Matrix (Slot r m × Slot r m) (Fin k) ℂ,
+      FixedSpan.Integral A ∧ LinearIndependent ℂ A.col ∧
+        ∀ X, Stack.flatten X ∈ Submodule.span ℂ (Set.range A.col) ↔ X ∈ hull m G :=
+  hull_columns_of_map m (fun σ _ h => map_mem_hull m hG σ h)
+
+theorem line_iff_preserves_hull {A : Matrix (Slot r m × Slot r m) (Fin k) ℂ}
     (ha : LinearIndependent ℂ A.col)
     (hm : ∀ X, Stack.flatten X ∈ Submodule.span ℂ (Set.range A.col) ↔ X ∈ hull m G)
     (T : Mat r) (ht : T.det ≠ 0) :
@@ -91,7 +98,7 @@ theorem exists_lineDetector_of_degree (hG : RationalGroup G) (m : ℕ)
   intro T
   rw [hd T]
   by_cases ht : T.det ≠ 0
-  · rw [line_iff ha hm T ht]
+  · rw [line_iff_preserves_hull ha hm T ht]
   · simp only [ht, false_and]
 
 /-- An explicit instance of Chevalley's line stabilizer theorem over ℚ. -/

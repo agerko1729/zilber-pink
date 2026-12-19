@@ -15,7 +15,7 @@ namespace ZilberPink.Coordinates.Tensor
 
 open Set
 
-private theorem joint_kernel {W I : Type} [Fintype W] (P : W → Prop)
+theorem joint_kernel {W I : Type} [Fintype W] (P : W → Prop)
     (A : I → Matrix W W ℤ) (b : I → ℤ) {H K : ℝ} (hH : 0 ≤ H) (hK : 0 ≤ K)
     (hA : ∀ i s t, ‖(A i s t : ℂ)‖ ≤ H) (hb : ∀ i, ‖(b i : ℂ)‖ ≤ K) :
     ∃ M : Matrix (W ⊕ (I × W)) W ℤ,

@@ -8,6 +8,8 @@ Begin with the [finite-union conjecture and unconditional cases](ZilberPink/Atyp
 
 The [period guide](PERIOD.md) explains another route with [three open premises](ZilberPink/ABARealization.lean). It also explains the [conditional compact theorem](ZilberPink/ABFEstimate.lean) using a polynomial height estimate, low comparison sections and a linear upper bound on mean order of vanishing. Existence of arithmetic patches and these estimates remains open.
 
+The [height guide](HEIGHT.md) reduces the intrinsic-height estimate to arithmetic tests in a fixed degree. The [punctured-disk theorem](QUOTIENT.md#period-limits-and-local-monodromy) proves extension for finite monodromy and escape from compact sets for infinite-order monodromy.
+
 See the [jet tests](JETS.md) for the rank equivalence and the dyadic lattice calculation. The [boundary guide](SECTORS.md) covers descent from arithmetic competitors, polynomial growth in a sector marking and the remaining affine comparison hypothesis. Some [noncompact product cases](QUOTIENT.md#noncompact-products-with-constant-periods-on-the-fibers) satisfy the required period geometry.
 
 Start with [ArithmeticFiniteness.lean](ZilberPink/ArithmeticFiniteness.lean) and the [guide to the chosen quotient](QUOTIENT.md). `ArithmeticFiniteness` is an **open proposition**. On a smooth irreducible quasi-projective base, it tests the singularities of the period-image closure in the connected domain of the generic Mumford–Tate group. The group contains monodromy and is commensurable with the integral generic group preserving the domain. Finite stabilizers are allowed.

@@ -58,6 +58,13 @@ import ZilberPink.ABWMatrix
 import ZilberPink.ABWShift
 import ZilberPink.ACACriterion
 import ZilberPink.ACATwist
+import ZilberPink.ACCFieldAgreement
+import ZilberPink.ACCMonodromy
+import ZilberPink.ACDClasses
+import ZilberPink.ACDSplit
+import ZilberPink.ACFRows
+import ZilberPink.ACGFiber
+import ZilberPink.ACIEscape
 import ZilberPink.AKIntegral
 import ZilberPink.AMCriterion
 import ZilberPink.AOCurve
@@ -71,6 +78,7 @@ import ZilberPink.ArbitraryCoordinates
 import ZilberPink.Arithmetic
 import ZilberPink.ArithmeticReduction
 import ZilberPink.Atlas
+import ZilberPink.AtypicalLocusComparison
 import ZilberPink.AtypicalLocusReduction
 import ZilberPink.BoundaryCounts
 import ZilberPink.CFArithmeticInputs

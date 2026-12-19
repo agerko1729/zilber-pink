@@ -146,6 +146,105 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.ModelObj.ComparedPowers
+#print ZilberPink.Coordinates.Variation.MeasuredPatches
+#print ZilberPink.Coordinates.Variation.HasHeightComparison
+#print ZilberPink.Coordinates.Variation.ComparedMarkings
+#print ZilberPink.Coordinates.Variation.HasHeightDetection
+#print ZilberPink.Coordinates.Variation.DetectedMarkings
+#print ZilberPink.Coordinates.Variation.GenericMark
+#print ZilberPink.Coordinates.Variation.GenericMark.FiberTests
+#print ZilberPink.Coordinates.Tensor.LineComparison
+#print ZilberPink.Coordinates.Tensor.LineDetector.IsHodge
+#print ZilberPink.Coordinates.Tensor.LineDetector.IsStable
+#print ZilberPink.DyadicOrbit.SubspaceDetection.MarkerComparison
+#print ZilberPink.DyadicOrbit.MatrixRows.EquationsAgree
+#print ZilberPink.DyadicOrbit.MatrixRows.BoundedRows
+#check ZilberPink.Coordinates.atypicalLocus_of_comparedLoops
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_comparedLoops
+#check ZilberPink.Coordinates.arithmeticFiniteness_of_comparedLoops
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_comparedLoops
+#check ZilberPink.Coordinates.ModelObj.ComparedPowers.measured
+#print axioms ZilberPink.Coordinates.ModelObj.ComparedPowers.measured
+#check ZilberPink.Coordinates.Variation.HasHeightComparison.polynomial
+#print axioms ZilberPink.Coordinates.Variation.HasHeightComparison.polynomial
+#check ZilberPink.Coordinates.Variation.HasHeightDetection.polynomial
+#print axioms ZilberPink.Coordinates.Variation.HasHeightDetection.polynomial
+#check ZilberPink.Coordinates.Variation.GenericMark.FiberTests.comparison
+#print axioms ZilberPink.Coordinates.Variation.GenericMark.FiberTests.comparison
+#check ZilberPink.Coordinates.Variation.GenericMark.isHodge_iff_near
+#print axioms ZilberPink.Coordinates.Variation.GenericMark.isHodge_iff_near
+#check ZilberPink.Coordinates.Variation.exists_regular_genericMark
+#print axioms ZilberPink.Coordinates.Variation.exists_regular_genericMark
+#check ZilberPink.Coordinates.Tensor.LineComparison.contained
+#print axioms ZilberPink.Coordinates.Tensor.LineComparison.contained
+#check ZilberPink.Coordinates.Tensor.LineComparison.agree
+#print axioms ZilberPink.Coordinates.Tensor.LineComparison.agree
+#check ZilberPink.Coordinates.Tensor.exists_hull_detector
+#print axioms ZilberPink.Coordinates.Tensor.exists_hull_detector
+#check ZilberPink.Coordinates.Tensor.LineDetector.isStable_iff
+#print axioms ZilberPink.Coordinates.Tensor.LineDetector.isStable_iff
+#check ZilberPink.Coordinates.Tensor.LineDetector.isHodge_iff
+#print axioms ZilberPink.Coordinates.Tensor.LineDetector.isHodge_iff
+#check ZilberPink.Coordinates.Tensor.shortAction_of_boundedRows
+#print axioms ZilberPink.Coordinates.Tensor.shortAction_of_boundedRows
+#check ZilberPink.Coordinates.Tensor.basisHeight_of_short_action
+#print axioms ZilberPink.Coordinates.Tensor.basisHeight_of_short_action
+#check ZilberPink.Coordinates.Variation.height_of_boundedRows
+#print axioms ZilberPink.Coordinates.Variation.height_of_boundedRows
+#check ZilberPink.Coordinates.Tensor.HasShortAction.hodge_kernel
+#print axioms ZilberPink.Coordinates.Tensor.HasShortAction.hodge_kernel
+#check ZilberPink.padic_complex_embedding
+#print axioms ZilberPink.padic_complex_embedding
+#check ZilberPink.DyadicOrbit.MatrixRows.rows_inComplex
+#print axioms ZilberPink.DyadicOrbit.MatrixRows.rows_inComplex
+#check ZilberPink.Coordinates.PuncturedLine.exists_simultaneous_max
+#print axioms ZilberPink.Coordinates.PuncturedLine.exists_simultaneous_max
+#check ZilberPink.Coordinates.PuncturedLine.HorizontalDisk.exists_limiting_frame
+#print axioms ZilberPink.Coordinates.PuncturedLine.HorizontalDisk.exists_limiting_frame
+#check ZilberPink.Coordinates.PuncturedLine.HorizontalDisk.extension
+#print axioms ZilberPink.Coordinates.PuncturedLine.HorizontalDisk.extension
+#check ZilberPink.Coordinates.Variation.holomorphicDisk_extension
+#print axioms ZilberPink.Coordinates.Variation.holomorphicDisk_extension
+#check ZilberPink.Coordinates.Variation.hodgePeriod_power_lift
+#print axioms ZilberPink.Coordinates.Variation.hodgePeriod_power_lift
+#check ZilberPink.Coordinates.Variation.hodgePeriod_extension
+#print axioms ZilberPink.Coordinates.Variation.hodgePeriod_extension
+#check ZilberPink.Coordinates.DiskMetric.exists_disk_bound
+#print axioms ZilberPink.Coordinates.DiskMetric.exists_disk_bound
+#check ZilberPink.Coordinates.Variation.finiteOrder_of_cluster_polarizedPeriod
+#print axioms ZilberPink.Coordinates.Variation.finiteOrder_of_cluster_polarizedPeriod
+#check ZilberPink.Coordinates.Variation.finiteOrder_of_cluster_hodgePeriod
+#print axioms ZilberPink.Coordinates.Variation.finiteOrder_of_cluster_hodgePeriod
+#print axioms ZilberPink.Coordinates.Variation.escape_of_infiniteOrder
+#print axioms ZilberPink.Coordinates.Variation.hodgePeriod_extension_of_cluster
+#print axioms ZilberPink.Coordinates.WeightDescent.opposed_on_quotient
+#print axioms ZilberPink.Coordinates.WeightDescent.Model.finite_approximate
+#print axioms ZilberPink.Coordinates.Tensor.finite_weight_sector
+#print axioms ZilberPink.Coordinates.Variation.LogFrameAt.WeightModel.finite_balanced
+#print axioms ZilberPink.Coordinates.Variation.LogFrameAt.WeightData.rescalingBounds_of_grading
+#print axioms ZilberPink.Coordinates.Variation.closedTransported_of_rescaled_weights
+#print axioms ZilberPink.Coordinates.Variation.boundedComponents_of_weightModels
+#print axioms ZilberPink.DyadicOrbit.MatrixRows.index_coefficients
+#print axioms ZilberPink.DyadicOrbit.MatrixRows.index_and_shift_of_detection
+#print axioms ZilberPink.DyadicOrbit.MatrixRows.restrictionBasis_apply
+#print axioms ZilberPink.DyadicOrbit.MatrixRows.test_equations
+#print axioms ZilberPink.DyadicOrbit.MatrixRows.FieldEquationsAgree.integral
+#print axioms ZilberPink.DyadicOrbit.MatrixRows.boundedRows_of_detection
+#print axioms ZilberPink.DyadicOrbit.MatrixRows.polynomial_rows_of_detection
+#print axioms ZilberPink.DyadicOrbit.MatrixRows.uniform_index_and_basis
+#print axioms ZilberPink.DyadicOrbit.MatrixRows.uniform_rows_of_alphabet
+#print axioms ZilberPink.Coordinates.Variation.FullMonodromyLie.equationsAgree_of_relIndex
+#print axioms ZilberPink.Coordinates.Variation.uniform_generic_rows_of_loops
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.LastDepth.stable_iff
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.LastDepth.exposed
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.orbit_bound
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.character_band_iff
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.obstruction_of_failure
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.MarkerComparison.clog_detection
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.raised_detection_of_markers
+#print axioms ZilberPink.DyadicOrbit.MatrixRows.polynomial_rows_of_markers
+#print axioms ZilberPink.DyadicOrbit.MatrixRows.obstruction_of_large_rows
 #print ZilberPink.Coordinates.AdjointPowerRealizations
 #print ZilberPink.Coordinates.FullLiePowerRealizations
 #print ZilberPink.Coordinates.MeasuredMovingRealizations

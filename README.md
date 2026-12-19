@@ -10,6 +10,8 @@
 
 **The general conjecture remains unproved in Lean.** Start with the [finite-union statement and unconditional cases](lean/ZilberPink/AtypicalLocus.lean), the [conditional theorems](lean/ZilberPink/AtypicalLocusReduction.lean) and the [guide to their exact hypotheses](lean/POWERS.md). There is a checked reduction to ordinary powers on a chosen realization of the moving adjoint. The auxiliary parameter variety can be omitted.
 
+The [height guide](lean/HEIGHT.md) reduces the intrinsic-height estimate to arithmetic tests in a fixed degree. The [punctured-disk theorem](lean/QUOTIENT.md#period-limits-and-local-monodromy) proves extension for finite monodromy and escape from compact sets for infinite-order monodromy.
+
 The [sector argument](lean/SECTORS.md) bounds marked tensor height in terms of intrinsic height and logarithmic depth. The [jet argument](lean/JETS.md) proves equivalence to a local rank test and a lattice estimate for translates. The arithmetic construction and size estimates remain open.
 
 The library proves the following cases and implications in a coordinate model of integral variations.
