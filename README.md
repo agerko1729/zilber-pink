@@ -8,7 +8,7 @@
 
 [Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Galois action on curves](lean/COVERS.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Local dimension in §9](lean/GEOMETRY.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
-**The general conjecture remains unproved in Lean.** The [target](lean/ZilberPink/AtypicalLocus.lean) is a finite-union assertion in a coordinate model. The [general reduction](lean/ZilberPink/CommonGeometryConclusion.lean) uses explicit hypotheses about arithmetic realization, comparison on powers of the base, and higher-dimensional period images. The [scope guide](lean/SCOPE.md) also explains the limits of the coordinate model.
+**The general conjecture remains unproved in Lean.** The [target](lean/ZilberPink/AtypicalLocus.lean) is a finite-union assertion in a coordinate model. The [general reduction](lean/ZilberPink/ExactConclusion.lean) uses explicit hypotheses about arithmetic realization, comparison on powers of the base, and higher-dimensional period images. The [scope guide](lean/SCOPE.md) also explains the limits of the coordinate model.
 
 | Where to look | What Lean checks |
 | --- | --- |
@@ -18,7 +18,7 @@
 | [Dirichlet energy](lean/ENERGY.md#the-reciprocal-sign-for-the-whole-energy-infimum) | Weak subharmonicity of $-1/E$ for positive $C^1$ energy infima on moving punctured planes, without assuming harmonic minimizers exist |
 | [Character covers](lean/ENERGY.md#the-character-cover-and-its-reduction) | A polynomial precision test for an integral character and its reduction to have the same stabilizer, under explicit degree, height and initial energy bounds |
 | [Crossing divisors](lean/QUOTIENT.md#common-face-weights-at-arithmetic-levels) | Unconditional finite union when period rank equals generic orbit dimension under the stated boundary condition on the original variation. |
-| [Hodge norm growth](lean/QUOTIENT.md#sharp-hodge-norm-bounds-at-unequal-rates) | Two-sided estimates at crossings with arbitrary relative rates and face weights. Finiteness for bounded integral classes at such crossings remains open. |
+| [Bounded integral Hodge classes](lean/QUOTIENT.md#bounded-classes-at-arbitrary-crossings) | Finiteness near crossings with arbitrary face weights, closed transported loci on bases with crossing presentations, and the full-rank conclusion at these bases |
 | [Finite-order jet criterion](lean/ZilberPink/HorizontalJetConclusion.lean) | The general conditional implication using finite-order measurements for orbit drops. Arithmetic realization, height and escape estimates, and residual higher-dimensional geometry are hypotheses. |
 | [Arithmetic curves](lean/TRACE.md#arithmetic-packets-at-a-fixed-algebraic-parameter) | Construction of two embedding packets and their algebraic kernel covers from a hypothetical infinite trace orbit. The Hodge comparison needed to rule them out is open. |
 | [Trace](lean/TRACE.md), [descent](lean/DESCENT.md) and [realization](lean/REALIZATION.md) | Filtered comparison and realization on products of dominant targets, reducing the remaining test to one moving subsystem |

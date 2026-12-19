@@ -146,6 +146,173 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.HigherImageGeometry
+#print ZilberPink.Coordinates.Variation.ResidualImageGeometry
+#print ZilberPink.Coordinates.ProjectiveModel.HasExactCrossingCover
+#print ZilberPink.Coordinates.CrossingPresentations
+#print ZilberPink.Coordinates.SingularPreimages
+#print ZilberPink.Coordinates.Variation.FreePullback
+#print ZilberPink.Coordinates.ProperSingularGeometry
+#print ZilberPink.Coordinates.PeriodSymmetry.Marked
+#print ZilberPink.Coordinates.JointCusp.RayDegree.Tests
+#print ZilberPink.Coordinates.JointCusp.RayDegree.Bound
+#print ZilberPink.Coordinates.JointCusp.RayDegree.Polynomial
+#check ZilberPink.Coordinates.Variation.boundedComponents_of_exact
+#print axioms ZilberPink.Coordinates.Variation.boundedComponents_of_exact
+#check ZilberPink.Coordinates.Variation.closedTensorOrbits_of_exact
+#print axioms ZilberPink.Coordinates.Variation.closedTensorOrbits_of_exact
+#check ZilberPink.Coordinates.Variation.closedTransported_of_exact
+#print axioms ZilberPink.Coordinates.Variation.closedTransported_of_exact
+#check ZilberPink.Coordinates.Variation.domainConclusion_exact_full
+#print axioms ZilberPink.Coordinates.Variation.domainConclusion_exact_full
+#check ZilberPink.Coordinates.Variation.domainGeometry_iff_exact
+#print axioms ZilberPink.Coordinates.Variation.domainGeometry_iff_exact
+#check ZilberPink.Coordinates.Variation.domainGeometry_iff_residualImage
+#print axioms ZilberPink.Coordinates.Variation.domainGeometry_iff_residualImage
+#check ZilberPink.Coordinates.Variation.numerical_exact_of_jets
+#print axioms ZilberPink.Coordinates.Variation.numerical_exact_of_jets
+#check ZilberPink.Coordinates.Variation.exact_of_jets
+#print axioms ZilberPink.Coordinates.Variation.exact_of_jets
+#check ZilberPink.Coordinates.atypicalLocus_of_jets_and_image_geometry
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_jets_and_image_geometry
+#check ZilberPink.Coordinates.atypicalLocus_of_sectors_and_image_geometry
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_sectors_and_image_geometry
+#check ZilberPink.Coordinates.atypicalLocus_of_jets_crossings_and_singular
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_jets_crossings_and_singular
+#check ZilberPink.Coordinates.PeriodSymmetry.isClosed_equal
+#print axioms ZilberPink.Coordinates.PeriodSymmetry.isClosed_equal
+#check ZilberPink.Coordinates.Variation.isClosed_equalPeriod
+#print axioms ZilberPink.Coordinates.Variation.isClosed_equalPeriod
+#check ZilberPink.Coordinates.ProjectiveModel.HasExactCrossingCover.segre
+#print axioms ZilberPink.Coordinates.ProjectiveModel.HasExactCrossingCover.segre
+#check ZilberPink.Coordinates.Variation.domainGeometry_of_free_extension
+#print axioms ZilberPink.Coordinates.Variation.domainGeometry_of_free_extension
+#check ZilberPink.Coordinates.Variation.domainGeometry_of_freePullback
+#print axioms ZilberPink.Coordinates.Variation.domainGeometry_of_freePullback
+#check ZilberPink.Coordinates.Variation.PowerCusp.bounded
+#print axioms ZilberPink.Coordinates.Variation.PowerCusp.bounded
+#check ZilberPink.Coordinates.UniformClass.linear_of_square
+#print axioms ZilberPink.Coordinates.UniformClass.linear_of_square
+#check ZilberPink.Coordinates.UniformClass.bound
+#print axioms ZilberPink.Coordinates.UniformClass.bound
+#check ZilberPink.Coordinates.WeightEstimate.Chains.Reflected.local_all
+#print axioms ZilberPink.Coordinates.WeightEstimate.Chains.Reflected.local_all
+#check ZilberPink.Coordinates.JointCusp.Pencils.face_dims
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.face_dims
+#check ZilberPink.Coordinates.JointCusp.Pencils.exists_pick
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.exists_pick
+#check ZilberPink.Coordinates.JointCusp.Pencils.corner_upper
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.corner_upper
+#check ZilberPink.Coordinates.JointCusp.Pencils.corner_lower
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.corner_lower
+#check ZilberPink.Coordinates.JointCusp.grading_offsets
+#print axioms ZilberPink.Coordinates.JointCusp.grading_offsets
+#check ZilberPink.Coordinates.JointCusp.Pencils.finite_strip
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.finite_strip
+#check ZilberPink.Coordinates.JointCusp.Pencils.finite_corner
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.finite_corner
+#check ZilberPink.Coordinates.JointCusp.Pencils.boundedOffsets
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.boundedOffsets
+#check ZilberPink.Coordinates.JointCusp.RayDegree.Tests.bound
+#print axioms ZilberPink.Coordinates.JointCusp.RayDegree.Tests.bound
+#check ZilberPink.Coordinates.JointCusp.Pencils.strip_operators
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.strip_operators
+#check ZilberPink.Coordinates.JointCusp.Pencils.uniform_operators
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.uniform_operators
+#check ZilberPink.Coordinates.JointCusp.StepFrame.tower_mixed
+#print axioms ZilberPink.Coordinates.JointCusp.StepFrame.tower_mixed
+#check ZilberPink.Coordinates.JointCusp.StepFrame.uniform_transfer
+#print axioms ZilberPink.Coordinates.JointCusp.StepFrame.uniform_transfer
+#check ZilberPink.Coordinates.JointCusp.StepFrame.numerator_eq
+#print axioms ZilberPink.Coordinates.JointCusp.StepFrame.numerator_eq
+#check ZilberPink.Coordinates.JointCusp.StepFrame.poly_numerator
+#print axioms ZilberPink.Coordinates.JointCusp.StepFrame.poly_numerator
+#check ZilberPink.Coordinates.JointCusp.StepFrame.complementary
+#print axioms ZilberPink.Coordinates.JointCusp.StepFrame.complementary
+#check ZilberPink.MixedFiltrations.Morphism.jump_shift
+#print axioms ZilberPink.MixedFiltrations.Morphism.jump_shift
+#check ZilberPink.Precision.HeightLE.of_root
+#print axioms ZilberPink.Precision.HeightLE.of_root
+#check ZilberPink.Precision.fineBits_accuracy
+#print axioms ZilberPink.Precision.fineBits_accuracy
+#check ZilberPink.Precision.fineBits_cost
+#print axioms ZilberPink.Precision.fineBits_cost
+#check ZilberPink.Precision.Locus.MaximalSystem.independent_fine_sheets
+#print axioms ZilberPink.Precision.Locus.MaximalSystem.independent_fine_sheets
+#check ZilberPink.Precision.LineApprox.absoluteHeight_map
+#print axioms ZilberPink.Precision.LineApprox.absoluteHeight_map
+#check ZilberPink.Precision.LineApprox.absoluteHeight_le_mahler
+#print axioms ZilberPink.Precision.LineApprox.absoluteHeight_le_mahler
+#check ZilberPink.Precision.LineApprox.exists_root_of_tests
+#print axioms ZilberPink.Precision.LineApprox.exists_root_of_tests
+#check ZilberPink.Precision.LineApprox.exists_strict_point
+#print axioms ZilberPink.Precision.LineApprox.exists_strict_point
+#check ZilberPink.Precision.Locus.MaximalSystem.exists_strict_return
+#print axioms ZilberPink.Precision.Locus.MaximalSystem.exists_strict_return
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.FineData.exists_strict_probes
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.FineData.exists_strict_probes
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.FineData.exists_dyadic_probes
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.Representative.FineData.exists_dyadic_probes
+#check ZilberPink.Coordinates.WeightEstimate.Chains.LimitFiltration.comparison_commute
+#print axioms ZilberPink.Coordinates.WeightEstimate.Chains.LimitFiltration.comparison_commute
+#check ZilberPink.Coordinates.WeilBand.Graded.mask
+#print axioms ZilberPink.Coordinates.WeilBand.Graded.mask
+#check ZilberPink.Coordinates.WeilBand.exists_ray
+#print axioms ZilberPink.Coordinates.WeilBand.exists_ray
+#check ZilberPink.Coordinates.JointCusp.Pencils.face_limit_weighted
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.face_limit_weighted
+#check ZilberPink.Coordinates.JointCusp.Pencils.weighted_level
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.weighted_level
+#check ZilberPink.FrameConjugate.exists_model
+#print axioms ZilberPink.FrameConjugate.exists_model
+#check ZilberPink.RiemannCover.Model.Conjugate.pathConnected
+#print axioms ZilberPink.RiemannCover.Model.Conjugate.pathConnected
+#check ZilberPink.FrameConjugate.frame
+#print axioms ZilberPink.FrameConjugate.frame
+#check ZilberPink.FrameConjugate.coeff_regular
+#print axioms ZilberPink.FrameConjugate.coeff_regular
+#check ZilberPink.FrameConjugate.cauchyTransport
+#print axioms ZilberPink.FrameConjugate.cauchyTransport
+#check ZilberPink.FrameConjugate.gates
+#print axioms ZilberPink.FrameConjugate.gates
+#check ZilberPink.FrameConjugate.all_places
+#print axioms ZilberPink.FrameConjugate.all_places
+#check ZilberPink.GramLeak.leak_gram
+#print axioms ZilberPink.GramLeak.leak_gram
+#check ZilberPink.GramLeak.logVol_mul
+#print axioms ZilberPink.GramLeak.logVol_mul
+#check ZilberPink.GramLeak.circle_read
+#print axioms ZilberPink.GramLeak.circle_read
+#check ZilberPink.GramLeak.principal_read
+#print axioms ZilberPink.GramLeak.principal_read
+#check ZilberPink.GramLeak.circle_growth
+#print axioms ZilberPink.GramLeak.circle_growth
+#check ZilberPink.GramLeak.calibration
+#print axioms ZilberPink.GramLeak.calibration
+#check ZilberPink.GramLeak.raw_units
+#print axioms ZilberPink.GramLeak.raw_units
+#check ZilberPink.GramLeak.gate_stability
+#print axioms ZilberPink.GramLeak.gate_stability
+#check ZilberPink.GramLeak.scale_limit
+#print axioms ZilberPink.GramLeak.scale_limit
+#check ZilberPink.GramLeak.vanishing
+#print axioms ZilberPink.GramLeak.vanishing
+#check ZilberPink.GramLeak.parallel_gate
+#print axioms ZilberPink.GramLeak.parallel_gate
+#check ZilberPink.GramLeak.uniform_transport
+#print axioms ZilberPink.GramLeak.uniform_transport
+#check ZilberPink.GramLeak.tails_bound
+#print axioms ZilberPink.GramLeak.tails_bound
+#check ZilberPink.GramLeak.invariance_bound
+#print axioms ZilberPink.GramLeak.invariance_bound
+#check ZilberPink.GramField.metric_variation
+#print axioms ZilberPink.GramField.metric_variation
+#check ZilberPink.GramField.orbit_bound
+#print axioms ZilberPink.GramField.orbit_bound
+#check ZilberPink.GramField.energy_transport
+#print axioms ZilberPink.GramField.energy_transport
+#check ZilberPink.GramField.energy_gate
+#print axioms ZilberPink.GramField.energy_gate
 #print ZilberPink.Coordinates.CurveAndHigherSectorMeasurements
 #print ZilberPink.Coordinates.HigherResidualGeometry
 #print ZilberPink.Coordinates.Variation.ResidualBoundaryGeometry
