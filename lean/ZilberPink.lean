@@ -123,15 +123,22 @@ import ZilberPink.CountableCurve
 import ZilberPink.CountableFlagOrbits
 import ZilberPink.CountableOptima
 import ZilberPink.CoverSpread
+import ZilberPink.CrossingPrincipal
+import ZilberPink.CrossingPullback
+import ZilberPink.CrossingSubvariety
 import ZilberPink.Curve
 import ZilberPink.CurveComplexity
 import ZilberPink.CurveCriterion
 import ZilberPink.CurveOptima
 import ZilberPink.CurveReduction
 import ZilberPink.DirichletBoundaryEnergy
+import ZilberPink.DirichletDistanceCompact
 import ZilberPink.DirichletHarmonicWhole
 import ZilberPink.DirichletNormalization
 import ZilberPink.DirichletVariation
+import ZilberPink.DirichletWeightedComparison
+import ZilberPink.DirichletWeightedCriterion
+import ZilberPink.DirichletWeightedJet
 import ZilberPink.DivisorGeometryTransverse
 import ZilberPink.DomainEquations
 import ZilberPink.DomainHeights
@@ -146,6 +153,7 @@ import ZilberPink.ExceptionalPeriods
 import ZilberPink.FFRealization
 import ZilberPink.Filtered
 import ZilberPink.FinitePrecisionLifts
+import ZilberPink.FiniteTurnCompact
 import ZilberPink.Fixed
 import ZilberPink.FlagRank
 import ZilberPink.FlatTransport
@@ -161,6 +169,8 @@ import ZilberPink.HCSubobject
 import ZilberPink.HeightCost
 import ZilberPink.HorizontalCoverMoving
 import ZilberPink.ImageCurves
+import ZilberPink.JointDominanceSimple
+import ZilberPink.JointDominanceTargets
 import ZilberPink.JointRanks
 import ZilberPink.LatticeNaturality
 import ZilberPink.LieDescentExistence
@@ -208,6 +218,7 @@ import ZilberPink.PointedSpread
 import ZilberPink.PolarizedQuotient
 import ZilberPink.Presentations
 import ZilberPink.ProjectiveChow
+import ZilberPink.PropagationHypotheses
 import ZilberPink.ProperZeroProjection
 import ZilberPink.PunctureTowerSimultaneous
 import ZilberPink.QCLeaf

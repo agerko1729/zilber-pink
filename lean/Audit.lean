@@ -146,6 +146,158 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.ResidualIdealRealizations
+#print ZilberPink.Coordinates.Variation.PositiveLine
+#print ZilberPink.Coordinates.Variation.PositiveLine.Succeeds
+#print ZilberPink.Coordinates.PositiveLineInputs
+#print ZilberPink.Coordinates.ProjectiveModel.LineRestriction.Transport
+#print ZilberPink.Coordinates.Variation.EscapeEquations
+#print ZilberPink.Coordinates.ProjectiveModel.HasCrossingCover
+#print ZilberPink.ComplexGerms.AttachedChart
+#print ZilberPink.ComplexGerms.GenericOverAlgebraics
+#print ZilberPink.ComplexGerms.ApproachingMap
+#print ZilberPink.ComplexGerms.ApproachingTwists
+#print ZilberPink.ComplexGerms.ArithmeticLeaf
+#print ZilberPink.ComplexGerms.RestartCover
+#print ZilberPink.ComplexGerms.PropagationData
+#check ZilberPink.Coordinates.atypicalLocus_of_positive_line_inputs
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_positive_line_inputs
+#check ZilberPink.Coordinates.Variation.exists_positive_residual_line
+#print axioms ZilberPink.Coordinates.Variation.exists_positive_residual_line
+#check ZilberPink.Coordinates.ProjectiveModel.LineRestriction.Transport.finiteTraceOrbit
+#print axioms ZilberPink.Coordinates.ProjectiveModel.LineRestriction.Transport.finiteTraceOrbit
+#check ZilberPink.Coordinates.ProjectiveModel.LineRestriction.Transport.betti_of_propagation
+#print axioms ZilberPink.Coordinates.ProjectiveModel.LineRestriction.Transport.betti_of_propagation
+#check ZilberPink.Coordinates.ProjectiveModel.LineRestriction.Transport.realization_of_propagation
+#print axioms ZilberPink.Coordinates.ProjectiveModel.LineRestriction.Transport.realization_of_propagation
+#check ZilberPink.Coordinates.ProjectiveModel.LineRestriction.period_pos
+#print axioms ZilberPink.Coordinates.ProjectiveModel.LineRestriction.period_pos
+#check ZilberPink.Coordinates.ModelObj.exists_equivariant_spread_map
+#print axioms ZilberPink.Coordinates.ModelObj.exists_equivariant_spread_map
+#check ZilberPink.Coordinates.RelativeLine.exists_diagram
+#print axioms ZilberPink.Coordinates.RelativeLine.exists_diagram
+#check ZilberPink.Coordinates.ProjectiveModel.LineRestriction.exists_transport
+#print axioms ZilberPink.Coordinates.ProjectiveModel.LineRestriction.exists_transport
+#check ZilberPink.Coordinates.RelativeLine.Diagram.exists_variation
+#print axioms ZilberPink.Coordinates.RelativeLine.Diagram.exists_variation
+#check ZilberPink.Coordinates.RelativeLine.Diagram.positive_label
+#print axioms ZilberPink.Coordinates.RelativeLine.Diagram.positive_label
+#check ZilberPink.ComplexGerms.ZerosAt.exists_attachedChart
+#print axioms ZilberPink.ComplexGerms.ZerosAt.exists_attachedChart
+#check ZilberPink.ComplexGerms.AttachedChart.frequently_slice
+#print axioms ZilberPink.ComplexGerms.AttachedChart.frequently_slice
+#check ZilberPink.ComplexGerms.RegularAt.image_of_rank
+#print axioms ZilberPink.ComplexGerms.RegularAt.image_of_rank
+#check ZilberPink.ComplexGerms.match_on_boundary
+#print axioms ZilberPink.ComplexGerms.match_on_boundary
+#check ZilberPink.ComplexGerms.ApproachingMap.of_regular
+#print axioms ZilberPink.ComplexGerms.ApproachingMap.of_regular
+#check ZilberPink.ComplexGerms.ApproachingTwists.not_isolated
+#print axioms ZilberPink.ComplexGerms.ApproachingTwists.not_isolated
+#check ZilberPink.ComplexGerms.ZerosAt.frequently_separated
+#print axioms ZilberPink.ComplexGerms.ZerosAt.frequently_separated
+#check ZilberPink.ComplexGerms.PropagationData.finiteIndex
+#print axioms ZilberPink.ComplexGerms.PropagationData.finiteIndex
+#check ZilberPink.Coordinates.Variation.subgroupLie_inf
+#print axioms ZilberPink.Coordinates.Variation.subgroupLie_inf
+#check ZilberPink.Coordinates.ModelObj.FactorwiseDominant.hodgeLifts
+#print axioms ZilberPink.Coordinates.ModelObj.FactorwiseDominant.hodgeLifts
+#check ZilberPink.Coordinates.ModelObj.hasHodgeLifts_of_curve
+#print axioms ZilberPink.Coordinates.ModelObj.hasHodgeLifts_of_curve
+#check ZilberPink.Coordinates.ModelObj.HasHodgeLifts.of_solvable_kernel
+#print axioms ZilberPink.Coordinates.ModelObj.HasHodgeLifts.of_solvable_kernel
+#check ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.HasHodgeLifts.finiteKernel_iff_hodge
+#print axioms ZilberPink.Coordinates.ProjectiveModel.RegularInCharts.HasHodgeLifts.finiteKernel_iff_hodge
+#check ZilberPink.Coordinates.Variation.MovingLoopRealization.finiteKernelImage
+#print axioms ZilberPink.Coordinates.Variation.MovingLoopRealization.finiteKernelImage
+#check ZilberPink.Coordinates.Variation.detectedByTargets_iff_tuple
+#print axioms ZilberPink.Coordinates.Variation.detectedByTargets_iff_tuple
+#check ZilberPink.Coordinates.Variation.exists_residualMonodromy
+#print axioms ZilberPink.Coordinates.Variation.exists_residualMonodromy
+#check ZilberPink.Coordinates.Variation.ResidualMonodromy.unseen
+#print axioms ZilberPink.Coordinates.Variation.ResidualMonodromy.unseen
+#check ZilberPink.Coordinates.Variation.ResidualMonodromy.realization_iff
+#print axioms ZilberPink.Coordinates.Variation.ResidualMonodromy.realization_iff
+#check ZilberPink.Coordinates.remainingRealizations_iff_ideals
+#print axioms ZilberPink.Coordinates.remainingRealizations_iff_ideals
+#check ZilberPink.Coordinates.atypicalLocus_of_residual_ideals
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_residual_ideals
+#check ZilberPink.Coordinates.Variation.analyticPeriodClosure_of_crossing
+#print axioms ZilberPink.Coordinates.Variation.analyticPeriodClosure_of_crossing
+#check ZilberPink.Coordinates.Variation.singular_proper_of_crossing
+#print axioms ZilberPink.Coordinates.Variation.singular_proper_of_crossing
+#check ZilberPink.Coordinates.Variation.isClosed_preimage_of_crossing
+#print axioms ZilberPink.Coordinates.Variation.isClosed_preimage_of_crossing
+#check ZilberPink.Coordinates.Variation.isClosed_domain_fiber_of_crossing
+#print axioms ZilberPink.Coordinates.Variation.isClosed_domain_fiber_of_crossing
+#check ZilberPink.Coordinates.Variation.domainGeometry_iff_escape
+#print axioms ZilberPink.Coordinates.Variation.domainGeometry_iff_escape
+#check ZilberPink.Coordinates.Variation.isClosed_orbitLocus_iff_escape
+#print axioms ZilberPink.Coordinates.Variation.isClosed_orbitLocus_iff_escape
+#check ZilberPink.Coordinates.Variation.cluster_iff_boundary
+#print axioms ZilberPink.Coordinates.Variation.cluster_iff_boundary
+#check ZilberPink.Coordinates.Variation.exists_partialPeriodExtension
+#print axioms ZilberPink.Coordinates.Variation.exists_partialPeriodExtension
+#check ZilberPink.Coordinates.Variation.analyticPeriodClosure_of_crossing_cover
+#print axioms ZilberPink.Coordinates.Variation.analyticPeriodClosure_of_crossing_cover
+#check ZilberPink.Coordinates.Variation.singular_proper_of_crossing_cover
+#print axioms ZilberPink.Coordinates.Variation.singular_proper_of_crossing_cover
+#check ZilberPink.Coordinates.Variation.isClosed_preimage_of_crossing_cover
+#print axioms ZilberPink.Coordinates.Variation.isClosed_preimage_of_crossing_cover
+#check ZilberPink.Coordinates.Variation.isClosed_domain_fiber_of_crossing_cover
+#print axioms ZilberPink.Coordinates.Variation.isClosed_domain_fiber_of_crossing_cover
+#check ZilberPink.Coordinates.Variation.diskTest_selection
+#print axioms ZilberPink.Coordinates.Variation.diskTest_selection
+#check ZilberPink.Coordinates.Variation.diskTest_orbitLocus
+#print axioms ZilberPink.Coordinates.Variation.diskTest_orbitLocus
+#check ZilberPink.Coordinates.Variation.diskTest_transported
+#print axioms ZilberPink.Coordinates.Variation.diskTest_transported
+#check ZilberPink.Coordinates.Variation.isClosed_inter_selection_one
+#print axioms ZilberPink.Coordinates.Variation.isClosed_inter_selection_one
+#check ZilberPink.Coordinates.Variation.isClosed_inter_orbitLocus_one
+#print axioms ZilberPink.Coordinates.Variation.isClosed_inter_orbitLocus_one
+#check ZilberPink.Coordinates.Variation.isClosed_inter_transported_one
+#print axioms ZilberPink.Coordinates.Variation.isClosed_inter_transported_one
+#check ZilberPink.Coordinates.Variation.exists_proper_extension_of_crossing
+#print axioms ZilberPink.Coordinates.Variation.exists_proper_extension_of_crossing
+#check ZilberPink.Coordinates.Variation.PartialPeriodExtension.germAnalytic
+#print axioms ZilberPink.Coordinates.Variation.PartialPeriodExtension.germAnalytic
+#check ZilberPink.Coordinates.Variation.PartialPeriodExtension.mem_iff_face_turns
+#print axioms ZilberPink.Coordinates.Variation.PartialPeriodExtension.mem_iff_face_turns
+#check ZilberPink.Coordinates.Variation.compact_closure_iff_finiteBoundaryCharts
+#print axioms ZilberPink.Coordinates.Variation.compact_closure_iff_finiteBoundaryCharts
+#check ZilberPink.Energy.Dirichlet.bochner
+#print axioms ZilberPink.Energy.Dirichlet.bochner
+#check ZilberPink.Energy.Dirichlet.HarmonicMetric.gradient_bound
+#print axioms ZilberPink.Energy.Dirichlet.HarmonicMetric.gradient_bound
+#check ZilberPink.Energy.Dirichlet.TraceDistance.lap_delta
+#print axioms ZilberPink.Energy.Dirichlet.TraceDistance.lap_delta
+#check ZilberPink.Energy.Dirichlet.HarmonicMetric.distance_bound
+#print axioms ZilberPink.Energy.Dirichlet.HarmonicMetric.distance_bound
+#check ZilberPink.Energy.Dirichlet.HarmonicMetric.unique
+#print axioms ZilberPink.Energy.Dirichlet.HarmonicMetric.unique
+#check ZilberPink.Energy.Dirichlet.RegularBoundary.uniform_bounds
+#print axioms ZilberPink.Energy.Dirichlet.RegularBoundary.uniform_bounds
+#check ZilberPink.Energy.Dirichlet.RegularBoundary.family_bounds
+#print axioms ZilberPink.Energy.Dirichlet.RegularBoundary.family_bounds
+#check ZilberPink.Energy.Dirichlet.Deformation.exists_regular_round
+#print axioms ZilberPink.Energy.Dirichlet.Deformation.exists_regular_round
+#check ZilberPink.Energy.Dirichlet.Weighted.Trials.drift_bound
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.Trials.drift_bound
+#check ZilberPink.Energy.Dirichlet.Weighted.Trials.lap_bound
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.Trials.lap_bound
+#check ZilberPink.Energy.Dirichlet.Weighted.DD_average
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.DD_average
+#check ZilberPink.Energy.Dirichlet.Weighted.Trials.margin_jet
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.Trials.margin_jet
+#check ZilberPink.Energy.Dirichlet.Weighted.Trials.comparison
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.Trials.comparison
+#check ZilberPink.Energy.Dirichlet.Weighted.JetBound.mixtures
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.JetBound.mixtures
+#check ZilberPink.Energy.Dirichlet.Weighted.distribution_of_steps
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.distribution_of_steps
+#check ZilberPink.Energy.Characters.sign_of_mesh_comparisons
+#print axioms ZilberPink.Energy.Characters.sign_of_mesh_comparisons
 #print ZilberPink.Coordinates.RemainingRealizations
 #print ZilberPink.Coordinates.ArithmeticPowerComparisons
 #print ZilberPink.Coordinates.HigherGeometryBeyondFiniteBoundary

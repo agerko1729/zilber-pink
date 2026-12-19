@@ -4,6 +4,8 @@ The [short guide](POWERS.md) traces the finite-union conjecture from its Lean st
 
 A [sharper comparison criterion](ZilberPink/PeriodFactorComparison.lean) only needs the arithmetic realization in period dimension one on [curves with nonconstant period](CURVES.md#finiteness-tested-on-one-curve). It still requires estimates on the powers of the chosen realization and the geometry hypotheses in higher period dimension.
 
+[The realization test on one subsystem](ZilberPink/JointDominanceConclusion.lean) is equivalent to `RemainingRealizations` below. It tests the part of the moving Lie algebra left after all dominant stable targets are used. A [sufficient test on a punctured line](ZilberPink/PropagationHypotheses.lean) splits the missing realization into [propagation](PARAMETERS.md#propagation-at-a-generic-complex-parameter) and extension of horizontal flags. [At a coordinate boundary](QUOTIENT.md#periods-at-crossings-with-arbitrary-local-monodromy), proper extension on the maximal open and individual algebraic fibers are proved. Holomorphic equations at escaping points of general tensor loci and of the singular preimage remain open.
+
 [AtypicalLocusResidual](ZilberPink/AtypicalLocusResidual.lean) gives two ways to inspect the outstanding hypotheses. The first needs only comparisons on the powers of the **chosen** realizations. The second separates three propositions.
 
 1. `RemainingRealizations` asks for a moving loop comparison in the required ranks and dimensions when [dominance and finite kernel image](REALIZATION.md#hodge-realization-along-a-dominant-regular-map) do not already give one.

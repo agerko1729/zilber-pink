@@ -416,3 +416,54 @@ For the marked parameter and the deleted values, [pairwise separation](ZilberPin
 [The resulting test on a curve](ZilberPink/CharacterArithmeticCurve.lean) gives integral invariance when the reduced trace is fixed. It requires a positive integral character, the energy limit test, the equation and parameter bounds, and sufficient precision relative to the degree and the initial energy. The arithmetic construction of curves and equations satisfying all these bounds simultaneously remains open.
 
 See the [auxiliary-curve argument](PARAMETERS.md#the-auxiliary-curves-in-71) for the specialization and discriminant estimates, construction of the algebraic curve and transfer to an open of its image under these bounds.
+
+## Uniform estimates and uniqueness
+
+The [Bochner identity](ZilberPink/DirichletBochner.lean) writes the Laplacian of the energy density of a harmonic metric as two nonnegative trace squares. By the [planar maximum principle](ZilberPink/DirichletBochnerMaximum.lean), [the density on the entire region](ZilberPink/DirichletBochnerBound.lean) is bounded by any bound on the frontier. This holds on compact regions and does not require a smooth frontier.
+
+For rank $r>0$ the [comparison scalar](ZilberPink/DirichletDistanceEstimate.lean) is
+$$
+\delta(H,K) = \operatorname{arcosh}
+  \left(\frac{\operatorname{Re}\operatorname{tr}(H^{-1}K+K^{-1}H)}{2r}\right).
+$$
+It vanishes exactly when $H=K$. No identification with a geodesic distance is required. For smooth metrics, with $H$ harmonic, its Laplacian away from coincidence is bounded below by minus the norm of the tension of $K$. The proof uses a [weighted Frobenius product](ZilberPink/DirichletDistancePair.lean), a [Cauchy–Schwarz estimate](ZilberPink/DirichletDistanceSquare.lean) and [derivatives of the relative trace](ZilberPink/DirichletDistanceRate.lean). The [comparison principle](ZilberPink/DirichletDistanceBound.lean) tests the upper bound only where the comparison scalar is positive. In particular [harmonic extensions with the same boundary values agree on the truncation](ZilberPink/DirichletDistanceUnique.lean), including in rank zero.
+
+On a compact region with [regular boundary](ZilberPink/DirichletDistanceRegular.lean), an [exterior tangent disk](ZilberPink/DirichletDistanceSupport.lean) gives an [explicit scalar barrier](ZilberPink/DirichletDistanceDisk.lean). [Second derivatives at boundary contact](ZilberPink/DirichletDistanceBoundary.lean) control the boundary gradient. If $H$ and $K$ have the same boundary values, $b$ bounds the norm of the tension of $K$ and $d$ bounds its boundary energy density, [uniform_bounds](ZilberPink/DirichletDistanceUniform.lean) gives $\delta(H,K)\le C b$ and energy density at most $2d+Crb^2$ for $H$ with a single constant $C$ depending only on the region. [family_bounds](ZilberPink/DirichletDistanceCompact.lean) obtains common bounds for the density of every solution and the Frobenius norms of its matrix and inverse relative to the traces of the reference and its inverse. The reference varies smoothly in sheets over a compact parameter set. The representation may vary, and the solutions themselves need not depend continuously on the parameter. [Round exhaustions with regular boundary](ZilberPink/DirichletDistanceRound.lean) always exist, also after the smooth deformations used here. The estimates have no asserted uniformity as the truncation grows.
+
+These results prove a priori estimates used in the continuity argument of [§3.1](../main.tex). Existence, parameter dependence, elliptic regularity up to the boundary and compactness in a smooth function space still require further arguments.
+
+```lean
+#print axioms ZilberPink.Energy.Dirichlet.bochner
+#print axioms ZilberPink.Energy.Dirichlet.HarmonicMetric.gradient_bound
+#print axioms ZilberPink.Energy.Dirichlet.TraceDistance.lap_delta
+#print axioms ZilberPink.Energy.Dirichlet.HarmonicMetric.distance_bound
+#print axioms ZilberPink.Energy.Dirichlet.HarmonicMetric.unique
+#print axioms ZilberPink.Energy.Dirichlet.RegularBoundary.uniform_bounds
+#print axioms ZilberPink.Energy.Dirichlet.RegularBoundary.family_bounds
+#print axioms ZilberPink.Energy.Dirichlet.Deformation.exists_regular_round
+```
+
+## Parameter variation without a stationary solution
+
+The following argument develops an alternative to the smooth minimizing family in [§3.1](../main.tex). [Trials](ZilberPink/DirichletWeightedData.lean) specifies a marked, smooth, positive Hermitian family on a compact planar truncation with a null frontier. It requires fixed Dirichlet boundary values, a holomorphic Beltrami germ centered at the parameter, and locally constant transitions. Both the spatial and parameter tensions are unrestricted. For $c\in\mathbb C$, put $a=(\Re c,-\Im c)$ and $L_c=\Delta+4a\cdot\nabla+2|c|^2$. The [integrated estimate](ZilberPink/DirichletWeightedLaplacian.lean) bounds $L_c$ of the trial energy below by $-2$ times the integrated real trace pairing of the spatial tension with the sum of the parameter tension and $2H^{-1}\partial_a H$. The first-order term matters even when the ordinary parameter tension vanishes.
+
+For a step $s$ and displacements $d\in\{1,-1,i,-i\}$, use the metric weights $(1+s\,a\cdot d)/4$. The [matrix average](ZilberPink/DirichletWeightedMean.lean) is the midpoint of the weighted arithmetic and harmonic means of the four neighboring metrics. Its derivative at $s=0$ vanishes. Its second derivative, after left multiplication by the inverse metric, is half the weighted parameter tension. For [transitions independent of the parameter](ZilberPink/DirichletWeightedTransition.lean), the averaged field is itself a trial in a fixed planar chart. [The comparison](ZilberPink/DirichletWeightedComparison.lean) shows that the average of the four neighboring energies with weights $(1+s\,a\cdot d)^2/4$, minus the energy of this metric, has zero value, zero first derivative and nonnegative second derivative at zero. Any real extension of this difference with third derivative bounded by $C$ on $[0,s]$ is bounded below there at $s$ by $-Cs^3$.
+
+[The comparison criterion](ZilberPink/DirichletWeightedCriterion.lean) applies to any positive, locally Lipschitz energy on a plane atlas. For every compact parameter set $K$ in a local chart and every $c$, [the input](ZilberPink/DirichletWeightedApprox.lean) requires a common mass bound $M$. For every $\epsilon>0$ it requires one mesh $0<s\le\epsilon$ and continuous majorants $G_j$ of the energy $E$ on $K$, with $\int_K(G_0-E)\le\epsilon$. For $0\le j s^2/4\le1$, require $\int_K G_j\le M$ and $G_{j+1}$ bounded above on $K$ by the four neighboring values of $G_j$ with the squared weights, plus $s^2\epsilon/4$. A second smooth test controls the error above $E$. [Iteration](ZilberPink/DirichletWeightedControl.lean) gives $L_c E\ge0$ in distributions. [Smoothing and optimization over $c$](ZilberPink/DirichletWeightedSign.lean) then give the weak sign for $-1/E$.
+
+[The derivative bound](ZilberPink/DirichletWeightedJet.lean) controls an arbitrary finite iteration of constant convex mixing and pointwise inversion at a germ. It assumes a common [accretivity bound](ZilberPink/DirichletWeightedAccretive.lean) and compact bounds for the initial germs at each fixed list of real directional derivatives. The proof encodes one derivative at a time in an upper triangular matrix. Its diagonal contains the original matrix twice and its upper block contains a small multiple of the derivative. Inversion and convex combinations commute with this construction. The resulting bounds are independent of the depth of the iteration.
+
+These statements alone leave open the construction of the comparison sequences for the whole-energy infimum, including the uniform integrated mass bound and the error bound on a common mesh.
+
+### Weighted comparison audit
+
+```lean
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.Trials.drift_bound
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.Trials.lap_bound
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.DD_average
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.Trials.margin_jet
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.Trials.comparison
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.JetBound.mixtures
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.distribution_of_steps
+#print axioms ZilberPink.Energy.Characters.sign_of_mesh_comparisons
+```

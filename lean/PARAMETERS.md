@@ -69,7 +69,7 @@ For separation, assume the starting point and the field coefficients are algebra
 
 ## Scope
 
-The leaf theorem supplies the dense trajectory, its multiplicity bound and the separated parameter. Applying it to the Hodge locus in [§§6.2–6.3](../main.tex) still requires the leaf chart, the regular tangent and image data, the algebraic starting presentation and the identification of the image germ's algebraic closure with the desired parameter space. The theorem does not construct those presentations or transport the arithmetic fundamental group action.
+The leaf theorem supplies the dense trajectory, its multiplicity bound and the separated parameter. Applying it to the Hodge locus in [§§6.2–6.3](../main.tex) still requires the leaf chart, the regular tangent and image data, the algebraic starting presentation and the identification of the image germ's algebraic closure with the desired parameter space. The [propagation argument](#propagation-at-a-generic-complex-parameter) handles the algebraic closure step. Constructing the presentations and transporting the arithmetic fundamental group action remain open.
 
 ## The auxiliary curves in §7.1
 
@@ -98,3 +98,26 @@ The two energy bounds, positivity and trace realization follow [uniformly near o
 [The lifting theorem](ZilberPink/CharacterRootNearby.lean) gives integral invariance from invariance modulo $2^m$, given the indicated analytic hypothesis. [The image theorem](ZilberPink/CharacterRootImage.lean) uses smooth harmonic families and a regular map from the algebraic curve into a smooth model. The pointed planes on the curve must agree with the pullback of the family on the target. Only the planes and their marks must agree. The local orders of the sites may differ.
 
 On a [smooth open of the image closure](ZilberPink/ParameterImageCore.lean) the source can be restricted to give a surjective regular map. [Dominance gives finite index](ZilberPink/MultisectionIndex.lean) on fundamental groups. The initial character can be transported by arbitrarily little on the source to give a finite orbit on this open. The bound is the index, which need not be uniform. [For a nonconstant map](ZilberPink/ParameterImageCurve.lean) the image closure has dimension one. This result does not give finite orbit on the entire parameter base.
+
+## Propagation at a generic complex parameter
+
+[PropagationData](ZilberPink/AdherenceDatum.lean) is a local test in an affine chart of the actual parameter base. A label in the character cover specifies both a parameter and a marking. If the parameter is generic over the algebraic numbers and the following data exist, the stabilizer of its integral character has finite index.
+
+1. An analytic parameter locus through the given point.
+2. A [countable cover](ZilberPink/AdherencePropagation.lean) with an arithmetic presentation of the leaf at regular algebraic points where a single piece contains the whole locus germ.
+3. [Approaching maps and twist tests](ZilberPink/AdherenceIsolation.lean) at each nearby locus point with a nonalgebraic coordinate.
+4. Finite orbit **on the whole base** for nearby marked characters at separated parameters of the locus.
+
+[Section 6 of the manuscript](../main.tex) proposes Hodge-theoretic constructions for these data. **Lean has not constructed them in general.** In particular, the finite orbit on an open of a curve image proved conditionally above need not be a finite orbit on the whole base.
+
+### The same witness for every twist
+
+Keep fixed the coordinates of the test point that are already algebraic. On a closed set fixing them, assume the joint value of a family of continuous functions detects membership in the locus locally. The point is approached by maps from connected smooth models. In the marking neighborhood their values lie in the closed set, and each function is locally constant along each source there. The values can differ from one source to the next.
+
+[Local path connectedness](ZilberPink/AdherenceTwists.lean) gives joint local constancy even for uncountably many tests. A [nonconstant regular map in an affine chart](ZilberPink/AdherenceCoordinates.lean) has a coordinate whose image omits only finitely many values, so it leaves every compact ball. The [image of the compact boundary](ZilberPink/AdherenceExit.lean) in the Hausdorff product of test values is closed. It contains the values of the approaching points and therefore the value at the reference point. One other point has all the required values simultaneously. This rules out isolation on every coordinate slice defined by algebraic constants.
+
+### Preserving genericity
+
+The [regular patch theorem](ZilberPink/AdherenceRegular.lean) holds at **every** point of a local analytic zero set. In any neighborhood there is a regular chart for the full germ at a nearby point. Any analytic subset of the neighborhood that contains this chart germ contains the original point. The proof uses a finite Weierstrass projection, induction on the ambient dimension and holomorphic branches over a generic parameter. A [single fixed window](ZilberPink/AdherenceTests.lean) works for every test subset. The patch can be [recentered](ZilberPink/AdherenceShift.lean) while retaining the original reference point.
+
+[Baire category](ZilberPink/AdherencePiece.lean) finds a smaller patch in one piece of the countable cover. [Continuous images](ZilberPink/AdherenceImages.lean) of countably many sigma-compact spaces suffice. A [coordinate projection](ZilberPink/AdherenceSlice.lean) with invertible differential and nearby algebraic values isolates a point there. The preceding argument forces **all** its coordinates to be algebraic. The restart can use a different presentation. [Full rank](ZilberPink/AdherenceSubmersion.lean) and containment in the regular locus germ suffice for the restarted image to fill the germ. Its polynomial relations hold at the original point, which is [generic in the chart](ZilberPink/AdherenceGeneric.lean). Thus the earlier [separation theorem](ZilberPink/QCLeaf.lean) applies. The character cover is open, and stabilizer index is constant along paths. This gives the claimed index at the specified mark.

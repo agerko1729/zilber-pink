@@ -493,3 +493,159 @@ Audit endpoints in `ZilberPink.Coordinates` include
 `Variation.finiteKernelImage_of_solvable`,
 `Variation.FiniteKernelImage.exists_realization`
 and `ModelObj.exists_dominant_spread`.
+
+## Hodge realization on a product of targets
+
+For a normal subgroup $K$ of the fundamental group of a smooth
+irreducible model $A$, write $I(K)$ for the Lie algebra of the
+complex algebraic closure of its monodromy image. By
+[JointDominanceIdeal](ZilberPink/JointDominanceIdeal.lean)
+it gives a polarized integral subsystem of the endomorphism
+variation in a reference marking. In
+[JointDominanceLie](ZilberPink/JointDominanceLie.lean)
+its vanishing is equivalent to finite image and
+$$
+I(K\cap J)=I(K)\cap I(J)
+$$
+for normal subgroups $K,J$. Indeed, mixed group commutators
+lie in the intersection. [Algebraic closure and differentiation](ZilberPink/JointDominanceCommutator.lean)
+show that the right side modulo the left side is abelian.
+The polarized complement realizes this quotient as an
+abelian ideal of the semisimple monodromy Lie algebra.
+
+Now take two regular maps out of $A$. The
+[kernel for their paired map](ZilberPink/JointDominanceLoops.lean)
+is the intersection of their loop kernels. If the original
+variation has finite image there, the first kernel centralizes
+the second kernel’s Lie ideal, and the second acts through
+a finite group on the complementary ideal. See
+[JointDominanceOrbits](ZilberPink/JointDominanceOrbits.lean).
+[The bracket](ZilberPink/JointDominanceBracket.lean)
+embeds each ideal subsystem in its own moving adjoint.
+[Their sum](ZilberPink/JointDominanceSum.lean)
+contains the original moving representation.
+
+A regular map has `HasHodgeLifts` if **every** polarized
+integral variation on the source with finite monodromy image
+on the kernel admits a comparison of its moving representation
+with the pullback of a polarized integral weight-zero variation
+on the entire target. The comparison is a complex linear
+equivariant injection. [Pairing](ZilberPink/JointDominancePair.lean)
+preserves this property. Thus the exact Betti and Hodge
+criteria of [JointDominance](ZilberPink/JointDominance.lean)
+apply to any finite product of individually dominant regular
+maps, even when the combined map fails to dominate and its
+loop image has infinite index. All regular maps to
+[products of curves](ZilberPink/JointDominanceCurves.lean)
+have Hodge lifts, including maps with constant projections.
+The same holds for targets mapping to such products with
+[virtually solvable loop kernel](ZilberPink/JointDominanceTargets.lean),
+including coverings. The individual curves here need not
+be arithmetic.
+
+A stable target with these properties yields a moving loop
+realization when the original monodromy is finite on the
+kernel. [JointDominancePullback](ZilberPink/JointDominancePullback.lean)
+identifies the moving representations after a finite source
+cover. [JointDominanceCover](ZilberPink/JointDominanceCover.lean)
+proves the same criterion for linear comparisons of loop
+matrices there. Finiteness on the kernel of the map from
+the cover is necessary for **every** moving loop realization.
+
+[JointDominanceDetection](ZilberPink/JointDominanceDetection.lean)
+allows a different stable dominant target for each nonzero
+monodromy Lie direction $X$. Require just $X\notin I(\ker f_*)$
+for that target. This condition is equivalent to a finite
+joint kernel image for a tuple using at most the monodromy
+Lie dimension many such factors. With
+[simple complex monodromy Lie algebra](ZilberPink/JointDominanceSimple.lean),
+finite image on a pair of kernels’ intersection requires
+finite image on at least one kernel.
+
+### A single residual system
+
+Among **all** maps to stable targets with `HasHodgeLifts`,
+[minimize the dimension](ZilberPink/JointDominanceMinimal.lean)
+of $I(\ker f_*)$. The point target is available and pairing
+shows that the minimum gives a least ideal. Its underlying
+matrix space is unique at the chosen reference point.
+[JointDominanceAction](ZilberPink/JointDominanceAction.lean)
+proves that the induced infinitesimal action of this ideal
+on itself accounts for both the monodromy and generic
+Hodge Lie algebras of the subsystem. Its rank equals
+its monodromy Lie dimension. For every stable dominant
+target, and more generally for every stable target map
+with Hodge lifts, the kernel already contributes the
+entire monodromy Lie algebra of this subsystem.
+
+[JointDominanceResidual](ZilberPink/JointDominanceResidual.lean)
+proves that existence of a moving loop realization for the
+original variation is **equivalent** to existence for this
+one weight-zero subsystem. [Restriction](ZilberPink/JointDominanceRestriction.lean)
+works on the same cover. In the other direction the complement
+has a comparison on the minimizing stable target. [Combining
+the comparisons](ZilberPink/JointDominanceCombine.lean)
+uses the cover of the residual realization and a product of
+stable targets. Rank zero requires no new realization.
+
+[JointDominanceConclusion](ZilberPink/JointDominanceConclusion.lean)
+retains the numerical and spread restrictions on the
+**original** variation. It removes the cases covered by the
+kernel criterion after a finite source cover. In the rest,
+only a single residual system of positive rank and period
+dimension needs a realization. Its rank can be smaller than
+the lower bound on the original rank. This reduction does
+not construct the remaining realizations, even for arbitrary
+complex curves. Arithmetic comparisons on powers and the
+higher-dimensional boundary geometry remain separate inputs.
+
+Audit endpoints in `ZilberPink.Coordinates` include
+`Variation.subgroupLie_inf`,
+`ModelObj.FactorwiseDominant.hodgeLifts`,
+`ModelObj.hasHodgeLifts_of_curve`,
+`ModelObj.HasHodgeLifts.of_solvable_kernel`,
+`ProjectiveModel.RegularInCharts.HasHodgeLifts.finiteKernel_iff_hodge`,
+`Variation.MovingLoopRealization.finiteKernelImage`,
+`Variation.detectedByTargets_iff_tuple`,
+`Variation.exists_residualMonodromy`,
+`Variation.ResidualMonodromy.unseen`,
+`Variation.ResidualMonodromy.realization_iff`,
+`remainingRealizations_iff_ideals` and
+`atypicalLocus_of_residual_ideals`.
+
+## A marked line over an arithmetic parameter space
+
+Fix a pointed line restriction and a faithful spread of its target, based
+at the image of the marked point on the curve.
+[`ProjectiveModel.LineRestriction.exists_transport`](ZilberPink/RelativeLineTransport.lean)
+constructs the second faithful spread and the family of marked punctured
+planes in the two squares on fundamental groups. The map to the original
+total group has finite index. The number of punctures is exactly that
+of the given line, and no variation is needed to make these choices.
+
+The construction [extends regular maps](ZilberPink/RelativeLineSpread.lean)
+equivariantly by spreading their graphs. The arithmetic closure of the
+specified fiber is the whole total space. Including the ordered punctures
+and the plane coordinate in the [target](ZilberPink/RelativeLineConfiguration.lean)
+keeps them distinct. Arithmetic density makes the punctures descend to
+the new parameters. The [map of parameters](ZilberPink/RelativeLineDiagram.lean)
+is dominant because its image contains the original parameter, which is generic over the algebraic numbers. [The two maps](ZilberPink/RelativeLineBase.lean)
+[respect sections and projections](ZilberPink/RelativeLineFiber.lean).
+Injectivity on the curve group follows from its covering of the original
+plane and injectivity of the vertical group of the [tube](ZilberPink/RelativeLineTube.lean).
+Covering and surjectivity onto the original base group are used only on
+the specified fiber.
+
+[`RelativeLine.Diagram.exists_variation`](ZilberPink/RelativeLineCharacter.lean)
+recovers the actual direct-image loop matrices in the plane at the marked
+parameter. Its period rank is unchanged. The propagated integral label
+has a semisimple realization there, with positive energy if the direct
+image has positive period rank. This result by itself supplies neither
+horizontal filtrations at other parameters nor finiteness of the orbit
+of the label.
+
+### From the induced trace to the original spread
+
+[Positive period dimension](ZilberPink/PropagationPositive.lean) on the base forces positive period dimension for the induced line variation. The [total group diagram](ZilberPink/PropagationTransport.lean) intertwines conjugation on fiber loops. The [marked summand](ZilberPink/PropagationMatrices.lean) and the nondegenerate rational trace pairing transfer a finite orbit to the original fiber group. The curve surjects on that group. The [finite index argument](ZilberPink/PropagationFinite.lean) recovers the orbit under the entire original total group.
+
+[Local propagation data](PARAMETERS.md#propagation-at-a-generic-complex-parameter) for the moving character therefore give an [integral Betti inclusion](ZilberPink/PropagationSpread.lean). An [additional extension step](ZilberPink/PropagationComparison.lean) would have to supply horizontal flags for some lift. Its subgroup and integral marking may change. A [positive line](ZilberPink/PropagationResidual.lean) always exists in the residual test. Existence of one satisfying **both** the propagation and flag requirements is the open input `PositiveLineInputs` in the [conditional theorem](ZilberPink/PropagationHypotheses.lean).
