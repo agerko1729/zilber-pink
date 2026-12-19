@@ -88,4 +88,57 @@ theorem retract_square (h : Branches J) (hc : Continuous b) (hb : ∀ t, b t ∈
   obtain ⟨H,hH,he⟩ := (hloc.apply_eq_of_preconnectedSpace 0 1).mp h₀
   exact ⟨H,hH,fun s => he s le_top⟩
 
+private def Forward (J : I × I → Finset ℂ) (b : I × I → ℂ) (a : I) : Prop :=
+  ∃ H : C((I × I) × ℂ,ℂ), (∀ t z, H ((0,t),z) = z) ∧ ∀ s ≤ a, ∀ t,
+    H ((s,t),b (0,t)) = b (s,t) ∧ ∀ z ∉ J (0,t), H ((s,t),z) ∉ J (s,t)
+
+private theorem Forward.extend (h : Branches J) (hb : ∀ t, b t ∈ J t) (hr : 0 < r) (hJ : ∀ t, Apart r (J t))
+    {l u x y : I} (he : ∀ s ∈ Icc l u, ∀ t ∈ Icc l u, Similar J b r s t)
+    (hx : x ∈ Icc l u) (hy : y ∈ Icc l u) (hR : Forward J b x) : Forward J b y := by
+  obtain ⟨H,h₀,hH⟩ := hR
+  let G : C((I × I) × ℂ,ℂ) :=
+    { toFun := fun p => move r (J (x,p.1.2)) (J (max p.1.1 x,p.1.2)) (H ((min p.1.1 x,p.1.2),p.2))
+      continuous_toFun := by
+        have hg : Continuous (fun p : (I × I) × ℂ => ((x,p.1.2),(max p.1.1 x,p.1.2))) := by fun_prop
+        have hh : Continuous (fun p : (I × I) × ℂ => ((min p.1.1 x,p.1.2),p.2)) := by fun_prop
+        exact (h.continuous_move r).comp (hg.prodMk (H.continuous.comp hh)) }
+  have hle (s : I) (hs : s ≤ x) (t z) : G ((s,t),z) = H ((s,t),z) := by
+    change move r (J (x,t)) (J (max s x,t)) (H ((min s x,t),z)) = _
+    rw [min_eq_left hs,max_eq_right hs,same hr (hJ _)]
+  refine ⟨G,fun t z => (hle 0 bot_le t z).trans (h₀ t z),fun s hs t => ?_⟩
+  rcases le_total s x with hv | hv
+  · simpa only [hle s hv] using hH s hv t
+  have hge (z) : G ((s,t),z) = move r (J (x,t)) (J (s,t)) (H ((x,t),z)) := by
+    change move r (J (x,t)) (J (max s x,t)) (H ((min s x,t),z)) = _
+    rw [min_eq_right hv,max_eq_left hv]
+  obtain ⟨hp,hq,hd⟩ := he x hx s ⟨hx.1.trans hv,hs.trans hy.2⟩ t
+  constructor
+  · rw [hge,(hH x le_rfl t).1,(eq_iff hr (hJ _) (hJ _) hp (hb _) (hb _) hd _).mpr rfl]
+  intro z hz
+  rw [hge]
+  intro hm
+  obtain ⟨w,hw,hd⟩ := hq _ hm
+  rw [dist_comm] at hd
+  have heq := (eq_iff hr (hJ _) (hJ _) hp hw hm hd (H ((x,t),z))).mp rfl
+  exact (hH x le_rfl t).2 z hz (heq.symm ▸ hw)
+
+/-- Transport forward from the starting edge of a homotopy.
+This allows the initial plane itself to vary along that edge. -/
+theorem forward_square (h : Branches J) (hc : Continuous b) (hb : ∀ t, b t ∈ J t) :
+    ∃ H : C((I × I) × ℂ,ℂ), (∀ t z, H ((0,t),z) = z) ∧ ∀ s t,
+      H ((s,t),b (0,t)) = b (s,t) ∧ ∀ z ∉ J (0,t), H ((s,t),z) ∉ J (s,t) := by
+  obtain ⟨r,hr,hJ⟩ := h.separation
+  have hloc : IsLocallyConstant (Forward J b) := by
+    refine (IsLocallyConstant.iff_eventually_eq _).mpr fun a => ?_
+    obtain ⟨l,u,ha,hl,he⟩ := strip h hc hr a
+    filter_upwards [hl] with t ht
+    exact propext ⟨Forward.extend h hb hr hJ he ht ha,Forward.extend h hb hr hJ he ha ht⟩
+  have h₀ : Forward J b 0 := by
+    refine ⟨⟨Prod.snd,continuous_snd⟩,fun _ _ => rfl,fun s hs t => ?_⟩
+    have he : s = 0 := le_antisymm hs bot_le
+    subst s
+    exact ⟨rfl,fun _ h => h⟩
+  obtain ⟨H,hH,he⟩ := (hloc.apply_eq_of_preconnectedSpace 0 1).mp h₀
+  exact ⟨H,hH,fun s => he s le_top⟩
+
 end ZilberPink.PathCover.Slide

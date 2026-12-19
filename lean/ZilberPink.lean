@@ -100,7 +100,10 @@ import ZilberPink.CFArithmeticInputs
 import ZilberPink.CFConclusion
 import ZilberPink.CFGraph
 import ZilberPink.CFPower
+import ZilberPink.CharacterArithmeticCurve
 import ZilberPink.CharacterDescent
+import ZilberPink.CharacterIndexPull
+import ZilberPink.CharacterProfiniteDegree
 import ZilberPink.CharacterZero
 import ZilberPink.ChosenConclusion
 import ZilberPink.ClassAlgebraicity
@@ -117,11 +120,14 @@ import ZilberPink.Constant
 import ZilberPink.CountableCurve
 import ZilberPink.CountableFlagOrbits
 import ZilberPink.CountableOptima
+import ZilberPink.CoverSpread
 import ZilberPink.Curve
 import ZilberPink.CurveComplexity
 import ZilberPink.CurveCriterion
 import ZilberPink.CurveOptima
 import ZilberPink.CurveReduction
+import ZilberPink.DirichletBoundaryEnergy
+import ZilberPink.DirichletNormalization
 import ZilberPink.DirichletVariation
 import ZilberPink.DomainEquations
 import ZilberPink.DomainHeights
@@ -182,6 +188,10 @@ import ZilberPink.OrbitGerm
 import ZilberPink.OrbitSpread
 import ZilberPink.PatchComparison
 import ZilberPink.PathContinuation
+import ZilberPink.PeriodFactorComparison
+import ZilberPink.PeriodFactorFlat
+import ZilberPink.PeriodFactorIndex
+import ZilberPink.PeriodFactorRealization
 import ZilberPink.PeriodFiniteness
 import ZilberPink.PeriodQuotient
 import ZilberPink.PeriodRationalModel
@@ -218,6 +228,7 @@ import ZilberPink.SmoothPeriod
 import ZilberPink.SmoothSpecial
 import ZilberPink.SpecialComponent
 import ZilberPink.SpreadExact
+import ZilberPink.StableLift
 import ZilberPink.TSArithmetic
 import ZilberPink.TSVariation
 import ZilberPink.Tangents

@@ -13,9 +13,10 @@
 | Where to look | What Lean checks |
 | --- | --- |
 | [Unconditional cases](lean/README.md#results-without-the-general-comparison-hypotheses) | Small rank, zero period dimension, small orbit dimension and compact bases of full period rank |
-| [Period dimension one](lean/CURVES.md) | Algebraicity of the equal-period relation, a projective curve classifying periods on a dense open, and a reduction of finiteness to one curve |
+| [Period dimension one](lean/CURVES.md) | Algebraicity of the equal-period relation, a projective curve classifying periods on a dense open, and a test of finiteness on any smooth curve with nonconstant period |
+| [Dirichlet energy](lean/ENERGY.md#stationary-families-on-compact-truncations) | Second variation for supplied families and convergence of the boundary infima on a punctured plane |
 | [Character covers](lean/ENERGY.md#the-character-cover-and-its-reduction) | A polynomial precision test for an integral character and its reduction to have the same stabilizer, under an energy inequality and degree and height bounds |
-| [Trace](lean/TRACE.md), [descent](lean/DESCENT.md) and [realization](lean/REALIZATION.md) | Monodromy, uniqueness of filtered comparisons, arithmetic models of the pointed base and the exact sequence of classical fundamental groups |
+| [Trace](lean/TRACE.md), [descent](lean/DESCENT.md) and [realization](lean/REALIZATION.md) | Uniqueness of filtered comparisons and construction of the total variation given finite trace orbit and horizontal flags |
 | [Powers](lean/POWERS.md), [heights](lean/HEIGHT.md), [jets](lean/JETS.md) and [sectors](lean/SECTORS.md) | Conditional arithmetic estimates and the deductions from them |
 
 The [axiom audit](lean/Audit.lean) allows only `propext`, `Classical.choice` and `Quot.sound`. It checks every project declaration. The workflow also replays the safe, nonpartial declarations in the import closure in a fresh kernel. **An axiom audit does not discharge theorem hypotheses.**

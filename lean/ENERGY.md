@@ -293,14 +293,76 @@ The [equation test](ZilberPink/ParameterMarked.lean) covers every marked fiber c
 
 ## Stationary families on compact truncations
 
-[Dirichlet.Family](ZilberPink/DirichletFamily.lean) takes local smooth positive definite Hermitian matrices and a smooth Beltrami coefficient, holomorphic in the parameter and zero at the center. The spatial set is compact with boundary of area zero. The metric is harmonic at the central parameter in the interior and has locally constant boundary values in the parameter. Its local descriptions are related by constant frame changes as germs. For this supplied family [DirichletVariation](ZilberPink/DirichletVariation.lean) proves first and mixed variation formulas and, at any center with $E>0$,
+### Variation on compact truncations
 
-$$2\lVert\nabla E\rVert^2 \le E\,\Delta E.$$
+For the calculation in [§3.1](../main.tex), [Dirichlet.Family](ZilberPink/DirichletFamily.lean) uses a compact subset of the plane with frontier of area zero. The local metric representatives are positive Hermitian matrices smooth in a neighborhood of each point, including the boundary, with constant invertible changes of frame on overlaps. The boundary metric is independent of the parameter in each fixed frame. At the central parameter the Beltrami coefficient vanishes and the metric satisfies the interior harmonic map equation. The coefficient is smooth and holomorphic in the parameter. [Local energy minimality](ZilberPink/DirichletMinimum.lean) implies the field equation by testing congruence with matrices of the form $1+s b A$, with $b$ a compactly supported scalar bump and $A$ an arbitrary constant matrix.
 
-The proof differentiates the density in local flat frames and integrates by parts. It uses harmonicity at the center. The result by itself supplies neither a stationary family nor convergence of its energies to the whole-surface infimum. These are essential missing steps in applying the formula to the character energy.
+The doubled Wirtinger directions $T=2\partial_t$ and $Z=2\partial_z$ give the [normalization](ZilberPink/DirichletCartan.lean) by the sum of the two real squared speeds. Write $X_v=H^{-1}vH$ and $\nabla_v F=vF+[X_v,F]/2$. The [curvature](ZilberPink/DirichletConnection.lean) in these matrix coordinates acts by $-[[X_u,X_v],F]/4$. The [first and second variation identities](ZilberPink/DirichletVariation.lean) at the center are
+
+$$
+TE=-\int (T\mu)\operatorname{tr}(X_Z^2),\qquad
+\Delta E=\int 2\operatorname{tr}(S^\dagger S)+\tfrac12\operatorname{tr}(BB^\dagger),
+$$
+
+where $S=\nabla_{\bar Z} X_T-(T\mu)X_Z$, $B=[X_T,X_Z]$ and $\dagger$ denotes the metric adjoint. The proof differentiates the density and [integrates its divergence terms](ZilberPink/DirichletBoundary.lean). It uses stationarity at the center only. For $E>0$ the result is $2|\nabla E|^2\le E\Delta E$.
+
+[A smooth centered motion](ZilberPink/DirichletMoving.lean) holomorphic in the parameter supplies the coefficient, a positive Jacobian and injectivity on the compact set near the center. The [change of variables](ZilberPink/DirichletTruncation.lean) identifies the fixed-coordinate integral with the actual Dirichlet integral over the moved region. For a positive character, [sign_of_local_limits](ZilberPink/DirichletLocalSign.lean) gives the required distributional sign if, on an open neighborhood of every chart point, the whole energy is a pointwise limit of positive energies locally represented at every parameter by such stationary compact families. No derivative convergence is required. Existence and smooth dependence of minimizing families realizing these approximations remain separate analytic problems.
+
+The unscaled Dirichlet integral uses sixteen times the density used for the whole energy. [sign_of_raw_limits](ZilberPink/DirichletNormalization.lean) accepts limits of unscaled compact integrals tending to sixteen times the character energy and gives the sign for the character energy itself.
+
+```lean
+#print axioms ZilberPink.Energy.Dirichlet.curvature
+#print axioms ZilberPink.Energy.Dirichlet.density_comp
+#print axioms ZilberPink.Energy.Dirichlet.LocalMinimum.harmonic
+#print axioms ZilberPink.Energy.Dirichlet.Family.first_variation
+#print axioms ZilberPink.Energy.Dirichlet.Family.second_variation
+#print axioms ZilberPink.Energy.Dirichlet.Family.variation_inequality
+#print axioms ZilberPink.Energy.Dirichlet.stationaryAt_of_minimizing_motion
+#print axioms ZilberPink.Energy.PlaneAtlas.exists_flux_of_stationary_limit
+#print axioms ZilberPink.Energy.Characters.Family.sign_of_local_limits
+#print axioms ZilberPink.Energy.Characters.Family.sign_of_raw_limits
+```
+
+### Exhaustion with fixed Dirichlet values
+
+Fix a flat cover over the complement of a finite subset of the complex plane, a matrix representation and any equivariant positive Hermitian reference metric $K$ of class $C^1$ and finite energy. [Compact trial approximation](ZilberPink/DirichletExhaustCompetitor.lean) shows that one may require the global competitors to equal $K$ off a compact set without changing the whole energy. For a competitor $H$, [the clipping operation](ZilberPink/DirichletExhaustClip.lean) is
+$$
+H_s=(H^{-1}+sK^{-1})^{-1}+sK,\qquad s>0.
+$$
+It lies between $sK$ and $(s^{-1}+s)K$. Its density is at most four times the density of $H$ plus six times that of $K$ and tends pointwise to the density of $H$ as $s$ tends to zero. For fixed $s$, [interpolation with the reference](ZilberPink/DirichletExhaustLimits.lean) uses [smooth compactly supported cutoffs](ZilberPink/DirichletCutoffPlane.lean) whose squared gradient integrals tend to zero. Both operations respect changes of flat frame.
+
+On a compact region $D$ inside the base, [Trial](ZilberPink/DirichletCollarTrial.lean) requires an equivariant positive Hermitian metric only over $D$, with local $C^1$ extensions across the frontier. The Dirichlet competitors agree with $K$ pointwise on the frontier. If that frontier has area zero, [shrinking the collar](ZilberPink/DirichletCollarLimit.lean) gives global $C^1$ competitors with the same limiting energy on $D$. The cutoff gradient times distance to the frontier stays bounded, and the difference of the two metric representatives vanishes at least linearly there.
+
+[boundaryEnergy_tendsto](ZilberPink/DirichletBoundaryEnergy.lean) proves that the infima of the unscaled integrals with these Dirichlet values converge to sixteen times the whole energy. It applies to any sequence of compact subsets with frontiers of area zero whose interiors eventually contain each compact subset of the base. The theorem includes the plane without punctures. It proves pointwise convergence of infima and does not assert their attainment or smoothness of minimizers in a parameter.
+
+```lean
+#print axioms ZilberPink.Energy.Dirichlet.exists_cutoffSequence
+#print axioms ZilberPink.Energy.Dirichlet.total_clipped
+#print axioms ZilberPink.Energy.Dirichlet.total_joined
+#print axioms ZilberPink.Energy.Dirichlet.exists_compact_trial
+#print axioms ZilberPink.Energy.Dirichlet.Trial.patched_tendsto
+#print axioms ZilberPink.Energy.Dirichlet.boundaryEnergy_eq
+#print axioms ZilberPink.Energy.Dirichlet.boundaryEnergy_tendsto
+```
 
 ## Conditional lifting
 
 An earlier, abstract formulation uses independent family assumptions. [`fiber_estimates`](ZilberPink/YWFamily.lean) supplies the fiber alphabet, generation and size estimates in [`FamilyData`](ZilberPink/Energy/Family.lean) once the marked configuration and scalar energies have the indicated bounds. The base data, degree estimate, actual transported energy paths and their measured chains remain separate premises. [`eventual_variable_lifting`](ZilberPink/YWPrecision.lean) allows the initial energy and its reciprocal to grow polynomially in the subpower scale. Under these bounds and the family hypotheses the integral and reduced stabilizers coincide eventually, and the orbits are finite with the same cardinality.
 
 The manuscript compares its analytic argument with the work of Kim, Wan and Zhang on closed surfaces. It uses Słodkowski’s extension theorem for holomorphic motions for the disk Lipschitz estimate. See the [references and review](../REVIEW.md). Neither analytic theorem is assumed as a Lean axiom. The disk argument for short traces above is independent of the variation formula.
+
+## Conjugation and the degree of the cover
+
+The [total space](ZilberPink/CharacterTube.lean) consists of pairs of a parameter and a point of its punctured plane. The mark gives a section. The [classical loop sequence](ZilberPink/CharacterLoopFamily.lean) is split exact, with injective fiber map. [Transport along the section](ZilberPink/CharacterAction.lean) acts on a label by substitution of the inverse conjugation automorphism. In particular the subgroup fixing the label in the cover is the one fixing that function on all fiber loops. For a matrix trace the inner action of the fiber is trivial. Its [orbit under the whole total group](ZilberPink/CharacterTotalOrbit.lean) is exactly the set of reachable labels above the initial parameter.
+
+For a nonempty puncture set and an integral trace, finiteness is equivalent to finiteness of the orbit of its continuous dyadic extension under the completed total group. At precision $m$, [reduced_index](ZilberPink/CharacterProfiniteDegree.lean) identifies the classical stabilizer index with the size of the orbit of the completed trace modulo $2^m$. Restriction to a dense group distinguishes the orbit elements, and the finite image of the ordinary group is closed. For a connected parameter cover of finite degree, [degree_index](ZilberPink/CharacterIndex.lean) multiplies this index by the original degree. These identifications use classical groups and their profinite completions. They give no action of field automorphisms by themselves.
+
+Under [pullback of the family](ZilberPink/CharacterIndexPull.lean), finite orbit on the new base implies finite orbit on the old one if the image of the induced map on fundamental groups has finite index. This applies, for example, to testing the stabilizer on a suitable curve. Constructing such curves with the required bounds is a separate issue.
+
+## Bounds from equations on a parameter curve
+
+A [configuration](ZilberPink/CharacterUnmarkedHeight.lean) has locally holomorphic punctures. Lean supplies the continuous mark $1+\sum_i|z_i|$, so the [equation tests](ZilberPink/ParameterProjective.lean) only concern the punctures and inverse differences between distinct punctures. Each equation has bounded degree in each variable and bounded projective field height. The deleted parameter values must include all roots of its leading coefficient in the fiber variable.
+
+For the marked parameter and the deleted values, [pairwise separation](ZilberPink/ParameterPair.lean) works with individual fields of bounded degree and individual bounds on conjugates and denominators. In particular, let a nonzero polynomial of degree at most $d$ over a field of degree $r$ have multiplicative projective field height at most $2^h$. [Each root](ZilberPink/ParameterRootHeight.lean) satisfies the clearing test in degree $rd$ with exponent $2d+h(d+1)$. Here the field height is taken before the root of order $r$ used to normalize the absolute height. The pairwise estimates need no field containing all the punctures simultaneously.
+
+[The resulting test on a curve](ZilberPink/CharacterArithmeticCurve.lean) gives integral invariance when the reduced trace is fixed. It requires a positive integral character, the energy limit test, the equation and parameter bounds, and sufficient precision relative to the degree and the initial energy. The arithmetic construction of curves and equations satisfying all these bounds simultaneously remains open.

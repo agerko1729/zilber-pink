@@ -144,3 +144,164 @@ The `PunctureTower` modules prove this by induction on the number of fiber coord
 [DenseOptima](ZilberPink/DenseOptima.lean) explains why shrinking is useful. To prove finiteness of the optima in all closed inputs, it suffices to prove finiteness in the whole base of a smooth dense piece of each smooth regular pullback. One can also use a surjective regular cover with finite fibers of that piece, if finiteness is proved on **all closed inputs** on the cover.
 
 [DenseRealization](ZilberPink/DenseRealization.lean) gives an equivalence for finiteness of all optima. Test only the whole base of each smooth regular pullback admitting a faithful spread at every point. The [resulting implication for the atypical locus](ZilberPink/AtypicalLocusSpread.lean) requires a moving loop realization with comparison estimates on its powers for these bases when the rank and monodromy dimension are at least four and the domain dimension at least two. It also requires the higher-dimensional period geometry. A split exact sequence alone does not produce the requisite comparison system.
+
+### Completion and extension of the moving representation
+
+[SplitCompletion](ZilberPink/SplitCompletion.lean) proves
+that profinite completion preserves a split short exact
+sequence with finitely generated kernel. Every homomorphism
+from that kernel to a finite group is detected by a finite
+permutation representation of the total group on translates
+of homomorphisms. This gives injection after completion.
+The fiber groups above are finitely generated.
+
+[SpreadCompletion](ZilberPink/SpreadCompletion.lean)
+identifies the conjugation action on the fiber group through
+its inclusion. Finiteness of the ordinary rational trace
+orbit is equivalent to finiteness of the completed dyadic
+trace orbit. [SpreadExtension](ZilberPink/SpreadExtension.lean)
+applies the bracket extension theorem to the moving system.
+Finiteness of its orbit is equivalent to existence of a
+rational extension on a finite-index subgroup of the total
+group containing the fiber group. It is also equivalent to
+existence of a continuous dyadic extension after passing
+to an open finite-index subgroup of the completed total group
+containing the completed fiber group. Both versions include
+uniqueness among bracket-preserving extensions on the chosen subgroup, a full invariant lattice
+and membership in the polynomial closure of the geometric
+matrices. Finiteness of the original character orbit suffices
+for both. These are classical groups and their completions.
+The existence of a sufficiently small subgroup with invariant
+trace, the étale comparisons and the production of horizontal
+Hodge flags do not follow from the split exact sequence.
+
+Audit endpoints include
+`ZilberPink.Coordinates.FaithfulSpread.completed_exact`,
+`ZilberPink.Coordinates.FaithfulSpread.rational_iff_dyadic_extension`
+and
+`ZilberPink.Coordinates.FaithfulSpread.extensions_of_finite_orbit`.
+
+### A linear criterion and a separate Hodge condition
+
+On a fixed faithful spread, [SpreadBetti](ZilberPink/SpreadBetti.lean)
+gives two equivalent tests for finite orbit of the moving
+character. One asks for an integral representation of the
+entire classical total group with an integral injection of
+the moving representation along the fiber. The other allows
+both the total representation and the injection to be complex.
+The implication from either inclusion to finite orbit works
+for any fiber variation. It uses an elementary fact in
+[RestrictedCharacters](ZilberPink/RestrictedCharacters.lean).
+For a fixed family of matrices the trace on an invariant
+subspace of fixed dimension has finitely many possibilities
+at each matrix, since all eigenvalues come from the original
+matrix. The traces extend linearly to the span, so testing
+finitely many matrices suffices. Every conjugate of the
+fiber representation embeds in the same restriction.
+
+[SpreadIsometry](ZilberPink/SpreadIsometry.lean) proves that
+the extension from finite orbit preserves the fiber
+polarization. [IntegralRepresentation](ZilberPink/IntegralRepresentation.lean)
+takes an integer basis of the full invariant lattice.
+It gives one rational change of basis for the entire
+subgroup action. [InducedLattice](ZilberPink/InducedLattice.lean)
+clears the denominators of the comparison by one nonzero
+integer. The injected lattice may have finite index in the
+lattice of the distinguished summand.
+
+For a prescribed integral representation, weight, labels
+and rational polarization at the reference point,
+[DeckPeriod](ZilberPink/DeckPeriod.lean) proves an
+equivalence between existence of a variation with those data
+and existence of equivariant polarized horizontal flags on
+the based path cover. The forward construction uses reverse
+parallel transport. [DeckVariation](ZilberPink/DeckVariation.lean)
+descends the flags through local sections and identifies
+the resulting loop matrices exactly.
+
+For the rational moving extension on a finite-index subgroup,
+the additional condition `MovingLift.HasFlags` asks for
+polarized horizontal flags of weight zero on the path cover
+equivariant for this subgroup. It imposes no agreement with
+the moving filtration on the marked fiber.
+[InducedDeck](ZilberPink/InducedDeck.lean) sums translates
+of these flags over cosets with the same change of lattice.
+[SpreadInduction](ZilberPink/SpreadInduction.lean) constructs
+a variation on the stable total model, of rank equal to
+the subgroup index times the moving rank. The identity coset
+gives a Betti inclusion along the marked fiber. The
+[moving Lie comparison](ZilberPink/MRMoving.lean) uses this
+inclusion to recover a local Hodge representation. The
+other cosets can carry different monodromies. Arithmetic
+finiteness is required for the entire induced system.
+The construction needs no algebraic model of a covering
+space for the finite-index subgroup.
+
+[DenseInduction](ZilberPink/DenseInduction.lean) specifies
+the integer matrices on every total loop. Any weight-zero
+variation with exactly those loop matrices yields the same
+local comparison. Testing arithmetic finiteness only for
+that matrix representation on one spread of each faithful
+pullback suffices for finiteness of all optima.
+[AtypicalLocusInduction](ZilberPink/AtypicalLocusInduction.lean)
+restricts the extension and ordinary power comparison
+premises to faithful bases of rank and monodromy
+dimension at least four and domain dimension at least
+two. With the separate higher period geometry premise,
+it derives the atypical locus statement.
+
+The linear criterion supplies neither the horizontal flags
+nor the arithmetic estimates. In particular, the equivalence
+in `SpreadBetti` concerns representations only.
+
+Audit endpoints include
+`ZilberPink.Coordinates.FaithfulSpread.finite_iff_integral_inclusion`,
+`ZilberPink.Coordinates.FaithfulSpread.finite_iff_complex_inclusion`,
+`ZilberPink.Coordinates.Variation.exists_deckFiltration_iff`,
+`ZilberPink.Coordinates.FaithfulSpread.MovingLift.exists_comparison`,
+`ZilberPink.Coordinates.Variation.finiteOptima_of_faithful_induction`
+and
+`ZilberPink.Coordinates.atypicalLocus_of_induced_comparisons`.
+
+### Unconditional instances of the extension
+
+For a stable smooth irreducible model, every marked point,
+including a transcendental one, has a
+[faithful spread with a regular retraction](ZilberPink/SpreadRetraction.lean).
+[SpreadRange](ZilberPink/SpreadRange.lean) keeps the whole
+spread inside the projective image of the model by imposing
+its invariant closure and removing its invariant boundary.
+The same spread works for every variation. The character
+orbit is finite, and [StableLift](ZilberPink/StableLift.lean)
+proves `HasFlags` for every moving extension provided by
+the orbit criterion. Pullback by the retraction gives the
+flags. Its geometric monodromy image ensures bracket
+compatibility, so uniqueness identifies the subgroup action.
+
+More generally, [SpreadGraphMap](ZilberPink/SpreadGraphMap.lean)
+starts with an arbitrary regular map to a stable model.
+On a smooth dense open of the source, the map extends
+regularly to a faithful arithmetic spread of that open.
+The model of the open uses graph coordinates. Every
+variation pulled back from the target extends to the same
+spread and has finite trace orbit there.
+
+A [continuous lift of a plot](ZilberPink/InjectivePlotLift.lean)
+through a locally injective regular map is holomorphic.
+Consequently a regular covering of classical point spaces
+with a finite fiber has the analytic sheets needed for
+direct image. For a stable target,
+[CoverSpread](ZilberPink/CoverSpread.lean) proves finite
+trace orbit on a faithful spread of a dense open for
+**every** variation on the covering source. The direct
+image variation on the target gives the desired Betti
+inclusion and the moving Lie comparison on the entire
+source. Arithmetic finiteness on powers of that direct
+image remains a separate hypothesis.
+
+Audit endpoints include
+`ZilberPink.Coordinates.ModelObj.exists_stable_horizontal_spread`,
+`ZilberPink.Coordinates.ModelObj.exists_spread_pullbacks`,
+`ZilberPink.Coordinates.ModelObj.exists_cover_spread`
+and
+`ZilberPink.Coordinates.DirectImage.Charts.finiteOptima`.

@@ -174,3 +174,78 @@ The `PeriodRational` modules construct this map in stages.
 * `ImageTest`, `ImageOpen` and `Cofinite` show that the image of an irreducible subvariety under a regular map contains a nonempty relative open of its closure. A second auxiliary curve inside the open of regularity gives the dimension, dominance and finite omissions in `Model`.
 
 The theorem does not identify the quotient as a complex space, produce a canonical quotient curve or extend the regular classification map to every point of the base. It does not assert that the auxiliary curve map is finite as a morphism.
+
+## A curve comparison in period dimension one
+
+Let the base be smooth and irreducible, with an integral polarized
+variation of period dimension one. For any smooth auxiliary curve
+surjecting on the fundamental group, `Variation.exists_periodCurveFactor`
+chooses an irreducible component of the equal-period correspondence
+for **actual monodromy**. Over a nonempty Zariski open of the base
+its entire preimage in the component is smooth. The first projection
+there is regular, surjective, has finite fibers and is a covering
+in the complex topology. The second is regular and dominant onto
+the curve. `Variation.exists_curve_factor` includes existence of
+such a curve. The general projection argument in
+`PeriodFactorCollisions` through `PeriodFactorCover` uses common
+local coordinates and excludes the image of the graph boundary.
+
+The result compares the two pullbacks of the variation on this
+cover. `PeriodFactorJoint`, `PeriodFactorParallel` and
+`PeriodFactorPullback` give one reference path whose integral
+isometry matches the splittings after transport along **every**
+common path. Its stabilizer `identificationLoops` in the fundamental
+group of the cover has finite index. `CommonProjectionOpen.index_left`
+bounds the index of the first monodromy image by the size of a
+covering fiber. `PeriodCurveFactor.index_curve` gives finite index
+in the curve monodromy too. `lie_equalities` identifies each
+algebraic monodromy Lie algebra with that before pullback.
+
+In `PeriodFactorFlat`, `PeriodCurveFactor.flat_adjoint` gives a
+global flat family of integral Hodge isometries for any subsystem
+of the generic Lie algebra in the endomorphism variation. This
+includes the moving and fixed adjoint systems. A loop fixing the
+flag at the maximal reference point acts trivially on that Lie
+algebra. For the original variation `flat_of_torsionFree` gives
+the same result under torsion-free monodromy. Uniqueness refers to
+the prescribed reference isometry. In general the comparison on
+the original variation may depend on the path. The proof does
+not algebraize the subgroup `identificationLoops`, construct a
+variation on the image of the period map, or descend along the
+first projection to the original base.
+
+## Finiteness tested on one curve
+
+An independent argument in `PeriodFactorCofinite` and
+`PeriodFactorOptima` works with **any** regular map from a smooth
+irreducible source for which the pulled-back period is nonconstant.
+The map need not be dominant or surjective on fundamental groups.
+It misses only finitely many ambient period values. Generic domain
+dimension is unchanged and the exceptional points pull back exactly.
+`Variation.finiteOptima_iff_nonconstant_one` gives equivalence of
+finiteness of source-defect optima for every closed input on the
+two bases. On a curve only its whole input is needed.
+`Variation.finite_union_iff_nonconstant_curve` identifies this last
+test with the chosen atypical-locus conclusion at any domain level.
+
+`PeriodFactorRealization` allows the moving-adjoint realization
+and the arithmetic estimates on its auxiliary powers to be sought
+for just one such pullback. In the separate case of a local Hodge
+representation of the **full** pullback from a system on an
+arithmetic curve, `finiteOptima_of_curve_measurements` uses
+measurements on that curve and sector comparison when it is
+noncompact. It needs no estimates on higher powers.
+
+`PeriodFactorFaithful` produces a smooth curve with nonconstant
+period and faithful spreads at every point.
+`finiteOptima_iff_faithful_curves_and_higher` reduces arbitrary
+period dimension to testing faithful pullbacks of period dimension
+at least two and faithful curves of period dimension one.
+`PeriodFactorComparison` uses this restriction in
+`CurveAndHigherComparisons` and `InducedCurveAndHigherComparisons`.
+Either comparison hypothesis together with `HigherPeriodGeometry`
+implies `AtypicalLocusConjecture`. Only the sources on which a
+realization is required shrink to curves in period dimension one.
+Their stable total spaces and the ordinary powers requiring
+comparison estimates may have higher dimension. These hypotheses
+remain unproved in general.
