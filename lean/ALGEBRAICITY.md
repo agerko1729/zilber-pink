@@ -2,6 +2,8 @@
 
 Lean proves the set-theoretic form of [Chow’s theorem](https://doi.org/10.2307/2372375) in complex projective coordinates. This is a classical result. The proof concerns point sets. It gives neither a scheme structure nor an equivalence of categories of sheaves.
 
+[ArcResolutionDone](ZilberPink/ArcResolutionDone.lean) proves algebraicity of bounded class counts and transported loci for every smooth model in this library. The proof uses [local holomorphic lifts](QUOTIENT.md#period-closures-on-arbitrary-smooth-bases). It leaves open the full algebraic space of pairs in [Cattani, Deligne and Kaplan](https://arxiv.org/pdf/alg-geom/9402009#page=2).
+
 ## The result
 
 Let $S\subset\mathbb C^n$ contain the origin and be stable under scalar multiplication. At each **nonzero ambient point**, assume that on some neighborhood $S$ is exactly the common zero set of finitely many holomorphic functions. Points outside $S$ matter in this hypothesis. It implies closedness. No equations are needed at the vertex.
@@ -31,4 +33,4 @@ In a [cone presentation](ZilberPink/ConeBoundary.lean) the nonzero representativ
 - [Sufficient extension hypothesis](ZilberPink/BoundaryFlags.lean). At such a point suppose the nearby filtrations are represented by one holomorphic frame germ with a polarizable limiting flag, allowing pointwise integral isometries. The isometries need no compatibility. This gives the boundary equations for each integral tensor orbit. Assuming these germs along the whole approached boundary gives `ClosedTransported`.
 - [Counting classes](ZilberPink/ClassCounts.lean). In weight zero, for each bound $K$ let $c_K(x)$ count the bounded integral Hodge classes at $x$. Zariski closedness of all sets $\{c_K\ge l\}$ suffices for `HasBoundedComponents`. On a stratum of minimum count the membership of a point in an invariant selection image is locally constant. Classical connectedness and density of relative Zariski opens then give closedness by Noetherian induction. [The boundary flag hypothesis](ZilberPink/BoundaryCounts.lean) gives these closed count thresholds.
 
-**Unproved here** are the boundary estimates for general degenerations and the construction of the finite algebraic space of pairs. A polarizable limiting flag cannot be assumed for a general degeneration.
+The count thresholds above now follow without the boundary flag hypothesis. The construction of the finite algebraic space of pairs remains open. A polarizable limiting flag cannot be assumed for a general degeneration.

@@ -125,3 +125,254 @@ Keep fixed the coordinates of the test point that are already algebraic. On a cl
 The [regular patch theorem](ZilberPink/AdherenceRegular.lean) holds at **every** point of a local analytic zero set. In any neighborhood there is a regular chart for the full germ at a nearby point. Any analytic subset of the neighborhood that contains this chart germ contains the original point. The proof uses a finite Weierstrass projection, induction on the ambient dimension and holomorphic branches over a generic parameter. A [single fixed window](ZilberPink/AdherenceTests.lean) works for every test subset. The patch can be [recentered](ZilberPink/AdherenceShift.lean) while retaining the original reference point.
 
 [Baire category](ZilberPink/AdherencePiece.lean) finds a smaller patch in one piece of the countable cover. [Continuous images](ZilberPink/AdherenceImages.lean) of countably many sigma-compact spaces suffice. A [coordinate projection](ZilberPink/AdherenceSlice.lean) with invertible differential and nearby algebraic values isolates a point there. The preceding argument forces **all** its coordinates to be algebraic. The restart can use a different presentation. [Full rank](ZilberPink/AdherenceSubmersion.lean) and containment in the regular locus germ suffice for the restarted image to fill the germ. Its polynomial relations hold at the original point, which is [generic in the chart](ZilberPink/AdherenceGeneric.lean). Thus the earlier [separation theorem](ZilberPink/QCLeaf.lean) applies. The character cover is open, and stabilizer index is constant along paths. This gives the claimed index at the specified mark.
+
+## Specialization and nearby conjugates on curves
+
+These results concern algebraic points, fields, heights and embeddings. They supply no Hodge or Galois trace comparison for the points they produce.
+
+### Varying coefficient fields and prescribed prime ideals
+
+The coprimality restriction can be removed when the extra field has small generators. Write `U = u^δ`. The field E must contain i, have absolute degree at most U and be generated over ℚ by elements of **unnormalized** natural logarithmic height at most U. The chosen prime ideal P of its ring of integers contains a positive rational integer `k ≤ exp U`. For a bounded one-dimensional independent residue coordinate and any exponent `κ > g`, [`LocalPacket.exists_simultaneous_returns`](ZilberPink/LocalPacketReturns.lean) gives positive ε and δ **before** the index, field and prime. Eventually one value z works at the fine radius simultaneously for every monic integral polynomial cover of positive degree reducing to a power of X modulo P. Its absolute degree budget d and normalized binary height budget h satisfy `d (h + u^ε) ≤ (u^κ)^(1−ε)`. The [packets](ZilberPink/LocalPacketMass.lean) fix E and z and carry a prescribed lift to each other lift, with normalized mass at least `(h + u^ε) / (cover degree × (u^κ)^(1−ε))` in every sufficiently large number field. There is no bound here on the height of an arbitrary lift.
+
+The [small generators](ZilberPink/LocalPacketGenerators.lean) give a rational spanning family of algebraic integers with bounds at all embeddings. [Rounding in a rational basis](ZilberPink/LocalPacketSpan.lean) produces a small element of P outside P². The [Gaussian polynomial rounding](ZilberPink/LocalPacketTarget.lean) preserves this constant term modulo P². [Conjugate coefficient estimates](ZilberPink/LocalPacketConjugates.lean) and the [product of root heights](ZilberPink/LocalPacketHeight.lean) give the strict cost saving. [`low_coefficient_fields`](ZilberPink/LocalPacketCoefficients.lean) constructs suitable fields containing the coefficients of any fixed finite family of low-height polynomial sequences, even when the supplied ambient fields have further generators of uncontrolled height.
+
+### Plane covers
+
+[Totally ramified plane covers](ZilberPink/RamifiedPlane.lean) are allowed at the same cost. Write the equation as `F(x,Y)`, with x the projected coordinate. It is monic of fixed positive degree b in Y over the ring of integers of E. The fiber at zero reduces to `Y^b` modulo P. We require `F(x,0)=x q(x)` with `q(0) ∉ P`. This includes [`Y^b = x q(x)`](ZilberPink/RamifiedPowers.lean) and the example `Y² = x³ − x`. [`exists_radical_returns`](ZilberPink/RamifiedRadicals.lean) chooses a prime away from a common integral multiple of the linear terms, under a bound on that multiple’s unnormalized logarithmic height. These are conditions on the cover, beyond geometric connectedness.
+
+The [resultant](ZilberPink/RamifiedProduct.lean) of the Eisenstein approximation polynomial and F, eliminating x, is the product of all specialized fiber polynomials. It is [Eisenstein](ZilberPink/RamifiedIrreducible.lean) at P. Distinct factors then cannot share a root, so the [field automorphism](ZilberPink/RamifiedOrbit.lean) taking a prescribed lift to another over the same projected value also fixes that value. This gives [simultaneous packets](ZilberPink/RamifiedReturns.lean) and [interior arithmetic probes](ZilberPink/RamifiedProbes.lean) on the one-dimensional inverse sheet. The [low coefficient field and a prime above two](ZilberPink/RamifiedLowFields.lean) can be chosen from any fixed finite family of low-height equations. The prime conditions on any particular cover still need verification.
+
+### Inert and ramified fibers
+
+An alternative sufficient test is irreducibility of the fiber at zero modulo
+the chosen prime. Monicity and constant positive degree in the fiber variable
+are required. The proof uses a linear change of the fiber variable when the
+first coefficient in the base variable vanishes modulo the residual fiber
+polynomial. The derivative of that polynomial survives because the residue
+field is perfect. The more general test in
+[InertFiber](ZilberPink/InertFiber.lean) allows multiplicity at one residual
+prime factor under additional divisibility and transversality conditions.
+
+[InertTemplates](ZilberPink/InertTemplates.lean) combines these tests with
+the two ramification criteria. In
+[InertProbes](ZilberPink/InertProbes.lean) the chosen sequence and its
+positive saving exponent work for every subpower overhead in the covering
+degree. If the polynomial degree is at most the relative degree times that
+overhead, the lower bound on normalized mass uses only the relative degree.
+The packets fix the projected value, coefficient field, and entire presented
+tuple. A starting lift and an equivariant presentation are required. The
+initial coefficient field and prime data must satisfy the stated subpower
+bounds. The residue dimension of the entire input tuple must be one.
+
+Useful declarations in `ZilberPink` include
+`Precision.LineApprox.LocalPacket.Plane.Inert.orbit`,
+`Precision.LineApprox.LocalPacket.Plane.Datum.Simultaneous.relativePackets`
+and
+`Coordinates.Variation.ArithmeticPatch.Representative.FineData.exists_relative_probes`.
+
+### Mass from several nearby projected conjugates
+
+[ClusterReturns](ZilberPink/ClusterReturns.lean) removes the bounds on
+the coefficient field generators and the prime from a one-variable mass
+estimate. Only the degree of the coefficient field is charged. The
+projected value can vary inside the specified approximation disk.
+The theorem first chooses the saving and a positive field-degree exponent,
+then a degree parameter m for the index. For any field and prime data of
+the allowed degree, and every sufficiently large N, there are at least N
+distinct projected conjugates in the disk. Each has field-degree bound
+[E : ℚ] m N. The threshold on N may depend on all of these data.
+
+Rounding in multiples of high powers of two coprime polynomials
+accommodates the congruence at the chosen prime. The proof counts
+nearby roots through the ratio of Mahler measures on two concentric
+circles. An outside root contributes the same factor to both products.
+A separate estimate on the unit disk controls sizes at all embeddings.
+
+For every [admissible cover](ZilberPink/ClusterCovers.lean), start at
+any point above any projected conjugate in the cluster. Prescribe one
+lift above each conjugate. The normalized mass of the embeddings
+fixing E and making one of those prescribed moves is at least
+(h + u^ε)/(b k^(1−ε)), with h the projected height bound, b the
+specialized polynomial degree and k the fine scale. This estimate works
+in any larger number field containing the starting data. The N
+distinct projections cancel the extra factor N in the degree bound.
+The argument also applies directly to an equation with transitive
+specialized fiber and coefficients defined over the indicated field
+and projection. It places no height bound on the auxiliary lifts.
+
+Useful declarations in `ZilberPink.Precision.LineApprox.LocalPacket.Cluster`
+include `count`, `Data.exists_cluster`, `ConjugateSet.packets` and
+`exists_returns`.
+
+### Cyclotomic specialization of a curve
+
+[CycloSpecialization](ZilberPink/CycloSpecialization.lean) proves the
+following form of Hilbert irreducibility. Fix a number field E inside ℂ
+and a monic polynomial F in Y over E[T] of positive Y-degree.
+Suppose F(T^j,Y) is irreducible for every positive integer j. Then
+F(ζ,Y) is irreducible over E(ζ) for every primitive root ζ of
+sufficiently large prime order. The threshold depends on F and E.
+The theorem concerns just these conductors and this finite compositum.
+For the broader context see
+[Dvornicich and Zannier, *Cyclotomic Diophantine problems*](https://arpi.unipi.it/handle/11568/112812)
+and [Ferretti and Zannier, *Equations in the Hadamard ring of rational functions*, Step 3](https://www.numdam.org/article/ASNSP_2007_5_6_3_457_0.pdf#page=9).
+
+The proof implements the sparse-expression method of Loxton at prime
+conductor. Fourier orthogonality bounds the variance of the integral
+coordinates of a cyclotomic integer. After rounding their mean, only
+a bounded number of coefficients remain. To handle additional
+constants, [CycloMoments](ZilberPink/CycloMoments.lean) expresses one
+element as a linear combination of integral traces. A projector
+formed from the minimal polynomial of a primitive element singles
+out the original embedding. This argument allows the two fields
+to intersect. Denominators and the sizes of the conjugates of monic
+factor coefficients are bounded uniformly in the conductor.
+Simultaneous approximation of the surviving exponents then lifts
+a factorization to an identity on a power substitution.
+
+The [unramified criterion](ZilberPink/CycloUnramified.lean) discharges
+the power condition when F is irreducible and F(0,Y) is separable.
+More generally, eliminate X from a monic irreducible plane equation
+and Q(X) = T R(X), with Q monic irreducible of degree greater than
+that of the nonzero R and of the branch test of the plane equation.
+An integral shear separates the values above the roots of Q. For a
+factorization after substituting T^j, eliminate T from each factor.
+Irreducibility of the original plane equation forces it to divide
+one of the two elimination polynomials. At zero that factor must
+then contain all the distinct roots of the pushed equation. Their
+number rules out a nontrivial factorization.
+
+[CycloCover](ZilberPink/CycloCover.lean) makes the specialization
+simultaneous for any finite set of these plane equations. At each
+root X of Q − ζR the roots in Y are distinct and are conjugate
+under automorphisms of ℂ fixing E and X. There is no bound on the
+prime and no congruence hypothesis on the cover.
+
+Useful declarations in `ZilberPink.CycloSpecialization` include
+`Primitive.uniform_sparse`, `irreducible_specialization`,
+`power_of_separable`, `irreducible_at_prime` and `simultaneous`.
+
+### A strict height saving with simultaneous specialization
+
+In [ConductorReturns](ZilberPink/ConductorReturns.lean),
+`Precision.LineApprox.LocalPacket.Cluster.exists_cyclotomic_returns`
+applies to a **single** bounded, moderate projected coordinate with
+independent residue at the given scale. Write (k) for the finer
+scale. The saving exponent ε and the permitted exponent δ for
+growth of the degree of the coefficient field are positive and chosen
+before the index. At each sufficiently large index in the ultrafilter,
+one may prescribe a number field E inside ℂ containing ℚ(i) and of
+degree at most (u^δ), and any finite list of positive-degree monic
+irreducible equations over E[X].
+
+The resulting finite set S consists of distinct conjugates over E
+within the prescribed fine radius of the target. Its size can exceed
+any requested bound. All listed equations have separable transitive
+fibers at every point of S. For one equation of degree b, start at
+any root above any point of S and prescribe one target root above
+each point of S. In every sufficiently large number field the
+fraction μ of embeddings fixing E and sending the starting pair
+to one of the prescribed pairs satisfies
+
+    h + u^ε ≤ b k^(1−ε) μ.
+
+Here h bounds the absolute logarithmic height of the **projected**
+coordinate. The simultaneous assertion concerns the choice of S.
+The estimate on μ is for one equation at a time. It has no height
+bound on the target roots.
+
+[ConductorModel](ZilberPink/ConductorModel.lean) constructs the
+irreducible pencil required for cyclotomic specialization, allowing
+its degree to grow after the list is given. The archimedean
+coefficient estimate grows linearly in the exponent after taking
+logarithms. [ConductorSet](ZilberPink/ConductorSet.lean) counts
+distinct projections across the primitive-root conjugates over E.
+The denominator of the mass estimate grows by the same factor.
+Neither the conductor nor the height of a generator of E needs
+an upper bound. The intermediate one-index theorem is
+`Precision.LineApprox.LocalPacket.Cluster.Data.simultaneous`.
+
+### Full tuples on affine curves
+
+[PacketCurveReturns](ZilberPink/PacketCurveReturns.lean) gives a
+common automorphism transporting **every coordinate** of a prescribed
+tuple across any two projections in the cluster. Its input is a
+presentation of the allowed sets V(z) of tuples above a single
+projected coordinate z. It permits equations with variable leading
+coefficient. Two ways of obtaining the presentation are proved.
+
+* In [PacketCurvePrime](ZilberPink/PacketCurvePrime.lean), the
+  vanishing ideal of the pairs (z,v) over E is prime and each
+  coordinate satisfies some equation of positive degree over E[z].
+* In [PacketCurvePresentation](ZilberPink/PacketCurvePresentation.lean),
+  the tuples form the graph of a holomorphic branch on a connected
+  open set, with the same coordinate dependence.
+
+Multiply each coordinate by the corresponding leading coefficient.
+All these new functions are integral over E[z]. The finitely many
+tests needed are sums of the coordinates weighted by successive
+powers of a nonnegative integer. In each fiber some test distinguishes
+any given target from every other candidate. Irreducibility over E or
+the identity theorem selects a common irreducible monic equation for
+each test. The cluster size can be chosen large enough to avoid all
+the zeros of the leading coefficients.
+
+Starting with any allowed tuple above one projection, prescribe one
+allowed tuple at **each** point of the cluster. The same estimate
+for the projected height holds with b any upper bound on the number
+of conjugates of the starting tuple over E and its projection. The
+product of the original coordinate degrees is one such bound.
+The [field degree lemma](ZilberPink/PacketCurveDegree.lean) uses
+restriction of embeddings and the extension of each embedding to
+a complex automorphism. The estimate persists upon enlarging the
+number field. The allowed sets must be inhabited in order to make
+these choices. The presentation alone does not assert this.
+
+Useful names in `Precision.LineApprox.LocalPacket.Cluster.Curve`
+include `PrimeOver.presentation`, `presentation_branch`,
+`field_of_orbit` and `exists_returns`.
+
+### Fine returns on a one-dimensional inverse sheet
+
+[CoverReturnBranch](ZilberPink/CoverReturnBranch.lean) proves the
+height saving for the **whole** tuple on a fine inverse sheet with
+one bounded independent projected coordinate. The field required for
+the equations of the branch has subpower degree. Every sufficiently
+large index in the ultrafilter admits this field, and every prescribed
+extension E up to the permitted degree works as well. For each
+projection z in the cluster, write h for a common bound on the
+absolute logarithmic heights of the coordinates of the actual
+inverse lift. If μ is the fraction of embeddings fixing E and
+carrying z and the entire lift to a projection in the cluster and
+its lift on the same analytic sheet, then
+
+    h + u^ε ≤ k^(1−ε) μ.
+
+This holds in every number field containing a suitable common
+field. [CoverReturnProbes](ZilberPink/CoverReturnProbes.lean) gives
+these packets for an interior representative with the prescribed
+marking discrepancy and valid probes throughout the cluster.
+The dimension restriction applies to the residue of the **complete
+tuple**, including the frame entries. Having a curve as base does
+not by itself imply this restriction.
+
+[CoverReturnSheet](ZilberPink/CoverReturnSheet.lean) also allows
+arbitrary extra coordinates in an affine curve presentation. The
+mass inequality for a prescribed tuple of extra coordinates charges
+a factor b on the right. Here b need only bound their conjugates
+over E, z and the point on the inverse sheet. For example, take
+the tuples to include the underlying point and its lift on a cover
+defined over E. Equivariance and a bound b on the number of points
+in the fiber suffice. This assertion permits all choices of target
+tuples in the given presentation, so choices projecting to the
+desired sheet are allowed. The existence of such choices is required
+when using this version. There is no estimate on the heights of
+additional cover coordinates. The loss in lifting the projected
+height and in adjoining the underlying point is subpower and is
+absorbed by halving the saving exponent.
+
+Useful names in `Precision.Locus.MaximalSystem` include
+`exists_branch_field`, `exists_branch_returns`,
+`fiberBound_of_finite_fiber` and `exists_cover_returns`. The probe
+result is
+`Coordinates.Variation.ArithmeticPatch.Representative.FineData.exists_branch_probes`.

@@ -139,6 +139,7 @@ import ZilberPink.ConstantPacketReturns
 import ZilberPink.CountableCurve
 import ZilberPink.CountableFlagOrbits
 import ZilberPink.CountableOptima
+import ZilberPink.CoverReturnProbes
 import ZilberPink.CoverSpread
 import ZilberPink.CrossingPrincipal
 import ZilberPink.CrossingPullback
@@ -217,6 +218,7 @@ import ZilberPink.HCSubobject
 import ZilberPink.HeightCost
 import ZilberPink.HorizontalCoverMoving
 import ZilberPink.ImageCurves
+import ZilberPink.InertProbes
 import ZilberPink.JointCuspVariation
 import ZilberPink.JointDominanceSimple
 import ZilberPink.JointDominanceTargets
@@ -228,6 +230,7 @@ import ZilberPink.LieSubpower
 import ZilberPink.LineApproxProbes
 import ZilberPink.LocalInertiaMaximal
 import ZilberPink.LocalLattice
+import ZilberPink.LoopProjectionConclusion
 import ZilberPink.LowDomainOptima
 import ZilberPink.LowRank
 import ZilberPink.MDMonodromy
@@ -297,6 +300,7 @@ import ZilberPink.RelativeLineBetti
 import ZilberPink.RelativeRootDistance
 import ZilberPink.RelativeTailGaussian
 import ZilberPink.RepresentationTrace
+import ZilberPink.ResolvedComparisons
 import ZilberPink.RiemannArithmeticEquivariant
 import ZilberPink.RiemannArithmeticMarkedCurve
 import ZilberPink.RiemannCurveChange
@@ -317,6 +321,7 @@ import ZilberPink.SpecialComponent
 import ZilberPink.SplitCharactersSpread
 import ZilberPink.SpreadExact
 import ZilberPink.StableLift
+import ZilberPink.SubperiodRelation
 import ZilberPink.SurjectiveConjecture
 import ZilberPink.TSArithmetic
 import ZilberPink.TSVariation
@@ -334,6 +339,11 @@ import ZilberPink.VeryGeneralGroup
 import ZilberPink.VolumePerturbation
 import ZilberPink.WallPlotFull
 import ZilberPink.WeightTwoComparison
+import ZilberPink.WeilEnergyEquations
+import ZilberPink.WeilEnergyMinimum
+import ZilberPink.WeilPacketReturns
+import ZilberPink.WeilResidueArithmetic
+import ZilberPink.WeilTraceMarked
 import ZilberPink.YACompatible
 import ZilberPink.YARealization
 import ZilberPink.YARectangle
@@ -379,6 +389,7 @@ import ZilberPink.ZVAtlas
 import ZilberPink.ZVFunctional
 import ZilberPink.ZVLine
 import ZilberPink.ZVRecenter
+import ZilberPink.ZilberPinkConjecture
 
 /-!
 # Partial Lean formalization of the integral Zilber–Pink argument

@@ -1,6 +1,6 @@
 # Energy and integral characters on a punctured line
 
-The [manuscript, §3](../main.tex) uses positivity, short traces, variation of the minimum and a mass estimate to lift characters. Lean proves [the weak sign for $-1/E$](#the-reciprocal-sign-for-the-whole-energy-infimum) by a discrete comparison of trial metrics. The [stabilizer theorem](ZilberPink/CharacterPositiveIndex.lean) has no analytic sign or harmonic existence hypothesis. The arithmetic application still requires the stated degree, energy and configuration bounds.
+The [manuscript, §3](../main.tex) uses positivity, short traces, variation of the minimum and a mass estimate to lift characters. Lean proves [the weak sign for $-1/E$](#the-reciprocal-sign-for-the-whole-energy-infimum) by a discrete comparison of trial metrics. The [stabilizer theorem](ZilberPink/CharacterPositiveIndex.lean) has no analytic sign or harmonic existence hypothesis. For [nearby Hodge characters](#weil-energy-on-marked-punctured-planes), the initial energy bound is now automatic. The arithmetic application still requires degree and configuration bounds.
 
 ## Marked fiber
 
@@ -510,3 +510,23 @@ The derivatives of all inverse motions send the two unit directions into that ba
 #print axioms ZilberPink.Energy.Dirichlet.Deformation.wholeEnergy_reciprocal_sign
 #print axioms ZilberPink.Energy.Characters.Family.reciprocalSign
 ```
+
+## Weil energy on marked punctured planes
+
+[§3.1 of the manuscript](../main.tex#L1187) allows locally $W^{1,2}$ maps to $\mathrm{GL}_r(\mathbb C)/\mathrm U(r)$. In Lean, [the competitors](ZilberPink/YFWhole.lean) are equivariant, positive definite Hermitian matrix fields $H$ of class $C^1$ in flat coordinates, with integrable density. The energy is the integral on the base of
+$$
+\tfrac1{16}\Re\operatorname{tr}\big[(H^{-1}H_x)^2+(H^{-1}H_y)^2\big].
+$$
+The normalization uses the metric matrix in place of a frame. Equality of the two infima for the two classes of competitors has not been formalized.
+
+For any pure polarized integral variation of rank $r$ on $\mathbb C\setminus P$, and any mark there, [the Weil metric attains the Lean infimum](ZilberPink/WeilEnergyMinimum.lean). [Its energy is at most](ZilberPink/WeilEnergyBound.lean) $C(r)|P|^2$. The finite punctures can be arbitrarily close. Infinity is already omitted. For $P=\varnothing$ the energy is zero. The more general planar result uses an [equivariant map to based path classes](ZilberPink/WeilEnergyMetric.lean) whose projection preserves holomorphic disks.
+
+In the [reference marking](ZilberPink/WeilEnergyFrame.lean), $H=Q^t h(i)$ for the Weil operator $h(i)$. For an operator acting by fixed scalars on these components, [its holomorphic derivative](ZilberPink/WeilHarmonicLower.lean) maps each component into the one a step lower. If $A$ acts by $2p-w$ on the component of index $p$, the [two logarithmic derivatives](ZilberPink/WeilHarmonicConjugation.lean) are $H^{-1}\partial H=-\partial A$ and $H^{-1}\bar\partial H=\bar\partial A$. Commuting mixed derivatives gives [zero tension](ZilberPink/WeilHarmonicTension.lean). For integrability, [paired norm estimates](ZilberPink/WeilDiskPair.lean) and [successive harmonic approximations](ZilberPink/WeilDiskDyadic.lean) give a [derivative bound on disks](ZilberPink/WeilDiskSpeed.lean) uniform in the weight, Hodge indices and polarization. [Integration using annuli](ZilberPink/WeilEnergyArea.lean) gives the bound independent of separation.
+
+### Which hypotheses have been removed
+
+For geometric systems the [energy guide's conditional lifting statements](ENERGY.md#bounds-from-equations-on-a-parameter-curve) can be strengthened. The [reciprocal sign](ZilberPink/DirichletIterationSign.lean) is already proved. A [nearby Hodge character](ZilberPink/WeilTraceNearby.lean) is an integral trace function pulled back from a rank-$r$ variation by a plane diffeomorphism taking punctures and mark to punctures and mark. Both maps are $C^1$ and the forward derivative differs from the identity in operator norm by at most $1/16$ everywhere. There are only finitely many such characters on each fixed marked plane.
+
+For [§§3.2–3.3](../main.tex#L1479), [the reduced and integral character covers agree](ZilberPink/WeilTracePrecision.lean) if $m>C(r)K^{232}$ and the initial trace admits a nearby Hodge realization. The parameter cover has finite fiber and holomorphic puncture branches. The budget $K$ bounds the rank, puncture counts, marked parameter scale, reduced degree and the [configuration bounds along the truncations](ZilberPink/CharacterPrecision.lean). It includes the additive units in the theorem. A separate energy budget or positive period assumption is unnecessary. For the root systems of [§7.1](../main.tex), [automatic-mark](ZilberPink/WeilEnergyEquations.lean) and [prescribed-mark](ZilberPink/WeilTraceMarked.lean) tests allow varying realizations. Equation and clearing sizes must be subpower in the precision, and invariance of the reduced label remains a hypothesis. Whole-plane attainment at a Hodge parameter gives no smooth family of minimizing metrics at other parameters.
+
+See the [criterion for trace residues on a fixed curve](TRACE.md#a-finite-arithmetic-test-on-a-fixed-curve).

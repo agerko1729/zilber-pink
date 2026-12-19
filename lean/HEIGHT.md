@@ -170,3 +170,11 @@ Here $H$ bounds the normalized binary logarithmic height of $z$, $k=u^\kappa$, a
 Enlarging a packet field preserves the estimate. Requiring the embeddings to fix an arbitrary extra field of constants is a different condition. The argument does not establish that condition, treat general connected covers or higher-dimensional projections, or construct the arithmetic measurement of the jet filtration.
 
 The return can also fix further constants. Under the same hypotheses, [`exists_simultaneous_returns_over`](ZilberPink/ConstantPacketReturns.lean) gives uniform positive exponents ε and δ. Eventually it works for **every** embedded number field E of degree at most `u^δ`, without bounding the heights of its generators. The point can depend on E. Its cost satisfies `[E:ℚ] d (h + u^ε) ≤ k^(1−ε)`. All the covers in the preceding criterion whose degree is coprime to the index of the pointwise stabilizer of E in Aut(ℂ/ℚ(i)) work simultaneously. Each [packet](ZilberPink/ConstantPacketMass.lean) fixes E, i and the projected point. When E contains i, [the index](ZilberPink/ConstantPacketDegree.lean) is `[E:ℚ(i)]`. Choosing the approximation degree coprime to this index lets the stabilizer act transitively on the roots of each allowed composition by [orbit counting](ZilberPink/ConstantPacketOrbit.lean).
+
+## Comparing marked and intrinsic heights
+
+On a smooth irreducible model stable over the algebraic numbers, fix a reference lattice. [ResolvedHeight](ZilberPink/ResolvedHeight.lean) proves that, uniformly for arithmetic irreducible subvarieties $Z$, there is a generic marking whose height is at most
+$$
+(2+\operatorname{chartCost}(Z))^N\operatorname{intrinsicHeight}(Z).
+$$
+A reverse inequality costs a constant independent of $Z$. In particular, polynomial bounds for either notion of height on a family are equivalent. The [boundary atlas](QUOTIENT.md#local-monomialization-and-finite-boundary-atlases) is now available for every such model. [ResolvedComparisons](ZilberPink/ResolvedComparisons.lean) gives sector references and proves equivalence of `ComparedPowers` and `MeasuredPowers` on a stable model. The argument does not bound the intrinsic height itself by the chart cost.

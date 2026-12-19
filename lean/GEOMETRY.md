@@ -56,6 +56,6 @@ Consider what happens if removing the exceptional set makes the image meagre. [N
 
 ## What remains
 
-On a smooth base the geometric input still needed for this proof is **algebraicity of the transported loci**. This reduces to the weight-zero bounded class theorem of [Cattani–Deligne–Kaplan](https://arxiv.org/pdf/alg-geom/9402009#page=2) through the [bounded component property](ZilberPink/BoundedClasses.lean). [Chow algebraicity and the boundary criterion](ALGEBRAICITY.md) give the property on all smooth projective bases and on smooth quasi-projective models with suitable local extensions of the filtration. The noncompact case in general is open here.
+[ArcResolutionDone](ZilberPink/ArcResolutionDone.lean) proves algebraicity of bounded class counts and transported loci for every smooth model in this library. The proof uses [local holomorphic lifts](QUOTIENT.md#period-closures-on-arbitrary-smooth-bases). It leaves open the full algebraic space of pairs in [Cattani, Deligne and Kaplan](https://arxiv.org/pdf/alg-geom/9402009#page=2).
 
 [ComparisonInputs](ZilberPink/ComparisonInputs.lean) combines these results with finiteness of the optima on the base and on the test input, or with [arithmetic comparison families](COMPARISON.md) that would imply the finiteness. The [quotient guide](QUOTIENT.md) explains the singularity test, its low-dimensional cases and the remaining comparison with a reduced analytic image.
