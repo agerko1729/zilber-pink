@@ -2,6 +2,8 @@
 
 **Open.** The kernel checks the equivalence [analyticZilberPink_iff_polynomial](ZilberPink/PolynomialZilberPink.lean). Neither side has been proved here. The [left side](ZilberPink/AnalyticZilberPink.lean) uses the integral lattice sheaf and the reduced analytic function sheaves on period closures in the coordinate models. See the [comparison with conventional formulations](SCOPE.md#comparison-still-needed).
 
+Lean proves [finiteness at each fixed intrinsic Hodge height](HEIGHT.md#bounded-height-on-smooth-bases) on every smooth irreducible base in the model. Two [equivalent open estimates](HEIGHT.md#two-equivalent-open-estimates) ask for a height-independent degree bound in the point test or a height bound restricted to optimal singletons with fixed factors allowed. The arithmetic test reduces to [countably many assertions](PROJECTIONS.md#rational-bases-and-finitely-many-variations-per-rank).
+
 ## What would suffice
 
 Let $B=\{t\in\mathbb C^d:P(t)\ne0\}$ for a nonzero polynomial $P$ with arbitrary complex coefficients. Consider a polarizable integral pure variation $W$ of weight zero on $B$. Write $a(B)$ for its generic Mumford–Tate orbit dimension and $a(x)$ for the fiber orbit dimension. It suffices to test systems with all three properties below.
@@ -43,3 +45,18 @@ Lean proves that this test is [equivalent](ZilberPink/AffineArithmeticConclusion
 ## The thrice-punctured sphere
 
 For the period-dimension-at-most-one part over stable bases a [single arithmetic curve](CURVES.md#one-arithmetic-base-for-period-dimension-at-most-one) suffices. The reduction uses the polynomial construction in [Belyĭ, Theorem 1](https://www.mathnet.ru/eng/sm633), and includes a [cubic example](ZilberPink/BelyiWitness.lean) with a strict point drop. The arithmetic curve test itself is open.
+
+## Rational bases and finitely many variations per rank
+
+[`rationalWholeTest_iff_moving`](ZilberPink/RationalPowerReduction.lean) identifies two equivalent open assertions in the reduction of [§8](../main.tex). In both, the base is $B=\{x\in\mathbb C^d:q(x)\ne0\}$ for a nonzero polynomial $q$ with rational coefficients. The variations are integral and polarized. Their Hodge filtrations need no arithmetic presentation. [An optimum](ZilberPink/Order.lean) minimizes the defect $e(Z)=a(Z)-\dim Z$ strictly against every larger irreducible closed subvariety in the input. Here $a(Z)$ is the maximum point orbit dimension on $Z$.
+
+* [`RationalWholeTest`](ZilberPink/AffineRationalTest.lean) asks for finitely many optima on the whole base, for every weight-zero variation.
+* [`RationalMovingTest`](ZilberPink/RationalPowerTest.lean) asks for finitely many optima on **each closed input defined over $\overline{\mathbb Q}$**. It tests weight-zero systems of lattice rank $r\ge4$ with positive period dimension and $a(B)\ge2$. The Lie algebras of algebraic monodromy and the generic Hodge group agree, have dimension $r$, and annihilate no common nonzero vector. No generic immersivity is required.
+
+All competitors are complex subvarieties. The assertion does not include descent of the optima. By [`rationalMovingTest_iff_stable`](ZilberPink/RationalPowerReduction.lean), either test is equivalent to finiteness for every weight and every complex closed input on all smooth irreducible models stable over $\overline{\mathbb Q}$.
+
+Each ordinary power has [one rational defining polynomial](ZilberPink/RationalPowerPolynomial.lean), the product in separate variable blocks. The [regular isomorphism](ZilberPink/RationalPowerAction.lean) respects automorphisms fixing $\overline{\mathbb Q}$, which permits transfer of arithmetic inputs. The [moving adjoint](ZilberPink/RationalPowerInvariants.lean) has no infinitesimal invariants by injectivity of its bracket representation. This holds on its external powers. [Every finite-orbit vector](ZilberPink/RationalPowerFixed.lean) is annihilated by the monodromy Lie algebra, so in these systems even a finite orbit forces the vector to vanish. An [equivalent test](ZilberPink/RationalPowerInputs.lean) uses the absence of any nonzero integral subsystem of period rank zero. [Testing all powers](ZilberPink/ABZMoving.lean) restores the fixed factor for general variations.
+
+[Equal loop traces](ZilberPink/RationalPowerTraces.lean) determine the entire defect function for systems of common weight with full monodromy Lie algebra. In this case the moving adjoint gives the original orbit dimension on every subvariety. Loop comparisons in both directions give the two inequalities. The [finite character theorem](ZilberPink/AADFinite.lean) thus yields [finitely many representative variations](ZilberPink/RationalPowerRepresentatives.lean) per base and lattice rank, chosen independently of the input. It suffices to test irreducible arithmetic inputs $Y$ of positive period dimension with a point $x\in Y$ such that $a(Y)-a(\{x\})\ge2$. Smaller spreads [force all optima to be maximal components](ZilberPink/OrbitSpread.lean).
+
+[`RationalMovingTest.countable_index` and `rationalWholeTest_iff_countable`](ZilberPink/RationalPowerCountable.lean) package the remaining assertions as a countable family, one finiteness assertion for each base, representative and input. The selection is noncomputable. These results give no effective list, bound on the number of optima, or proof of the remaining assertions.

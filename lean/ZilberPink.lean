@@ -163,6 +163,7 @@ import ZilberPink.CurveReduction
 import ZilberPink.CuspLatticeFull
 import ZilberPink.CuspSymmetryFinite
 import ZilberPink.CuspSymmetryStrip
+import ZilberPink.DegreeZilberPink
 import ZilberPink.DirichletBoundaryEnergy
 import ZilberPink.DirichletDistanceCompact
 import ZilberPink.DirichletHarmonicWhole
@@ -289,7 +290,11 @@ import ZilberPink.ODReverse
 import ZilberPink.OGComparison
 import ZilberPink.OJLinearMap
 import ZilberPink.OPDescent
+import ZilberPink.OptimalPointHeight
 import ZilberPink.OrbitGerm
+import ZilberPink.OrbitLineSmall
+import ZilberPink.OrbitPacketsCoarse
+import ZilberPink.OrbitPacketsFine
 import ZilberPink.OrbitSpread
 import ZilberPink.ParameterImageCurve
 import ZilberPink.PatchComparison
@@ -327,6 +332,7 @@ import ZilberPink.QuotientExtension
 import ZilberPink.QuotientFiniteness
 import ZilberPink.RHConnection
 import ZilberPink.RTGraded
+import ZilberPink.RationalPowerCountable
 import ZilberPink.ReachableReturns
 import ZilberPink.ReadingTangentLower
 import ZilberPink.RealLieArc

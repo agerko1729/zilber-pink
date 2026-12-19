@@ -146,6 +146,78 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.Tensor.basisFormats
+#print ZilberPink.Coordinates.PointDegreeBound
+#print ZilberPink.Coordinates.OptimalPointHeightBound
+#print ZilberPink.Coordinates.RationalMovingTest
+#check ZilberPink.Coordinates.Tensor.exists_detector_in_basisFormats
+#print axioms ZilberPink.Coordinates.Tensor.exists_detector_in_basisFormats
+#check ZilberPink.Coordinates.Tensor.LineDetector.exists_stack_dot
+#print axioms ZilberPink.Coordinates.Tensor.LineDetector.exists_stack_dot
+#check ZilberPink.Coordinates.Tensor.LineDetector.of_pairBound
+#print axioms ZilberPink.Coordinates.Tensor.LineDetector.of_pairBound
+#check ZilberPink.Coordinates.Variation.intrinsic_detector
+#print axioms ZilberPink.Coordinates.Variation.intrinsic_detector
+#check ZilberPink.Coordinates.Variation.finite_special_height
+#print axioms ZilberPink.Coordinates.Variation.finite_special_height
+#check ZilberPink.Coordinates.Variation.finite_optima_height
+#print axioms ZilberPink.Coordinates.Variation.finite_optima_height
+#check ZilberPink.Coordinates.Variation.finite_optima_iff_height
+#print axioms ZilberPink.Coordinates.Variation.finite_optima_iff_height
+#check ZilberPink.Coordinates.Variation.closure_pointsBelow_ne_univ
+#print axioms ZilberPink.Coordinates.Variation.closure_pointsBelow_ne_univ
+#check ZilberPink.Coordinates.Variation.large_point_of_dense
+#print axioms ZilberPink.Coordinates.Variation.large_point_of_dense
+#check ZilberPink.Coordinates.AffinePrincipal.exists_equationBelow
+#print axioms ZilberPink.Coordinates.AffinePrincipal.exists_equationBelow
+#check ZilberPink.Coordinates.AffinePrincipal.leastDegree_mono
+#print axioms ZilberPink.Coordinates.AffinePrincipal.leastDegree_mono
+#check ZilberPink.Coordinates.AffinePrincipal.uniform_degree_iff
+#print axioms ZilberPink.Coordinates.AffinePrincipal.uniform_degree_iff
+#check ZilberPink.Coordinates.analyticZilberPink_iff_degree
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_degree
+#check ZilberPink.Coordinates.AffineOptimalBound.orbit_lt
+#print axioms ZilberPink.Coordinates.AffineOptimalBound.orbit_lt
+#check ZilberPink.Coordinates.analyticZilberPink_iff_optimal_point_height
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_optimal_point_height
+#check ZilberPink.SheetReturns.CoordinateCover.overField_of_prime
+#print axioms ZilberPink.SheetReturns.CoordinateCover.overField_of_prime
+#check ZilberPink.SheetReturns.CoordinateCover.OverField.total_iff
+#print axioms ZilberPink.SheetReturns.CoordinateCover.OverField.total_iff
+#check ZilberPink.Precision.Locus.MaximalSystem.CoarseBox.returns_overField
+#print axioms ZilberPink.Precision.Locus.MaximalSystem.CoarseBox.returns_overField
+#check ZilberPink.Precision.Locus.MaximalSystem.disk_returns_overField
+#print axioms ZilberPink.Precision.Locus.MaximalSystem.disk_returns_overField
+#check ZilberPink.Precision.Locus.MaximalSystem.disk_returns_small
+#print axioms ZilberPink.Precision.Locus.MaximalSystem.disk_returns_small
+#check ZilberPink.Coordinates.AffinePrincipal.map_rationalPower
+#print axioms ZilberPink.Coordinates.AffinePrincipal.map_rationalPower
+#check ZilberPink.Coordinates.AffinePrincipal.powerIso_act
+#print axioms ZilberPink.Coordinates.AffinePrincipal.powerIso_act
+#check ZilberPink.Coordinates.Variation.MonodromySplit.noMonodromyInvariants
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.noMonodromyInvariants
+#check ZilberPink.Coordinates.Variation.FiniteMonodromyOrbit.lie_mulVec
+#print axioms ZilberPink.Coordinates.Variation.FiniteMonodromyOrbit.lie_mulVec
+#check ZilberPink.Coordinates.Variation.NoMonodromyInvariants.noFixedSubsystem
+#print axioms ZilberPink.Coordinates.Variation.NoMonodromyInvariants.noFixedSubsystem
+#check ZilberPink.Coordinates.RationalMovingTest.ordinaryPowerFinite
+#print axioms ZilberPink.Coordinates.RationalMovingTest.ordinaryPowerFinite
+#check ZilberPink.Coordinates.rationalWholeTest_iff_moving
+#print axioms ZilberPink.Coordinates.rationalWholeTest_iff_moving
+#check ZilberPink.Coordinates.rationalMovingTest_iff_stable
+#print axioms ZilberPink.Coordinates.rationalMovingTest_iff_stable
+#check ZilberPink.Coordinates.rationalWholeTest_iff_noFixedSubsystem
+#print axioms ZilberPink.Coordinates.rationalWholeTest_iff_noFixedSubsystem
+#check ZilberPink.Coordinates.Variation.EqualLoopTraces.defect_eq_of_full
+#print axioms ZilberPink.Coordinates.Variation.EqualLoopTraces.defect_eq_of_full
+#check ZilberPink.Coordinates.ModelObj.finite_defect_representatives
+#print axioms ZilberPink.Coordinates.ModelObj.finite_defect_representatives
+#check ZilberPink.Coordinates.rationalWholeTest_iff_representatives
+#print axioms ZilberPink.Coordinates.rationalWholeTest_iff_representatives
+#check ZilberPink.Coordinates.RationalMovingTest.countable_index
+#print axioms ZilberPink.Coordinates.RationalMovingTest.countable_index
+#check ZilberPink.Coordinates.rationalWholeTest_iff_countable
+#print axioms ZilberPink.Coordinates.rationalWholeTest_iff_countable
 #print ZilberPink.Coordinates.PointPolynomialTest
 #print ZilberPink.Coordinates.AffineSinglePointBound
 #print ZilberPink.Coordinates.Variation.OpenPointBound

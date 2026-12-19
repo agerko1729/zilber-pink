@@ -124,16 +124,34 @@ private theorem stack_iff (T : Mat r) (c : ℂ) :
       rw [act_stack_eq e b T x i hi, Pi.smul_apply, stack_eq e b x i hi, h i, Pi.smul_apply]
     · rw [act_stack_zero e b T x hx, Pi.smul_apply, stack_zero e b x hx, smul_zero]
 
+private theorem stack_dot (T : Mat r) :
+    dotProduct (stack e b) ((rho m (k + (k + k)) T).mulVec (stack e b)) =
+      ∑ i, dotProduct (b i) ((rho m k T).mulVec (b i)) := by
+  let u := (rho m (k + (k + k)) T).mulVec (stack e b)
+  change dotProduct (stack e b) u = _
+  simp only [stack, sum_dotProduct, single_dotProduct]
+  apply Finset.sum_congr rfl
+  intro i _
+  apply Finset.sum_congr rfl
+  intro y _
+  have hh : back (Fin.append y (tag (e i))) = tag (e i) := funext (Fin.append_right _ _)
+  have hf : front (Fin.append y (tag (e i))) = y := funext (Fin.append_left _ _)
+  change b i y * u (Fin.append y (tag (e i))) = _
+  unfold u
+  rw [act_stack_eq e b T _ i hh, hf]
+
 variable {G : Set (Mat r)}
 
 /-- Stack integral vectors on which each group element acts by the same
 scalar. If their span contains a detector, the stack is itself a detector. -/
-theorem LineDetector.exists_stack (D : LineDetector G) {n : ℕ} {H : ℝ}
+theorem LineDetector.exists_stack_dot (D : LineDetector G) {n : ℕ} {H : ℝ}
     (hn : n ≤ Fintype.card (Word r D.m D.k)) (b : Fin n → Word r D.m D.k → ℂ)
     (hi : ∀ j, IntegralVec (b j)) (hb : ∀ j l, ‖b j l‖ ≤ H)
     (hv : D.v ∈ Submodule.span ℂ (Set.range b))
     (he : ∀ T ∈ G, ∃ c : ℂ, c ≠ 0 ∧ ∀ i, (rho D.m D.k T).mulVec (b i) = c • b i) :
-    ∃ d : LineDetector G, d.m = D.m ∧ d.k = D.k + (D.k + D.k) ∧ ∀ i, ‖d.v i‖ ≤ H := by
+    ∃ d : LineDetector G, d.m = D.m ∧ d.k = D.k + (D.k + D.k) ∧
+      (∀ i, ‖d.v i‖ ≤ H) ∧ ∀ T, dotProduct d.v ((rho d.m d.k T).mulVec d.v) =
+        ∑ i, dotProduct (b i) ((rho D.m D.k T).mulVec (b i)) := by
   classical
   let e := (Fin.castLEEmb hn).trans (Fintype.equivFin (Word r D.m D.k)).symm.toEmbedding
   have hne : ∃ i j, b i j ≠ 0 := by
@@ -156,7 +174,7 @@ theorem LineDetector.exists_stack (D : LineDetector G) {n : ℕ} {H : ℝ}
     intro h
     exact hnz ((stack_at e b i j).symm.trans (congrFun h _))
   refine ⟨⟨D.m, D.k + (D.k + D.k), stack e b, fun x => (hs x).1, hn', ?_⟩,
-    rfl, rfl, fun x => (hs x).2⟩
+    rfl, rfl, (fun x => (hs x).2), stack_dot e b⟩
   intro T
   constructor
   · intro h
@@ -169,5 +187,14 @@ theorem LineDetector.exists_stack (D : LineDetector G) {n : ℕ} {H : ℝ}
       (g := c • LinearMap.id) ?_ hv
     rintro _ ⟨u, rfl⟩
     exact hi' u
+
+theorem LineDetector.exists_stack (D : LineDetector G) {n : ℕ} {H : ℝ}
+    (hn : n ≤ Fintype.card (Word r D.m D.k)) (b : Fin n → Word r D.m D.k → ℂ)
+    (hi : ∀ j, IntegralVec (b j)) (hb : ∀ j l, ‖b j l‖ ≤ H)
+    (hv : D.v ∈ Submodule.span ℂ (Set.range b))
+    (he : ∀ T ∈ G, ∃ c : ℂ, c ≠ 0 ∧ ∀ i, (rho D.m D.k T).mulVec (b i) = c • b i) :
+    ∃ d : LineDetector G, d.m = D.m ∧ d.k = D.k + (D.k + D.k) ∧ ∀ i, ‖d.v i‖ ≤ H := by
+  obtain ⟨d, hm, hk, hu, _⟩ := D.exists_stack_dot hn b hi hb hv he
+  exact ⟨d, hm, hk, hu⟩
 
 end ZilberPink.Coordinates.Tensor

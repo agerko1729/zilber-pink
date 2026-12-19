@@ -11,14 +11,17 @@ open Function Set Filter
 open scoped Topology
 noncomputable section
 
-namespace AffineSinglePointBound
+/-- Fixed weight and no restriction on fixed factors. -/
+def AffineOptimalBound (w : ℤ) : Prop :=
+  ∀ (d : ℕ) (p : PrimeChart.Pol d) (hp : p ≠ 0),
+    let B := AffinePrincipal.obj p hp
+    ∀ (r : ℕ) (V : Variation B.M r), V.weight = w →
+      V.data.p (whole B.X) = sdim (whole B.X) → V.OpenOptimalBound
 
-variable (h : AffineSinglePointBound)
-include h
-
-/-- The inductive hypothesis applies to arbitrary weights on a smooth
-piece of the slice. That piece is projected afresh to a principal open. -/
-theorem orbit_lt (n : ℕ) (B : ModelObj) {r : ℕ} (V : Variation B.M r)
+/-- Passing to a smooth piece or to a direct image preserves weight.
+The rank can change when the slice is projected afresh. -/
+theorem AffineOptimalBound.orbit_lt {w : ℤ} (h : AffineOptimalBound w)
+    (n : ℕ) (B : ModelObj) {r : ℕ} (V : Variation B.M r) (hw : V.weight = w)
     (hd : sdim (whole B.X) < n) (he : V.data.p (whole B.X) = sdim (whole B.X)) :
     V.OpenOrbitBound := by
   induction n generalizing B r with
@@ -30,9 +33,9 @@ theorem orbit_lt (n : ℕ) (B : ModelObj) {r : ℕ} (V : Variation B.M r)
     have hu : sdim (whole G.targetModel.X) = sdim (whole B.X) :=
       G.project_dimension.trans G.source_dimension
     apply G.bound_of_target V he
-    intro k W _ hp
-    refine W.openOrbitBound_of_point_slices (AffinePrincipal.sliceCoord G.p G.ne_zero)
-      (AffinePrincipal.sliceCoord_regular _ _) (AffinePrincipal.sliceCoord_separates _ _) hp (h.bound W hp) ?_
+    intro k W hw' hp
+    refine W.openOrbitBound_of_optimal_slices (AffinePrincipal.sliceCoord G.p G.ne_zero)
+      (AffinePrincipal.sliceCoord_regular _ _) (AffinePrincipal.sliceCoord_separates _ _) hp (h _ _ _ k W (hw'.trans hw) hp) ?_
     intro C hl hc
     obtain ⟨P⟩ := G.targetModel.exists_smoothPiece C
     have ht : P.regular.imageClosure (whole P.B.X) = C := by
@@ -41,10 +44,25 @@ theorem orbit_lt (n : ℕ) (B : ModelObj) {r : ℕ} (V : Variation B.M r)
       rw [image_univ,P.closure_range]
     have hm : sdim (whole P.B.X) = sdim C := by
       rw [← P.regular.sdim_imageClosure_eq_of_injOn _ P.embedding.injective.injOn,ht]
-    have hw : (W.pullback P.regular).data.p (whole P.B.X) = sdim (whole P.B.X) := by
+    have hP : (W.pullback P.regular).data.p (whole P.B.X) = sdim (whole P.B.X) := by
       rw [W.pullback_period P.regular G.targetModel.smooth,ht,hm,hc]
-    have hh := ih P.B (W.pullback P.regular) (by omega) hw
-    exact P.source_drops_of_nondense W (hh.nondense hw)
+    have hh := ih P.B (W.pullback P.regular) (hw'.trans hw) (by omega) hP
+    exact P.source_drops_of_nondense W (hh.nondense hP)
+
+namespace AffineSinglePointBound
+
+variable (h : AffineSinglePointBound)
+include h
+
+/-- The inductive hypothesis applies to arbitrary weights on a smooth
+piece of the slice. That piece is projected afresh to a principal open. -/
+theorem orbit_lt (n : ℕ) (B : ModelObj) {r : ℕ} (V : Variation B.M r)
+    (hd : sdim (whole B.X) < n) (he : V.data.p (whole B.X) = sdim (whole B.X)) :
+    V.OpenOrbitBound := by
+  have hb : AffineOptimalBound V.weight := by
+    intro d p hp A s W _ hW
+    exact W.optimalBound_of_pointBound (h.bound W hW)
+  exact hb.orbit_lt n B V rfl hd he
 
 theorem immersive : ImmersiveNonDensity := by
   intro B r V _ _ he _ _ _

@@ -249,8 +249,7 @@ pullback suffices for finiteness of all optima.
 restricts the extension and ordinary power comparison
 premises to faithful bases of rank and monodromy
 dimension at least four and domain dimension at least
-two. With the separate higher period geometry premise,
-it derives the atypical locus statement.
+two. The higher period geometry lemma used there is [now proved](ZilberPink/AnalyticZilberPinkReduction.lean).
 
 The linear criterion supplies neither the horizontal flags
 nor the arithmetic estimates. In particular, the equivalence

@@ -1,6 +1,6 @@
 # Arithmetic optima and samples at the boundary
 
-The [general conditional implication](ZilberPink/ABMBoundary.lean) uses the representability and noncompact geometry assumptions of the [period guide](PERIOD.md). For the arithmetic step it suffices to prove the [interior estimates](JETS.md) and to construct affine comparison germs on sectors at escaping samples. **This construction remains open.** The results below remove the need to include generic tensor height in the sector hypothesis.
+The [general conditional implication](ZilberPink/ABMBoundary.lean) uses the representability assumption of the [period guide](PERIOD.md). [Hodge and period geometry](ZilberPink/AnalyticZilberPinkReduction.lean) holds on all smooth bases in the coordinate model. For the arithmetic step it suffices to prove the [interior estimates](JETS.md) and to construct affine comparison germs on sectors at escaping samples. **This construction remains open.** The results below remove the need to include generic tensor height in the sector hypothesis.
 
 ## Descent without an algebraicity theorem for Hodge loci
 

@@ -2,6 +2,8 @@
 
 **The general claim is conditional.** See [arithmetic curves](COVERS.md) for the precise scope of finite-cover realization, [height comparison](HEIGHT.md#exact-scope-of-the-height-comparison) for the remaining arithmetic bound, and [normal crossings](QUOTIENT.md#bounded-classes-at-arbitrary-crossings) for the scope of the bounded-class theorem.
 
+Lean proves [finiteness at each fixed intrinsic Hodge height](HEIGHT.md#bounded-height-on-smooth-bases) on every smooth irreducible base in the model. Two [equivalent open estimates](HEIGHT.md#two-equivalent-open-estimates) ask for a height-independent degree bound in the point test or a height bound restricted to optimal singletons with fixed factors allowed. The arithmetic test reduces to [countably many assertions](PROJECTIONS.md#rational-bases-and-finitely-many-variations-per-rank).
+
 The [analytic formulation](ZilberPink/AnalyticZilberPink.lean) uses reduced locally ringed spaces on the period closures as well as an integral local system. It is equivalent to the integral conjecture. [Worked elliptic examples](EXAMPLES.md) include a [rank-four system](ZilberPink/LegendreLiouville.lean) with a nonempty atypical locus satisfying the finite-union assertion. [Algebraicity of quadratic Legendre parameters](ZilberPink/LegendreAlgebraicity.lean) gives the result for every transcendental slope in that family.
 
 The [integral conjecture](ZilberPink/IntegralZilberPink.lean) uses a [sheaf of free integral lattices](SHEAVES.md) and a filtration on its complexified stalks. It is equivalent to the [coordinate statement](ZilberPink/ZilberPinkConjecture.lean). One [equivalent open problem](NONDENSITY.md) is a codimension bound on a nonempty open of each generically immersive base. The bound tests the case of full monodromy Lie algebra in weight zero and keeps possible interactions with constant Hodge structures.
@@ -32,7 +34,7 @@ One can [test numerical finiteness after a regular surjection](POWERS.md#numeric
 
 The [height guide](HEIGHT.md) reduces the intrinsic-height estimate to arithmetic tests in a fixed degree. The [punctured-disk theorem](QUOTIENT.md#period-limits-and-local-monodromy) proves extension for finite monodromy and escape from compact sets for infinite-order monodromy.
 
-See the [jet tests](JETS.md) for the rank equivalence and the dyadic lattice calculation. The [boundary guide](SECTORS.md) covers descent from arithmetic competitors, polynomial growth in a sector marking and the remaining affine comparison hypothesis. Some [noncompact product cases](QUOTIENT.md#noncompact-products-with-constant-periods-on-the-fibers) satisfy the required period geometry.
+See the [jet tests](JETS.md) for the rank equivalence and the dyadic lattice calculation. The [boundary guide](SECTORS.md) covers descent from arithmetic competitors, polynomial growth in a sector marking and the remaining affine comparison hypothesis. [Hodge and period geometry](ZilberPink/AnalyticZilberPinkReduction.lean) holds on all smooth bases in the coordinate model.
 
 Section numbers refer to the [manuscript](../integral-zilber-pink.pdf). The [review](../REVIEW.md) and Appendix B give the sources of the mathematical arguments.
 
