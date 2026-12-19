@@ -13,6 +13,38 @@ open ZilberPink ZilberPink.Coordinates in
 example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
     {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (hk : M.ClassicallyCompact)
     (z : X) (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
+    (hl : V.ArithmeticLevel hs z Γ) :
+    IsClosed (V.chosenPeriodMap hΓ ⁻¹' V.hodgeSingular hΓ) :=
+  V.isClosed_domainSingular_preimage_compact hs hΓ hl.domain hk
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (hk : M.ClassicallyCompact)
+    (z : X) (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
+    (hQ : ∀ e ∈ Γ, ∀ v u, pairing (V.Q z) (e.l.mulVec v) (e.l.mulVec u) = pairing (V.Q z) v u)
+    (hI : ∀ e ∈ Γ, e.integral)
+    (hf : ∀ W ∈ V.comparisonLoci (V.chosenPeriodMap hΓ ⁻¹' V.periodSingular hΓ),
+      Nonempty (ComparisonFamily V (W : Set X))) :
+    V.ChosenConclusion hΓ (V.periodSingular hΓ) :=
+  V.periodConclusion_of_inputs hΓ hQ hI hs
+    ⟨fun h => (h hk).elim, fun h => (h hk).elim, fun h => (h hk).elim, hf⟩
+
+#print ZilberPink.Coordinates.CompactImagePresentation
+#check ZilberPink.Coordinates.CompactImagePresentation.exists_good_projection
+#check ZilberPink.Coordinates.CompactImagePresentation.Good.exists_extended_sheets
+#check ZilberPink.Coordinates.CompactImagePresentation.zerosAt
+#check ZilberPink.Coordinates.CompactImagePresentation.singular_any_zerosAt
+#check ZilberPink.Coordinates.DomainQuotient.EmbeddingChart.regular_iff
+#check ZilberPink.Coordinates.Variation.compact_embedded_periodImage
+#check ZilberPink.Coordinates.Variation.analytic_domainPeriodImage_compact
+#check ZilberPink.Coordinates.Variation.analytic_domainSingular_compact
+#check ZilberPink.Coordinates.Variation.isClosed_domainSingular_preimage_compact
+#check ZilberPink.Coordinates.Variation.isClosed_periodSingular_preimage_compact
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (hk : M.ClassicallyCompact)
+    (z : X) (Γ : Subgroup (RationalChange r)) (hΓ : V.monodromyGroup z ≤ Γ)
     (hl : V.ArithmeticLevel hs z Γ) (hp : V.data.p (whole X) = V.data.a (whole X)) :
     V.chosenImageNumerical hΓ = ∅ ∧
       locus (V.chosenCombined hΓ (V.hodgeSingular hΓ)) = V.chosenPeriodMap hΓ ⁻¹' V.hodgeSingular hΓ ∧

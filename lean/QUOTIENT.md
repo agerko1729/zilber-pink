@@ -65,6 +65,19 @@ A separate [finiteness proof](ZilberPink/SaturatedConclusion.lean) applies to an
 
 The [polarized period map](ZilberPink/CompactPeriodImage.lean) is continuous for the classical topology. On a compact smooth base its image is closed. The singular preimage is **proper in arbitrary period dimension**. The proof finds [an attained regular period](ZilberPink/CompactRegularPeriod.lean) over each open set of frames meeting the image. It uses a flag with minimal stabilizer, analytic sections on compact pieces, Baire’s theorem and the [smoothness of a holomorphic retract](ZilberPink/HolomorphicRetraction.lean).
 
+### Local equations in every period dimension
+
+On a smooth compact base, the whole period image and its singular locus have [local analytic equations](ZilberPink/CompactImageAlgebraicity.lean) at the original rational level. In particular, the preimage of the singular locus is **Zariski closed on the base**. The [ambient quotient result](ZilberPink/CompactPolarizedSingular.lean) allows any group of integral isometries containing monodromy. There is no assumption on the period rank or on absence of torsion.
+
+The classical background is [Remmert’s proper mapping theorem and analyticity of the singular locus, Demailly, Chapter II, Theorems 8.8 and 4.31](https://people.math.harvard.edu/~demarco/Math274/Demailly_ComplexAnalyticDiffGeom.pdf). Lean proves a local version for the sets needed here.
+
+1. In an [embedding of a quotient chart](ZilberPink/RationalEmbedding.lean), regularity is equivalent to [regularity of the coordinate image](ZilberPink/EmbeddingChart.lean). The coordinates use symmetric functions on finite orbits. Compactness gives a [finite collection of holomorphic maps](ZilberPink/CompactEmbeddedPeriods.lean) into the image, with the same dense rank $k=p(S)$. Compact subsets of their sources cover the whole germ by their images.
+2. A [good linear projection](ZilberPink/GoodProjection.lean) to $k$ coordinates isolates the central image point in its fiber and has dense rank $k$ on each parametrization. Away from the exceptional parameters the image is locally a [union of graphs](ZilberPink/ImageSheets.lean). A [removability theorem](ZilberPink/ThinRemovable.lean) applied to the mixed power sums gives [finite lists of points with multiplicities](ZilberPink/SheetExtension.lean) covering every nearby fiber. Each list can be reordered continuously **at** a given parameter. Continuous labeling on an open neighborhood is unnecessary.
+3. Finitely many separating linear forms give [monic products cutting out the image](ZilberPink/SheetEquations.lean). The vertical derivative at a root detects whether its value occurs exactly once. A [simple sheet](ZilberPink/RegularSheets.lean) is a holomorphic graph. A regular point can still be a branch point for a given projection, so Lean chooses [finitely many projections](ZilberPink/FiniteProjectionTest.lean) testing every possible tangent plane. The [singular points](ZilberPink/ProperImageGerms.lean) are exactly those failing every simple-sheet test.
+4. [Pullback along the period map](ZilberPink/DomainPullback.lean) and [projective Chow](ZilberPink/ProjectiveAnalytic.lean) give the asserted algebraicity. The statements concern local zero sets. No general theory of proper maps between complex spaces or algebraic construction of the target quotient is assumed or supplied.
+
+### Period curves
+
 When **period dimension is at most one**, each lifted image germ is a [finite union of analytic arc germs](ZilberPink/CompactPeriodCurve.lean). [Rank at most one](ZilberPink/RankOneCurve.lean) gives a single arc germ from each plotted lift. [Compactness](ZilberPink/CompactArcs.lean) and the finite stabilizers give the assertion for the whole image. A finite union of such arcs is [regular away from the center](ZilberPink/ArcRegularity.lean) on a sufficiently small neighborhood. Hence [only finitely many quotient values are singular](ZilberPink/CompactPeriodSingular.lean). Their [preimages are algebraic](ZilberPink/FinitePeriodPreimage.lean) by local filtration equations and Chow.
 
 For period dimension one, write $\Phi_\Gamma$ for the chosen period map and $a(x)$ for the orbit dimension of the point group. Then Lean proves in the [ambient](ZilberPink/ExceptionalPeriods.lean) and [domain](ZilberPink/DomainCurves.lean) quotients
@@ -99,8 +112,7 @@ Except for the alternative at full period rank on noncompact bases, [`arithmetic
 
 | Base | Period dimension | Additional geometric inputs |
 | --- | --- | --- |
-| Compact, $p<a$ | At most one | None |
-| Compact, $p<a$ | At least two | Zariski closedness of the singular preimage |
+| Compact, $p<a$ | Any | None |
 | Noncompact | Positive | Properness and Zariski closedness of the singular preimage, and algebraicity of the transported group loci |
 
 [Classical closedness](ZilberPink/ClosedDomainSingular.lean) of the singular preimage is proved in all ranks at the allowed rational levels. Zariski closedness in the table is stronger.

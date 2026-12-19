@@ -1,4 +1,5 @@
 import ZilberPink.CompactPeriodSingular
+import ZilberPink.CompactPolarizedSingular
 import ZilberPink.PeriodModel
 import ZilberPink.QuotientFiniteness
 import ZilberPink.SmoothOrbit
@@ -37,14 +38,13 @@ variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X]
     {n r : ℕ} {M : ProjectiveModel X n} (V : Variation M r)
     {z : X} {Γ : Subgroup (RationalChange r)} (hΓ : V.monodromyGroup z ≤ Γ)
 
-/-- The geometric obligations depend on compactness and period
-rank. The arithmetic families refer to the finite list for
-the singular preimage. -/
+/-- Geometric obligations are confined to noncompact bases.
+The arithmetic families refer to the finite list for the
+singular preimage. -/
 structure PeriodInputs : Prop where
   algebraicity : ¬ M.ClassicallyCompact → V.ClosedTransported
   proper : ¬ M.ClassicallyCompact → V.chosenPeriodMap hΓ ⁻¹' V.periodSingular hΓ ≠ univ
-  closed : ¬ M.ClassicallyCompact ∨ 2 ≤ V.data.p (whole X) →
-    IsClosed (V.chosenPeriodMap hΓ ⁻¹' V.periodSingular hΓ)
+  closed : ¬ M.ClassicallyCompact → IsClosed (V.chosenPeriodMap hΓ ⁻¹' V.periodSingular hΓ)
   families : ∀ W ∈ V.comparisonLoci (V.chosenPeriodMap hΓ ⁻¹' V.periodSingular hΓ),
     Nonempty (ComparisonFamily V (W : Set X))
 
@@ -55,12 +55,10 @@ include hQ hI in
 theorem periodConclusion_of_inputs (hs : M.Smooth) (h : V.PeriodInputs hΓ) :
     V.ChosenConclusion hΓ (V.periodSingular hΓ) := by
   by_cases hk : M.ClassicallyCompact
-  · refine V.chosenConclusion_of_comparisonLoci hΓ hs (V.closedTransported_of_projective hs.2 hk.projective)
-      ?_ (V.periodSingular_preimage_ne_univ_compact hΓ hQ hI hs hk) h.families
-    by_cases hp : V.data.p (whole X) ≤ 1
-    · exact V.isClosed_periodSingular_preimage_compact_curve hΓ hQ hI hs hk hp
-    · exact h.closed (Or.inr (by omega))
-  · exact V.chosenConclusion_of_comparisonLoci hΓ hs (h.algebraicity hk) (h.closed (Or.inl hk))
+  · exact V.chosenConclusion_of_comparisonLoci hΓ hs (V.closedTransported_of_projective hs.2 hk.projective)
+      (V.isClosed_periodSingular_preimage_compact hΓ hQ hI hs hk)
+      (V.periodSingular_preimage_ne_univ_compact hΓ hQ hI hs hk) h.families
+  · exact V.chosenConclusion_of_comparisonLoci hΓ hs (h.algebraicity hk) (h.closed hk)
       (h.proper hk) h.families
 
 /-- The orbit drop in the finite comparison list forces

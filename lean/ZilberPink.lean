@@ -8,6 +8,7 @@ import ZilberPink.ChosenConclusion
 import ZilberPink.ClassAlgebraicity
 import ZilberPink.ClassModel
 import ZilberPink.CompactBasisCriterion
+import ZilberPink.CompactImageAlgebraicity
 import ZilberPink.Compactification
 import ZilberPink.ComparisonFamilies
 import ZilberPink.ComparisonLoci
