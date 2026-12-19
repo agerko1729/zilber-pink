@@ -428,3 +428,33 @@ The hypotheses on the compactification or surjection are explicit. The count pro
 The construction uses the exponential covering with a parallel marking and the single-variable quasi-unipotence argument on each generator. `Coordinates.JointCusp.Pencils.endData` verifies the growth and branch requirements of the collision argument. The Hodge metric comparison is uniform on compact transverse balls. The scalar logarithm of the product of the punctured coordinates bounds all principal logarithms there. The comparison does not require a ratio bound between different heights. `.exists_unwinds` applies the collision theorem to this product divisor. `.limitFiltration` gives graded opposition on every positive integral ray, and `.lowers` shows that each logarithm lowers the limiting Hodge filtration by at most one.
 
 This is the holomorphic extension of the untwisted filtration on a power cover. The limiting filtration need not itself be polarized with the original form. The result alone gives neither multivariable boundedness of integral Hodge classes nor algebraicity of escaping singular-period preimages.
+
+## Bounded middle classes at comparable logarithmic heights
+
+The problem is the local finiteness question in [Cattani, Deligne and Kaplan, Theorem 2.5](https://arxiv.org/pdf/alg-geom/9402009#page=6). The results here cover particular regions and monodromy data. The inputs of [`Coordinates.JointCusp.Pencils.finite_positive`](ZilberPink/ComparableEndsPositive.lean) are exactly the logarithmic pencils, commuting rational nilpotents and unwinding frame furnished on a power cover by `Variation.exists_logarithmic_chart`, with weight 2p. Fix A ≥ 0, a strip bound R and a self-pairing bound K. There are B, ε > 0 for the transverse radius, C, and a finite list of integral classes covering every integral vector v in the Hodge step p with real self-pairing at most K, throughout the region
+
+$$t\geq B,\quad t\leq \mathrm{Im}(z_i),\quad |z_i|\leq At,\quad
+\|z+\overline{z}\|\leq R,\quad \|y\|\leq 1/2,\quad \|y\|<\varepsilon.$$
+
+For each such v, subtracting a correction of norm at most C from z gives coefficients of a linear combination of the logarithms that kills v. There is also a strictly positive integral combination killing v. The latter combination can depend on v. In `.classes_stable`, the class stabilizes along every approaching ultrafilter in the sector and the correction has a limit s with $\exp(-\sum_i s_i N_i)v\in F^p_\infty$.
+
+The analytic estimate `.sector_norm` compares the squared Hodge norm with the chain norm along any positive integral ray. This proves independence of the weight filtration from that ray in `.level_eq` and a two-step drop for each logarithm in `.lowers_weight`. The proof of `.limiting_tests` first freezes the punctured variables at zero, leaving the transverse parameters free. This avoids any restriction on their speed of approach. `JointCusp.Grading.stabilizes` works down the successive weight quotients. The correction controls the linear logarithmic term in the next quotient. Graded opposition rules out escape, and rationality and integrality give eventual constancy there. This argument generalizes the weight descent in `ACZModel` and `MovingTestDescent` to several logarithms.
+
+The list and bounds can depend on A. The theorem makes no assertion that each logarithm kills v, and does not cover arbitrary ratios of the heights or prove algebraicity at a general crossing.
+
+
+## Uniform string estimates from a reference height
+
+`Coordinates.WeightEstimate.string_transfer` applies to any nilpotent string starting at a real vector of length ℓ+1 for the shift difference Δ = A−1. Suppose the squared Hodge norms of Δʲv are ≤ Ls^(ℓ−2j) throughout one horizontal strip of width K ≥ 1 at height s > 1. At any height t ≥ s in that strip they are ≤ CLt^(ℓ−2j). C depends only on ℓ and K. The result allows arbitrary variation of the shift pencil and the reference height. `.log_transfer` gives the corresponding result for a fixed nilpotent logarithm and chain. `.Chains.upper_transfer` allows any reference weight basis whose filtration contains that of the logarithm.
+
+`.Shift.invariant_transfer` applies the maximum principle on a punctured disk with prescribed boundary values. `.elliptic_bound` supplies the reverse tensor estimate needed to control all positions of the shortened string at the reference height. Induction then gives the sharp exponents. The polynomial unit converting a logarithm to its difference and its inverse preserve the cyclic subspace of the original string. The argument is a uniform version of the fixed-pencil estimates in `ACQEstimate` and `ACQLog`.
+
+## Arbitrary rates with common face weights
+
+[`Coordinates.JointCusp.CommonWeights N D`](ZilberPink/FaceGrowthPencil.lean) says that every nonempty partial sum of the commuting monodromy logarithms has the same weight filtration as their total sum. This can be checked on finite-dimensional linear data. It holds, for instance, for positive real multiples of a single matrix by `Logs.commonWeights_of_proportional`. In that case `killed_of_proportional` promotes annihilation by a positive ray to annihilation by every generator. `WeightEstimate.Chains.preserves_level` and `.level_eq_of_smul` prove functoriality under scalar intertwiners and independence of the chosen chains.
+
+Under the common-weight condition, `JointCusp.Pencils.finite_common` gives uniform finiteness, a bounded logarithmic correction and a positive integral annihilating ray near the whole crossing in any fixed strip. There is no ratio restriction. `.common_norm` measures the Hodge norm against the chain norm with the **largest** height. The proof lowers every coordinate at that height to the next height, applies induction there, and transfers the estimate back up the face. `DiskMetric.comparison_symm` recovers the lower bound by Weil duality.
+
+For any translated face with the other punctured variables fixed, `.face_limit` gives graded opposition in the frame twisted by the fixed translation. With a common weight filtration, `.face_balance` gives the dimension identities in the joint untwisted frame. Freezing only the fastest variables now ensures an exponentially small error even if the slowest variables approach zero arbitrarily slowly. This supplies the limiting tests used in `.common_stable`.
+
+The equality of the weights on the faces is a genuine restriction. Independence for strictly positive rays does not imply it for sums on the boundary of the cone.

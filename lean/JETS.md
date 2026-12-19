@@ -76,3 +76,50 @@ The model for this calculation is the [jet estimate in OpenAI, *Effective Zilber
 The [map from padded tensors](ZilberPink/ABRRestriction.lean) onto polynomials of degree at most $d$ restricted to the group sends single coordinates to monomials. An orthogonal complement of its kernel gives a [quotient metric](ZilberPink/ABRGauge.lean) that realizes the minimal length of a lift. For $T=(CU)^{5d}$ the [projected monomials](ZilberPink/ABREvaluation.lean) have length at most $T$. Evaluation at the identity has norm at most $(r+1)^dT$ in rank $r$. The bounds are uniform [near an interior point](ZilberPink/ABRInterior.lean) and of the form $u^{Dd}$ [on a fixed sector](ZilberPink/ABRSector.lean) of depth bounded by a power of $u$.
 
 [HasMeasuredBands](ZilberPink/ABRSize.lean) specifies a sufficient set of identities and inequalities. It requires a dyadic action of the correct polynomial rank, admissible packets and measurements satisfying the source, grading, upper loss and target bounds. The source term uses the actual quotient volume and the weights of the jet and Hodge filtrations. This is an abstract numerical comparison. It does not assert that the dyadic action is the Galois action on a particular stalk. Under these hypotheses Lean bounds the mean jet order by $4Cd/\eta$ for a positive lower bound $\eta$ on active length. [Transfer from auxiliary centers](ZilberPink/ABRAuxiliary.lean) requires common constants before the degree and order are fixed. The [local estimate](ZilberPink/ABREstimate.lean) and [ordinary-power criterion](POWERS.md) leave the arithmetic construction that supplies the comparison open.
+
+### A single order test on curves
+
+On a stable smooth model of dimension at most one,
+[`Variation.HasPointJetBounds.defined_point`](ZilberPink/CurveJetDescent.lean)
+proves that every point with a drop of at least two in orbit dimension
+is defined over the algebraic numbers. This implication assumes the
+local jet test. It needs neither a comparison at the boundary nor
+a height estimate on varying Hodge classes.
+
+The [test](ZilberPink/CurveJetSingleton.lean) asks for arithmetic
+patches and uses only convergent sequences of such points. At
+arbitrarily high precision there must be a representative on which,
+eventually whenever the low base component is the whole curve,
+one degree and one positive order pass the
+[inequality on jet codimensions](ZilberPink/RationalJetSingle.lean).
+Both integers may depend on the index. When the generic Lie
+dimension is zero the inequality is omitted. The former bound
+on mean orders implies this test. No small sections, containment
+of the comparison germ in the group or representatives on the
+horizontal graph have to be supplied.
+
+The [parameter count](ZilberPink/RestrictedJetFlags.lean) uses
+an implicit inverse for two group actions on flags.
+Only values where the normalized discrepancy belongs to the tested
+group count, since its polynomial pullback is zero elsewhere.
+[Arithmetic flag equations](ZilberPink/RationalJetFlags.lean) and
+the [generic real orbit](ZilberPink/RationalJetDomain.lean)
+supply the smaller rank bound and a polarized splitting. The
+[resulting dimension inequality](ZilberPink/RationalJetRank.lean)
+excludes a full component on a curve. For a fixed point the remaining
+singleton components give approximations at every scale.
+[Separation at adjacent integer scales](ZilberPink/SingletonDescent.lean)
+forces these approximations to stabilize at the point itself.
+
+The [finiteness implication](ZilberPink/CurveJetFiniteness.lean)
+also needs a polynomial bound for intrinsic heights on arithmetic
+numerical exceptions and comparison for sequences of them escaping
+the base. Compactness supplies the latter condition. The
+[criterion](ZilberPink/CurveJetCriterion.lean) gives the chosen
+singular-locus conclusion for an arithmetic level preserving the generic Lie algebra. Assuming arithmetic
+patches exist, the three conditions together are equivalent to
+finiteness and arithmetic descent of the numerical exceptions.
+In the reverse direction the full-component and escaping tests
+eventually have no instances. This criterion does not establish
+the required arithmetic estimates or assert descent for arbitrary
+complex coefficients.

@@ -33,13 +33,13 @@ private theorem finite_range_of_factors {A B C : Type} (f : A → B) (g : A → 
   let y : Set.range g := ⟨g a, a, rfl⟩
   exact ⟨y, hf _ _ (hT y)⟩
 
-theorem span_algebraic_of_finite_orbit [Finite I] (U : Submodule ℂ (I → ℂ))
-    (hU : (Set.range (fun σ : ArithmeticAut =>
-      (fun v : I → ℂ => σ ∘ v) '' (U : Set (I → ℂ)))).Finite) :
-    Submodule.span ℂ {v | v ∈ U ∧ ∀ i, IsAlgebraic ℚ (v i)} = U := by
+private theorem span_of_normalized [Finite I] (U : Submodule ℂ (I → ℂ)) (p : (I → ℂ) → Prop)
+    (hp : ∀ S i u, u ∈ U → SupportedOn S u → u i = 1 →
+      (¬ ∃ w ∈ U, SupportedOn S w ∧ w i = 0 ∧ w ≠ 0) → p u) :
+    Submodule.span ℂ {v | v ∈ U ∧ p v} = U := by
   classical
   letI := Fintype.ofFinite I
-  let W := Submodule.span ℂ {v | v ∈ U ∧ ∀ i, IsAlgebraic ℚ (v i)}
+  let W := Submodule.span ℂ {v | v ∈ U ∧ p v}
   have h (S : Finset I) : ∀ v ∈ U, SupportedOn S v → v ∈ W := by
     induction S using Finset.strongInduction with
     | H S ih =>
@@ -73,28 +73,48 @@ theorem span_algebraic_of_finite_orbit [Finite I] (U : Submodule ℂ (I → ℂ)
         intro j hj
         simp [u, hs j hj]
       have hui : u i = 1 := inv_mul_cancel₀ hi
-      have ha (j : I) : IsAlgebraic ℚ (u j) := by
-        apply algebraic_of_finite_orbit
-        apply finite_range_of_factors _ _ hU
-        intro σ τ he
-        have him : σ ∘ u ∈ (fun a : I → ℂ => τ ∘ a) '' (U : Set (I → ℂ)) := by
-          rw [← he]
-          exact ⟨u, hu, rfl⟩
-        obtain ⟨b, hb, hbe⟩ := him
-        have heq (l : I) : τ (b l) = σ (u l) := congrFun hbe l
-        have hbi : b i = 1 := τ.injective (by rw [heq, hui, map_one, map_one])
-        have hbs : SupportedOn S (b - u) := by
-          intro l hl
-          have hb0 : b l = 0 := τ.injective (by rw [heq, hus l hl, map_zero, map_zero])
-          simp [hb0, hus l hl]
-        have hbu : b = u := by
-          by_contra hn
-          exact hw ⟨b - u, U.sub_mem hb hu, hbs, by simp [hbi, hui], sub_ne_zero.mpr hn⟩
-        rw [hbu] at heq
-        exact (heq j).symm
+      have ha := hp S i u hu hus hui hw
       have huW : u ∈ W := Submodule.subset_span ⟨hu, ha⟩
       simpa only [u, smul_smul, mul_inv_cancel₀ hi, one_smul] using W.smul_mem (v i) huW
   exact le_antisymm (Submodule.span_le.mpr (fun _ hv => hv.1))
     (fun v hv => h Finset.univ v hv (by simp [SupportedOn]))
+
+theorem span_algebraic_of_finite_orbit [Finite I] (U : Submodule ℂ (I → ℂ))
+    (hU : (Set.range (fun σ : ArithmeticAut =>
+      (fun v : I → ℂ => σ ∘ v) '' (U : Set (I → ℂ)))).Finite) :
+    Submodule.span ℂ {v | v ∈ U ∧ ∀ i, IsAlgebraic ℚ (v i)} = U := by
+  classical
+  apply span_of_normalized
+  intro S i u hu hus hui hw j
+  apply algebraic_of_finite_orbit
+  apply finite_range_of_factors _ _ hU
+  intro σ τ he
+  have him : σ ∘ u ∈ (fun a : I → ℂ => τ ∘ a) '' (U : Set (I → ℂ)) := by
+    rw [← he]
+    exact ⟨u, hu, rfl⟩
+  obtain ⟨b, hb, hbe⟩ := him
+  have heq (l : I) : τ (b l) = σ (u l) := congrFun hbe l
+  have hbi : b i = 1 := τ.injective (by rw [heq, hui, map_one, map_one])
+  have hbs : SupportedOn S (b - u) := by
+    intro l hl
+    have hb0 : b l = 0 := τ.injective (by rw [heq, hus l hl, map_zero, map_zero])
+    simp [hb0, hus l hl]
+  have hbu : b = u := by
+    by_contra hn
+    exact hw ⟨b - u, U.sub_mem hb hu, hbs, by simp [hbi, hui], sub_ne_zero.mpr hn⟩
+  rw [hbu] at heq
+  exact (heq j).symm
+
+/-- Invariant coefficient spaces are spanned by vectors with invariant coefficients. -/
+theorem span_subgroup_fixed [Finite I] (U : Submodule ℂ (I → ℂ)) (B : Subgroup (ℂ ≃+* ℂ))
+    (hU : ∀ σ ∈ B, ∀ v ∈ U, σ ∘ v ∈ U) :
+    Submodule.span ℂ {v | v ∈ U ∧ ∀ σ ∈ B, σ ∘ v = v} = U := by
+  apply span_of_normalized
+  intro S i u hu hus hui hw σ hσ
+  by_contra! h
+  have hs : SupportedOn S (σ ∘ u - u) := by
+    intro j hj
+    simp [hus j hj]
+  exact hw ⟨_, U.sub_mem (hU σ hσ u hu) hu, hs,by simp [hui],sub_ne_zero.mpr h⟩
 
 end ZilberPink

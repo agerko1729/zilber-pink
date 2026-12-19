@@ -19,7 +19,8 @@ def Invariant (S : Set (Vec n)) : Prop := ∀ (σ : ArithmeticAut) x, x ∈ S �
 
 def Algebraic (p : Pol n) : Prop := ∀ e, IsAlgebraic ℚ (p.coeff e)
 
-private noncomputable def equationsOn (S : Finset (Fin n →₀ ℕ)) (Z : Set (Vec n)) :
+/-- Equations of an affine locus with exponents in a given finite set. -/
+noncomputable def equationsOn (S : Finset (Fin n →₀ ℕ)) (Z : Set (Vec n)) :
     Submodule ℂ (S → ℂ) where
   carrier := {u | ∀ v ∈ Z, eval v (formOn S u) = 0}
   zero_mem' v _ := by simp

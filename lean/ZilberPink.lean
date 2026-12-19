@@ -91,7 +91,9 @@ import ZilberPink.ArbitraryCoordinates
 import ZilberPink.Arithmetic
 import ZilberPink.ArithmeticCurveAdjoint
 import ZilberPink.ArithmeticLineRectangles
+import ZilberPink.ArithmeticPacketComparison
 import ZilberPink.ArithmeticReduction
+import ZilberPink.ArithmeticTowerEvaluation
 import ZilberPink.Atlas
 import ZilberPink.AtypicalLocusComparison
 import ZilberPink.AtypicalLocusHigher
@@ -134,7 +136,9 @@ import ZilberPink.CrossingSubvariety
 import ZilberPink.Curve
 import ZilberPink.CurveComplexity
 import ZilberPink.CurveCriterion
+import ZilberPink.CurveJetCriterion
 import ZilberPink.CurveOptima
+import ZilberPink.CurvePowerSectors
 import ZilberPink.CurveReduction
 import ZilberPink.DirichletBoundaryEnergy
 import ZilberPink.DirichletDistanceCompact
@@ -160,6 +164,8 @@ import ZilberPink.Entropy
 import ZilberPink.EqualPeriodCurve
 import ZilberPink.ExceptionalPeriods
 import ZilberPink.FFRealization
+import ZilberPink.FaceGrowthFinite
+import ZilberPink.FaceGrowthProportional
 import ZilberPink.Filtered
 import ZilberPink.FinitePrecisionLifts
 import ZilberPink.FiniteTurnCompact
@@ -242,6 +248,7 @@ import ZilberPink.RHConnection
 import ZilberPink.RTGraded
 import ZilberPink.RealLieArc
 import ZilberPink.RealOrbit
+import ZilberPink.RectangleSwap
 import ZilberPink.RegularMarking
 import ZilberPink.RegularRelations
 import ZilberPink.RelativeLineBetti
@@ -249,6 +256,7 @@ import ZilberPink.RepresentationTrace
 import ZilberPink.RiemannArithmeticEquivariant
 import ZilberPink.RiemannArithmeticMarkedCurve
 import ZilberPink.RiemannCurveChange
+import ZilberPink.RiemannMonodromyCriterion
 import ZilberPink.RootChartContinuation
 import ZilberPink.SMDomain
 import ZilberPink.SampleFlagTests
@@ -270,6 +278,10 @@ import ZilberPink.TSVariation
 import ZilberPink.Tangents
 import ZilberPink.TateType
 import ZilberPink.TensorDetector
+import ZilberPink.ThermalConstant
+import ZilberPink.ThermalGathering
+import ZilberPink.ThermalPackets
+import ZilberPink.ThermalSelection
 import ZilberPink.Trace
 import ZilberPink.VeryGeneralGroup
 import ZilberPink.WallPlotFull

@@ -4,7 +4,7 @@
 
 ## Statement and hypotheses
 
-On [arithmetic curves](COVERS.md), Lean constructs the Galois action and reduces the split adjoint extension to a finite orbit for a dyadic trace. **Finiteness of that orbit remains open.** The [height guide](HEIGHT.md#exact-scope-of-the-height-comparison) gives quantitative estimates from an integral Lie basis. The [boundary guide](QUOTIENT.md#algebraicity-along-a-smooth-boundary-divisor) explains the unconditional result when the period image has full dimension and the base admits a cover with one smooth boundary divisor locally.
+On [arithmetic curves](COVERS.md), Lean constructs the Galois action and reduces the split adjoint extension to a finite orbit for a dyadic trace. A hypothetical infinite orbit gives [two actual embedding packets](TRACE.md#arithmetic-packets-at-a-fixed-algebraic-parameter) on pointed algebraic covers. Lean checks [the swap and rectangle estimates](TRACE.md#the-swap-and-rectangle-estimates) from metric and probabilistic hypotheses. **Realizing those hypotheses and proving finiteness of the trace orbit remain open.** The [height guide](HEIGHT.md#exact-scope-of-the-height-comparison) gives quantitative estimates from an integral Lie basis. The [boundary guide](QUOTIENT.md#algebraicity-along-a-smooth-boundary-divisor) explains the unconditional result when the period image has full dimension and the base admits a cover with one smooth boundary divisor locally.
 
 Begin with the [finite-union conjecture and unconditional cases](ZilberPink/AtypicalLocus.lean), the [conditional implications](ZilberPink/AtypicalLocusReduction.lean), and [their hypotheses](POWERS.md). The latter use only ordinary powers on the bases chosen to realize the moving adjoint.
 

@@ -146,6 +146,201 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.RiemannCover.Model.PointedFixed
+#print ZilberPink.RiemannCover.KernelStable
+#print ZilberPink.RiemannCover.Realizes
+#print ZilberPink.RiemannCover.Model.Defined
+#print ZilberPink.RiemannCover.Model.StableKernel
+#print ZilberPink.RiemannCover.Model.Tower.Realizes
+#print ZilberPink.RiemannCover.Model.loopStabilizer
+#print ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.Discrepancy
+#print ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.PacketComparison
+#print ZilberPink.Trace.Markings.PairSequence
+#print ZilberPink.Trace.Markings.PacketField
+#print ZilberPink.Trace.Rectangle.Midpoint
+#print ZilberPink.Trace.Rectangle.HasMidpoints
+#print ZilberPink.Trace.Rectangle.Square
+#print ZilberPink.Trace.Rectangle.Reading
+#print ZilberPink.Trace.Rectangle.Nested
+#print ZilberPink.Trace.Rectangle.Experiment
+#print ZilberPink.Transport.Law.SplitTest
+#print ZilberPink.Transport.Law.Through
+#print ZilberPink.Transport.Law.firstAbove
+#print ZilberPink.Transport.Law.secondAbove
+#print ZilberPink.Coordinates.Variation.HasPointJetBounds
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch.HasWholeJetTest
+#print ZilberPink.Coordinates.JointCusp.CommonWeights
+#print ZilberPink.Thermal.Matrices.Prices
+#check ZilberPink.span_subgroup_fixed
+#print axioms ZilberPink.span_subgroup_fixed
+#check ZilberPink.RiemannCover.Model.exists_pointed
+#print axioms ZilberPink.RiemannCover.Model.exists_pointed
+#check ZilberPink.RiemannCover.Model.Label.pos_back
+#print axioms ZilberPink.RiemannCover.Model.Label.pos_back
+#check ZilberPink.RiemannCover.Model.back_mul
+#print axioms ZilberPink.RiemannCover.Model.back_mul
+#check ZilberPink.RiemannCover.kernelStable_iff
+#print axioms ZilberPink.RiemannCover.kernelStable_iff
+#check ZilberPink.RiemannCover.exists_monodromy_over
+#print axioms ZilberPink.RiemannCover.exists_monodromy_over
+#check ZilberPink.RiemannCover.Realizes.degree
+#print axioms ZilberPink.RiemannCover.Realizes.degree
+#check ZilberPink.RiemannCover.Model.conjugate_exists
+#print axioms ZilberPink.RiemannCover.Model.conjugate_exists
+#check ZilberPink.RiemannCover.Model.Conjugate.path
+#print axioms ZilberPink.RiemannCover.Model.Conjugate.path
+#check ZilberPink.RiemannCover.Model.defined_of_pointed
+#print axioms ZilberPink.RiemannCover.Model.defined_of_pointed
+#check ZilberPink.RiemannCover.Arrow.defined_joint
+#print axioms ZilberPink.RiemannCover.Arrow.defined_joint
+#check ZilberPink.RiemannCover.Model.exists_tower_over
+#print axioms ZilberPink.RiemannCover.Model.exists_tower_over
+#check ZilberPink.RiemannCover.Model.stableKernel_of_tower
+#print axioms ZilberPink.RiemannCover.Model.stableKernel_of_tower
+#check ZilberPink.RiemannCover.Model.Tower.degree
+#print axioms ZilberPink.RiemannCover.Model.Tower.degree
+#check ZilberPink.RiemannCover.Model.Tower.label_turn
+#print axioms ZilberPink.RiemannCover.Model.Tower.label_turn
+#check ZilberPink.RiemannCover.Model.Tower.move_realizes
+#print axioms ZilberPink.RiemannCover.Model.Tower.move_realizes
+#check ZilberPink.RiemannCover.Model.Tower.conjugate_joint
+#print axioms ZilberPink.RiemannCover.Model.Tower.conjugate_joint
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.exists_marked_field
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.exists_marked_field
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.exists_kernel_cover
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.exists_kernel_cover
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.exists_packet_cover_field
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.exists_packet_cover_field
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.packet_cover_embeddings
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.packet_cover_embeddings
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.conjugate_sheet
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.conjugate_sheet
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.conjugate_sheetValue
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.conjugate_sheetValue
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.exists_discrepancy
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.exists_discrepancy
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.Discrepancy.infinite_orbit
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.Discrepancy.infinite_orbit
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.packetComparison_iff
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.packetComparison_iff
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.hasAdjoint_iff_comparison
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.hasAdjoint_iff_comparison
+#check ZilberPink.GaloisPacket.field_of_open
+#print axioms ZilberPink.GaloisPacket.field_of_open
+#check ZilberPink.GaloisPacket.mass_packet
+#print axioms ZilberPink.GaloisPacket.mass_packet
+#check ZilberPink.Trace.Markings.exists_packet_substitution
+#print axioms ZilberPink.Trace.Markings.exists_packet_substitution
+#check ZilberPink.Trace.Markings.exists_packetField
+#print axioms ZilberPink.Trace.Markings.exists_packetField
+#check ZilberPink.Trace.Markings.PacketField.level_iff
+#print axioms ZilberPink.Trace.Markings.PacketField.level_iff
+#check ZilberPink.Trace.Markings.PacketField.two_packets
+#print axioms ZilberPink.Trace.Markings.PacketField.two_packets
+#check ZilberPink.Trace.Markings.PacketField.extension
+#print axioms ZilberPink.Trace.Markings.PacketField.extension
+#check ZilberPink.Trace.fixed_packet_small
+#print axioms ZilberPink.Trace.fixed_packet_small
+#check ZilberPink.Trace.Markings.log_packets_of_infinite
+#print axioms ZilberPink.Trace.Markings.log_packets_of_infinite
+#check ZilberPink.Trace.Markings.packets_one_word
+#print axioms ZilberPink.Trace.Markings.packets_one_word
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.packets_of_infinite_trace
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.packets_of_infinite_trace
+#check ZilberPink.Trace.Rectangle.swap
+#print axioms ZilberPink.Trace.Rectangle.swap
+#check ZilberPink.Trace.Rectangle.swap_of_laws
+#print axioms ZilberPink.Trace.Rectangle.swap_of_laws
+#check ZilberPink.Trace.Rectangle.Square.extended
+#print axioms ZilberPink.Trace.Rectangle.Square.extended
+#check ZilberPink.Trace.Rectangle.Square.read
+#print axioms ZilberPink.Trace.Rectangle.Square.read
+#check ZilberPink.Trace.Rectangle.Nested.lower
+#print axioms ZilberPink.Trace.Rectangle.Nested.lower
+#check ZilberPink.Trace.Rectangle.Nested.upper
+#print axioms ZilberPink.Trace.Rectangle.Nested.upper
+#check ZilberPink.Trace.Rectangle.Experiment.bounds
+#print axioms ZilberPink.Trace.Rectangle.Experiment.bounds
+#check ZilberPink.Transport.Law.tail_gap
+#print axioms ZilberPink.Transport.Law.tail_gap
+#check ZilberPink.Transport.Law.truncated_gap
+#print axioms ZilberPink.Transport.Law.truncated_gap
+#check ZilberPink.Transport.Law.anchored_gap
+#print axioms ZilberPink.Transport.Law.anchored_gap
+#check ZilberPink.Transport.Law.anchored_limit
+#print axioms ZilberPink.Transport.Law.anchored_limit
+#check ZilberPink.Transport.Law.second_vanish
+#print axioms ZilberPink.Transport.Law.second_vanish
+#check ZilberPink.Transport.Law.anchored_eq
+#print axioms ZilberPink.Transport.Law.anchored_eq
+#check ZilberPink.Trace.Markings.PairSequence.no_bounds
+#print axioms ZilberPink.Trace.Markings.PairSequence.no_bounds
+#check ZilberPink.Trace.Markings.PairSequence.no_experiment
+#print axioms ZilberPink.Trace.Markings.PairSequence.no_experiment
+#check ZilberPink.Coordinates.ProjectiveModel.hasBoundaryAtlas_of_curve
+#print axioms ZilberPink.Coordinates.ProjectiveModel.hasBoundaryAtlas_of_curve
+#check ZilberPink.Coordinates.ModelObj.ordinary_boundaryAtlas_of_curve
+#print axioms ZilberPink.Coordinates.ModelObj.ordinary_boundaryAtlas_of_curve
+#check ZilberPink.Coordinates.Variation.sector_references_of_atlas
+#print axioms ZilberPink.Coordinates.Variation.sector_references_of_atlas
+#check ZilberPink.Coordinates.ModelObj.comparedPowers_iff_measured_of_curve
+#print axioms ZilberPink.Coordinates.ModelObj.comparedPowers_iff_measured_of_curve
+#check ZilberPink.Coordinates.JointCusp.Pencils.finite_positive
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.finite_positive
+#check ZilberPink.Coordinates.JointCusp.Pencils.finite_comparable
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.finite_comparable
+#check ZilberPink.Coordinates.WeightEstimate.string_transfer
+#print axioms ZilberPink.Coordinates.WeightEstimate.string_transfer
+#check ZilberPink.Coordinates.Jets.restricted_of_flag
+#print axioms ZilberPink.Coordinates.Jets.restricted_of_flag
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.HasJetBounds.wholeJetTest
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.HasJetBounds.wholeJetTest
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.HasWholeJetTest.orbit_drop
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.HasWholeJetTest.orbit_drop
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.defined_of_singletons
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.defined_of_singletons
+#check ZilberPink.Coordinates.Variation.HasPointJetBounds.defined_point
+#print axioms ZilberPink.Coordinates.Variation.HasPointJetBounds.defined_point
+#check ZilberPink.Coordinates.ModelObj.point_jets_iff_finite_defined
+#print axioms ZilberPink.Coordinates.ModelObj.point_jets_iff_finite_defined
+#check ZilberPink.Coordinates.ModelObj.finiteOptima_compact_curve_of_point_jets
+#print axioms ZilberPink.Coordinates.ModelObj.finiteOptima_compact_curve_of_point_jets
+#check ZilberPink.Coordinates.ModelObj.domainConclusion_of_point_jets
+#print axioms ZilberPink.Coordinates.ModelObj.domainConclusion_of_point_jets
+#check ZilberPink.Coordinates.Variation.finiteOptima_of_curve_point_jets
+#print axioms ZilberPink.Coordinates.Variation.finiteOptima_of_curve_point_jets
+#check ZilberPink.Coordinates.JointCusp.Pencils.finite_common
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.finite_common
+#check ZilberPink.Coordinates.JointCusp.Logs.commonWeights_of_proportional
+#print axioms ZilberPink.Coordinates.JointCusp.Logs.commonWeights_of_proportional
+#check ZilberPink.Thermal.Matrices.Prices.mean_absolute
+#print axioms ZilberPink.Thermal.Matrices.Prices.mean_absolute
+#check ZilberPink.Thermal.Matrices.Prices.measuredBoxes
+#print axioms ZilberPink.Thermal.Matrices.Prices.measuredBoxes
+#check ZilberPink.Thermal.Box.matching
+#print axioms ZilberPink.Thermal.Box.matching
+#check ZilberPink.Thermal.Box.fits_bits
+#print axioms ZilberPink.Thermal.Box.fits_bits
+#check ZilberPink.Thermal.recover_bit
+#print axioms ZilberPink.Thermal.recover_bit
+#check ZilberPink.Thermal.insertBit_norm_sq
+#print axioms ZilberPink.Thermal.insertBit_norm_sq
+#check ZilberPink.Thermal.phase_finite
+#print axioms ZilberPink.Thermal.phase_finite
+#check ZilberPink.Thermal.translation_invariant
+#print axioms ZilberPink.Thermal.translation_invariant
+#check ZilberPink.Thermal.Sectors.center_bound
+#print axioms ZilberPink.Thermal.Sectors.center_bound
+#check ZilberPink.Thermal.Scale.exists_mode
+#print axioms ZilberPink.Thermal.Scale.exists_mode
+#check ZilberPink.Thermal.Scale.dimensions
+#print axioms ZilberPink.Thermal.Scale.dimensions
+#check ZilberPink.Thermal.Places.Sampling.conditional_mass
+#print axioms ZilberPink.Thermal.Places.Sampling.conditional_mass
+#check ZilberPink.Thermal.Places.Sampling.representatives_of_experiment
+#print axioms ZilberPink.Thermal.Places.Sampling.representatives_of_experiment
+#check ZilberPink.Thermal.Experiment.select_of_growth
+#print axioms ZilberPink.Thermal.Experiment.select_of_growth
 #print ZilberPink.Coordinates.ProjectiveModel.HasSingleBoundaryCover
 #print ZilberPink.Coordinates.Variation.HasLocalGroupDetection
 #print ZilberPink.Coordinates.ProjectiveModel.traceKernel
