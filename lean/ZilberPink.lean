@@ -62,11 +62,17 @@ import ZilberPink.LowDomainOptima
 import ZilberPink.LowRank
 import ZilberPink.MDMonodromy
 import ZilberPink.MHFiniteImage
+import ZilberPink.MLFiniteIndex
+import ZilberPink.MLLieSemisimple
+import ZilberPink.MNTransport
 import ZilberPink.MOConclusion
 import ZilberPink.MOExtension
+import ZilberPink.MRInclusion
+import ZilberPink.MUBracket
 import ZilberPink.MXProjection
 import ZilberPink.Main
 import ZilberPink.MarkedLieDescent
+import ZilberPink.NPPropagation
 import ZilberPink.NonDensity
 import ZilberPink.OrbitGerm
 import ZilberPink.OrbitSpread
@@ -87,6 +93,7 @@ import ZilberPink.RealOrbit
 import ZilberPink.RegularMarking
 import ZilberPink.RegularRelations
 import ZilberPink.RepresentationTrace
+import ZilberPink.SMDomain
 import ZilberPink.SampleFlagTests
 import ZilberPink.SmoothCover
 import ZilberPink.SmoothCurves

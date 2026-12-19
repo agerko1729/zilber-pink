@@ -11,6 +11,56 @@ can have the same axiom list as an unconditional theorem.
 /- Explicit signatures catch accidental strengthening of the premises. -/
 open ZilberPink ZilberPink.Coordinates in
 example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth)
+    {z x : X} {v : Vec r} (hv : V.FiniteMonodromyOrbit z v) (γ : Path (M.point z) (M.point x)) (p : ℤ) :
+    (V.transportChange γ).l.mulVec (hodgeComponent V.label (V.H z z) v p) =
+      hodgeComponent V.label (V.H x x) ((V.transportChange γ).l.mulVec v) p :=
+  V.transport_hodgeComponent_smooth hs hv γ p
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (z : X) :
+    V.genericGroup z ⊆ groupNormalizer (V.algebraicMonodromy z) ∧
+      lieSpace (V.rational_algebraicMonodromy z) ≤ derivedSpan (V.genericGroup z) ∧
+      ∀ D : V.DerivedSplit hs z, D.E.space = V.monodromySpace z ∧
+        D.F.space = EndHodge.subspace (derivedSpan (V.genericGroup z) ⊓ V.monodromyCentralizer z) ∧
+        D.moving.variation.FullMonodromyLie hs z :=
+  ⟨V.normalMonodromy_smooth hs z, (V.monodromy_ideal hs z).1, fun D => D.identified⟩
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
+    {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (z : X) (hd : V.monodromyDimension z ≤ 3) :
+    let Γ := V.monodromyGroup z ⊔ V.integralDomainGroup hs z
+    let hΓ : V.monodromyGroup z ≤ Γ := le_sup_left
+    V.ArithmeticLevel hs z Γ ∧ V.chosenImageNumerical hΓ = ∅ ∧
+      V.chosenCombined hΓ (V.hodgeSingular hΓ) = ∅ ∧ V.ChosenConclusion hΓ (V.hodgeSingular hΓ) :=
+  V.domainConclusion_sup_small_monodromy hs z hd
+
+open ZilberPink.Coordinates in
+example (P : (B : ModelObj) → WeightedVariation B.M 0 → Prop) :
+    RealizesMoving P → ArithmeticPowers P → NoncompactGeometry → ArithmeticFiniteness :=
+  arithmeticFiniteness_of_loopRealizations P
+
+open ZilberPink.Coordinates in
+example : FullLieArithmetic → NoncompactGeometry → ArithmeticFiniteness :=
+  arithmeticFiniteness_of_fullMonodromy
+
+#print ZilberPink.Coordinates.Variation.MovingLoopRealization
+#print ZilberPink.Coordinates.Variation.LoopMap
+#print ZilberPink.Coordinates.RealizesMoving
+#print ZilberPink.Coordinates.ArithmeticPowers
+#check ZilberPink.Coordinates.Variation.finiteOptima_of_moving_inclusion
+#check ZilberPink.Coordinates.Variation.domainConclusion_small_monodromy
+#check ZilberPink.Coordinates.Variation.exists_hodgeIdentification_of_loop_trace
+#check ZilberPink.Coordinates.Variation.isSemisimple_monodromyLie
+#check ZilberPink.Coordinates.Variation.monodromy_trace_field
+#check ZilberPink.Coordinates.Variation.MonodromySplit.numerical_empty_of_full_moving
+#check ZilberPink.Coordinates.noncompactFixedPart
+#check ZilberPink.Coordinates.ProjectiveModel.exists_maximum_of_plot_max
+#check ZilberPink.Coordinates.FixedPart.exists_goodPencil
+
+open ZilberPink ZilberPink.Coordinates in
+example {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
     {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (hk : M.ClassicallyCompact) (z : X) :
     V.genericGroup z ⊆ groupNormalizer (V.algebraicMonodromy z) ∧
       ∃ D : V.MonodromySplit hs z, D.moving.variation.FullMonodromyLie hs z ∧

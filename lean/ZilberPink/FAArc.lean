@@ -17,7 +17,7 @@ open scoped Topology
 
 variable {r : ℕ} {w p : ℤ} {a : Fin r → ℤ} {Q : Matrix (Fin r) (Fin r) ℚ}
 
-private theorem no_strict_max {f : ℂ → ℂ} (hf : AnalyticAt ℂ f 0)
+theorem no_strict_max {f : ℂ → ℂ} (hf : AnalyticAt ℂ f 0)
     (hm : ∀ᶠ z in 𝓝 0, z ≠ 0 → (f z).re < (f 0).re) : False := by
   have hx : IsLocalMax (norm ∘ Complex.exp ∘ f) 0 := hm.mono fun z hz => by
     by_cases h : z = 0

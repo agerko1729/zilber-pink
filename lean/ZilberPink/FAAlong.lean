@@ -14,7 +14,7 @@ open scoped Topology
 variable {X : Type} [TopologicalSpace X] {n r : ℕ} {M : ProjectiveModel X n}
     (V : Variation M r) {x z : X} {p : ℤ} {v u : Vec r}
 
-private theorem returning_projection_near (γ : Path (M.point z) (M.point x)) (t : I) (v : Vec r) (p : ℤ) :
+theorem returning_projection_near (γ : Path (M.point z) (M.point x)) (t : I) (v : Vec r) (p : ℤ) :
     ∀ᶠ s in 𝓝 t, (projector V.label (V.returningFrame γ s) p).mulVec v =
       (projector V.label ((V.transportChange (initialPath γ t).symm).l * V.H (M.value (γ t)) (M.value (γ s))) p).mulVec v := by
   filter_upwards [V.transportAlong_near γ t] with s hs
