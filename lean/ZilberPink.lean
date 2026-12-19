@@ -104,8 +104,11 @@ import ZilberPink.CFPower
 import ZilberPink.CharacterArithmeticCurve
 import ZilberPink.CharacterDescent
 import ZilberPink.CharacterIndexPull
+import ZilberPink.CharacterPositiveIndex
+import ZilberPink.CharacterPrescribedMark
 import ZilberPink.CharacterProfiniteDegree
 import ZilberPink.CharacterRootImage
+import ZilberPink.CharacterSmallImage
 import ZilberPink.CharacterZero
 import ZilberPink.ChosenConclusion
 import ZilberPink.ClassAlgebraicity
@@ -134,6 +137,7 @@ import ZilberPink.CurveReduction
 import ZilberPink.DirichletBoundaryEnergy
 import ZilberPink.DirichletDistanceCompact
 import ZilberPink.DirichletHarmonicWhole
+import ZilberPink.DirichletIterationWhole
 import ZilberPink.DirichletNormalization
 import ZilberPink.DirichletVariation
 import ZilberPink.DirichletWeightedComparison
@@ -175,6 +179,7 @@ import ZilberPink.JointRanks
 import ZilberPink.LatticeNaturality
 import ZilberPink.LieDescentExistence
 import ZilberPink.LieSubpower
+import ZilberPink.LocalInertiaMaximal
 import ZilberPink.LocalLattice
 import ZilberPink.LowDomainOptima
 import ZilberPink.LowRank
@@ -233,7 +238,9 @@ import ZilberPink.RealLieArc
 import ZilberPink.RealOrbit
 import ZilberPink.RegularMarking
 import ZilberPink.RegularRelations
+import ZilberPink.RelativeLineBetti
 import ZilberPink.RepresentationTrace
+import ZilberPink.RootChartContinuation
 import ZilberPink.SMDomain
 import ZilberPink.SampleFlagTests
 import ZilberPink.SchottkyParameter
@@ -248,6 +255,7 @@ import ZilberPink.SpecialComponent
 import ZilberPink.SplitCharactersSpread
 import ZilberPink.SpreadExact
 import ZilberPink.StableLift
+import ZilberPink.SurjectiveConjecture
 import ZilberPink.TSArithmetic
 import ZilberPink.TSVariation
 import ZilberPink.Tangents

@@ -649,3 +649,60 @@ of the label.
 [Positive period dimension](ZilberPink/PropagationPositive.lean) on the base forces positive period dimension for the induced line variation. The [total group diagram](ZilberPink/PropagationTransport.lean) intertwines conjugation on fiber loops. The [marked summand](ZilberPink/PropagationMatrices.lean) and the nondegenerate rational trace pairing transfer a finite orbit to the original fiber group. The curve surjects on that group. The [finite index argument](ZilberPink/PropagationFinite.lean) recovers the orbit under the entire original total group.
 
 [Local propagation data](PARAMETERS.md#propagation-at-a-generic-complex-parameter) for the moving character therefore give an [integral Betti inclusion](ZilberPink/PropagationSpread.lean). An [additional extension step](ZilberPink/PropagationComparison.lean) would have to supply horizontal flags for some lift. Its subgroup and integral marking may change. A [positive line](ZilberPink/PropagationResidual.lean) always exists in the residual test. Existence of one satisfying **both** the propagation and flag requirements is the open input `PositiveLineInputs` in the [conditional theorem](ZilberPink/PropagationHypotheses.lean).
+
+## Changing the spread and descending a finite trace orbit
+
+[`FaithfulSpread.finiteTraceOrbit_iff_finiteIndex`](ZilberPink/RelativeLineDominance.lean)
+concerns a regular map between smooth irreducible models and any integral
+polarized variation on its target. If the image of the classical fundamental
+group has finite index, the trace orbit is finite exactly when the orbit
+of the pulled-back character is finite. The faithful spreads on the two
+models are chosen independently. Dominant regular maps satisfy the index
+condition. In particular the finiteness statement is independent of the
+[spread](ZilberPink/RelativeLineOrbit.lean) and the
+[point](ZilberPink/RelativeLinePoint.lean). It holds after any regular
+pullback if it holds before pullback.
+
+Spreading the graph of the two fiber inclusions, with one precomposed
+by the given map, gives a [common comparison](ZilberPink/RelativeLineComparison.lean).
+Dominance on the parameters and the index on fiber groups imply
+[finite index on total groups](ZilberPink/RelativeLineIndex.lean).
+Restriction of a character to a subgroup of finite index can lose
+information. [`finite_extended_characters`](ZilberPink/RelativeLineInduction.lean)
+uses semisimplicity on restriction. Representations with the same
+restricted character embed in one induced representation, which has
+only finitely many possible subcharacters of the given dimension.
+
+[`FaithfulSpread.primitive_iff_dominant_betti`](ZilberPink/RelativeLineBetti.lean)
+gives an equivalent test on **any** smooth irreducible model mapping
+dominantly to the base. A complex Betti inclusion over a stable target
+after that pullback is equivalent to an integral inclusion with an
+integral left inverse on the original spread. For this test, faithful
+spreads are needed only on the original base. One can restrict the
+dominating model to a dense open admitting such spreads. In particular
+a stable dominating source suffices for a finite orbit. These comparisons
+refer to loop representations and impose no filtration on their extensions.
+
+## A normalized punctured line
+
+An [`AffineLine.ArithmeticChart`](ZilberPink/RelativeLineNormalization.lean)
+is an invertible affine change of complex coordinate taking every
+deleted value to an algebraic number. This condition holds for arbitrary
+sets of at most two deleted values, and whenever all normalized ratios
+with respect to two distinct reference points are algebraic.
+[`FaithfulSpread.finite_of_arithmeticCurve`](ZilberPink/RelativeLineBetti.lean)
+gives a finite trace orbit for every variation on every faithful spread
+if a curve surjecting on the base group has such a normalized projection.
+The curve need not dominate the base. The normalization hypothesis is
+an additional condition on the punctures of the chosen curve.
+
+On the curve, [`ArithmeticChart.exists_horizontal`](ZilberPink/RelativeLineHorizontal.lean)
+supplies a spread with horizontal lifts of all moving systems. The
+normalized line itself can serve as the stable target of a moving
+realization. This also gives a realization on the original model when
+the curve projection extends there, or when a finite covering of the
+model has such a normalized projection. For period rank one the
+arithmetic power estimates on the normalized target suffice for
+finiteness even without an extension of the projection. Finiteness
+of the trace orbit alone leaves the general horizontal extension
+problem open.

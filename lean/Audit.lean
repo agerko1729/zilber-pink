@@ -146,6 +146,67 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.DominatingComparisons
+#print ZilberPink.Coordinates.Variation.FiniteMonodromyAt
+#print ZilberPink.Coordinates.AffineLine.ArithmeticChart
+#print ZilberPink.Energy.Characters.Equation.System.ClosedChart
+#print ZilberPink.Energy.Characters.Equation.System.Labels.MarkedSubset
+#check ZilberPink.Coordinates.atypicalLocus_of_dominating_comparisons
+#print axioms ZilberPink.Coordinates.atypicalLocus_of_dominating_comparisons
+#check ZilberPink.Coordinates.arithmeticFiniteness_of_dominating_comparisons
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_dominating_comparisons
+#check ZilberPink.Coordinates.Variation.finiteOptima_iff_surjective
+#print axioms ZilberPink.Coordinates.Variation.finiteOptima_iff_surjective
+#check ZilberPink.Coordinates.Variation.finiteOptima_iff_dominating_models
+#print axioms ZilberPink.Coordinates.Variation.finiteOptima_iff_dominating_models
+#check ZilberPink.Coordinates.FaithfulSpread.finiteTraceOrbit_iff_finiteIndex
+#print axioms ZilberPink.Coordinates.FaithfulSpread.finiteTraceOrbit_iff_finiteIndex
+#check ZilberPink.Coordinates.FaithfulSpread.finiteTraceOrbit_iff_dominant
+#print axioms ZilberPink.Coordinates.FaithfulSpread.finiteTraceOrbit_iff_dominant
+#check ZilberPink.Coordinates.FaithfulSpread.primitive_iff_dominant_betti
+#print axioms ZilberPink.Coordinates.FaithfulSpread.primitive_iff_dominant_betti
+#check ZilberPink.Coordinates.FaithfulSpread.finite_of_arithmeticCurve
+#print axioms ZilberPink.Coordinates.FaithfulSpread.finite_of_arithmeticCurve
+#check ZilberPink.Coordinates.AffineLine.ArithmeticChart.exists_horizontal
+#print axioms ZilberPink.Coordinates.AffineLine.ArithmeticChart.exists_horizontal
+#check ZilberPink.Coordinates.Variation.exists_proper_extension_finiteMonodromy
+#print axioms ZilberPink.Coordinates.Variation.exists_proper_extension_finiteMonodromy
+#check ZilberPink.Coordinates.Variation.exists_proper_variation_extension
+#print axioms ZilberPink.Coordinates.Variation.exists_proper_variation_extension
+#check ZilberPink.Coordinates.Variation.compact_closure_iff_torsionLocalMonodromy
+#print axioms ZilberPink.Coordinates.Variation.compact_closure_iff_torsionLocalMonodromy
+#check ZilberPink.Coordinates.Variation.proper_iff_infinite_monodromy
+#print axioms ZilberPink.Coordinates.Variation.proper_iff_infinite_monodromy
+#check ZilberPink.Energy.Dirichlet.Weighted.Packet.uniform_error
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.Packet.uniform_error
+#check ZilberPink.Energy.Dirichlet.Weighted.iterate_mass
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.iterate_mass
+#check ZilberPink.Energy.Dirichlet.Deformation.exists_smooth_competitors
+#print axioms ZilberPink.Energy.Dirichlet.Deformation.exists_smooth_competitors
+#check ZilberPink.Energy.Dirichlet.Deformation.exists_seed
+#print axioms ZilberPink.Energy.Dirichlet.Deformation.exists_seed
+#check ZilberPink.Energy.Dirichlet.Weighted.approxSteps_of_seeds
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.approxSteps_of_seeds
+#check ZilberPink.Energy.Dirichlet.Deformation.wholeEnergy_locallyLipschitz
+#print axioms ZilberPink.Energy.Dirichlet.Deformation.wholeEnergy_locallyLipschitz
+#check ZilberPink.Energy.Dirichlet.Deformation.wholeEnergy_distribution
+#print axioms ZilberPink.Energy.Dirichlet.Deformation.wholeEnergy_distribution
+#check ZilberPink.Energy.Dirichlet.Deformation.wholeEnergy_reciprocal_sign
+#print axioms ZilberPink.Energy.Dirichlet.Deformation.wholeEnergy_reciprocal_sign
+#check ZilberPink.Energy.Characters.Family.reciprocalSign
+#print axioms ZilberPink.Energy.Characters.Family.reciprocalSign
+#check ZilberPink.Energy.Characters.Equation.eventually_finite_image
+#print axioms ZilberPink.Energy.Characters.Equation.eventually_finite_image
+#check ZilberPink.Energy.Characters.Family.stabilizer_of_positive_variation
+#print axioms ZilberPink.Energy.Characters.Family.stabilizer_of_positive_variation
+#check ZilberPink.Energy.Characters.Equation.eventually_fixed_marked
+#print axioms ZilberPink.Energy.Characters.Equation.eventually_fixed_marked
+#check ZilberPink.Energy.Characters.Equation.System.exists_chart_map
+#print axioms ZilberPink.Energy.Characters.Equation.System.exists_chart_map
+#check ZilberPink.Energy.Characters.Equation.System.Labels.fixed_of_markedSubset
+#print axioms ZilberPink.Energy.Characters.Equation.System.Labels.fixed_of_markedSubset
+#check ZilberPink.Energy.TrialSmooth.total_uniform
+#print axioms ZilberPink.Energy.TrialSmooth.total_uniform
 #print ZilberPink.Coordinates.ResidualIdealRealizations
 #print ZilberPink.Coordinates.Variation.PositiveLine
 #print ZilberPink.Coordinates.Variation.PositiveLine.Succeeds

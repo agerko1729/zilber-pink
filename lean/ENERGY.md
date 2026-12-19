@@ -1,6 +1,6 @@
 # Energy and integral characters on a punctured line
 
-The [manuscript, §3](../main.tex) uses positivity, short traces, variation of the minimum and a mass estimate to lift characters. Lean constructs the [character cover](#the-character-cover-and-its-reduction) and proves a conditional precision theorem for a varying family of punctured planes. **Subharmonicity of the negative reciprocal of the actual energy, and the required bounds in the arithmetic applications, remain open.**
+The [manuscript, §3](../main.tex) uses positivity, short traces, variation of the minimum and a mass estimate to lift characters. Lean proves [the weak sign for $-1/E$](#the-reciprocal-sign-for-the-whole-energy-infimum) by a discrete comparison of trial metrics. The [stabilizer theorem](ZilberPink/CharacterPositiveIndex.lean) has no analytic sign or harmonic existence hypothesis. The arithmetic application still requires the stated degree, energy and configuration bounds.
 
 ## Marked fiber
 
@@ -279,7 +279,7 @@ The [fixed-precision result](ZilberPink/CharacterCriterion.lean) and its [polyno
 2. For a [variation of positive period dimension](ZilberPink/CharacterVariation.lean) on the initial plane, the character is the trace of both a semisimple complex representation and an [integral representation](ZilberPink/CharacterIntegral.lean). Its energy is positive. [Trace comparison](ZilberPink/CharacterRealization.lean) makes the energy independent of the semisimple representative. [Propagation](ZilberPink/CharacterSystem.lean) extends these energy properties throughout the component. This step needs no extension of the Hodge filtration.
 3. The reduced covering has [finite degree](ZilberPink/CharacterFiniteReduction.lean) over the punctured parameter plane at each fixed modulus. On a path-connected $B$ the [degree formula](ZilberPink/CharacterProduct.lean) multiplies the initial cover degree by the size of the reduced orbit above the mark. Fixed-modulus finiteness gives no subpower bound.
 4. [Local regularity](ZilberPink/CharacterMarkings.lean) and the [gradient estimate](ZilberPink/CharacterGradient.lean) hold for the character energy. The test disk [lifts to one parameter sheet](ZilberPink/CharacterDisk.lean) before its punctures are labeled. Separation of low-energy characters [bounds the low-energy fibers](ZilberPink/CharacterCount.lean). The degree argument above now requires just the flux estimate, a reduced degree bound and the stated short-trace precision.
-5. [ReciprocalSign](ZilberPink/CharacterCriterion.lean) asks for the distributional subharmonicity of $-1/E$ on the full character cover. Under that hypothesis and the numerical bounds below, [stabilizer_of_variation](ZilberPink/CharacterDescent.lean) proves finite equal degrees, a homeomorphism given by reduction, and identical stabilizers in the fundamental group of $B$. The hypothesis concerns the energy defined by the infimum over continuously differentiable metrics.
+5. Lean proves [ReciprocalSign](ZilberPink/DirichletIterationSign.lean) on the full character cover for holomorphic puncture branches and a positive character. With the numerical bounds below, [stabilizer_of_positive_variation](ZilberPink/CharacterPositiveIndex.lean) proves finite equal degrees, a homeomorphism given by reduction and identical stabilizers in the fundamental group of $B$.
 
 Write $r$ for the rank, $t$ for the logarithmic size and gap bound on the marked parameter plane, $d$ for any bound on the degree of the reduced covering, and $E_0>0$ for the initial energy. Require
 
@@ -453,7 +453,7 @@ For a step $s$ and displacements $d\in\{1,-1,i,-i\}$, use the metric weights $(1
 
 [The derivative bound](ZilberPink/DirichletWeightedJet.lean) controls an arbitrary finite iteration of constant convex mixing and pointwise inversion at a germ. It assumes a common [accretivity bound](ZilberPink/DirichletWeightedAccretive.lean) and compact bounds for the initial germs at each fixed list of real directional derivatives. The proof encodes one derivative at a time in an upper triangular matrix. Its diagonal contains the original matrix twice and its upper block contains a small multiple of the derivative. Inversion and convex combinations commute with this construction. The resulting bounds are independent of the depth of the iteration.
 
-These statements alone leave open the construction of the comparison sequences for the whole-energy infimum, including the uniform integrated mass bound and the error bound on a common mesh.
+The [construction below](#the-reciprocal-sign-for-the-whole-energy-infimum) supplies the comparison sequences, the uniform integrated mass bound and the error bound on a common mesh.
 
 ### Weighted comparison audit
 
@@ -466,4 +466,47 @@ These statements alone leave open the construction of the comparison sequences f
 #print axioms ZilberPink.Energy.Dirichlet.Weighted.JetBound.mixtures
 #print axioms ZilberPink.Energy.Dirichlet.Weighted.distribution_of_steps
 #print axioms ZilberPink.Energy.Characters.sign_of_mesh_comparisons
+```
+
+## The reciprocal sign for the whole-energy infimum
+
+Let $E(t)$ be the infimum of the [integrated Hermitian densities divided by 16](ZilberPink/YFWhole.lean) over the $C^1$ equivariant metrics of finite energy on the covering moved by $t$. The [whole-energy theorem](ZilberPink/DirichletIterationWhole.lean) takes a fixed complex matrix representation on a [flat cover](ZilberPink/YHCover.lean) of a plane with finitely many punctures and at least one finite-energy competitor. The [motion](ZilberPink/DirichletCriterionPlane.lean) is by smooth planar diffeomorphisms with spatial derivatives within $1/16$ of the identity everywhere. It is jointly smooth and holomorphic in the parameter on the open parameter set. These hypotheses give [local Lipschitz continuity of $E$](ZilberPink/DirichletIterationMotion.lean). For positive reference infimum the theorem proves
+
+$$
+\int \nabla f\cdot\nabla(-1/E)\le 0
+$$
+
+for every nonnegative smooth test $f$ with compact support in the parameter set. Thus $-1/E$ is weakly subharmonic. For [holomorphic branches of punctures](ZilberPink/CharacterBranches.lean) over a covering of a punctured parameter plane, [Family.reciprocalSign](ZilberPink/DirichletIterationSign.lean) constructs the [local motions](ZilberPink/DirichletCriterionBranches.lean) and proves this sign on the covering of any [positive character](ZilberPink/CharacterRealization.lean). Positivity means the integral traces have a semisimple realization of the specified rank with finite-energy competitors and strictly positive infimum.
+
+[§3.1 of the manuscript](../main.tex) derives a reciprocal inequality using smooth Dirichlet minimizers, and cites Kim, Wan and Zhang for a related result on closed surfaces. The following discrete argument bypasses existence and parameter dependence of those minimizers. It does not establish the sharp hyperbolic Lipschitz constant stated in the manuscript.
+
+Fix $c\in\mathbb C$, $a=(\Re c,-\Im c)$ and $L_c=\Delta+4a\cdot\nabla+2|c|^2$. On a compact parameter set $W$, [finitely many competitors](ZilberPink/DirichletIterationTrial.lean) approximate $16E$ and agree off a common compact spatial region. [Simultaneous smoothing](ZilberPink/TrialSmoothFamily.lean) controls the total and discarded energy. [Smooth switches](ZilberPink/DirichletIterationSelect.lean) select competitors with arbitrarily small integrated excess. The resulting [initial metric family](ZilberPink/DirichletIterationStart.lean) is fixed at the ends.
+
+For $d\in\{1,-1,i,-i\}$, take weights $(1+s\,a\cdot d)/4$ and replace the metric at $t$ by the [midpoint of the weighted arithmetic and harmonic means](ZilberPink/DirichletIterationMean.lean) at $t+sd$. The second derivative in $s$ at zero cancels the term containing the spatial tension in the [energy inequality](ZilberPink/DirichletWeightedLaplacian.lean). [Derivative bounds independent of the iteration count](ZilberPink/DirichletWeightedJet.lean) give a [single cubic error bound](ZilberPink/DirichletIterationUniform.lean) $Cs^3$ for all steps of this family. Given $\epsilon>0$, choose the family first and then choose $0<s\le\epsilon$ with $Cs^3\le\epsilon s^2/4$. With $h=s^2/4$, the [continuous majorants](ZilberPink/DirichletIterationApprox.lean) satisfy, on $W$,
+
+$$
+G_j\ge16E,\qquad \int_W (G_0-16E)\le\epsilon,\qquad
+G_{j+1}(t)\le\tfrac14\sum_d (1+s\,a\cdot d)^2 G_j(t+sd)+h\epsilon.
+$$
+
+For $jh\le1$, the [mass bound](ZilberPink/DirichletIterationMass.lean) on $\int_W G_j$ is independent of $\epsilon,s,j$. Testing the recurrence against a nonnegative smooth function and [a second test controlling excess](ZilberPink/DirichletWeightedControl.lean) gives $L_c E\ge0$ in distributions. [Mollification and optimization over $c$](ZilberPink/DirichletWeightedSign.lean) yield the sign above.
+
+### Smoothing on a common region
+
+On each sheet, [convolution with normalized nonnegative kernels](ZilberPink/TrialSmoothKernels.lean) preserves positive definiteness. Flat changes of marking act linearly on matrices and commute with [the local means](ZilberPink/TrialSmoothEquivariance.lean). A cutoff blends the means with the original metrics. The [first derivatives converge](ZilberPink/TrialSmoothLimit.lean) even as the evaluation point and direction vary. Compactness gives convergence uniform on the support of the cutoff and for all directions in a fixed ball.
+
+The derivatives of all inverse motions send the two unit directions into that ball. This gives [one integral upper bound](ZilberPink/TrialSmoothTotal.lean) at every parameter and on every measurable subset, including the ends. Approximating a finite collection with the same kernel and cutoff [preserves agreement](ZilberPink/TrialSmoothCommon.lean) outside the enlarged region.
+
+### Whole-energy audit
+
+```lean
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.Packet.uniform_error
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.iterate_mass
+#print axioms ZilberPink.Energy.Dirichlet.Deformation.exists_smooth_competitors
+#print axioms ZilberPink.Energy.Dirichlet.Deformation.exists_seed
+#print axioms ZilberPink.Energy.Dirichlet.Weighted.approxSteps_of_seeds
+#print axioms ZilberPink.Energy.Dirichlet.Deformation.wholeEnergy_locallyLipschitz
+#print axioms ZilberPink.Energy.Dirichlet.Deformation.wholeEnergy_distribution
+#print axioms ZilberPink.Energy.Dirichlet.Deformation.wholeEnergy_reciprocal_sign
+#print axioms ZilberPink.Energy.Characters.Family.reciprocalSign
 ```

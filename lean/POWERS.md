@@ -47,3 +47,27 @@ Apply the result to the projection that forgets the parameter. On a stable base,
 - Arbitrary complex closed inputs on its ordinary powers.
 
 An ordinary power is written with $\mathbb P^0$ as its initial factor. The implication to complex inputs uses the existing [incidence and fiber-power argument](COMPARISON.md). All natural-number powers are still tested.
+
+## Numerical finiteness after a regular surjection
+
+[`Variation.finiteOptima_iff_surjective`](ZilberPink/SurjectiveOptima.lean)
+states that an integral polarized variation has finite sets of numerical
+optima for all Zariski closed inputs exactly when its pullback by a
+surjective regular map between smooth irreducible models does. There
+is no dimension condition on the fibers. In the reverse direction, a
+[component of the incidence relation](ZilberPink/SurjectiveLift.lean)
+dominates a test variety. A multisection gives a finite covering of a
+dense open of the test variety. The proof then uses finite-fiber descent
+and induction on the closed complements.
+
+[`Variation.finiteOptima_iff_dominating_models`](ZilberPink/SurjectiveDominating.lean)
+allows a different source with dense image in each closed irreducible
+subvariety. That version tests the entire collection of subvarieties.
+Density in the whole base alone can miss a closed input.
+
+[`atypicalLocus_of_dominating_comparisons`](ZilberPink/SurjectiveConjecture.lean)
+permits a dominant pullback before constructing the moving realization
+in each of the remaining tests on curves and in higher period dimension.
+The comparison and the estimates on powers of its target are hypotheses.
+Higher period geometry outside the established boundary cases is an
+additional hypothesis.
