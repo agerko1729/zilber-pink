@@ -6,6 +6,8 @@
 
 Start with [ArithmeticFiniteness.lean](ZilberPink/ArithmeticFiniteness.lean) and the [guide to the chosen quotient](QUOTIENT.md). `ArithmeticFiniteness` is an **open proposition**. On a smooth irreducible quasi-projective base, it tests the singularities of the period-image closure in the connected domain of the generic Mumford–Tate group. The group contains monodromy and is commensurable with the integral generic group preserving the domain. Finite stabilizers are allowed.
 
+[Local monodromy and fixed-base finiteness](MONODROMY.md) covers holomorphic punctured disks and the rational local systems of fixed-rank variations. [The affine comparison](AFFINE.md) covers the local relation loci and the Lie hypotheses in §8.
+
 For the analytic and arithmetic steps see [trace comparison](TRACE.md), [energy](ENERGY.md) and [filtered descent](DESCENT.md). These guides state the hypotheses for the individual implications, including the distinctions between the energy infima, the arithmetic return estimates and the local tests on filtered objects.
 
 [ArithmeticReduction.lean](ZilberPink/ArithmeticReduction.lean) proves equivalence with the restricted problem for integral isometries in rank at least four, with positive period dimension and domain dimension at least two. On compact bases, the restriction also requires the period rank to be strictly below the domain dimension. The implication `arithmeticFiniteness_of_inputs` uses [PeriodInputs](ZilberPink/PeriodFiniteness.lean) or, at full rank on a noncompact base, two [geometric conditions](ZilberPink/ClosedFullDomain.lean). The universal premise `ArithmeticInputs` has no general proof here.

@@ -49,7 +49,7 @@ Indeed, at most $r^2$ [short tests](ZilberPink/YFSample.lean) distinguish image 
 
 ## Comparison with the manuscript
 
-In the Gram matrix coordinates, an infinitesimal Hermitian generator $X$ changes the matrix at the identity by $2X$ up to sign. The square gives a factor four. The manuscript also includes a factor $1/4$ in the Dirichlet integral. [`wholeValues`](ZilberPink/YFWhole.lean) therefore divides the integral of the displayed density by sixteen. It requires integrability of that density on the entire base. When the class is nonempty, Lean proves $E_c/16\le\inf\operatorname{wholeValues}$. The comparison uses the explicit matrix convention. A Riemannian identification with the homogeneous space and the general existence of a finite-energy metric for quasi-unipotent peripheral data are still needed.
+In the Gram matrix coordinates, an infinitesimal Hermitian generator $X$ changes the matrix at the identity by $2X$ up to sign. The square gives a factor four. The manuscript also includes a factor $1/4$ in the Dirichlet integral. [`wholeValues`](ZilberPink/YFWhole.lean) therefore divides the integral of the displayed density by sixteen. It requires integrability of that density on the entire base. When the class is nonempty, Lean proves $E_c/16\le\inf\operatorname{wholeValues}$. The comparison uses the explicit matrix convention. Identifying this matrix formula with the Riemannian energy for all competitors allowed in the manuscript remains open.
 
 The manuscript admits locally Sobolev competitors. A bound from below for the differentiable infimum alone would leave a gap. Lean also proves the estimates for a [scalar relaxation](ZilberPink/YWInfimum.lean). Here one uses an equivariant real function of the sheet and the vector, with the scaling law of a log norm. Its restrictions for each nonzero vector must be integrable on all lifted closed disks. An upper bound $e\ge0$ is admissible if on every lifted disk above the compact region and for each such vector there are [local scalar approximants](ZilberPink/YWVariation.lean). They are continuously differentiable or Lipschitz, converge in mean, and have Dirichlet integrals with upper limit at most $e$. No equivariance is required of these approximants. Let $E_s$ be the infimum of the admissible bounds.
 
@@ -65,7 +65,27 @@ The marked cover in the fiber estimates can be constructed from the plane and it
 
 [`PathCover.puncturedCover`](ZilberPink/YPPlane.lean) specializes this construction to $\mathbb C\setminus P$ and its fundamental group at any chosen point $w$. For $P\ne\varnothing$, [`short_traces` and `finite_characters`](ZilberPink/YPTrace.lean) give the marked estimates directly for this group. [Changing the base point along a path](ZilberPink/YPEnergy.lean) and transporting the representation by Mathlib's induced group isomorphism preserves the compact energy at a fixed scale and the set of energy values over the entire punctured plane.
 
-The [ordinary punctured plane](ZilberPink/YPLine.lean) is homeomorphic to the classical points of the affine algebraic model. For a variation on this model, the [fundamental group representation](ZilberPink/YPMonodromy.lean) comes from lattice transport. Its image is exactly the group of loop matrices and its trace is integral. At any allowed scale, [`AffineLine.energy_zero_iff_period`](ZilberPink/YPVariation.lean) identifies vanishing of compact energy with zero period rank on the whole curve. Otherwise [`period_energy_gap`](ZilberPink/YPVariation.lean) gives a quantitative positive lower bound. This argument uses trace separation and the [fixed part theorem](ZilberPink/NFFinite.lean). [`Variation.wholeValues_zero_iff_period`](ZilberPink/YPVariation.lean) also characterizes zero period rank by nonemptiness of the class with integrable density and vanishing of the whole-energy infimum. In the positive-rank case, existence of a metric with integrable density is a separate question.
+The [ordinary punctured plane](ZilberPink/YPLine.lean) is homeomorphic to the classical points of the affine algebraic model. For a variation on this model, the [fundamental group representation](ZilberPink/YPMonodromy.lean) comes from lattice transport. Its image is exactly the group of loop matrices and its trace is integral. At any allowed scale, [`AffineLine.energy_zero_iff_period`](ZilberPink/YPVariation.lean) identifies vanishing of compact energy with zero period rank on the whole curve. Otherwise [`period_energy_gap`](ZilberPink/YPVariation.lean) gives a quantitative positive lower bound. This argument uses trace separation and the [fixed part theorem](ZilberPink/NFFinite.lean). [`Variation.wholeValues_zero_iff_period`](ZilberPink/YPVariation.lean) also characterizes zero period rank by nonemptiness of the class with integrable density and vanishing of the whole-energy infimum. [The end construction](ZilberPink/ZKLine.lean) supplies that nonemptiness for every integral variation on this model. [The whole-line theorem](ZilberPink/ZKWhole.lean) therefore proves the vanishing criterion and the quantitative gap for the infimum over the entire line, with $16E$ in place of $E_c$. The vanishing criterion includes the [case of no finite punctures](ZilberPink/ZKPlane.lean).
+
+## An integrable metric at every end
+
+[Finite-energy existence](ZilberPink/ZCFiniteEnergy.lean) for a complex representation uses one quasi-unipotent circular turn near each puncture, including infinity. The [local monodromy theorem](MONODROMY.md) supplies such turns for a variation. The construction below works without assuming semisimplicity.
+
+For the matrix $A$ of a turn take $m,n>0$ with $N=A^m-I$ and $N^n=0$. Put $d=|z-p|$ in the affine coordinate, taking $p=0$ near infinity, and $s=\sqrt{1+(\log d)^2}$. Use the [matrices](ZilberPink/ZCModel.lean)
+
+$$
+D=\sum_{j=0}^{m-1}(A^j)^* A^j,\qquad D(v)=D+v(A^*DA-D),
+$$
+
+$$
+H(s,v)=\sum_{k=0}^{n-1}s^{2k}(N^k)^*D(v)N^k.
+$$
+
+The [angular cutoff](ZilberPink/ZEAngle.lean) takes values in $[0,1]$. The two boundary metrics match under the prescribed turn. The difference $A^*DA-D=N^*+N+N^*N$ telescopes. In a marking $Q$ with $Q^*HQ=I$, the matrices $s^k N^k Q$ are [uniformly bounded](ZilberPink/ZCBound.lean). Multiplying each derivative by $d\cdot s$ and changing marking gives a [polynomial expression](ZilberPink/ZCNormalized.lean) in bounded matrices and bounded scalars. The last term uses $N^n=0$.
+
+The [density estimate](ZilberPink/ZCEstimate.lean) is $C/(d^2 s^2)$. Its [radial integral](ZilberPink/ZCRadial.lean) is finite, since the substitution $x=\log d$ leaves the integrand $1/(1+x^2)$. [Gluing](ZilberPink/ZCAssemble.lean) to any continuously differentiable metric on the compact region completes the construction. This gives another proof of the existence step for differentiable metrics in §3.1. It does not approximate an arbitrary Sobolev competitor with prescribed boundary values.
+
+[Bounded whole-line energy](ZilberPink/ZKCharacters.lean) gives finiteness and separation by sufficiently precise dyadic congruences for integral characters admitting such peripheral data. [Fixed-base finiteness for variations](MONODROMY.md) dispenses with an energy bound, but requires actual variations on that base.
 
 ## Parameter estimates
 
@@ -107,6 +127,105 @@ covering assumes the global flux and cutoff estimates, local Lipschitz
 and plateau conditions, and comparison of chart and surface Dirichlet
 integrals. Constructing the minimizing energies and verifying the
 analytic and geometric inputs on the character covers remain open.
+
+## Energy under motion of a punctured plane in §3.1
+
+Write $E_X=\inf\,\texttt{wholeValues}\,X\,\rho$, with the normalization
+by 16 and the [continuously differentiable equivariant metrics of
+integrable density](ZilberPink/YFWhole.lean). A [marked map](ZilberPink/ZVMap.lean)
+is a $C^1$ bijection of the open planar bases with a continuous
+equivariant lift. A [marked motion](ZilberPink/ZVMotion.lean) gives such
+maps in both directions, inverse on the bases. If the reference class
+is nonempty and $\|D f\|^2\le K |\det D f|$ everywhere there for $K>0$,
+the target class is nonempty and $E_X\le K E_Y$, $E_Y\le K E_X$.
+This follows by [pulling back the density](ZilberPink/ZVDensity.lean),
+changing variables and [bounding the inverse dilatation](ZilberPink/ZVDilatation.lean).
+Positive energies satisfy $|\log E_Y-\log E_X|\le\log K$. Zero energy
+persists. The [exact integral in the original coordinates](ZilberPink/ZVFunctional.lean)
+uses the two columns of the adjugate of $D f$. These comparisons do
+not require a minimizing metric.
+
+[Local Lipschitz continuity](ZilberPink/ZVLocal.lean) follows for a motion
+that starts at the identity, fixes the complement of one compact set
+and is jointly $C^2$ near that set at the initial parameter. On a
+neighborhood where the spatial derivatives are within $1/16$ of the identity
+and vary with Lipschitz constant $L$ uniformly in space,
+[the constants](ZilberPink/ZVParameter.lean) are $36 E_X L$ for energy
+and $18 L$ for log energy when $E_X>0$.
+
+For finitely many distinct points, [disjoint smooth cutoffs](ZilberPink/ZVPunctures.lean)
+give [local plane diffeomorphisms](ZilberPink/ZVConfiguration.lean)
+that translate on smaller disks, fix a neighborhood of infinity and
+depend holomorphically on the point positions at each fixed spatial
+point. [The Beltrami coefficient after recentering](ZilberPink/ZVRecenter.lean)
+is holomorphic in these parameters and vanishes at the new center.
+[The local estimate](ZilberPink/ZVWhole.lean) applies to the
+cover with moved projection. [Transport to the based path cover](ZilberPink/ZVTransport.lean)
+preserves the entire set of competitor energies for the induced
+representation of the new fundamental group.
+[AffineLine.exists_lipschitz_motion](ZilberPink/ZVLine.lean)
+applies this to the actual loop representation of any variation on
+the original punctured line. It includes nonemptiness and distinguishes
+zero and positive energy by the original period rank.
+
+[The Beltrami bound](ZilberPink/ZVGradient.lean) gives
+$K=(1+t)/(1-t)$ for a motion with
+$|\partial_{\bar z} f|\le t |\partial_z f|$, $0\le t<1$.
+[On parameter covers](ZilberPink/ZVAtlas.lean), agreement with these
+infima as germs and smooth local motions imply local Lipschitz continuity.
+For a prescribed nonnegative density $b$, a separate sufficient condition
+for $\|d\log E\|\le b$ is that, at each center $a$ and for every
+$R>b(a)/2$, nearby points $s$ admit marked motions with Beltrami
+bound $R|s-a|$. This requires positive energies.
+
+The cutoff construction gives a local Lipschitz constant that can depend
+on the configuration. The sharp bound by the hyperbolic metric in
+[the manuscript](../main.tex) would require a uniform motion estimate,
+such as the cited holomorphic motion theorem of Słodkowski, and
+an energy comparison for quasiconformal maps of weaker regularity.
+The local construction does not establish the second variation
+inequality or assemble the global family of marked characters.
+
+## Arbitrary planar coverings in §3.3
+
+For a Hausdorff covering of an open subset of the plane, the projection
+gives [local coordinates](ZilberPink/YGCovering.lean). Compatible planar
+measures [glue even on an uncountable atlas](ZilberPink/YGArea.lean).
+[Integration by parts](ZilberPink/YGTesting.lean) holds for compactly
+supported locally Lipschitz tests. For positive locally Lipschitz energy
+$E$, [the weak sign condition for $-1/E$ or a pointwise limit of
+measurable energies positive and $C^2$ on each chart and satisfying the second variation inequality](ZilberPink/YGVariation.lean)
+gives the Laplacian of $E/(1+E)$ and the [log-gradient lower bound](ZilberPink/YGLower.lean)
+on the support of each test.
+
+[Projection of Euclidean area](ZilberPink/YGCount.lean) weights each base
+point by the number of lifts in the restricted set. Suppose the norm of
+$d\log E$ is bounded almost everywhere on compact sets by a continuous
+positive base density $\rho$. Finiteness of the fibers with $E\le 2A$
+over a compact part of the base gives [compactness at threshold $A$](ZilberPink/YGSublevel.lean).
+A uniform bound $d$ for those fibers gives the [cutoff estimate](ZilberPink/YGGeometric.lean)
+from two base integrals. [Congruent small traces](ZilberPink/YGLowFibers.lean)
+or [scalar-energy bounds](ZilberPink/YGScalarFibers.lean) give the count when
+there are $d$ labels, equal labels imply congruence and the label and full
+character together distinguish the lifts. In the scalar-energy version the
+short-trace bound must be strictly below $(m-1)\log 2$.
+
+[PathDisks.chain_on_covering](ZilberPink/YGChain.lean) proves the measured
+estimates on a lifted doubling subarc. It requires a bound on the integral of speed divided by
+radius and disks on which the base cutoff is one and radius times $\rho$
+is at most $(\log 2)/8$. [At the common depth and energy cutoff](ZilberPink/YGEndpoint.lean)
+the endpoint cannot reach twice the starting energy. If both endpoints
+lie over the same finite sheet and there is at most one lift with energy
+at most twice the cutoff, they coincide. The [exponential truncation](ZilberPink/YGDepth.lean) supplies a
+cutoff from cusp bounds at the finite punctures and infinity and an area
+bound. [Disks of sufficiently small relative radius](ZilberPink/YGAvoiding.lean)
+satisfy the metric bound when $\rho$ is bounded by a constant times
+reciprocal distance to the punctures.
+
+Applying these results to the manuscript still requires constructing
+the family of character covers and minimizing energies, proving the
+variation and metric bounds, comparing the scalar energies with those
+on the parameter cover and supplying the short lifted generator paths.
 
 ## Conditional lifting
 

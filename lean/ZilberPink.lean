@@ -1,3 +1,5 @@
+import ZilberPink.AACDeligne
+import ZilberPink.AADFinite
 import ZilberPink.AKIntegral
 import ZilberPink.AMCriterion
 import ZilberPink.AOCurve
@@ -139,6 +141,12 @@ import ZilberPink.YDSquaredConvergence
 import ZilberPink.YDSubarc
 import ZilberPink.YDVariationLimit
 import ZilberPink.YFUniform
+import ZilberPink.YGAvoiding
+import ZilberPink.YGDensity
+import ZilberPink.YGDepth
+import ZilberPink.YGEndpoint
+import ZilberPink.YGScalarFibers
+import ZilberPink.YGVariation
 import ZilberPink.YHSize
 import ZilberPink.YPEnergy
 import ZilberPink.YPVariation
@@ -154,6 +162,20 @@ import ZilberPink.YWMarking
 import ZilberPink.YWPrecision
 import ZilberPink.YYCarry
 import ZilberPink.YYSwap
+import ZilberPink.ZEClass
+import ZilberPink.ZFOptimum
+import ZilberPink.ZKCharacters
+import ZilberPink.ZLFiniteness
+import ZilberPink.ZLHorizontal
+import ZilberPink.ZLMarked
+import ZilberPink.ZNDisk
+import ZilberPink.ZOComparison
+import ZilberPink.ZOComparisonPrime
+import ZilberPink.ZTLine
+import ZilberPink.ZVAtlas
+import ZilberPink.ZVFunctional
+import ZilberPink.ZVLine
+import ZilberPink.ZVRecenter
 
 /-!
 # Partial Lean formalization of the integral Zilber–Pink argument

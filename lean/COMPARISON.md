@@ -151,10 +151,28 @@ For an arithmetic input of dimension at most one in any smooth stable ambient mo
 
 [IdentityFamily](ZilberPink/IdentityFamily.lean) constructs a comparison family if the arithmetic graph estimates already hold on the original smooth model. The parameter space is a point. Only the first power needs to match an actual variation. [Formal boxes](ZilberPink/BoxFamily.lean) with additive labels verify the remaining abstract laws without asserting such additivity for joint Hodge groups. [PointComparison](ZilberPink/PointComparison.lean) constructs a family for **every** point on a smooth base by using the constant structure at that point on an arithmetic affine line. In particular, all irreducible inputs on a smooth stable curve in ranks at most three admit comparison families.
 
+## Finitely many tests per base and rank
+
+[Character transfer and fixed-base finiteness](MONODROMY.md#how-this-reduces-the-arithmetic-tests) reduce arithmetic finiteness on all joint powers to tests on finitely many variations of each rank. The condition concerns finite sets of optima. It does not require their arithmetic descent.
+
+## An obstruction from a fixed factor
+
+[The fixed-factor test](ZilberPink/ZFOptimum.lean) assumes a smooth model stable over the algebraic numbers and a variation $V$ with full monodromy Lie algebra and $a_V(S)>\dim S$. Then there exists $u\in S$ such that the variation $W=\underline{V_u}\oplus V$ has a proper optimum in $S$ that is **not defined over the algebraic numbers**. For this $W$ the graph estimates on $S$ fail for every choice of costs.
+
+The [two orbit computations](ZilberPink/ZFFreeze.lean) give
+
+$$
+a_W(S)=a_V(\{u\})+a_V(S),\qquad a_W(\{u\})=a_V(\{u\}).
+$$
+
+The constant summand has trivial loop action. Full monodromy on the moving summand supplies independent directions there. At $u$ the two Hodge structures agree. Thus the point has smaller defect than the whole space and lies in a proper optimum. Choose $u$ with arithmetic closure equal to the whole space. No proper subvariety containing it can descend in these coordinates. On a curve with $a_V(S)\ge2$, the point $u$ is numerically atypical for its own $W$ for **each** $u$.
+
+This is an implication. The file does not construct an initial $V$ with the two stipulated properties. The variation $W$ changes with $u$. The result explains why the arithmetic estimates must be applied on the specified auxiliary model before allowing arbitrary complex pullbacks. It gives no infinite family of optima of a single variation.
+
 ## What still has to be constructed
 
-[EZP, Theorem 7.6(i)–(ii)](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L2831-L2862) is a major input in the manuscript. The Lean project still needs **short Hodge bases when the arithmetic input has subpower cost, and a representative with the required gap and Lie comparison**. The ordinary argument still needs arbitrarily close representatives in the local identity fiber with the specified arithmetic loci and Lie bounds.
+[EZP, Theorem 7.6(i)–(ii)](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L2831-L2862) is a major input in the manuscript. The Lean project still needs **short Hodge bases when the arithmetic input has subpower cost, and a representative with the required gap and Lie comparison**. The ordinary argument obtains nearby representatives in the identity fiber from a displaced point on the comparison graph with a gap and the Lie bound. Obtaining that point is open in the required generality.
 
-The construction from a local comparison matrix leaves open the existence of suitable patches for the manuscript’s path-geometric realization. The bounded sheet for sampling, separation of base tests, enlargement containing $Z$, tangent interpretation, and size estimates in the original marking are open. The [low flag tests](ZilberPink/PrecisionFlagTests.lean) need fixed integral coordinate expressions and estimates at the reference frames. The library has no construction of a `PrecisionInput` from an arbitrary variation.
+The construction from a local comparison matrix leaves open the existence of suitable patches for the manuscript’s path-geometric realization. The [affine comparison](AFFINE.md) constructs the enlargement and its tangent equations from more concrete sampling and Lie hypotheses. The bounded sheet, simultaneous sampling and separation, representative and marked size estimates are still needed. The [low flag tests](ZilberPink/PrecisionFlagTests.lean) need fixed integral coordinate expressions and estimates at the reference frames. The library has no construction of a `PrecisionInput` from an arbitrary variation.
 
 The sampling interface tests a list of equations and lifting conditions. It does not require the affine coordinates of an abstract witness to be those of an arithmetic graph. The auxiliary variation has one pure weight. The change of weights above preserves joint orbit dimensions. It gives no arithmetic estimates for the new variation. The high-power laws are proved for the pure variations above. The costs and representatives have no general construction from the systems in §§2–7. The [geometry of the regular locus](GEOMETRY.md) now removes the analytic-cover hypothesis even for the possibly singular arithmetic envelope. For the hypotheses on the original base and the comparison with the usual Hodge-theoretic formulation see [SCOPE.md](SCOPE.md).
