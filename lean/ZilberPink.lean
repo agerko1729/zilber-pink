@@ -64,7 +64,10 @@ import ZilberPink.ACDClasses
 import ZilberPink.ACDSplit
 import ZilberPink.ACFRows
 import ZilberPink.ACGFiber
+import ZilberPink.ACHApproach
 import ZilberPink.ACIEscape
+import ZilberPink.ACLCriterion
+import ZilberPink.ACMHeight
 import ZilberPink.AKIntegral
 import ZilberPink.AMCriterion
 import ZilberPink.AOCurve

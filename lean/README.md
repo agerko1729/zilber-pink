@@ -87,6 +87,10 @@ Lean also proves [incidence recovery](ZilberPink/IncidenceRecovery.lean) and [No
 
 The [scope guide](SCOPE.md) includes the other cases and maps the proofs and unproved inputs to the manuscript.
 
+### Reducing period dimension one to a curve
+
+At any rational domain level containing monodromy, a single curve mapping to the smooth base has the same period-image closure. The closure and its singular locus have local analytic equations. [The finite-union assertion](CURVES.md) is equivalent to finiteness of optima on the curve, finiteness of its points over singular values where the point group dimension drops, and Zariski closedness of the relevant individual period fibers. On compact bases only the first condition remains.
+
 ## Run the checks
 
 The only direct library dependency is [Mathlib](https://github.com/leanprover-community/mathlib4/tree/c5ea00351c28e24afc9f0f84379aa41082b1188f), pinned to the release matching Lean 4.30.0. With [elan](https://github.com/leanprover/elan) installed, run the following from the repository root.

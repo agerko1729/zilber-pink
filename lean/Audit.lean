@@ -146,6 +146,88 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.Variation.combinedPoints
+#print ZilberPink.Coordinates.Variation.groupDrop
+#print ZilberPink.Coordinates.Variation.exceptionalPoints
+#print ZilberPink.Coordinates.Variation.LogDisk
+#print ZilberPink.Coordinates.Variation.PacketMarkings
+#print ZilberPink.Coordinates.Variation.HasHeightPackets
+#print ZilberPink.DyadicOrbit.SubspaceDetection.Packet.Comparison
+#print ZilberPink.DyadicOrbit.SubspaceDetection.Packet.Pair
+#print ZilberPink.DyadicOrbit.SubspaceDetection.Packet.Source
+#print ZilberPink.DyadicOrbit.SubspaceDetection.Packet.Target
+#check ZilberPink.Coordinates.Variation.finite_union_iff_curve_one
+#print axioms ZilberPink.Coordinates.Variation.finite_union_iff_curve_one
+#check ZilberPink.Coordinates.Variation.finite_union_iff_curve_compact_one
+#print axioms ZilberPink.Coordinates.Variation.finite_union_iff_curve_compact_one
+#check ZilberPink.Coordinates.Variation.finite_union_iff_values_one
+#print axioms ZilberPink.Coordinates.Variation.finite_union_iff_values_one
+#check ZilberPink.Coordinates.Variation.finite_union_iff_conclusion_one
+#print axioms ZilberPink.Coordinates.Variation.finite_union_iff_conclusion_one
+#check ZilberPink.Coordinates.Variation.conclusion_iff_curve_optima_one
+#print axioms ZilberPink.Coordinates.Variation.conclusion_iff_curve_optima_one
+#check ZilberPink.Coordinates.Variation.finite_exceptional_periods_iff_curve
+#print axioms ZilberPink.Coordinates.Variation.finite_exceptional_periods_iff_curve
+#check ZilberPink.Coordinates.Variation.analyticPeriodClosure_of_period_le_one
+#print axioms ZilberPink.Coordinates.Variation.analyticPeriodClosure_of_period_le_one
+#check ZilberPink.Coordinates.Variation.singular_proper_of_period_le_one
+#print axioms ZilberPink.Coordinates.Variation.singular_proper_of_period_le_one
+#check ZilberPink.Coordinates.Variation.closure_eq_surjectiveCurve
+#print axioms ZilberPink.Coordinates.Variation.closure_eq_surjectiveCurve
+#check ZilberPink.Coordinates.Variation.eventually_regular_period_le_one
+#print axioms ZilberPink.Coordinates.Variation.eventually_regular_period_le_one
+#check ZilberPink.Coordinates.Variation.finite_omitted_of_period_le_one
+#print axioms ZilberPink.Coordinates.Variation.finite_omitted_of_period_le_one
+#check ZilberPink.Coordinates.Variation.period_surjectiveCurve_full
+#print axioms ZilberPink.Coordinates.Variation.period_surjectiveCurve_full
+#check ZilberPink.Coordinates.Variation.analytic_curve_closure
+#print axioms ZilberPink.Coordinates.Variation.analytic_curve_closure
+#check ZilberPink.Coordinates.Variation.finite_curve_preimage
+#print axioms ZilberPink.Coordinates.Variation.finite_curve_preimage
+#check ZilberPink.Coordinates.Variation.finite_curve_fiber
+#print axioms ZilberPink.Coordinates.Variation.finite_curve_fiber
+#check ZilberPink.Coordinates.Variation.holomorphicDisk_logFrame
+#print axioms ZilberPink.Coordinates.Variation.holomorphicDisk_logFrame
+#check ZilberPink.Coordinates.Variation.LogDisk.of_approach
+#print axioms ZilberPink.Coordinates.Variation.LogDisk.of_approach
+#check ZilberPink.Coordinates.Variation.HasHeightPackets.polynomial
+#print axioms ZilberPink.Coordinates.Variation.HasHeightPackets.polynomial
+#check ZilberPink.DyadicOrbit.SubspaceDetection.Packet.raised_detection
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.Packet.raised_detection
+#check ZilberPink.DyadicOrbit.SubspaceDetection.Packet.not_pair_of_obstruction
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.Packet.not_pair_of_obstruction
+#check ZilberPink.DyadicOrbit.SubspaceDetection.Packet.Comparison.markers
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.Packet.Comparison.markers
+#check ZilberPink.DyadicOrbit.Readings.Ambiguity.conditional_le
+#print axioms ZilberPink.DyadicOrbit.Readings.Ambiguity.conditional_le
+#check ZilberPink.DyadicOrbit.Readings.Scalar.loss_initial
+#print axioms ZilberPink.DyadicOrbit.Readings.Scalar.loss_initial
+#check ZilberPink.Coordinates.Variation.locus_combined_one
+#print axioms ZilberPink.Coordinates.Variation.locus_combined_one
+#check ZilberPink.Coordinates.Variation.dimPointLie_eq_of_chosen
+#print axioms ZilberPink.Coordinates.Variation.dimPointLie_eq_of_chosen
+#check ZilberPink.Coordinates.Variation.pointOrbitRank_eq_of_chosen
+#print axioms ZilberPink.Coordinates.Variation.pointOrbitRank_eq_of_chosen
+#check ZilberPink.Coordinates.Variation.maximal_combined_one
+#print axioms ZilberPink.Coordinates.Variation.maximal_combined_one
+#check ZilberPink.Coordinates.Variation.LogDisk.rational_entries
+#print axioms ZilberPink.Coordinates.Variation.LogDisk.rational_entries
+#print axioms ZilberPink.Coordinates.Variation.finite_curve_omitted
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.finite_disk_cover
+#print axioms ZilberPink.Coordinates.HodgeMinors.flag_extension
+#print axioms ZilberPink.Coordinates.HodgeMinors.exists_nilpotent_log
+#print axioms ZilberPink.Coordinates.HodgeMinors.Halfplane.extension
+#print axioms ZilberPink.DyadicOrbit.Readings.matches_of_injOn
+#print axioms ZilberPink.DyadicOrbit.Readings.small_eq_singleton
+#print axioms ZilberPink.DyadicOrbit.Readings.splitBand_of_characters
+#print axioms ZilberPink.DyadicOrbit.Readings.Scalar.low_ker
+#print axioms ZilberPink.DyadicOrbit.Readings.Scalar.read_high
+#print axioms ZilberPink.DyadicOrbit.Readings.Scalar.quotient_const
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.Unread.exists_split
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.Similar.entropy
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.ReadingTest.of_entropy
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.ReadingComparison.markers
+#print axioms ZilberPink.DyadicOrbit.SubspaceDetection.raised_detection_of_readings
 #print ZilberPink.Coordinates.ModelObj.ComparedPowers
 #print ZilberPink.Coordinates.Variation.MeasuredPatches
 #print ZilberPink.Coordinates.Variation.HasHeightComparison
