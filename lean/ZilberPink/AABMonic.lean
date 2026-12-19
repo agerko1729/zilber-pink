@@ -27,7 +27,7 @@ private theorem degree_tiltVar (v : Vec (n+1)) (i : Fin (n+1)) : (tiltVar v i).t
   · split <;> simp
   · exact (totalDegree_mul _ _).trans (by simp)
 
-private def tilt (v : Vec (n+1)) (hv : v 0 ≠ 0) : Vec (n+1) ≃ₜ Vec (n+1) where
+def tilt (v : Vec (n+1)) (hv : v 0 ≠ 0) : Vec (n+1) ≃ₜ Vec (n+1) where
   toFun x i := (if i = 0 then 0 else x i) + v i * x 0
   invFun x i := if i = 0 then x 0 / v 0 else x i - v i * (x 0 / v 0)
   left_inv x := by ext i; by_cases h : i = 0 <;> simp [h,hv]
@@ -55,10 +55,10 @@ private theorem eval_line (v : Vec (n+1)) (p : Poly (n+1)) :
     congr 1
     cases i using Fin.cases <;> simp [tiltVar,along,hc,finSuccEquiv_X_zero,finSuccEquiv_X_succ]
 
-theorem monic_coordinates {p : Poly (n+1)} (hp : p ≠ 0) :
-    ∃ (e : Vec (n+1) ≃ₜ Vec (n+1)) (f : Polynomial (Poly n)), f.Monic ∧
-      ∀ y, eval (e y) p ≠ 0 ↔ f.eval₂ (eval (Fin.tail y)) (y 0) ≠ 0 := by
-  obtain ⟨v,hv,hn⟩ := exists_direction hp
+theorem monic_tilt_of (p : Poly (n+1)) (v : Vec (n+1)) (hv : v 0 ≠ 0)
+    (hn : (along v p).coeff p.totalDegree ≠ 0) :
+    ∃ f : Polynomial (Poly n), f.Monic ∧
+      ∀ y, eval (tilt v hv y) p ≠ 0 ↔ f.eval₂ (eval (Fin.tail y)) (y 0) ≠ 0 := by
   let g := (finSuccEquiv ℂ n) (aeval (tiltVar v) p)
   have h : g.coeff p.totalDegree ≠ 0 := by
     intro he
@@ -79,7 +79,7 @@ theorem monic_coordinates {p : Poly (n+1)} (hp : p ≠ 0) :
     rw [he,map_zero] at hl
     exact Polynomial.leadingCoeff_ne_zero.mpr hg hl
   let f := Polynomial.C (C c⁻¹) * g
-  refine ⟨tilt v hv,f,?_,fun y => ?_⟩
+  refine ⟨f,?_,fun y => ?_⟩
   · unfold f Polynomial.Monic
     rw [Polynomial.leadingCoeff_mul,Polynomial.leadingCoeff_C,hl,← map_mul,inv_mul_cancel₀ hc,map_one]
   · rw [← eval_tilt]
@@ -87,6 +87,18 @@ theorem monic_coordinates {p : Poly (n+1)} (hp : p ≠ 0) :
       rw [← PrimeChart.eval_cons,Fin.cons_self_tail]
       exact congrArg (eval y) ((finSuccEquiv ℂ n).symm_apply_apply _)
     simp [f,he,hc]
+
+theorem monic_tilt {p : Poly (n+1)} (hp : p ≠ 0) :
+    ∃ (v : Vec (n+1)) (hv : v 0 ≠ 0) (f : Polynomial (Poly n)), f.Monic ∧
+      ∀ y, eval (tilt v hv y) p ≠ 0 ↔ f.eval₂ (eval (Fin.tail y)) (y 0) ≠ 0 := by
+  obtain ⟨v,hv,hn⟩ := exists_direction hp
+  exact ⟨v,hv,monic_tilt_of p v hv hn⟩
+
+theorem monic_coordinates {p : Poly (n+1)} (hp : p ≠ 0) :
+    ∃ (e : Vec (n+1) ≃ₜ Vec (n+1)) (f : Polynomial (Poly n)), f.Monic ∧
+      ∀ y, eval (e y) p ≠ 0 ↔ f.eval₂ (eval (Fin.tail y)) (y 0) ≠ 0 := by
+  obtain ⟨v,hv,f,hm,he⟩ := monic_tilt hp
+  exact ⟨tilt v hv,f,hm,he⟩
 
 end
 end ZilberPink.PathCover.PolynomialOpen

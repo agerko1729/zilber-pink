@@ -19,10 +19,31 @@ open scoped Topology
 
 variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n : ℕ} (M : ProjectiveModel X n)
 
-theorem exists_finite_covering_projection :
-    ∃ (U : Set X) (d : ℕ) (p : MvPolynomial (Fin d) ℂ)
-      (f : ↥(M.value ⁻¹' U) → {t : Vec d // MvPolynomial.eval t p ≠ 0}),
-      IsOpen U ∧ U.Nonempty ∧ p ≠ 0 ∧ IsCoveringMap f ∧ Function.Surjective f ∧ ∀ t, (f ⁻¹' {t}).Finite := by
+/-- Polynomial coordinates of a finite projection, together with the
+monic relations and holomorphic inverse germs on its good open. -/
+structure CoverProjection (d : ℕ) where
+  U : Set X
+  openU : IsOpen U
+  nonempty : U.Nonempty
+  p : Pol d
+  ne_zero : p ≠ 0
+  j : Fin n
+  coord_ne : ∀ x ∈ U, M.rep x j ≠ 0
+  proj : ↥(M.value ⁻¹' U) → {t : Vec d // MvPolynomial.eval t p ≠ 0}
+  cover : IsCoveringMap proj
+  onto : Function.Surjective proj
+  finite : ∀ t, (proj ⁻¹' {t}).Finite
+  equations : Fin d → Pol n
+  eval_proj : ∀ y i, (proj y).val i = MvPolynomial.eval (M.chart j (M.value y.val)) (equations i)
+  relations : Set (Pol n)
+  graph : ∀ t v, (∃ y, proj y = t ∧ M.chart j (M.value y.val) = v) ↔
+    (∀ p ∈ relations, MvPolynomial.eval v p = 0) ∧ ∀ i, MvPolynomial.eval v (equations i) = t.val i
+  monic : ∀ i, ∃ q : Polynomial (Pol d), q.Monic ∧
+    ∀ y, q.eval₂ (MvPolynomial.eval (proj y).val) (M.chart j (M.value y.val) i) = 0
+  local_form : ∀ y, ∃ b : Vec d → Vec n, AnalyticAt ℂ b (proj y).val ∧
+    ∀ᶠ z in 𝓝 y, M.chart j (M.value z.val) = b (proj z).val
+
+theorem exists_coverProjection : ∃ d, Nonempty (M.CoverProjection d) := by
   classical
   let Y := whole X
   obtain ⟨x,hx⟩ := Y.isIrreducible.nonempty
@@ -86,6 +107,38 @@ theorem exists_finite_covering_projection :
   have h := covering_of_projection P hc hinj hn hf he (fun t => hb _ (hW t).2)
   obtain ⟨t,ht⟩ := (frequently_eval_ne hQ 0).exists
   obtain ⟨y,_⟩ := h.2.1 ⟨t,ht⟩
-  exact ⟨U,d,Q,f,ho,⟨M.value y.val,y.property⟩,hQ,h⟩
+  choose eq heq using fun i : Fin d => exists_projection_equation P (MvPolynomial.X i)
+  refine ⟨d, ⟨⟨U,ho,⟨M.value y.val,y.property⟩,Q,hQ,j,hyj,f,h.1,h.2.1,h.2.2,eq,?_,P.asIdeal,?_,?_,?_⟩⟩⟩
+  · exact fun u i => ((heq i _ _ (hmem u)).trans (MvPolynomial.eval_X i)).symm
+  · intro t v
+    change v ∈ c '' (f ⁻¹' {t}) ↔ v ∈ PrimeChart.locus P ∧ _
+    refine (Set.ext_iff.mp (he t) v).trans ?_
+    constructor
+    · intro hv
+      exact ⟨((hg' _ _).mp hv).1, fun i => (heq i _ _ hv).trans (MvPolynomial.eval_X i)⟩
+    rintro ⟨hv,hv'⟩
+    have hm := (hg' (g v) v).mpr ⟨hv,rfl⟩
+    exact (hg' _ _).mpr ⟨hv,funext fun i => ((heq i _ _ hm).trans (MvPolynomial.eval_X i)).symm.trans (hv' i)⟩
+  · intro i
+    refine ⟨minpoly (Pol d) (coords P i),minpoly.monic (Algebra.IsIntegral.isIntegral _),fun u => ?_⟩
+    obtain ⟨k,hk,he⟩ := hmem u
+    exact (congrArg (fun w => (minpoly (Pol d) (coords P i)).eval₂ (MvPolynomial.eval (f u).val) (w i))
+      he.symm).trans (hk.root _)
+  intro u
+  obtain ⟨_,_,b,hb',he,hl⟩ := ha _ (hW (f u)).1 _ (hmem u)
+  obtain ⟨V,hV,hi⟩ := hb _ (hW (f u)).2 _ (hmem u)
+  have hcont := (continuous_subtype_val.comp hf).tendsto u
+  have hV' : V ∈ 𝓝 (b (f u).val) := he.symm ▸ hV
+  refine ⟨b,hb',?_⟩
+  filter_upwards [hc.continuousAt hV, hcont.eventually hi, hcont.eventually hl,
+    hcont.eventually (hb'.continuousAt hV')] with z hz hi hl hz'
+  exact hi ⟨hmem z,hz⟩ ⟨hl,hz'⟩
+
+theorem exists_finite_covering_projection :
+    ∃ (U : Set X) (d : ℕ) (p : MvPolynomial (Fin d) ℂ)
+      (f : ↥(M.value ⁻¹' U) → {t : Vec d // MvPolynomial.eval t p ≠ 0}),
+      IsOpen U ∧ U.Nonempty ∧ p ≠ 0 ∧ IsCoveringMap f ∧ Function.Surjective f ∧ ∀ t, (f ⁻¹' {t}).Finite := by
+  obtain ⟨d,⟨F⟩⟩ := M.exists_coverProjection
+  exact ⟨F.U,d,F.p,F.proj,F.openU,F.nonempty,F.ne_zero,F.cover,F.onto,F.finite⟩
 
 end ZilberPink.Coordinates.ProjectiveModel

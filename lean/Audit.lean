@@ -8,6 +8,61 @@ Keep the hypothesis records visible. A theorem with an extra premise
 can have the same axiom list as an unconditional theorem.
 -/
 
+#check ZilberPink.Precision.exists_gap_representative
+#print axioms ZilberPink.Precision.exists_gap_representative
+#check ZilberPink.Precision.exists_residue_prime
+#print axioms ZilberPink.Precision.exists_residue_prime
+#check ZilberPink.Precision.Gap.rational_lift
+#print axioms ZilberPink.Precision.Gap.rational_lift
+#check ZilberPink.Coordinates.Variation.near_intrinsicHeight_marked
+#print axioms ZilberPink.Coordinates.Variation.near_intrinsicHeight_marked
+#check ZilberPink.Coordinates.Variation.finite_iff_bounded_intrinsicHeight
+#print axioms ZilberPink.Coordinates.Variation.finite_iff_bounded_intrinsicHeight
+#check ZilberPink.Coordinates.Variation.subpower_intrinsicHeight_of_lie_span
+#print axioms ZilberPink.Coordinates.Variation.subpower_intrinsicHeight_of_lie_span
+#print ZilberPink.Trace.Markings.RectangleHypothesis
+#print ZilberPink.Coordinates.ProjectiveModel.SurjectiveCurve.FieldData
+#print ZilberPink.Coordinates.AnalyticSteps
+#print ZilberPink.Coordinates.ProjectiveModel.SeparatedTests
+#check ZilberPink.Coordinates.Variation.squareSpan_smooth
+#print axioms ZilberPink.Coordinates.Variation.squareSpan_smooth
+#check ZilberPink.Coordinates.Variation.exists_integral_pointed_system
+#print axioms ZilberPink.Coordinates.Variation.exists_integral_pointed_system
+#check ZilberPink.Coordinates.Variation.SquareSpan.exists_rectangle_criterion
+#print axioms ZilberPink.Coordinates.Variation.SquareSpan.exists_rectangle_criterion
+#check ZilberPink.Trace.Markings.finite_orbit_iff_fixed_of_gram
+#print axioms ZilberPink.Trace.Markings.finite_orbit_iff_fixed_of_gram
+#check ZilberPink.Trace.Markings.rectangles_iff_orbit_of_frequently_mem
+#print axioms ZilberPink.Trace.Markings.rectangles_iff_orbit_of_frequently_mem
+#check ZilberPink.Coordinates.ModelObj.finite_moving_tests
+#print axioms ZilberPink.Coordinates.ModelObj.finite_moving_tests
+#check ZilberPink.Coordinates.ProjectiveModel.exists_surjective_curve
+#print axioms ZilberPink.Coordinates.ProjectiveModel.exists_surjective_curve
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_arithmetic_line
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_arithmetic_line
+#check ZilberPink.Coordinates.DirectImage.Charts.push
+#print axioms ZilberPink.Coordinates.DirectImage.Charts.push
+#check ZilberPink.Coordinates.DirectImage.Charts.transport
+#print axioms ZilberPink.Coordinates.DirectImage.Charts.transport
+#check ZilberPink.Coordinates.ProjectiveModel.LineRestriction.finite_orbit
+#print axioms ZilberPink.Coordinates.ProjectiveModel.LineRestriction.finite_orbit
+#check ZilberPink.Coordinates.ProjectiveModel.LineRestriction.adjointExtension
+#print axioms ZilberPink.Coordinates.ProjectiveModel.LineRestriction.adjointExtension
+#check ZilberPink.Coordinates.Variation.MonodromySplit.filtered_descent
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.filtered_descent
+#check ZilberPink.Coordinates.ProjectiveModel.BaseLocus.dominatedBy
+#print axioms ZilberPink.Coordinates.ProjectiveModel.BaseLocus.dominatedBy
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.exists_horizontal_samples
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.exists_horizontal_samples
+#check ZilberPink.Precision.Locus.MaximalSystem.exists_low_projection
+#print axioms ZilberPink.Precision.Locus.MaximalSystem.exists_low_projection
+#check ZilberPink.Precision.Locus.MaximalSystem.exists_separated_lift
+#print axioms ZilberPink.Precision.Locus.MaximalSystem.exists_separated_lift
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_separated_tests
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_separated_tests
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_convergent_samples
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_convergent_samples
+
 #check ZilberPink.PathCover.isCoveringMap
 #check ZilberPink.PathCover.simplyConnected
 #check ZilberPink.PathCover.existsUnique_deck

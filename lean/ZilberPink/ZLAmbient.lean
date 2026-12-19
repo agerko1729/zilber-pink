@@ -63,7 +63,8 @@ variable {j} [IrreducibleSpace X] {L : Ultrafilter ℕ} {u : ℕ → ℕ} {g : �
     {Z : ℕ → Subvariety X} {x : ℕ → X} (B : BaseLocus (M := M) L u j Z x)
 
 include hM in
-theorem BaseLocus.ambient (h : M.BaseSamples L u g j Z x) (hu : Tendsto u (L : Filter ℕ) atTop) :
+theorem BaseLocus.ambient_of_mem
+    (hmemb : ∀ᶠ a in (L : Filter ℕ), x a ∈ (Z a : Set X) ∧ M.rep (x a) j ≠ 0) (hu : Tendsto u (L : Filter ℕ) atTop) :
     ∀ᶠ a in (L : Filter ℕ), ∀ᶠ w in 𝓝 (M.chart j (x a)),
       (∀ i ∈ B.N.s, eval w (B.N.p a i) = 0) → w ∈ M.affinePiece j (whole X) := by
   obtain ⟨E,hE,he⟩ := hM.exists_chart_equations j
@@ -71,8 +72,8 @@ theorem BaseLocus.ambient (h : M.BaseSamples L u g j Z x) (hu : Tendsto u (L : F
       (∀ i ∈ B.N.s, eval w (B.N.p a i) = 0) → eval w q = 0 := by
     have hm : q ∈ M.chartIdeal j univ := he ▸ Ideal.subset_span hq
     apply B.N.local_zero hu (fun _ => q) (lowHeight_const hu (hE q hq))
-    exact h.mem.mono fun a ha => (M.mem_chartIdeal _ _ _).mp hm _ (mem_univ _) ha.2
-  filter_upwards [(eventually_all_finset E).mpr hv,h.mem] with a ha hx
+    exact hmemb.mono fun a ha => (M.mem_chartIdeal _ _ _).mp hm _ (mem_univ _) ha.2
+  filter_upwards [(eventually_all_finset E).mpr hv,hmemb] with a ha hx
   have ht := M.eventually_affinePiece j (whole X) ⟨x a,mem_univ _,hx.2⟩ hx.2
   filter_upwards [ht,(eventually_all_finset E).mpr ha] with w hw heq hz
   apply hw
@@ -80,6 +81,12 @@ theorem BaseLocus.ambient (h : M.BaseSamples L u g j Z x) (hu : Tendsto u (L : F
     rw [← he,Ideal.span_le]
     exact fun q hq => heq q hq hz
   exact hm
+
+include hM in
+theorem BaseLocus.ambient (h : M.BaseSamples L u g j Z x) (hu : Tendsto u (L : Filter ℕ) atTop) :
+    ∀ᶠ a in (L : Filter ℕ), ∀ᶠ w in 𝓝 (M.chart j (x a)),
+      (∀ i ∈ B.N.s, eval w (B.N.p a i) = 0) → w ∈ M.affinePiece j (whole X) :=
+  B.ambient_of_mem hM h.mem hu
 
 end
 end ZilberPink.Coordinates.ProjectiveModel

@@ -6,7 +6,9 @@
 
 Start with [ArithmeticFiniteness.lean](ZilberPink/ArithmeticFiniteness.lean) and the [guide to the chosen quotient](QUOTIENT.md). `ArithmeticFiniteness` is an **open proposition**. On a smooth irreducible quasi-projective base, it tests the singularities of the period-image closure in the connected domain of the generic Mumford–Tate group. The group contains monodromy and is commensurable with the integral generic group preserving the domain. Finite stabilizers are allowed.
 
-[Local monodromy and fixed-base finiteness](MONODROMY.md) covers holomorphic punctured disks and the rational local systems of fixed-rank variations. [The affine comparison](AFFINE.md) covers the local relation loci and the Lie hypotheses in §8.
+[Local monodromy and fixed-base finiteness](MONODROMY.md) covers holomorphic punctured disks and the rational local systems of fixed-rank variations. [The affine comparison](AFFINE.md) covers dominance, uniform separation on the base, sampling in a fixed analytic patch and the remaining Lie and size hypotheses in §8.
+
+The [arithmetic curve and direct image](REALIZATION.md#direct-image-and-the-trace-orbit) implement a reduction to a punctured line. [Filtered Lie descent](DESCENT.md#descent-through-a-finite-cover-of-an-open-set) is proved for flat complex comparisons once given on a finite cover of an open. Both the arithmetic trace estimate and the construction of the filtered comparison remain open.
 
 For the analytic and arithmetic steps see [trace comparison](TRACE.md), [energy](ENERGY.md) and [filtered descent](DESCENT.md). These guides state the hypotheses for the individual implications, including the distinctions between the energy infima, the arithmetic return estimates and the local tests on filtered objects.
 

@@ -23,20 +23,19 @@ variable {X : Type} [TopologicalSpace X] {n : ℕ} (M : ProjectiveModel X n)
     (j : Fin n) (Z : Subvariety X) (h : ∃ x ∈ (Z : Set X), M.rep x j ≠ 0)
 
 /-- Exclude the missing part of the locally closed model. -/
-theorem exists_affinePiece_equation :
-    ∃ p : MvPolynomial (Fin n) ℂ, p ∉ (M.chartPrime j Z h).asIdeal ∧
+theorem exists_affinePiece_equation_at (x : X) (hxj : M.rep x j ≠ 0) :
+    ∃ p : MvPolynomial (Fin n) ℂ, eval (M.chart j x) p ≠ 0 ∧
       ∀ w ∈ PrimeChart.locus (M.chartPrime j Z h), eval w p ≠ 0 → w ∈ M.affinePiece j Z := by
   obtain ⟨C, D, hC, hD, hmodel⟩ := M.locallyClosed
   obtain ⟨E, hE, hAE⟩ := (M.closed_iff _).mp Z.isClosed
   have hrep (y : X) : M.rep y ∈ C \ D :=
     (hmodel _ (M.nonzero y)).mpr ⟨y, 1, one_ne_zero, (one_smul _ _).symm⟩
-  obtain ⟨x, hx, hxj⟩ := show ∃ x ∈ (Z : Set X), M.rep x j ≠ 0 from h
   obtain ⟨F, hF⟩ := hD.1
   have hn : ¬ ∀ p ∈ F, eval (M.chart j x) p = 0 := fun hg =>
     (hrep x).2 ((M.cone_chart hxj hD).mpr (hF.symm ▸ hg))
   push Not at hn
   obtain ⟨p, hp, hp'⟩ := hn
-  refine ⟨p, fun hm => hp' ((M.mem_chartPrime j Z h _).mp hm x hx hxj), fun w hs hw' => ?_⟩
+  refine ⟨p, hp', fun w hs hw' => ?_⟩
   have hw : w ∉ D := by rw [hF]; exact fun hh => hw' (hh p hp)
   have hcone {A : Set (Vec n)} (ha : AlgebraicCone A) (hZ : ∀ y ∈ (Z : Set X), M.rep y ∈ A) :
       w ∈ A := by
@@ -71,6 +70,13 @@ theorem exists_affinePiece_equation :
   refine ⟨y, ?_, hj', hy'⟩
   rw [hAE]
   exact (M.cone_chart hj' hE).mpr (hy' ▸ he)
+
+theorem exists_affinePiece_equation :
+    ∃ p : MvPolynomial (Fin n) ℂ, p ∉ (M.chartPrime j Z h).asIdeal ∧
+      ∀ w ∈ PrimeChart.locus (M.chartPrime j Z h), eval w p ≠ 0 → w ∈ M.affinePiece j Z := by
+  obtain ⟨x,hx,hj⟩ := show ∃ x ∈ (Z : Set X), M.rep x j ≠ 0 from h
+  obtain ⟨p,hp,he⟩ := M.exists_affinePiece_equation_at j Z h x hj
+  exact ⟨p,fun hm => hp ((M.mem_chartPrime j Z h _).mp hm x hx hj),he⟩
 
 variable {j} {Y : Subvariety X} {D : Set X}
 

@@ -19,13 +19,14 @@ variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n : ℕ} {M : Pro
     {j : Fin n} {L : Ultrafilter ℕ} {u : ℕ → ℕ} {g : ℝ}
     {Z : ℕ → Subvariety X} {x : ℕ → X} (B : BaseLocus (M := M) L u j Z x)
 
-theorem BaseLocus.component_germ (h : M.BaseSamples L u g j Z x)
+theorem BaseLocus.component_germ_of_mem
+    (hmemb : ∀ᶠ a in (L : Filter ℕ), x a ∈ (Z a : Set X) ∧ M.rep (x a) j ≠ 0)
     (hu : Tendsto u (L : Filter ℕ) atTop) (hM : M.StableOverAlgebraics) :
     ∀ᶠ a in (L : Filter ℕ), ∀ q ∈ M.chartIdeal j (B.Y a : Set X),
       ∀ᶠ w in 𝓝 (M.chart j (x a)), (∀ i ∈ B.N.s, eval w (B.N.p a i) = 0) → eval w q = 0 := by
   classical
   letI := M.noetherian
-  filter_upwards [h.mem,B.contains,B.component,B.ambient hM h hu,B.N.lands,B.N.system.zero] with a hx hle hc ha hl h₀ q hq
+  filter_upwards [hmemb,B.contains,B.component,B.ambient_of_mem hM hmemb hu,B.N.lands,B.N.system.zero] with a hx hle hc ha hl h₀ q hq
   let C := B.N.chart a
   let H := M.chartCut j (B.N.equations a)
   let D := maximalMembers (inside H)
@@ -81,6 +82,12 @@ theorem BaseLocus.component_germ (h : M.BaseSamples L u g j Z x)
     ⟨_,han q,not_eventually.mp hn,.of_forall fun _ h => h⟩
   obtain ⟨_,he,he'⟩ := (hz.and hv).exists
   exact he' he
+
+theorem BaseLocus.component_germ (h : M.BaseSamples L u g j Z x)
+    (hu : Tendsto u (L : Filter ℕ) atTop) (hM : M.StableOverAlgebraics) :
+    ∀ᶠ a in (L : Filter ℕ), ∀ q ∈ M.chartIdeal j (B.Y a : Set X),
+      ∀ᶠ w in 𝓝 (M.chart j (x a)), (∀ i ∈ B.N.s, eval w (B.N.p a i) = 0) → eval w q = 0 :=
+  B.component_germ_of_mem h.mem hu hM
 
 end
 end ZilberPink.Coordinates.ProjectiveModel
