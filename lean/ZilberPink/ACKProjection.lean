@@ -46,8 +46,10 @@ theorem finite_fiber (t : ℂ) : {y | AffineLine.coord (G.f y) = t}.Finite := by
   have he : G.f y = AffineLine.of t h := AffineLine.coord_injective hy
   exact ⟨N.point y,congrArg (AffineLine.model P).point he,rfl⟩
 
-theorem exists_branches {g : ℂ → ℂ} {p : ℂ} (hg : ∀ᶠ t in 𝓝[≠] p, AnalyticAt ℂ g t ∧ g t ∉ P) :
-    ∃ (I : Type) (_ : Finite I) (F : I → ℂ → T),
+theorem exists_branches_over {g : ℂ → ℂ} {p : ℂ} (hg : ∀ᶠ t in 𝓝[≠] p, AnalyticAt ℂ g t ∧ g t ∉ P) :
+    ∃ (I : Type) (_ : Finite I) (F : I → ℂ → T) (A : ℂ → ℂ),
+      AnalyticAt ℂ A 0 ∧ A 0 = p ∧
+      (∀ i t, t ∈ finiteEnd 0 1 → AffineLine.coord (G.f (F i t)) = g (A t)) ∧
       (∀ i t, t ∈ finiteEnd 0 1 → N.HolomorphicCurveAt (F i) t) ∧
       ∀ U ∈ 𝓝[≠] (0 : ℂ), ∀ᶠ t in 𝓝[≠] p, ∀ y : T, AffineLine.coord (G.f y) = g t →
         ∃ i, ∃ u ∈ U, F i u = y := by
@@ -76,7 +78,8 @@ theorem exists_branches {g : ℂ → ℂ} {p : ℂ} (hg : ∀ᶠ t in 𝓝[≠] 
     change AffineLine.coord (G.f y) = AffineLine.coord (AffineLine.of _ _) ↔
       (AffineLine.model P).point (G.f y) = b (A z)
     exact ⟨fun h => congrArg _ (AffineLine.coord_injective h),fun h => congrArg (AffineLine.coord ∘ (AffineLine.model P).value) h⟩
-  refine ⟨I,hI,F,fun i z hz => ?_,fun U hU => ?_⟩
+  refine ⟨I,hI,F,A,analytic_powerDisk ..,powerDisk_zero hd,fun i z hz => ?_,fun i z hz => ?_,fun U hU => ?_⟩
+  · exact (he' z (by simpa using hz.1) (by simpa using hz.2) _).mpr ⟨i,rfl⟩
   · have hn : z ≠ 0 := by simpa using hz.1
     have hu : ‖z‖ < 1 := by simpa using hz.2
     obtain ⟨hm,hc,_⟩ := hL z hn hu
@@ -88,6 +91,14 @@ theorem exists_branches {g : ℂ → ℂ} {p : ℂ} (hg : ∀ᶠ t in 𝓝[≠] 
   obtain ⟨z,hz,hn,hu,rfl⟩ := ht
   obtain ⟨i,hi⟩ := (he' z hn hu y).mp hy
   exact ⟨i,z,hz,congrArg N.value hi⟩
+
+theorem exists_branches {g : ℂ → ℂ} {p : ℂ} (hg : ∀ᶠ t in 𝓝[≠] p, AnalyticAt ℂ g t ∧ g t ∉ P) :
+    ∃ (I : Type) (_ : Finite I) (F : I → ℂ → T),
+      (∀ i t, t ∈ finiteEnd 0 1 → N.HolomorphicCurveAt (F i) t) ∧
+      ∀ U ∈ 𝓝[≠] (0 : ℂ), ∀ᶠ t in 𝓝[≠] p, ∀ y : T, AffineLine.coord (G.f y) = g t →
+        ∃ i, ∃ u ∈ U, F i u = y := by
+  obtain ⟨I,hI,F,_,_,_,_,ha,h⟩ := G.exists_branches_over hg
+  exact ⟨I,hI,F,ha,h⟩
 
 end CurveProjection
 end ZilberPink.Coordinates.ProjectiveModel

@@ -89,6 +89,8 @@ import ZilberPink.AYExtension
 import ZilberPink.AffineObstruction
 import ZilberPink.ArbitraryCoordinates
 import ZilberPink.Arithmetic
+import ZilberPink.ArithmeticCurveAdjoint
+import ZilberPink.ArithmeticLineRectangles
 import ZilberPink.ArithmeticReduction
 import ZilberPink.Atlas
 import ZilberPink.AtypicalLocusComparison
@@ -149,6 +151,9 @@ import ZilberPink.DomainHeights
 import ZilberPink.DomainImageDimension
 import ZilberPink.DomainSlice
 import ZilberPink.DominatingSheet
+import ZilberPink.DyadicIndexBound
+import ZilberPink.DyadicIndexConclusion
+import ZilberPink.DyadicIndexSpecial
 import ZilberPink.EAConclusion
 import ZilberPink.Energy
 import ZilberPink.Entropy
@@ -173,6 +178,7 @@ import ZilberPink.HCSubobject
 import ZilberPink.HeightCost
 import ZilberPink.HorizontalCoverMoving
 import ZilberPink.ImageCurves
+import ZilberPink.JointCuspVariation
 import ZilberPink.JointDominanceSimple
 import ZilberPink.JointDominanceTargets
 import ZilberPink.JointRanks
@@ -240,6 +246,9 @@ import ZilberPink.RegularMarking
 import ZilberPink.RegularRelations
 import ZilberPink.RelativeLineBetti
 import ZilberPink.RepresentationTrace
+import ZilberPink.RiemannArithmeticEquivariant
+import ZilberPink.RiemannArithmeticMarkedCurve
+import ZilberPink.RiemannCurveChange
 import ZilberPink.RootChartContinuation
 import ZilberPink.SMDomain
 import ZilberPink.SampleFlagTests
@@ -263,6 +272,7 @@ import ZilberPink.TateType
 import ZilberPink.TensorDetector
 import ZilberPink.Trace
 import ZilberPink.VeryGeneralGroup
+import ZilberPink.WallPlotFull
 import ZilberPink.WeightTwoComparison
 import ZilberPink.YACompatible
 import ZilberPink.YARealization

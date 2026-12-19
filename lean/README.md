@@ -4,6 +4,8 @@
 
 ## Statement and hypotheses
 
+On [arithmetic curves](COVERS.md), Lean constructs the Galois action and reduces the split adjoint extension to a finite orbit for a dyadic trace. **Finiteness of that orbit remains open.** The [height guide](HEIGHT.md#exact-scope-of-the-height-comparison) gives quantitative estimates from an integral Lie basis. The [boundary guide](QUOTIENT.md#algebraicity-along-a-smooth-boundary-divisor) explains the unconditional result when the period image has full dimension and the base admits a cover with one smooth boundary divisor locally.
+
 Begin with the [finite-union conjecture and unconditional cases](ZilberPink/AtypicalLocus.lean), the [conditional implications](ZilberPink/AtypicalLocusReduction.lean), and [their hypotheses](POWERS.md). The latter use only ordinary powers on the bases chosen to realize the moving adjoint.
 
 One [equivalent realization test](ZilberPink/JointDominanceConclusion.lean) concerns only the part of the monodromy Lie algebra undetected by dominant stable targets. A [more explicit sufficient test](ZilberPink/PropagationHypotheses.lean) uses [complex parameters of a line family](PARAMETERS.md#propagation-at-a-generic-complex-parameter) and horizontal flags on the total space. See also the [maximal proper extension of the quotient map](QUOTIENT.md#maximal-domain-of-the-extended-period-map) at coordinate boundaries.

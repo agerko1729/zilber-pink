@@ -146,6 +146,127 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.ProjectiveModel.HasSingleBoundaryCover
+#print ZilberPink.Coordinates.Variation.HasLocalGroupDetection
+#print ZilberPink.Coordinates.ProjectiveModel.traceKernel
+#print ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.galoisGroup
+#print ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.FiniteTrace
+#print ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.HasAdjoint
+#print ZilberPink.RiemannCover.galoisGroup
+#check ZilberPink.Coordinates.Variation.domainConclusion_singleBoundary_full
+#print axioms ZilberPink.Coordinates.Variation.domainConclusion_singleBoundary_full
+#check ZilberPink.Coordinates.Variation.domainGeometry_singleBoundary_full
+#print axioms ZilberPink.Coordinates.Variation.domainGeometry_singleBoundary_full
+#check ZilberPink.Coordinates.WeightEstimate.Pencils.finite_classes
+#print axioms ZilberPink.Coordinates.WeightEstimate.Pencils.finite_classes
+#check ZilberPink.Coordinates.HodgeMinors.Relative.EndData.extension
+#print axioms ZilberPink.Coordinates.HodgeMinors.Relative.EndData.extension
+#check ZilberPink.Coordinates.Variation.zerosAt_wall_count
+#print axioms ZilberPink.Coordinates.Variation.zerosAt_wall_count
+#check ZilberPink.Coordinates.Variation.analytic_filled_count_of_singleBoundary
+#print axioms ZilberPink.Coordinates.Variation.analytic_filled_count_of_singleBoundary
+#check ZilberPink.Coordinates.Variation.boundedComponents_of_singleBoundary_cover
+#print axioms ZilberPink.Coordinates.Variation.boundedComponents_of_singleBoundary_cover
+#check ZilberPink.Coordinates.Variation.closedTensorOrbits_of_singleBoundary_cover
+#print axioms ZilberPink.Coordinates.Variation.closedTensorOrbits_of_singleBoundary_cover
+#check ZilberPink.Coordinates.Variation.exists_logarithmic_chart
+#print axioms ZilberPink.Coordinates.Variation.exists_logarithmic_chart
+#check ZilberPink.Coordinates.JointCusp.Pencils.limitFiltration
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.limitFiltration
+#check ZilberPink.Coordinates.JointCusp.Pencils.lowers
+#print axioms ZilberPink.Coordinates.JointCusp.Pencils.lowers
+#check ZilberPink.Coordinates.PadicLie.frameClosure_eq
+#print axioms ZilberPink.Coordinates.PadicLie.frameClosure_eq
+#check ZilberPink.Coordinates.PadicLie.invariant_iff
+#print axioms ZilberPink.Coordinates.PadicLie.invariant_iff
+#check ZilberPink.Coordinates.PadicLie.stable_iff_hodge
+#print axioms ZilberPink.Coordinates.PadicLie.stable_iff_hodge
+#check ZilberPink.Coordinates.Variation.HasHeightComparison.localGroup
+#print axioms ZilberPink.Coordinates.Variation.HasHeightComparison.localGroup
+#check ZilberPink.Coordinates.Variation.HasLocalGroupDetection.polynomial
+#print axioms ZilberPink.Coordinates.Variation.HasLocalGroupDetection.polynomial
+#check ZilberPink.Coordinates.arithmeticFiniteness_of_localGroupPowers
+#print axioms ZilberPink.Coordinates.arithmeticFiniteness_of_localGroupPowers
+#check ZilberPink.Coordinates.PadicLie.stable_of_long_characters
+#print axioms ZilberPink.Coordinates.PadicLie.stable_of_long_characters
+#check ZilberPink.Coordinates.PadicLie.polynomial_index_and_rows
+#print axioms ZilberPink.Coordinates.PadicLie.polynomial_index_and_rows
+#check ZilberPink.Coordinates.Variation.hasHeightComparison_iff_marked_height
+#print axioms ZilberPink.Coordinates.Variation.hasHeightComparison_iff_marked_height
+#check ZilberPink.Coordinates.Variation.hasLocalGroupDetection_iff_compact
+#print axioms ZilberPink.Coordinates.Variation.hasLocalGroupDetection_iff_compact
+#check ZilberPink.Coordinates.Variation.hasLocalGroupDetection_iff_boundary
+#print axioms ZilberPink.Coordinates.Variation.hasLocalGroupDetection_iff_boundary
+#check ZilberPink.Coordinates.Variation.hasHeightComparison_of_finite_special
+#print axioms ZilberPink.Coordinates.Variation.hasHeightComparison_of_finite_special
+#check ZilberPink.Coordinates.ModelObj.comparedPowers_iff_measured_of_compact
+#print axioms ZilberPink.Coordinates.ModelObj.comparedPowers_iff_measured_of_compact
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.uniform_trace_field
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.uniform_trace_field
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.completed_galoisAction
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.completed_galoisAction
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.finiteTrace_of_push
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.finiteTrace_of_push
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.hasAdjoint_iff
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.hasAdjoint_iff
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.hasAdjoint_of_push
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.hasAdjoint_of_push
+#check ZilberPink.Coordinates.AffineLine.exists_galois_markings
+#print axioms ZilberPink.Coordinates.AffineLine.exists_galois_markings
+#check ZilberPink.Coordinates.Variation.traceKernel_fixes
+#print axioms ZilberPink.Coordinates.Variation.traceKernel_fixes
+#check ZilberPink.Coordinates.ProjectiveModel.exists_trace_field
+#print axioms ZilberPink.Coordinates.ProjectiveModel.exists_trace_field
+#check ZilberPink.Coordinates.CurveAction.topological
+#print axioms ZilberPink.Coordinates.CurveAction.topological
+#check ZilberPink.Coordinates.CurveAction.finite_conj_iff
+#print axioms ZilberPink.Coordinates.CurveAction.finite_conj_iff
+#check ZilberPink.RiemannCover.exists_algebraic_curve
+#print axioms ZilberPink.RiemannCover.exists_algebraic_curve
+#check ZilberPink.RiemannCover.Sheets.exists_conjugates
+#print axioms ZilberPink.RiemannCover.Sheets.exists_conjugates
+#check ZilberPink.RiemannCover.Sheets.exists_arithmetic_coordinates
+#print axioms ZilberPink.RiemannCover.Sheets.exists_arithmetic_coordinates
+#check ZilberPink.RiemannCover.regular_equivalence
+#print axioms ZilberPink.RiemannCover.regular_equivalence
+#check ZilberPink.RiemannCover.exists_arithmetic_model
+#print axioms ZilberPink.RiemannCover.exists_arithmetic_model
+#check ZilberPink.RiemannCover.separator_bound
+#print axioms ZilberPink.RiemannCover.separator_bound
+#check ZilberPink.AffineTest.Test.exists_algebraic_path
+#print axioms ZilberPink.AffineTest.Test.exists_algebraic_path
+#check ZilberPink.RiemannCover.exists_homeomorph_fiber
+#print axioms ZilberPink.RiemannCover.exists_homeomorph_fiber
+#check ZilberPink.RiemannCover.exists_arithmetic_curve
+#print axioms ZilberPink.RiemannCover.exists_arithmetic_curve
+#check ZilberPink.RiemannCover.Arrow.arithmetic_graph
+#print axioms ZilberPink.RiemannCover.Arrow.arithmetic_graph
+#check ZilberPink.RiemannCover.Presentations.realize
+#print axioms ZilberPink.RiemannCover.Presentations.realize
+#check ZilberPink.RiemannCover.mem_galoisGroup
+#print axioms ZilberPink.RiemannCover.mem_galoisGroup
+#check ZilberPink.RiemannCover.finiteIndex_galoisGroup
+#print axioms ZilberPink.RiemannCover.finiteIndex_galoisGroup
+#check ZilberPink.RiemannCover.galoisAction_unique
+#print axioms ZilberPink.RiemannCover.galoisAction_unique
+#check ZilberPink.RiemannCover.galoisAction_matches
+#print axioms ZilberPink.RiemannCover.galoisAction_matches
+#check ZilberPink.RiemannCover.continuous_galoisAction
+#print axioms ZilberPink.RiemannCover.continuous_galoisAction
+#check ZilberPink.Trace.completedMap_injective_of_finiteIndex
+#print axioms ZilberPink.Trace.completedMap_injective_of_finiteIndex
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.finiteIndex_galoisGroup
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.finiteIndex_galoisGroup
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.galoisAction_val
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.galoisAction_val
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.continuous_galoisAction
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.continuous_galoisAction
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.mem_galoisGroup_of_conjugate
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.mem_galoisGroup_of_conjugate
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.exists_galois_fixed
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.exists_galois_fixed
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.galoisAction_matches
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.galoisAction_matches
 #print ZilberPink.Coordinates.DominatingComparisons
 #print ZilberPink.Coordinates.Variation.FiniteMonodromyAt
 #print ZilberPink.Coordinates.AffineLine.ArithmeticChart

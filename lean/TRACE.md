@@ -1,5 +1,7 @@
 # Dyadic traces and the two embedding packets
 
+For a fixed arithmetic punctured line and a pointed covering curve, see the [construction of the Galois action](COVERS.md#the-pointed-galois-action) and [the resulting trace, direct image and adjoint criteria](COVERS.md#which-arithmetic-traces-are-controlled). The conditions concerning more general bases and families are described below.
+
 [Section 2 of the manuscript](../main.tex) seeks congruence of a pointed system under arithmetic transport at precisions growing as a power of the approximation scale. [`Markings.eventual_congruence_of_rectangles`](ZilberPink/YARectangle.lean) proves a conditional form of this assertion. **Constructing the packets and proving the two geometric bounds for their rectangle experiment remain open in Lean.** The normalized group action, finite digit experiment, probability selection and recovery of second moments have independent proofs.
 
 ## Normalization and the fixed base change

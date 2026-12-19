@@ -24,12 +24,14 @@ open scoped Topology
 variable {n : ℕ}
 local notation "K" => algebraicClosure ℚ ℂ
 
-private theorem analytic_graph {F : ℂ × Vec n → ℂ} {z : ℂ} {x : Vec n} {c : ℂ}
+/-- Scalar implicit function theorem with a finite-dimensional parameter. -/
+theorem analytic_simple_root {E : Type} [NormedAddCommGroup E] [NormedSpace ℂ E]
+    [FiniteDimensional ℂ E] {F : ℂ × E → ℂ} {z : ℂ} {x : E} {c : ℂ}
     (hF : AnalyticAt ℂ F (z, x)) (hz : F (z, x) = 0)
     (hd : HasDerivAt (fun w => F (w, x)) c z) (hc : c ≠ 0) :
-    ∃ g : Vec n → ℂ, AnalyticAt ℂ g x ∧ g x = z ∧
+    ∃ g : E → ℂ, AnalyticAt ℂ g x ∧ g x = z ∧
       ∀ᶠ t in 𝓝 (z, x), F t = 0 ↔ t.1 = g t.2 := by
-  let Q := ContinuousLinearMap.snd ℂ ℂ (Vec n)
+  let Q := ContinuousLinearMap.snd ℂ ℂ (E)
   let J := fun t => (F t, Q t)
   let D := (fderiv ℂ F (z, x)).prod Q
   have hD : fderiv ℂ F (z, x) (1, 0) = c := by
@@ -42,7 +44,7 @@ private theorem analytic_graph {F : ℂ × Vec n → ℂ} {z : ℂ} {x : Vec n} 
     rintro ⟨a, b⟩ h
     have hb : b = 0 := congrArg Prod.snd h
     have ha : fderiv ℂ F (z, x) (a, b) = 0 := congrArg Prod.fst h
-    rw [hb, show (a, (0 : Vec n)) = a • ((1 : ℂ), (0 : Vec n)) by simp,
+    rw [hb, show (a, (0 : E)) = a • ((1 : ℂ), (0 : E)) by simp,
       map_smul, hD, smul_eq_mul] at ha
     exact Prod.ext ((mul_eq_zero.mp ha).resolve_right hc) hb
   let e := (LinearEquiv.ofBijective D.toLinearMap
@@ -61,7 +63,7 @@ private theorem analytic_graph {F : ℂ × Vec n → ℂ} {z : ℂ} {x : Vec n} 
     rw [he] at hL
     exact analyticAt_fst.comp (hL.comp (analyticAt_const.prod analyticAt_id))
   refine ⟨g, hg, congrArg Prod.fst h₀, ?_⟩
-  have ht : Tendsto (fun t : ℂ × Vec n => ((0 : ℂ), t.2)) (𝓝 (z, x)) (𝓝 (J (z, x))) := by
+  have ht : Tendsto (fun t : ℂ × E => ((0 : ℂ), t.2)) (𝓝 (z, x)) (𝓝 (J (z, x))) := by
     rw [he]
     exact (continuous_const.prodMk continuous_snd).tendsto _
   filter_upwards [h.eventually_left_inverse, ht.eventually h.eventually_right_inverse] with t hl hr
@@ -91,7 +93,7 @@ theorem exists_analytic_root_of_coefficients {R : Type*} [CommRing R]
   have hc : HasDerivAt (fun t => p.eval₂ (v x) t) (p.derivative.eval₂ (v x) z) z := by
     simpa only [Polynomial.eval₂_eq_eval_map, Polynomial.derivative_map] using
       (p.map (v x)).hasDerivAt z
-  exact analytic_graph hF hz hc hd
+  exact analytic_simple_root hF hz hc hd
 
 theorem hasDerivAt_specialized (p : Polynomial (MvPolynomial (Fin n) K)) (x : Vec n) (z : ℂ) :
     HasDerivAt (fun w => p.eval₂ (value x) w) (p.derivative.eval₂ (value x) z) z := by

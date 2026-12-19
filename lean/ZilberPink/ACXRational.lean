@@ -15,7 +15,8 @@ open Set Coordinates
 
 variable {P : Finset ℂ}
 
-private theorem polynomial_on_line {g : ℂ → ℂ} {C : ℝ} {M : ℕ} (hC : 0 ≤ C)
+/-- A polynomial bound without poles gives a polynomial numerator directly. -/
+theorem polynomial_on_line {g : ℂ → ℂ} {C : ℝ} {M : ℕ} (hC : 0 ≤ C)
     (ha : ∀ z ∉ P, AnalyticAt ℂ g z) (hb : ∀ z ∉ P, ‖g z‖ ≤ C * (1+‖z‖)^M) :
     ∃ q : Polynomial ℂ, ∀ z ∉ P, g z = q.eval z := by
   let p : PrimeChart.Pol 1 := ∏ z ∈ P, (MvPolynomial.X 0 - MvPolynomial.C z)

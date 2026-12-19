@@ -6,7 +6,7 @@
 
 ## Lean formalization
 
-[Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Local dimension in §9](lean/GEOMETRY.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
+[Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Galois action on curves](lean/COVERS.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Local dimension in §9](lean/GEOMETRY.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
 **The general conjecture remains unproved in Lean.** The [target](lean/ZilberPink/AtypicalLocus.lean) is a finite-union assertion in a coordinate model. The [general reduction](lean/ZilberPink/JointDominanceConclusion.lean) uses explicit hypotheses about arithmetic realization, comparison on powers of the base, and higher-dimensional period images. The [scope guide](lean/SCOPE.md) also explains the limits of the coordinate model.
 
