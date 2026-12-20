@@ -71,6 +71,27 @@ private theorem flags {A C : Mat r} (hA : A.det ≠ 0) (hC : C.det ≠ 0)
     exact if_neg hl
   exact fun p => ((flagMatch_eq_zero a hA hC).mp he p).symm
 
+/-- A basis of analytic sections at the center for every step gives a
+single analytic frame respecting all the steps on the punctured disk. -/
+theorem flag_extension_of_sections
+    (h : ∀ᶠ t in 𝓝[≠] (0:ℂ), (B t).det ≠ 0)
+    (hsec : ∀ p : ℤ, ∃ (k : ℕ) (e : Rows r k) (s : Fin k → ℂ → Vec r),
+      Select a p e ∧ (∀ i, Section a B p (s i)) ∧ LinearIndependent ℂ (fun i => s i 0)) :
+    ∃ F : ℂ → Mat r, AnalyticAt ℂ F 0 ∧ (F 0).det ≠ 0 ∧
+      ∀ᶠ t in 𝓝[≠] (0:ℂ), (F t).det ≠ 0 ∧ ∀ p, step a (F t) p = step a (B t) p := by
+  obtain ⟨z,hz,hli⟩ := select_sections hsec Finset.univ
+  let F : ℂ → Mat r := fun t i j => z j t i
+  have hf : AnalyticAt ℂ F 0 := analyticAt_pi_iff.mpr fun i => analyticAt_pi_iff.mpr fun j =>
+    analyticAt_pi_iff.mp (hz j (Finset.mem_univ j)).1 i
+  rw [Finset.coe_univ,linearIndepOn_univ_iff] at hli
+  have hd : (F 0).det ≠ 0 := ((isUnit_iff_isUnit_det _).mp
+    (linearIndependent_cols_iff_isUnit.mp (show LinearIndependent ℂ (F 0).col from hli))).ne_zero
+  refine ⟨F,hf,hd,?_⟩
+  have hh := (continuous_id.matrix_det.continuousAt.comp hf.continuousAt).eventually_ne hd
+  filter_upwards [h,hh.filter_mono nhdsWithin_le_nhds,eventually_all.mpr (fun i => (hz i (Finset.mem_univ i)).2)]
+    with t ht hd' hu
+  exact ⟨hd',flags ht hd' hu⟩
+
 theorem flag_extension_of_tests
     (h : ∀ᶠ t in 𝓝[≠] (0:ℂ), HasBranch w a Q H U t ∧ Polarized w a Q (H t) ∧ (U t).det ≠ 0)
     (hb : ∀ (p : ℤ) (k : ℕ) (e : Rows r k), Select a p e →
@@ -83,17 +104,9 @@ theorem flag_extension_of_tests
     obtain ⟨g,hg,hn,hh⟩ := he.wedge_extension h (hb p k e he)
     obtain ⟨s,hs,hi⟩ := he.exists_sections hg hn hh
     exact ⟨k,e,s,he,hs,hi⟩
-  obtain ⟨z,hz,hli⟩ := select_sections hsec Finset.univ
-  let F : ℂ → Mat r := fun t i j => z j t i
-  have hf : AnalyticAt ℂ F 0 := analyticAt_pi_iff.mpr fun i => analyticAt_pi_iff.mpr fun j =>
-    analyticAt_pi_iff.mp (hz j (Finset.mem_univ j)).1 i
-  rw [Finset.coe_univ,linearIndepOn_univ_iff] at hli
-  have hd : (F 0).det ≠ 0 := ((isUnit_iff_isUnit_det _).mp
-    (linearIndependent_cols_iff_isUnit.mp (show LinearIndependent ℂ (F 0).col from hli))).ne_zero
-  refine ⟨F,hf,hd,?_⟩
-  have hh := (continuous_id.matrix_det.continuousAt.comp hf.continuousAt).eventually_ne hd
-  filter_upwards [h,hh.filter_mono nhdsWithin_le_nhds,eventually_all.mpr (fun i => (hz i (Finset.mem_univ i)).2)]
-    with t ht hd' hu
-  exact ⟨hd',flags (by rw [det_mul]; exact mul_ne_zero ht.2.2 ht.2.1.basis) hd' hu⟩
+  apply flag_extension_of_sections (B := fun t => U t * H t) _ hsec
+  filter_upwards [h] with t ht
+  rw [det_mul]
+  exact mul_ne_zero ht.2.2 ht.2.1.basis
 
 end ZilberPink.Coordinates.HodgeMinors

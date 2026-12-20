@@ -594,3 +594,99 @@ These paths can leave a prescribed proper algebraic subvariety of the base.
 The estimate for open regions does not place the disks in a separately
 specified locus of polynomial equalities. It also supplies no comparison of
 the Hodge filtrations at conjugate points.
+
+### Return disks inside a prescribed curve
+
+[PrescribedCurve](ZilberPink/PrescribedCurve.lean) starts with a connected
+arithmetic curve over a punctured line. Its presentation includes a finite
+list of equations and a polynomial whose nonvanishing removes the punctures
+on their common zero set. The coordinates consist of the line parameter
+and the affine chart coordinates of the curve. The field $J$ contains the
+coefficients of the list and the polynomial. No mark is required as input.
+
+[PrescribedCurve.uniform_disk](ZilberPink/PrescribedUniform.lean) fixes the
+coordinate count $n+1$, a bound $m$ for the projection degree and number
+of punctures, and a positive exponent $\tau$. It gives $\varepsilon>0$
+and a starting depth $k_0$ independent of the curve. At any $k\ge k_0$,
+take an integral budget $b\le k^\varepsilon$. Require $[J:\mathbf Q]\le b$
+and membership in the degree and height tests of budget $b$ for each
+defining equation, the pole polynomial and each strict test defining the
+region. From any point satisfying those tests on the prescribed curve,
+one can reach a mark of degree and logarithmic coordinate height at most
+$k^\tau$ **on that curve**. The return disk for all continuous finite
+representations of its completed loop group obeys the same radius, field
+and packet bounds as in the open-region estimate.
+
+[Uniformity in the kernel](ZilberPink/PrescribedKernel.lean) only requires
+one field containing the equations and mark. The punctures form an invariant
+set over that field and adjoining all of them costs at most $m!$ in degree.
+[Motion of configurations](ZilberPink/PrescribedPunctures.lean) identifies
+the punctured planes with the same number of punctures. Schreier's bound
+therefore gives one generator budget for all the curves. The
+[implicit prime](ZilberPink/PrescribedPrime.lean) retains every equation
+as the list varies, and finite fibers bound its dimension by one.
+
+[PrescribedCurve.uniform_imageDisk](ZilberPink/PrescribedChart.lean) also
+allows starting at a point of the Zariski image closure of a regular map
+into another base. In the specified target chart its coordinates must be
+among the tuple coordinates of the curve. The target can vary. The paths
+and projected disk stay in the closed image and the strict test region,
+even if the starting point is omitted by the map. The statement reports
+the disk and its radius in the supplied curve coordinates.
+
+[HasDisk.reads](ZilberPink/PrescribedBand.lean) accepts any homomorphism
+from the curve loop group to the loop group of a smooth base, including
+the map of the indicated curve followed by a change of reference point.
+[Mark.visible_iff](ZilberPink/PrescribedVisibility.lean) characterizes
+exactly the ambient markings read by geometric path differences on the
+restricted kernel cover. The image of the loop homomorphism must contain
+a generic-group loop with that marking to the specified number of digits.
+Surjectivity on the chosen finite labels suffices for every marking.
+For instance, a curve holding one factor of a product constant cannot
+detect nontrivial monodromy in that factor by geometric loops.
+
+[uniform_sliceDisk](ZilberPink/PrescribedSlice.lean) applies to *any*
+prescribed good offset of the parallel family of an arithmetic projection
+if the offset has degree and logarithmic height at most $b$. In this case
+the ambient loop map is surjective. The whole band is available, and
+the path to the mark stays on the prescribed slice. No general bound
+on the presentation, projection degree or number of punctures of an
+arbitrary curve cut out of a moving locus is proved here.
+
+### Choosing a slice inside a prescribed closed set
+
+[The closed-set theorem](ZilberPink/SliceWitnessModel.lean) applies to a fixed
+arithmetic projection and parallel direction on a smooth irreducible stable
+base. It allows the closed set $Y$, the local defining equations, the strict
+region tests and the initial slice to vary. Starting from the prescribed
+point, one must be able to reach a witness on an admissible slice within $Y$
+and the tested region. Near the witness every simultaneous zero of the local
+equations must belong to $Y$. On the slice their zeros must accumulate at
+the witness through distinct points. For every $\tau>0$ there is a uniform
+$\varepsilon>0$ and threshold such that test cost at most $k^\varepsilon$
+suffices. The new mark and its coefficient field have cost and degree at
+most $k^\tau$. Its whole slice maps into $Y$, and the disk gives the same
+ambient finite-band reads and strict packet estimates as in the unrestricted
+chart. There is no bound on the initial offset or on global equations for
+$Y$. The output need not be on the same slice. If the local equations
+[isolate a single slice](ZilberPink/SliceWitnessFixed.lean), they bound
+the cost of its offset. In this case the result applies to every strict
+test region on that very slice, even far from the isolating germ.
+
+[The argument](ZilberPink/SliceWitnessSample.lean) records a point and its
+offset together. Moving slightly on the initial curve makes every bounded
+test that vanishes there vanish on a neighborhood in the curve. A nonzero
+vertical tangent then gives a strict [dimension drop](ZilberPink/SliceWitnessRank.lean)
+under projection of the implicit arithmetic system to the offset system.
+At every joint sample regular for both systems, the fiber has other points
+arbitrarily close by the isolated-fiber dimension theorem. The low equations
+carry over to the prime locus. [Any polynomial consequence on the selected
+germ](ZilberPink/SliceWitnessBranch.lean) also carries over, regardless of
+its coefficients. A [finite family of algebraic tests](ZilberPink/SliceWitnessOffsets.lean)
+keeps the new algebraic offset admissible. Analytic continuation on the
+connected covering curve extends the equations from the accumulating
+fiber to the whole new slice.
+
+The accumulation condition matters. A varying proper subvariety need not
+contain any such branch. The result does not furnish all ambient
+monodromy values inside arbitrary proper subvarieties.

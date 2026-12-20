@@ -156,6 +156,7 @@ import ZilberPink.ComparisonLoci
 import ZilberPink.CompatibleFlag
 import ZilberPink.ComplexPaths
 import ZilberPink.ConnectedDomain
+import ZilberPink.ConnectedEmbeddedZilberPink
 import ZilberPink.Constant
 import ZilberPink.ConstantPacketReturns
 import ZilberPink.CorrespondencePointGerm
@@ -196,6 +197,7 @@ import ZilberPink.DomainEquations
 import ZilberPink.DomainHeights
 import ZilberPink.DomainImageDimension
 import ZilberPink.DomainSlice
+import ZilberPink.DominantNoCover
 import ZilberPink.DominantPresentations
 import ZilberPink.DominatingSheet
 import ZilberPink.DyadicIndexBound
@@ -249,7 +251,10 @@ import ZilberPink.GraphCurve
 import ZilberPink.GridSampling
 import ZilberPink.GroupTransport
 import ZilberPink.HCSubobject
+import ZilberPink.HeckeDegreeThin
+import ZilberPink.HeckeDegreeWitnesses
 import ZilberPink.HeightCost
+import ZilberPink.HodgeRamifiedFlag
 import ZilberPink.HorizontalCoverMoving
 import ZilberPink.ImageCurves
 import ZilberPink.InducedTraceAdjoint
@@ -298,6 +303,7 @@ import ZilberPink.MXProjection
 import ZilberPink.Main
 import ZilberPink.MarkedLieDescent
 import ZilberPink.MarkingHomotopyEnergy
+import ZilberPink.MatchingOneConclusion
 import ZilberPink.MeasuredPowerCriterion
 import ZilberPink.MetricCompleteSwap
 import ZilberPink.MetricVolumeSwap
@@ -340,11 +346,14 @@ import ZilberPink.PeriodSource
 import ZilberPink.PeriodSquareJConclusion
 import ZilberPink.PeriodSquarePullback
 import ZilberPink.PointComparison
+import ZilberPink.PointRealizationFactors
+import ZilberPink.PointRealizationRational
 import ZilberPink.PointSectorComparison
 import ZilberPink.PointSectorPowers
 import ZilberPink.PointedSpread
 import ZilberPink.PolarizedQuotient
 import ZilberPink.PolynomialZilberPink
+import ZilberPink.PrescribedChart
 import ZilberPink.Presentations
 import ZilberPink.ProjectPacketAffine
 import ZilberPink.ProjectPacketBranch
@@ -378,6 +387,8 @@ import ZilberPink.RelativeRootDistance
 import ZilberPink.RelativeTailGaussian
 import ZilberPink.RepresentationTrace
 import ZilberPink.ResolvedComparisons
+import ZilberPink.RestrictedLevelAffine
+import ZilberPink.RestrictedLevelFree
 import ZilberPink.RestrictedLevelZilberPink
 import ZilberPink.RiemannArithmeticEquivariant
 import ZilberPink.RiemannArithmeticMarkedCurve
@@ -389,6 +400,8 @@ import ZilberPink.SampleFlagTests
 import ZilberPink.SchottkyParameter
 import ZilberPink.SectorJetBands
 import ZilberPink.SheetReturnsFine
+import ZilberPink.SliceWitnessFixed
+import ZilberPink.SliceWitnessModel
 import ZilberPink.SmallMovingEveryLevel
 import ZilberPink.SmoothCover
 import ZilberPink.SmoothCurves
