@@ -68,4 +68,4 @@ An axiom list does not count theorem parameters or facts bundled in input struct
 
 ### Frames on the punctured line
 
-The [frame theorem](FRAMES.md) gives a regular connection and a constant filtration over the complex numbers, without any arithmetic hypothesis on the punctures or supplied system of differential equations. The guide explains the additional countability question for conjugates.
+The [frame theorem](FRAMES.md) gives a regular connection and a constant filtration over the complex numbers, without any arithmetic hypothesis on the punctures or supplied system of differential equations. On a line with algebraic punctures, [one global comparison with an independent conjugate](ZilberPink/GaugeBoundedDescent.lean) is necessary and sufficient for an arithmetic filtered Lie realization. [A finite local test](ZilberPink/DiskGaugeOne.lean) suffices under a rigidity hypothesis. Producing the comparison remains open.

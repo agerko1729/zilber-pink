@@ -314,5 +314,18 @@ their zeros. These losses cannot absorb the power saving.
 The [arithmetic alternative](ZilberPink/CuspBranchesEquation.lean)
 is a bound on one of the two discriminants or a match of bounded
 determinant. Any of these cases contributes finitely many CM pairs
-to a curve of joint rank two. The proof leaves curves with
-non-CM finite limits or general nonunit oblique coefficients open.
+to a curve of joint rank two. The extension below treats arbitrary nonzero oblique coefficients. The case of a general non-CM finite limit remains open.
+
+## Complex oblique slopes
+
+[CuspGeneralConclusion](ZilberPink/CuspGeneralConclusion.lean) removes the condition on the absolute values of oblique coefficients and their conjugates. [The updated criterion](ZilberPink/CuspGeneralEquation.lean) requires each such coefficient to be nonzero. It keeps the positive integral orders, the axis condition that all roots be singular moduli, and the strict Newton polygon bound on the remainder.
+
+[Specialization](ZilberPink/CuspGeneralSpecialize.lean) fixes all algebraic numbers, preserves nonzero coefficients by adjoining their inverses, and preserves the same equation on every algebraic zero pair after adjusting the remainder. In particular all simultaneous CM points still satisfy the specialized equation. In a dominant conjugate, the previous gap estimate applies to each coefficient of norm one. For the other coefficients, [the cusp estimate](ZilberPink/CuspGeneralExp.lean) uses the logarithm of the norm, which is the logarithm of a positive algebraic number. [Passing to actual modular invariants](ZilberPink/CuspGeneralPrincipal.lean) and [multiplying the resulting inequalities](ZilberPink/CuspGeneralProduct.lean) gives a loss absorbed by [strictly interior exponents](ZilberPink/CuspGeneralLower.lean). This applies to arbitrary complex coefficients of the initial oblique factors, including transcendental coefficients.
+
+## A quantitative logarithm estimate
+
+Fix a complex exponential period `w` of norm at least one and `γ` such that `α = exp(wγ)` is algebraic of infinite multiplicative order. [RatioLogUniform](ZilberPink/RatioLogUniform.lean) proves that, for any fixed degree bound and all sufficiently large `m`, the distance from `γ` to every algebraic approximant in [the specified format](ZilberPink/RatioLogFormat.lean) is greater than `2^(-m^12)`. The approximant belongs to a number field within the degree bound. Multiplication by some positive integer at most `2^m` must make it integral with all conjugates bounded by `2^m` in norm. The cutoff may depend on the fixed complex numbers and the degree bound. In particular `γ` is transcendental.
+
+The proof uses the classical [Gelfond–Schneider method](https://encyclopediaofmath.org/wiki/Gel%27fond-Schneider_method). The displayed exponent comes from the estimates in this library. [Counting in all embeddings](ZilberPink/RatioLogPigeon.lean) and [an integral kernel vector](ZilberPink/RatioLogSiegel.lean) give [exact initial zeros](ZilberPink/RatioLogArithmetic.lean) of the algebraic table on a grid. The corresponding [exponential sum](ZilberPink/RatioLogSignal.lean) has small Taylor coefficients at integer nodes if the approximation is too close. [Division outside disks around the nodes](ZilberPink/RatioLogPropagation.lean) and Cauchy's estimate propagate the bounds. [One more row vanishes exactly](ZilberPink/RatioLogStep.lean) by the number field height bound. [Iteration](ZilberPink/RatioLogBound.lean) contradicts [two Vandermonde inversions](ZilberPink/RatioLogInversion.lean). The theorem does not assume a lower bound on linear forms in logarithms.
+
+[RatioLogCusp](ZilberPink/RatioLogCusp.lean) applies the result to logarithms of positive algebraic numbers other than one and to combinations of [two quadratic radicals](ZilberPink/RatioLogRadical.lean). [RatioLogRate](ZilberPink/RatioLogRate.lean) checks that every fixed power of the resulting loss grows more slowly than `exp(c√n)` for each `c > 0`.
