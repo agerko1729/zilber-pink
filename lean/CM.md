@@ -238,3 +238,81 @@ The argument uses the following facts.
 * [Arithmetic genericity](ZilberPink/HeckeDegreeRegular.lean) forces an algebraic parameter value to be constant on the component. Matched generic pairs lie on rational correspondences with finite vertical slices. This yields the [moving determinant and fixed parameter estimates](ZilberPink/HeckeDegreeMoving.lean). [`ArithmeticParameters.moving_match_bound`](ZilberPink/HeckeDegreeLocus.lean) gives one bounded positive determinant working at every point of a moving pair matched throughout the component.
 
 [`Presentation.optimalHeightBound_of_defect_le_one`](ZilberPink/HeckeDegreePowers.lean) removes the height hypothesis on arithmetic irreducible inputs satisfying $\operatorname{sdim}(D)+a(Y)\le\operatorname{sdim}(Y)+1$, provided a regular map to the parameter space and the Legendre parameters jointly separate points. More generally [`regularParametersFinite_of_frozen`](ZilberPink/HeckeDegreeWitnesses.lean) restricts the subpower determinant bit test to constant non-CM pairs on arithmetic optimal members. On a singleton all coordinates are constant. The two period jet tests and the general frozen determinant bound remain hypotheses.
+
+### Equations with competing poles at infinity
+
+[CuspBalanceConclusion](ZilberPink/CuspBalanceConclusion.lean) proves
+`PeriodSquare.zilberPink_of_monic` for every regular map from a smooth
+irreducible model to the Legendre square satisfying
+$P(j_1)=Q(j_2)$, where the two polynomials are monic of positive
+degree. All coefficients may be complex. The conclusion holds for
+all smooth regular pullbacks of the pair of variations. The more
+general `zilberPink_of_lowerWeight` allows
+$j_1^d-u j_2^e=R(j_1,j_2)$ whenever $d,e>0$, every
+conjugate of $u$ has absolute value one, and each exponent
+pair $(i,j)$ occurring in $R$ satisfies $ei+dj<de$.
+For a curve of joint domain rank two these tests give finiteness of
+the whole set of simultaneous CM parameters. The locus conclusion
+itself needs no lower bound on the joint rank.
+
+[Finite witnesses](ZilberPink/CuspBalanceTwist.lean) reduce the
+conjugate equations on CM pairs to finitely many twists.
+[Conjugating the larger weighted discriminant](ZilberPink/CuspBalancePrincipal.lean)
+to its principal period exposes a relative gap in the two powers
+of the absolute j-values. A lower term cannot close the gap for
+large discriminants, since the principal value grows exponentially
+in the square root of the discriminant. Thus either both indices are
+bounded or [a common conjugation](ZilberPink/CuspBalanceIndex.lean)
+makes both periods principal and $d^2|D_1|=e^2|D_2|$. In the latter
+case an integral fractional linear transformation of determinant
+$4de$ relates the principal periods. Galois stability transports
+the correspondence back to the original j-values.
+
+[Interpolation at integral nodes](ZilberPink/CuspBalanceHecke.lean)
+produces a bivariate polynomial defining the full correspondence of
+each positive determinant, including imprimitive matrices.
+[Its intersection with any rank-two curve](ZilberPink/CuspBalanceCurve.lean)
+is finite because all its points have rank at most one. This last
+assertion holds without the balance condition. The argument gives
+no complexity bound for a general isolated isogeny between two
+algebraic non-CM points.
+
+### Several slopes and finite CM limits in one equation
+
+[CuspBranchesConclusion](ZilberPink/CuspBranchesConclusion.lean)
+proves the same pullback conclusion for
+$
+  P(x)Q(y)\prod_{i\in I} (x^{d_i} - u_i y^{e_i}) = R(x,y),
+  \qquad (x,y)=(j_1,j_2).
+$
+Here $P,Q$ are nonzero complex polynomials whose roots are
+singular moduli. Either polynomial can be constant. The list of
+oblique factors is finite, the orders are positive, and every field
+conjugate of each $u_i$ has absolute value one. Slopes and factors
+may repeat. The condition on the remainder is explicit. For each
+monomial $x^a y^b$ occurring in $R$ there must be rational
+$t_i\in[0,1]$ such that
+$
+  a<\deg P+\sum_i t_i d_i,\qquad
+  b<\deg Q+\sum_i (1-t_i)e_i.
+$
+[Below](ZilberPink/CuspBranchesPolygon.lean) writes these inequalities
+with a common positive denominator for each monomial. They give a
+power saving relative to the product of the maximal monomial sizes.
+For instance $(x^2-y)(x-y^2)+cxy=0$ allows any complex $c$,
+with both $t_i=1/2$ for the lower term.
+
+The larger **unweighted** discriminant now supplies a common
+conjugation for all factors. If the two weighted imaginary parts
+coincide for any oblique factor, the other quadratic form has
+[bounded first coefficient](ZilberPink/CuspBranchesGap.lean),
+giving a bounded determinant. Otherwise
+[the relative gaps](ZilberPink/CuspBranchesPrincipal.lean)
+cost only powers of the discriminant, as do
+[the axis factors](ZilberPink/CuspBranchesAxis.lean) away from
+their zeros. These losses cannot absorb the power saving.
+The [arithmetic alternative](ZilberPink/CuspBranchesEquation.lean)
+is a bound on one of the two discriminants or a match of bounded
+determinant. Any of these cases contributes finitely many CM pairs
+to a curve of joint rank two. The proof leaves curves with
+non-CM finite limits or general nonunit oblique coefficients open.

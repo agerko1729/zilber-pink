@@ -126,3 +126,9 @@ The original pullback is a summand, so any excessive point drop persists in the 
 Lean proves [`complexAffineMatches_iff_one`](ZilberPink/MatchingOneConclusion.lean). The [one-point test](ZilberPink/MatchingOneTest.lean) and the rational singleton estimate together imply the analytic conjecture. The reduction to dimension one applies **only to the matching test**. The arithmetic estimate still concerns opens of arbitrary dimension. Both tests remain unproved.
 
 A [description of the reduction](REALIZATION.md#a-single-match-on-a-punctured-line) gives the exact hypotheses on the source and target. [The obstruction to dominant arithmetic covers](REALIZATION.md#an-obstruction-to-dominating-the-original-base) explains why the target is allowed to be a different base.
+
+### Points obtained from elliptic Hodge structures
+
+[MatchingTensorElliptic](ZilberPink/MatchingTensorElliptic.lean) proves the full arithmetic match at any weight-zero fiber obtained by a rational representation of the point group of a sum of elliptic Hodge structures. A rational subquotient of a tensor construction with the indicated torus action suffices. Only the chosen fiber needs this description. The [target variation](ZilberPink/MatchingTensorFill.lean) can live on a different stable base. The result does not cover arbitrary fibers.
+
+See also the [complex frame theorem on punctured lines](FRAMES.md). Constructing the frame alone does not give an arithmetic match.

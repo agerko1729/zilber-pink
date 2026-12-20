@@ -65,3 +65,7 @@ lake env leanchecker --fresh ZilberPink
 [Audit.lean](Audit.lean) prints the target, theorem types and the key records of premises. It checks that every proof module is imported and that the transitive axioms of every declaration in those modules are among `propext`, `Classical.choice` and `Quot.sound`. It rejects custom axioms, proof holes and additional native-evaluation axioms. The last command replays the safe, nonpartial declarations of the project and its imports in a fresh Lean kernel environment. Compiler-generated partial helpers are excluded. [GitHub Actions](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml) runs both checks on Linux.
 
 An axiom list does not count theorem parameters or facts bundled in input structures. Inspect the types as well as the output of the axiom check. See also [Lean’s reference on axioms](https://lean-lang.org/doc/reference/latest/Axioms/).
+
+### Frames on the punctured line
+
+The [frame theorem](FRAMES.md) gives a regular connection and a constant filtration over the complex numbers, without any arithmetic hypothesis on the punctures or supplied system of differential equations. The guide explains the additional countability question for conjugates.

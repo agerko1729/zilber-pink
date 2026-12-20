@@ -146,6 +146,63 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.PlaneBundle.Atlas
+#print ZilberPink.Coordinates.PlaneBundle.Atlas.Frame
+#print ZilberPink.Coordinates.PlaneBundle.Atlas.Splitting
+#print ZilberPink.Coordinates.GaugeDescent.Stratified
+#print ZilberPink.Coordinates.GaugeDescent.CountableClasses
+#print ZilberPink.Coordinates.GaugeDescent.Descends
+#print ZilberPink.Legendre.CuspBranches.Admissible
+#check ZilberPink.Coordinates.Variation.exists_regular_realization
+#print axioms ZilberPink.Coordinates.Variation.exists_regular_realization
+#check ZilberPink.Coordinates.Variation.exists_adapted_global
+#print axioms ZilberPink.Coordinates.Variation.exists_adapted_global
+#check ZilberPink.Coordinates.PlaneVariation.Global.realization_polynomial_gauge
+#print axioms ZilberPink.Coordinates.PlaneVariation.Global.realization_polynomial_gauge
+#check ZilberPink.Coordinates.HodgeMinors.Residue.Puncture.extension_every_branch
+#print axioms ZilberPink.Coordinates.HodgeMinors.Residue.Puncture.extension_every_branch
+#check ZilberPink.Coordinates.HodgeMinors.Residue.Data.intertwine_phase
+#print axioms ZilberPink.Coordinates.HodgeMinors.Residue.Data.intertwine_phase
+#check ZilberPink.Coordinates.PlaneBundle.Atlas.exists_frame
+#print axioms ZilberPink.Coordinates.PlaneBundle.Atlas.exists_frame
+#check ZilberPink.Coordinates.PlaneBundle.Atlas.interpolate
+#print axioms ZilberPink.Coordinates.PlaneBundle.Atlas.interpolate
+#check ZilberPink.Coordinates.PlaneBundle.Cutoffs.prescribe_basis
+#print axioms ZilberPink.Coordinates.PlaneBundle.Cutoffs.prescribe_basis
+#check ZilberPink.Coordinates.PlaneBundle.Atlas.exists_splitting
+#print axioms ZilberPink.Coordinates.PlaneBundle.Atlas.exists_splitting
+#check ZilberPink.Coordinates.GaugeDescent.specialize_tuple
+#print axioms ZilberPink.Coordinates.GaugeDescent.specialize_tuple
+#check ZilberPink.Coordinates.GaugeDescent.descends_iff_countable
+#print axioms ZilberPink.Coordinates.GaugeDescent.descends_iff_countable
+#check ZilberPink.Coordinates.GaugeDescent.invariant_of_descends
+#print axioms ZilberPink.Coordinates.GaugeDescent.invariant_of_descends
+#check ZilberPink.RiemannCover.WeightedPlane.estimate_norm_sharp
+#print axioms ZilberPink.RiemannCover.WeightedPlane.estimate_norm_sharp
+#check ZilberPink.RiemannCover.CauchySystem.operator_estimate
+#print axioms ZilberPink.RiemannCover.CauchySystem.operator_estimate
+#check ZilberPink.RiemannCover.CauchySystem.exists_current
+#print axioms ZilberPink.RiemannCover.CauchySystem.exists_current
+#check ZilberPink.RiemannCover.CauchySystem.Current.analytic_value
+#print axioms ZilberPink.RiemannCover.CauchySystem.Current.analytic_value
+#check ZilberPink.RiemannCover.CauchySystem.Current.value_change
+#print axioms ZilberPink.RiemannCover.CauchySystem.Current.value_change
+#check ZilberPink.RiemannCover.CauchySystem.Current.growth
+#print axioms ZilberPink.RiemannCover.CauchySystem.Current.growth
+#check ZilberPink.Legendre.Factors.arithmetic_match_of_elliptic_tensor
+#print axioms ZilberPink.Legendre.Factors.arithmetic_match_of_elliptic_tensor
+#check ZilberPink.Legendre.PeriodSquare.zilberPink_of_branches
+#print axioms ZilberPink.Legendre.PeriodSquare.zilberPink_of_branches
+#check ZilberPink.Legendre.PeriodSquare.finite_simultaneous_of_branches
+#print axioms ZilberPink.Legendre.PeriodSquare.finite_simultaneous_of_branches
+#check ZilberPink.Legendre.CuspBranches.Admissible.controlled
+#print axioms ZilberPink.Legendre.CuspBranches.Admissible.controlled
+#check ZilberPink.Legendre.CuspBranches.principal_gap
+#print axioms ZilberPink.Legendre.CuspBranches.principal_gap
+#check ZilberPink.Legendre.PeriodSquare.zilberPink_of_monic
+#print axioms ZilberPink.Legendre.PeriodSquare.zilberPink_of_monic
+#check ZilberPink.Legendre.PeriodSquare.zilberPink_of_lowerWeight
+#print axioms ZilberPink.Legendre.PeriodSquare.zilberPink_of_lowerWeight
 #print ZilberPink.Coordinates.OneArithmeticMatch
 #print ZilberPink.Coordinates.ComplexLineMatches
 #print ZilberPink.Coordinates.VaryingArithmeticMatches

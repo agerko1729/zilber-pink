@@ -175,6 +175,7 @@ import ZilberPink.CurveJetCriterion
 import ZilberPink.CurveOptima
 import ZilberPink.CurvePowerSectors
 import ZilberPink.CurveReduction
+import ZilberPink.CuspBranchesConclusion
 import ZilberPink.CuspLatticeFull
 import ZilberPink.CuspSymmetryFinite
 import ZilberPink.CuspSymmetryStrip
@@ -229,6 +230,7 @@ import ZilberPink.FrameConjugatePlaces
 import ZilberPink.FullPeriod
 import ZilberPink.FullStabilizerBound
 import ZilberPink.GateTransportSuffices
+import ZilberPink.GaugeDescentClasses
 import ZilberPink.GenericContainment
 import ZilberPink.GenericPeriodRank
 import ZilberPink.GramFieldGate
@@ -255,6 +257,7 @@ import ZilberPink.HeckeDegreeThin
 import ZilberPink.HeckeDegreeWitnesses
 import ZilberPink.HeightCost
 import ZilberPink.HodgeRamifiedFlag
+import ZilberPink.HodgeResidueGrowth
 import ZilberPink.HorizontalCoverMoving
 import ZilberPink.ImageCurves
 import ZilberPink.InducedTraceAdjoint
@@ -304,6 +307,7 @@ import ZilberPink.Main
 import ZilberPink.MarkedLieDescent
 import ZilberPink.MarkingHomotopyEnergy
 import ZilberPink.MatchingOneConclusion
+import ZilberPink.MatchingTensorElliptic
 import ZilberPink.MeasuredPowerCriterion
 import ZilberPink.MetricCompleteSwap
 import ZilberPink.MetricVolumeSwap
@@ -345,6 +349,10 @@ import ZilberPink.PeriodRationalModel
 import ZilberPink.PeriodSource
 import ZilberPink.PeriodSquareJConclusion
 import ZilberPink.PeriodSquarePullback
+import ZilberPink.PlaneBundleBirkhoff
+import ZilberPink.PlaneBundleInterpolate
+import ZilberPink.PlaneVariationComparison
+import ZilberPink.PlaneVariationExistence
 import ZilberPink.PointComparison
 import ZilberPink.PointRealizationFactors
 import ZilberPink.PointRealizationRational

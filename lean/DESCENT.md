@@ -162,3 +162,7 @@ The resulting graph can be used in `Variation.WindowGraph.displaced`. The order 
 ### Finite ramification at a puncture
 
 In [`HodgeMinors.flag_of_power`](ZilberPink/HodgeRamifiedFlag.lean) the flag on a punctured disk is given by a single-valued frame. After pullback by $t\mapsto t^m$ with $m>0$, suppose the filtration is represented by a holomorphic matrix that is invertible off zero. It can lose rank at zero. Then the original filtration admits a holomorphic frame **invertible at zero**. The proof removes the common vanishing order of the maximal minors for each step and descends their projective coordinates. Selecting sections from the highest index down gives one basis for all steps. This is analytic descent through a power map. It gives no field of definition.
+
+### Frames on the punctured line
+
+The [frame theorem](FRAMES.md) gives a regular connection and a constant filtration over the complex numbers, without any arithmetic hypothesis on the punctures or supplied system of differential equations. The guide explains the additional countability question for conjugates.

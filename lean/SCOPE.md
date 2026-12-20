@@ -283,3 +283,7 @@ The results of §§2–7 and the fixed-factor lemmas are available separately. T
 ### Related formal work
 
 The [OpenAI Shimura formalization](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/AlgebraicGeometry/ZilberPink/EffectiveTheorems.lean) treats degree bounds and effective listing. Its [polarized-family interface](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/lean/OAI/AlgebraicGeometry/ZilberPink/Transport/PolarizedVariation.lean) extends an arithmetic system. The [Alpöge–Anonymous–Claude project](https://math.mit.edu/~drew/alpoge-anon-claude/projects/15-zilber-pink/index.html) has pure and mixed Shimura statements. Neither project is a dependency of this Lean library. The proofs here do not certify all of the OpenAI comparison preprints cited in the manuscript.
+
+### Frames on the punctured line
+
+The [frame theorem](FRAMES.md) gives a regular connection and a constant filtration over the complex numbers, without any arithmetic hypothesis on the punctures or supplied system of differential equations. The guide explains the additional countability question for conjugates.

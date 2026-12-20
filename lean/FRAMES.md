@@ -1,0 +1,23 @@
+# Filtered connections on a punctured line
+
+[Variation.exists_regular_realization](ZilberPink/PlaneVariationExistence.lean) supplies a frame for **every** variation in the library on the complex line minus a finite set $P$. The connection matrix has entries in $\mathbb C[z,1/\prod_{p\in P}(z-p)]$. At every deleted point and at infinity a meromorphic change of frame gives a logarithmic system. All filtration steps are coordinate subspaces in the same global frame. No bound on the degree of this adapted frame and no arithmetic field of definition is asserted.
+
+[PlaneVariationComparison](ZilberPink/PlaneVariationComparison.lean) compares two global frames constructed on the logarithmic extensions. Given a rational filtered flat identification, the gauge and its inverse on the punctured line are represented by polynomial matrices. This relies on using compatible residues on **both** sides.
+
+## Local frames and the filtration
+
+The [residue construction](ZilberPink/HodgeResidueExtension.lean) undoes the local monodromy and extends the filtration across the puncture in that frame. An [intertwining identity](ZilberPink/HodgeResidueNaturality.lean) makes this choice compatible with flat maps. See [Deligne on regular singular connections](https://publications.ias.edu/deligne/paper/355), [Schmid, Theorem 4.9](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/schmid.pdf#page=22) and the [local analysis](QUOTIENT.md). The [global connection](ZilberPink/PlaneVariationFuchsian.lean) and [filtration](ZilberPink/PlaneVariationAdapted.lean) use these frames. For the latter, a [polynomial basis correction](ZilberPink/PlaneFlagCorrect.lean) removes zeros of the determinant while respecting every filtration step.
+
+## The global frame
+
+[Atlas.exists_frame](ZilberPink/PlaneBundleExistence.lean) trivializes a holomorphic bundle over the sphere on the whole affine line. Both the frame and its inverse are meromorphic in the chosen chart at infinity. The [atlas](ZilberPink/PlaneBundle.lean) uses matrices for the local bases and requires holomorphic transitions. It can have infinitely many charts. [Atlas.exists_splitting](ZilberPink/PlaneBundleBirkhoff.lean) proves existence of a frame with diagonal transition powers in a holomorphic basis at infinity. This is the splitting part of the classical [Birkhoff–Grothendieck theorem](https://webusers.imj-prg.fr/~leila.schneps/grothendieckcircle/AG/AG-25.pdf#page=4).
+
+1. For $h=1+|z|^2$, [integration by parts](ZilberPink/WeightedPlaneEstimate.lean) gives $8(n+1)\|h^n f\|_2^2\leq\|h^{n+1}2\bar\partial f\|_2^2$ on compactly supported smooth scalar tests. For large $n$ this absorbs [a compactly supported matrix term](ZilberPink/CauchyDual.lean). This estimate is separate from the [Hodge energy estimate](ENERGY.md) of §3.
+2. A [functional constructed by Hahn–Banach](ZilberPink/CauchyDistribution.lean) vanishes on the differential operator applied to tests. Its Cauchy transform on local solutions is [holomorphic and compatible with holomorphic changes of coordinates](ZilberPink/CauchyLocalValue.lean). It has a [polynomial bound](ZilberPink/CauchyGrowth.lean) on the exterior chart.
+3. [Cutoffs](ZilberPink/PlaneBundleCover.lean) realize the transition system in this differential equation. The construction gives sections [spanning at a prescribed point](ZilberPink/PlaneBundlePoint.lean). A constant column operation followed by division by $z-a$ [removes one determinant zero](ZilberPink/PlaneBundleRepair.lean) at $a$. Meromorphicity at infinity makes the total multiplicity finite. A second [induction on vanishing order at infinity](ZilberPink/PlaneBundleSplit.lean) gives the diagonal powers.
+
+## A criterion over the algebraic numbers
+
+[GaugeDescent.descends_iff_countable](ZilberPink/GaugeDescentClasses.lean) concerns an equivalence relation on a finite-dimensional coefficient space over $\mathbb C$. Assume it respects automorphisms fixing $\overline{\mathbb Q}$ and each class is a countable union of constructible sets. A class contains a tuple of algebraic numbers if and only if all conjugates of one representative meet at most countably many classes. In that case all conjugates belong to the original class. The [specialization argument](ZilberPink/GaugeDescentTuple.lean) finds an algebraic tuple in a constructible piece meeting the orbit, then transports the comparison back. Applying this criterion requires a proof of countability for the **conjugate** objects. Countability for variations on one base alone does not ensure this.
+
+See the [remaining point tests](POINTS.md) and [scope of arithmetic descent](DESCENT.md).
