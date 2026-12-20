@@ -1,6 +1,8 @@
 # What the Lean files establish
 
-[Arithmetic descent](RIGIDITY.md) for the moving Lie system on a line punctured at algebraic numbers is equivalent to descent of its underlying connection. A sufficient condition is irreducibility and positive rigidity index for the **original** complex monodromy. General unfiltered descent remains unproved in Lean. Lean also proves unconditional [filtered descent in rank two](RIGIDITY.md#arithmeticity-in-rank-two) on arithmetic punctured lines for positive period dimension.
+[Arithmetic descent](RIGIDITY.md#the-original-and-moving-connections) of the original connection on a line punctured at algebraic numbers is equivalent to joint descent of the moving connection, filtration and bracket. This holds for rank at most two, finite monodromy, and irreducible positive rigidity index. In rank two with positive period dimension the [original filtration also descends](RIGIDITY.md#arithmeticity-in-rank-two). General connection descent remains open.
+
+[Geometric finiteness](PATCHES.md#geometric-finiteness-outside-a-meagre-set) holds for all ranks and fixed factors outside one meagre set on the specified smooth arithmetic families of punctured lines. On a curve the set is countable. The moving monodromy extends integrally over a finite-index subgroup of the total fundamental group and the Hodge filtration extends over a parameter neighborhood. Finiteness at **every** arithmetic generic parameter does not follow.
 
 [Local families](LEAVES.md#a-local-variation-over-the-joint-level) on punctured lines have opposed, polarized Hodge filtrations near the center of the marked monodromy and polarization level. For the moving adjoint, Lean constructs an integral variation on the local total space. The [change of parameter](PATCHES.md) has two criteria, including one for one-dimensional arithmetic relation loci that uses no descent hypothesis. The general arithmetic orbit estimate and global extension are unproved.
 

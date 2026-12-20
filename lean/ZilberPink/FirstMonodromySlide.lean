@@ -14,8 +14,9 @@ noncomputable section
 
 variable {l : ℕ} {K : Set ℂ} {u : Fin l → ℂ}
 
-theorem slide_avoiding (hi : Injective u) (hk : IsClosed K) (hu : ∀ i, u i ∉ K) :
-    ∀ᶠ v in 𝓝 u, ∃ f : ℂ ≃ₜ ℂ, (∀ i, f (u i) = v i) ∧ ∀ z ∈ K, f z = z := by
+theorem small_slide_avoiding (hi : Injective u) (hk : IsClosed K) (hu : ∀ i, u i ∉ K) :
+    ∀ᶠ v in 𝓝 u, ∃ f : ℂ ≃ₜ ℂ, (∀ i, f (u i) = v i) ∧ (∀ z ∈ K, f z = z) ∧
+      Differentiable ℝ (f : ℂ → ℂ) ∧ ∀ z, ‖fderiv ℝ f z - ContinuousLinearMap.id ℝ ℂ‖ ≤ 1/16 := by
   obtain ⟨C⟩ := exists_motionBumps hi
   have ht : ∀ᶠ t in 𝓝 (0:ℝ), ∀ i, closedBall (u i) t ⊆ Kᶜ := eventually_all.mpr fun i => by
     obtain ⟨r,hr,h⟩ := Metric.mem_nhds_iff.mp (hk.isOpen_compl.mem_nhds (hu i))
@@ -29,7 +30,15 @@ theorem slide_avoiding (hi : Injective u) (hk : IsClosed K) (hu : ∀ i, u i ∉
     (Eventually.of_forall fun t _ hz => B.outside t hz) B.at_center
   filter_upwards [hS] with v hv
   obtain ⟨f,hf,_⟩ := exists_diffeomorphism (B.smooth_plane _) (h _ hv)
-  exact ⟨f,fun i => by rw [hf,B.moves],fun z hz => by rw [hf,B.outside _ (fun he => hd he hz)]⟩
+  refine ⟨f,fun i => by rw [hf,B.moves],fun z hz => by rw [hf,B.outside _ (fun he => hd he hz)],?_⟩
+  rw [hf]
+  exact ⟨(B.smooth_plane v).differentiable one_ne_zero,h _ hv⟩
+
+theorem slide_avoiding (hi : Injective u) (hk : IsClosed K) (hu : ∀ i, u i ∉ K) :
+    ∀ᶠ v in 𝓝 u, ∃ f : ℂ ≃ₜ ℂ, (∀ i, f (u i) = v i) ∧ ∀ z ∈ K, f z = z := by
+  filter_upwards [small_slide_avoiding hi hk hu] with v hv
+  obtain ⟨f,hf,he,_⟩ := hv
+  exact ⟨f,hf,he⟩
 
 theorem slide_loops {P : Finset ℂ} (hi : Injective u) (he : Finset.univ.image u = P)
     (x : punctured P) (S : Set (Path x x)) (hs : S.Finite) :

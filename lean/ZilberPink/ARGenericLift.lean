@@ -102,9 +102,9 @@ private theorem mem_graph (h : RegularHom G F) (hG : RationalGroup G) {v : Index
 
 /-- Over some point of the image an ambient holomorphic map
 lifts the germ of its entire affine closure. -/
-theorem exists_generic_lift (hF : RegularHom G F) (hG : RationalGroup G) {S : Set (Mat r)}
+theorem exists_generic_lift_mem (hF : RegularHom G F) (hG : RationalGroup G) {S : Set (Mat r)}
     (hS : S ⊆ G) (hp : (vanishing S).IsPrime) :
-    ∃ A ∈ G, ∃ L : Mat s → Mat r, AnalyticAt ℂ L (F A) ∧ L (F A) = A ∧
+    ∃ A ∈ S, ∃ L : Mat s → Mat r, AnalyticAt ℂ L (F A) ∧ L (F A) = A ∧
       ∀ᶠ B in 𝓝 (F A), B ∈ affine (F '' S) → L B ∈ G ∧ F (L B) = B := by
   obtain ⟨p, hn, h⟩ := Elimination.generic_section (hF.prime_graph hG hS hp) Sum.inr Sum.inr_injective
   obtain ⟨u, ⟨A, hA, rfl⟩, hu⟩ : ∃ u ∈ graph F '' S, MvPolynomial.eval u p ≠ 0 := by
@@ -119,7 +119,7 @@ theorem exists_generic_lift (hF : RegularHom G F) (hG : RationalGroup G) {S : Se
     analyticAt_pi_iff.mp (hf.comp_of_eq ha rfl) (.inl (i, j))
   have hL₀ : L (F A) = A := congrArg readLeft hf₀
   have hdet : (L (F A)).det ≠ 0 := by rw [hL₀]; exact hG.det_ne (hS hA)
-  refine ⟨A, hS hA, L, hL, hL₀, ?_⟩
+  refine ⟨A, hA, L, hL, hL₀, ?_⟩
   filter_upwards [ha.continuousAt.tendsto.eventually he,
     (continuous_id.matrix_det.continuousAt.comp hL.continuousAt).eventually_ne hdet] with B hB hd hm
   have ht : flat B ∈ MvPolynomial.zeroLocus ℂ (MvPolynomial.vanishingIdeal ℂ
@@ -133,6 +133,13 @@ theorem exists_generic_lift (hF : RegularHom G F) (hG : RationalGroup G) {S : Se
     fun p hp => hv p (fun a ha => hp a (image_mono hS ha))
   obtain ⟨hg, hr⟩ := hF.mem_graph hG hv' hd
   exact ⟨hg, funext fun i => funext fun j => congrFun (hr.trans heq) (i, j)⟩
+
+theorem exists_generic_lift (hF : RegularHom G F) (hG : RationalGroup G) {S : Set (Mat r)}
+    (hS : S ⊆ G) (hp : (vanishing S).IsPrime) :
+    ∃ A ∈ G, ∃ L : Mat s → Mat r, AnalyticAt ℂ L (F A) ∧ L (F A) = A ∧
+      ∀ᶠ B in 𝓝 (F A), B ∈ affine (F '' S) → L B ∈ G ∧ F (L B) = B := by
+  obtain ⟨A,hA,L,hL⟩ := hF.exists_generic_lift_mem hG hS hp
+  exact ⟨A,hS hA,L,hL⟩
 
 theorem exists_local_lift_of_subset (hF : RegularHom G F) (hG : RationalGroup G) {S : Set (Mat r)}
     (hS : S ⊆ G) (hp : (vanishing S).IsPrime)

@@ -53,6 +53,10 @@ private theorem exists_prime_subset (hp : (vanishing H).IsPrime) (hd : H ⊆ aff
       (fun hu => (mem_vanishing _).mp hQ _ ⟨A, ⟨hA, hu⟩, rfl⟩)
   exact (hp.mem_or_mem (vanishing_le_iff.mpr hs hPQ)).elim hP' hQ'
 
+theorem exists_dominant_prime_subset (hp : (vanishing H).IsPrime) (hd : H ⊆ affine (F '' G)) :
+    ∃ S ⊆ G, (vanishing S).IsPrime ∧ H ⊆ affine (F '' S) :=
+  exists_prime_subset hp hd
+
 theorem exists_local_lift_of_prime_target (h : RegularHom G F) (hG : RationalGroup G)
     (hH : RationalGroup H) (hp : (vanishing H).IsPrime)
     (hm : MapsTo F G H) (hd : H ⊆ affine (F '' G)) :

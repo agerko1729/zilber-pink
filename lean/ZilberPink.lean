@@ -159,6 +159,7 @@ import ZilberPink.CharacterZero
 import ZilberPink.ChosenConclusion
 import ZilberPink.ClassAlgebraicity
 import ZilberPink.ClassModel
+import ZilberPink.ClosedFamilyRelative
 import ZilberPink.CommonGeometryConclusion
 import ZilberPink.CompactBasisCriterion
 import ZilberPink.CompactImageAlgebraicity
@@ -166,9 +167,11 @@ import ZilberPink.Compactification
 import ZilberPink.ComparisonFamilies
 import ZilberPink.ComparisonLoci
 import ZilberPink.ComparisonMovingWitnesses
+import ZilberPink.ComparisonPullbackTests
 import ZilberPink.ComparisonTensorTests
 import ZilberPink.CompatibleFlag
 import ZilberPink.ComplexPaths
+import ZilberPink.ConjugateTannakaAdjoint
 import ZilberPink.ConnectedDomain
 import ZilberPink.ConnectedEmbeddedZilberPink
 import ZilberPink.Constant
@@ -327,6 +330,7 @@ import ZilberPink.LocalInertiaMaximal
 import ZilberPink.LocalLattice
 import ZilberPink.LoopProjectionConclusion
 import ZilberPink.LowDomainOptima
+import ZilberPink.LowFamilyConclusion
 import ZilberPink.LowRank
 import ZilberPink.MDMonodromy
 import ZilberPink.MHFiniteImage
