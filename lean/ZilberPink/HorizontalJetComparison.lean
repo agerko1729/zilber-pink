@@ -26,14 +26,14 @@ variable {I : Ultrafilter ℕ} {u : ℕ → ℕ} {g : ℝ} {y : ℕ → X} {z : 
 
 variable {τ : ℝ} {b : ℕ → X} {Z : ℕ → Subvariety X} {A : Set X}
 
-theorem exists_jet_comparison (hs : M.Smooth) (hM : M.StableOverAlgebraics)
+theorem exists_jet_comparison_rank (hs : M.Smooth) (hM : M.StableOverAlgebraics)
     (hA : Chow.DefinedOverAlgebraics M.chow A)
     (hu : 0 ≤ τ ∧ Tendsto u (I : Filter ℕ) atTop) (hg : τ < g) (hc : ((5*(2+ν) : ℕ) : ℝ) ≤ g)
     (ht : Tendsto (M.point ∘ b) (I : Filter ℕ) (𝓝 (M.point x)))
     (hb : ∀ᶠ a in (I : Filter ℕ), b a ∈ (Z a : Set X) ∧ (Z a : Set X) ⊆ A)
     (hh : ∀ C : ℕ, ∀ᶠ a in (I : Filter ℕ), C * V.intrinsicHeight (Z a) ≤ u a)
     (hj : ∀ y, Tendsto (M.point ∘ y) (I : Filter ℕ) (𝓝 (M.point x)) →
-      (∀ᶠ a in (I : Filter ℕ), y a ∈ A) → D.HasDropJetTest I u g y) :
+      (∀ᶠ a in (I : Filter ℕ), y a ∈ (Z a : Set X)) → D.HasRankJetTest I u g y Z) :
     ∃ (t : ℕ → X) (Y : ℕ → Subvariety X), Tendsto (M.point ∘ t) (I : Filter ℕ) (𝓝 (M.point x)) ∧
       Subpower I (M.chartCost ∘ Y) u ∧
       (∀ᶠ a in (I : Filter ℕ), t a ∈ (Y a : Set X) ∧ Y a ∈ M.arithmeticInside A ∧ V.data.e (Y a) ≤ V.data.e (Z a)) ∧
@@ -46,7 +46,7 @@ theorem exists_jet_comparison (hs : M.Smooth) (hM : M.StableOverAlgebraics)
   obtain ⟨y,s,W,hy,_,hW,hb',hplot⟩ := ProjectiveModel.exists_samples_near hs hu hg hc ht hxi D.germAnalytic_graph
     (M.near_of_forall x D.graph_projection) (hb.mono fun _ h => h.1) hd
   have ha : ∀ᶠ a in (I : Filter ℕ), y a ∈ A := (hb.and hplot).mono fun _ h => h.1.2 h.2.1
-  obtain ⟨z,P,he⟩ := (hj y hy ha).defect_le hs hM hu' hy hd hW (hplot.mono fun _ h => h.2.2) hh
+  obtain ⟨z,P,he⟩ := (hj y hy (hplot.mono fun _ h => h.1)).defect_le hs hM hu' hy hd hW (hplot.mono fun _ h => h.2.2) hh
   let t := (L.g ∘ L.q ∘ FrameTuple.base n r) ∘ z
   have hP := D.residue_baseSamples hM hu' hy P.close P.gap P.N
   have hc (i) : Negligible I u g (fun a => M.chart L.j (y a) i - M.chart L.j (t a) i) := by
@@ -65,6 +65,34 @@ theorem exists_jet_comparison (hs : M.Smooth) (hM : M.StableOverAlgebraics)
   obtain ⟨C⟩ := (hb' hb).exists_locus hu.2
   filter_upwards [C.eq_of_residue P.B (hb' hb) hP hu' hM hm hc,C.contains] with a he h
   exact he ▸ h
+
+theorem exists_jet_comparison_on (hs : M.Smooth) (hM : M.StableOverAlgebraics)
+    (hA : Chow.DefinedOverAlgebraics M.chow A)
+    (hu : 0 ≤ τ ∧ Tendsto u (I : Filter ℕ) atTop) (hg : τ < g) (hc : ((5*(2+ν) : ℕ) : ℝ) ≤ g)
+    (ht : Tendsto (M.point ∘ b) (I : Filter ℕ) (𝓝 (M.point x)))
+    (hb : ∀ᶠ a in (I : Filter ℕ), b a ∈ (Z a : Set X) ∧ (Z a : Set X) ⊆ A)
+    (hh : ∀ C : ℕ, ∀ᶠ a in (I : Filter ℕ), C * V.intrinsicHeight (Z a) ≤ u a)
+    (hj : ∀ y, Tendsto (M.point ∘ y) (I : Filter ℕ) (𝓝 (M.point x)) →
+      (∀ᶠ a in (I : Filter ℕ), y a ∈ (Z a : Set X)) → D.HasDropJetTest I u g y) :
+    ∃ (t : ℕ → X) (Y : ℕ → Subvariety X), Tendsto (M.point ∘ t) (I : Filter ℕ) (𝓝 (M.point x)) ∧
+      Subpower I (M.chartCost ∘ Y) u ∧
+      (∀ᶠ a in (I : Filter ℕ), t a ∈ (Y a : Set X) ∧ Y a ∈ M.arithmeticInside A ∧ V.data.e (Y a) ≤ V.data.e (Z a)) ∧
+      (M.BaseSamples I u τ L.j Z b → ∀ᶠ a in (I : Filter ℕ), Z a ≤ Y a) :=
+  D.exists_jet_comparison_rank hs hM hA hu hg hc ht hb hh (fun y hy hm => (hj y hy hm).rankTest hm)
+
+theorem exists_jet_comparison (hs : M.Smooth) (hM : M.StableOverAlgebraics)
+    (hA : Chow.DefinedOverAlgebraics M.chow A)
+    (hu : 0 ≤ τ ∧ Tendsto u (I : Filter ℕ) atTop) (hg : τ < g) (hc : ((5*(2+ν) : ℕ) : ℝ) ≤ g)
+    (ht : Tendsto (M.point ∘ b) (I : Filter ℕ) (𝓝 (M.point x)))
+    (hb : ∀ᶠ a in (I : Filter ℕ), b a ∈ (Z a : Set X) ∧ (Z a : Set X) ⊆ A)
+    (hh : ∀ C : ℕ, ∀ᶠ a in (I : Filter ℕ), C * V.intrinsicHeight (Z a) ≤ u a)
+    (hj : ∀ y, Tendsto (M.point ∘ y) (I : Filter ℕ) (𝓝 (M.point x)) →
+      (∀ᶠ a in (I : Filter ℕ), y a ∈ A) → D.HasDropJetTest I u g y) :
+    ∃ (t : ℕ → X) (Y : ℕ → Subvariety X), Tendsto (M.point ∘ t) (I : Filter ℕ) (𝓝 (M.point x)) ∧
+      Subpower I (M.chartCost ∘ Y) u ∧
+      (∀ᶠ a in (I : Filter ℕ), t a ∈ (Y a : Set X) ∧ Y a ∈ M.arithmeticInside A ∧ V.data.e (Y a) ≤ V.data.e (Z a)) ∧
+      (M.BaseSamples I u τ L.j Z b → ∀ᶠ a in (I : Filter ℕ), Z a ≤ Y a) :=
+  D.exists_jet_comparison_on hs hM hA hu hg hc ht hb hh (fun y hy hm => hj y hy ((hb.and hm).mono fun _ h => h.1.2 h.2))
 
 end
 end ZilberPink.Coordinates.Variation.ArithmeticPatch

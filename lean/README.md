@@ -6,6 +6,8 @@
 
 **[Read the theorem and its hypotheses](THEOREM.md)** · [Inspect the Lean types](CheckBKU.lean) · [Build and replay](README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
+**[Correction to the arithmetic proof route](ARITHMETIC.md)**. Lean refutes a former hypothesis requiring comparisons on every stable weight-zero system. The corrected route requires finiteness on powers, which passes from the moving part to the whole system. [Separate estimates on chosen systems](ZilberPink/BKURelativeModels.lean) and [arithmetic connections on covering curves](CONNECTIONS.md) give more precise sufficient conditions. Their general proofs are missing.
+
 | Unconditional result | Scope |
 | --- | --- |
 | [Finiteness in the proper-map formulation](ZilberPink/BKUCases.lean) | Lattice rank at most three, constant periods, generic Hodge domain of dimension at most one, or full period dimension |

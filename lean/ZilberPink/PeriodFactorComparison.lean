@@ -20,10 +20,24 @@ def CurveAndHigherComparisons : Prop :=
     4 ≤ r → 2 ≤ V.data.a (whole B.X) → (∀ z, 4 ≤ V.monodromyDimension z) →
     ∃ R : V.MovingLoopRealization B.smooth, R.B.ComparedPowers R.W
 
+/-- Finiteness on the powers of one realization suffices. In particular
+there is no comparison on the fixed summands of an arbitrary system. -/
+def CurveAndHigherPowers : Prop :=
+  ∀ (B : ModelObj) (r : ℕ) (V : Variation B.M r),
+    (∀ z, Nonempty (FaithfulSpread B z)) →
+    (sdim (whole B.X) = 1 ∧ V.data.p (whole B.X) = 1 ∨ 2 ≤ V.data.p (whole B.X)) →
+    4 ≤ r → 2 ≤ V.data.a (whole B.X) → (∀ z, 4 ≤ V.monodromyDimension z) →
+    ∃ R : V.MovingLoopRealization B.smooth, R.B.OrdinaryPowerFinite R.W
+
+theorem CurveAndHigherComparisons.powers (h : CurveAndHigherComparisons) : CurveAndHigherPowers := by
+  intro B r V hp hd hr ha hm
+  obtain ⟨R,hR⟩ := h B r V hp hd hr ha hm
+  exact ⟨R,fun i A hA => (hR.measured.descend R.stable i A hA).1⟩
+
 theorem FaithfulComparisons.curvesAndHigher (h : FaithfulComparisons) : CurveAndHigherComparisons :=
   fun B r V hp _ => h B r V hp
 
-theorem CurveAndHigherComparisons.finiteOptima (h : CurveAndHigherComparisons)
+theorem CurveAndHigherPowers.finiteOptima (h : CurveAndHigherPowers)
     (B : ModelObj) {r : ℕ} (V : Variation B.M r) : V.FiniteOptima := by
   apply V.finiteOptima_iff_faithful_curves_and_higher.mpr
   intro C f hf hp hd
@@ -40,12 +54,14 @@ theorem CurveAndHigherComparisons.finiteOptima (h : CurveAndHigherComparisons)
     obtain ⟨x,hx⟩ := hm
     exact W.finiteOptima_of_orbitSpread (W.spread_of_small_monodromy C.smooth x (by omega)) _ isClosed_univ
   obtain ⟨R,hR⟩ := h C r W hp hd hr ha hm
-  apply R.finiteOptima _ _ isClosed_univ
-  apply (R.B.arithmeticJointFinite_iff_powers R.W R.stable).mpr
-  exact fun i A hA => (hR.measured.descend R.stable i A hA).1
+  exact R.finiteOptima ((R.B.arithmeticJointFinite_iff_powers R.W R.stable).mpr hR) _ isClosed_univ
 
-theorem arithmeticFiniteness_of_curves_and_higher
-    (hr : CurveAndHigherComparisons) (hg : HigherPeriodGeometry) : ArithmeticFiniteness := by
+theorem CurveAndHigherComparisons.finiteOptima (h : CurveAndHigherComparisons)
+    (B : ModelObj) {r : ℕ} (V : Variation B.M r) : V.FiniteOptima :=
+  h.powers.finiteOptima B V
+
+theorem CurveAndHigherPowers.arithmeticFiniteness
+    (hr : CurveAndHigherPowers) (hg : HigherPeriodGeometry) : ArithmeticFiniteness := by
   apply arithmeticFiniteness_iff_integral.mpr
   intro X _ _ n M hs r V z Γ hΓ hl hQ hI hk hp hd hc
   rw [← V.hodgeSingular_eq hΓ hQ (V.normalizes_of_preserves_domain hs z hl.1) hs]
@@ -54,6 +70,10 @@ theorem arithmeticFiniteness_of_curves_and_higher
   by_cases h : M.ClassicallyCompact
   · exact V.domainGeometry_compact hs hΓ hl.domain h
   · exact noncompactGeometry_iff_higher.mpr hg X n M hs r V hk hp hd h z Γ hΓ hl hQ hI
+
+theorem arithmeticFiniteness_of_curves_and_higher
+    (hr : CurveAndHigherComparisons) (hg : HigherPeriodGeometry) : ArithmeticFiniteness :=
+  hr.powers.arithmeticFiniteness hg
 
 theorem atypicalLocus_of_curves_and_higher
     (hr : CurveAndHigherComparisons) (hg : HigherPeriodGeometry) : AtypicalLocusConjecture :=

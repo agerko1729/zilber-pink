@@ -20,8 +20,8 @@ theorem noncompactGeometry : NoncompactGeometry :=
   noncompactGeometry_iff_higher.mpr (higherPeriodGeometry_iff_beyond_finite_boundary.mpr higherGeometryBeyondFiniteBoundary)
 
 /-- Two remaining premises for one route to the general statement.
-This uses comparisons for all stable weight-zero systems. -/
-theorem analyticZilberPink_of_remaining (hr : RemainingRealizations) (hp : ArithmeticPowerComparisons) :
+Arithmetic finiteness on powers suffices even for systems with fixed factors. -/
+theorem analyticZilberPink_of_remaining (hr : RemainingRealizations) (hp : StablePowerFiniteness) :
     AnalyticZilberPink := by
   rw [analyticZilberPink_iff_integral,integralZilberPink_iff_stalk,stalkZilberPink_iff,zilberPink_iff_atypicalLocus]
   exact atypicalLocus_of_remaining_inputs hr hp higherGeometryBeyondFiniteBoundary

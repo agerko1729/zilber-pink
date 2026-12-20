@@ -12,6 +12,8 @@
 
 **[Read the theorem and its hypotheses](lean/THEOREM.md)** · [Inspect the Lean types](lean/CheckBKU.lean) · [Build and replay](lean/README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
+**[Correction to the arithmetic proof route](lean/ARITHMETIC.md)**. Lean refutes a former hypothesis requiring comparisons on every stable weight-zero system. The corrected route requires finiteness on powers, which passes from the moving part to the whole system. [Separate estimates on chosen systems](lean/ZilberPink/BKURelativeModels.lean) and [arithmetic connections on covering curves](lean/CONNECTIONS.md) give more precise sufficient conditions. Their general proofs are missing.
+
 | Unconditional result | Scope |
 | --- | --- |
 | [Finiteness in the proper-map formulation](lean/ZilberPink/BKUCases.lean) | Lattice rank at most three, constant periods, generic Hodge domain of dimension at most one, or full period dimension |
@@ -19,6 +21,7 @@
 | [Algebraic period models](lean/MODULAR.md) | Every admissible arithmetic level in rank at most two, with empty atypical locus. Explicit ordered modular squares are also treated |
 | [Finiteness for elliptic pairs](lean/ZilberPink/EllipticModularConclusion.lean) | Two elliptic systems on the same smooth complex base |
 | [Finiteness in Legendre powers](lean/MODULAR.md#allowing-constant-coordinates) | Maximal special members with at most two constant coordinates in any closed input |
+| [Finiteness with failure of descent](lean/ARITHMETIC.md#two-counterexamples) | A rank-twelve system satisfies the analytic conclusion on every regular pullback. One optimal point is transcendental and fails the interior comparison in every arithmetic chart. |
 | [Bounded Hodge height](lean/HEIGHT.md#bounded-height-on-smooth-bases) | Optimal finiteness for each fixed height cutoff |
 
 The [axiom audit](lean/Audit.lean) checks every project declaration and allows only `propext`, `Classical.choice` and `Quot.sound`. The workflow also replays the safe, nonpartial declarations in the import closure in a fresh kernel. **An axiom audit does not discharge theorem hypotheses.**

@@ -56,10 +56,11 @@ theorem marked_frames_of_incidence {Z : ℕ → Subvariety X} (hs : M.Smooth)
   rw [show z a = ha.choose from dif_pos ha]
   exact ha.choose_spec
 
-theorem HasDropJetTest.defect_le_of_nearby_witness {D : V.ArithmeticPatch L} (hj : D.HasDropJetTest I u g y)
+theorem HasRankJetTest.defect_le_of_nearby_witness {D : V.ArithmeticPatch L}
+    {Z : ℕ → Subvariety X} (hj : D.HasRankJetTest I u g y Z)
     (hs : M.Smooth) (hM : M.StableOverAlgebraics) (hu : 0 ≤ g ∧ Tendsto u (I : Filter ℕ) atTop)
     (hy : Tendsto (M.point ∘ y) (I : Filter ℕ) (𝓝 (M.point x)))
-    {k : ℕ} {Z : ℕ → Subvariety X} {W : ℕ → Matrix (Fin ν) (Fin k) ℂ} {s : Fin k → Fin n}
+    {k : ℕ} {W : ℕ → Matrix (Fin ν) (Fin k) ℂ} {s : Fin k → Fin n}
     (hd : ∀ᶠ a in (I : Filter ℕ), (Order.height (Z a)).toNat = k)
     (hW : Samples I u g (D.graph ∘ y) W)
     (hb : ∀ᶠ a in (I : Filter ℕ), ∃ B : M.ImmersedPlot (Z a) (y a) k,
@@ -72,7 +73,6 @@ theorem HasDropJetTest.defect_le_of_nearby_witness {D : V.ArithmeticPatch L} (hj
     (hh : ∀ C : ℕ, ∀ᶠ a in (I : Filter ℕ), C * V.intrinsicHeight (Y a) ≤ 2^(v a)) :
     ∃ z, ∃ P : D.Representative I u g y z, ∀ᶠ a in (I : Filter ℕ), V.data.e (P.B.Y a) ≤ V.data.e (Z a) := by
   obtain ⟨z,P,hj⟩ := hj
-  have hplot : ∀ᶠ a in (I : Filter ℕ), Nonempty (M.ImmersedPlot (Z a) (y a) k) := hb.mono fun _ h => ⟨h.choose⟩
   have hxi : M.rep x L.j ≠ 0 := by simpa only [L.center] using L.chart.self_of_nhds
   have hA : AnalyticAt ℂ D.lift (M.chart L.j x) := FrameTuple.analytic_pack analyticAt_id
     (fun i j => (D.analytic i j).comp_of_eq L.analytic L.origin)
@@ -89,9 +89,9 @@ theorem HasDropJetTest.defect_le_of_nearby_witness {D : V.ArithmeticPatch L} (hj
   simp only [he] at hF
   obtain ⟨t,ht,_,_,_,hm⟩ := P.chartFlag_domain hM hu hy hs
   refine ⟨z,P,?_⟩
-  filter_upwards [hd,hplot,P.rank_at_chartFlag hM hu hy hs,P.corrected_directions hM hu hy hW hb,
+  filter_upwards [hd,P.rank_at_chartFlag hM hu hy hs,P.corrected_directions hM hu hy hW hb,
     P.component_parameters hM hu hy,P.chart_rank hM hu hy,P.chartFlag_parameters hu hy,hF,hm,hj]
-    with a hd hplot hG hv hp hr hφ hF hm hj
+    with a hd hG hv hp hr hφ hF hm hj
   obtain ⟨hG,hdim,hR⟩ := hG
   obtain ⟨v,hi,hk⟩ := hv
   obtain ⟨hd',p,S,H,hp,hp₀,hS,hH,he,hU⟩ := hp
@@ -101,11 +101,9 @@ theorem HasDropJetTest.defect_le_of_nearby_witness {D : V.ArithmeticPatch L} (hj
     exact LinearIndependent.of_comp (fderiv ℂ H 0).toLinearMap hi
   have hZ : sdim (Z a) = k := congrArg (fun u : ℕ => (u : ℤ)) hd
   change V.data.a (P.B.Y a) - sdim (P.B.Y a) ≤ V.data.a (Z a) - sdim (Z a)
-  by_cases h : V.pointOrbitRank (y a) < V.data.a (P.B.Y a)
+  by_cases h : V.data.a (Z a) < V.data.a (P.B.Y a)
   swap
-  · obtain ⟨A⟩ := hplot
-    have hr := (V.domain_isGreatest (Z a)).2 ⟨y a,A.center ▸ A.lands.self_of_nhds,rfl⟩
-    have hk : k ≤ Locus.dimension P.B.N.s := by simpa using hv.fintype_card_le_finrank
+  · have hk : k ≤ Locus.dimension P.B.N.s := by simpa using hv.fintype_card_le_finrank
     omega
   obtain ⟨h₀,T,hT,hstep⟩ := hm
   have hpol := (V.polarized D.i t ht).of_realIdentityGroup hT
@@ -122,6 +120,27 @@ theorem HasDropJetTest.defect_le_of_nearby_witness {D : V.ArithmeticPatch L} (hj
   rw [hdim] at hb
   have hle : Filtered.rank (parabolicSpace V.label (P.chartFlag a 0)) (lieSpace hA) ≤ V.data.a (Z a) := hf.2.2
   omega
+
+theorem HasDropJetTest.defect_le_of_nearby_witness {D : V.ArithmeticPatch L} (hj : D.HasDropJetTest I u g y)
+    (hs : M.Smooth) (hM : M.StableOverAlgebraics) (hu : 0 ≤ g ∧ Tendsto u (I : Filter ℕ) atTop)
+    (hy : Tendsto (M.point ∘ y) (I : Filter ℕ) (𝓝 (M.point x)))
+    {k : ℕ} {Z : ℕ → Subvariety X} {W : ℕ → Matrix (Fin ν) (Fin k) ℂ} {s : Fin k → Fin n}
+    (hd : ∀ᶠ a in (I : Filter ℕ), (Order.height (Z a)).toNat = k)
+    (hW : Samples I u g (D.graph ∘ y) W)
+    (hb : ∀ᶠ a in (I : Filter ℕ), ∃ B : M.ImmersedPlot (Z a) (y a) k,
+      B.GraphBasis L.j D.graph (FrameTuple.baseMatrix n r) s (W a))
+    {w : ℕ → X} {Y : ℕ → Subvariety X}
+    (hw : Tendsto (M.point ∘ w) (I : Filter ℕ) (𝓝 (M.point x)))
+    (hnear : ∀ i, Negligible I u g (fun a => M.chart L.j (w a) i - M.chart L.j (y a) i))
+    (hY : ∀ᶠ a in (I : Filter ℕ), w a ∈ (Y a : Set X) ∧ V.data.a (Y a) ≤ V.data.a (Z a))
+    {v : ℕ → ℕ} (hv : Subpower I v u)
+    (hh : ∀ C : ℕ, ∀ᶠ a in (I : Filter ℕ), C * V.intrinsicHeight (Y a) ≤ 2^(v a)) :
+    ∃ z, ∃ P : D.Representative I u g y z, ∀ᶠ a in (I : Filter ℕ), V.data.e (P.B.Y a) ≤ V.data.e (Z a) := by
+  have hm : ∀ᶠ a in (I : Filter ℕ), y a ∈ (Z a : Set X) := by
+    filter_upwards [hb] with a h
+    obtain ⟨B,_⟩ := h
+    exact B.center ▸ B.lands.self_of_nhds
+  exact (hj.rankTest hm).defect_le_of_nearby_witness hs hM hu hy hd hW hb hw hnear hY hv hh
 
 end
 end ZilberPink.Coordinates.Variation.ArithmeticPatch

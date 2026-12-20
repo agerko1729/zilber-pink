@@ -1,5 +1,6 @@
 import ZilberPink.BKUAlgebraicCases
-import ZilberPink.BKUArithmeticRoute
+import ZilberPink.BKURelativeModels
+import ZilberPink.BKUFrozenExample
 import ZilberPink.BKUMembership
 import ZilberPink.BKUSharp
 
@@ -35,6 +36,19 @@ open ZilberPink ZilberPink.Coordinates
 #check Legendre.Reciprocal.threshold_sharp
 #print axioms Legendre.Reciprocal.threshold_sharp
 
+-- The blanket premise is false. Inspect the revised implication below.
+#check not_arithmeticPowerComparisons
+#print axioms not_arithmeticPowerComparisons
+#check Legendre.Reciprocal.fixed_factor_obstruction
+#print axioms Legendre.Reciprocal.fixed_factor_obstruction
+#check Legendre.DisjointCusp.finite_curve_of_two_moving
+#check Variation.ArithmeticPatch.rankJetTest_iff_defined_point
+#check Variation.ArithmeticPatch.Representative.obstruction_of_optimal_point
+#print axioms Variation.ArithmeticPatch.Representative.obstruction_of_optimal_point
+
+#print StablePowerFiniteness
+#check stablePowerFiniteness_iff_rational
+#check BKU.selected_powers_iff
 #check BKU.of_comparisons
 #print axioms BKU.of_comparisons
 #check BKU.of_arithmetic
@@ -44,6 +58,19 @@ open ZilberPink ZilberPink.Coordinates
 #print BKU.RationalComparisons
 #check BKU.of_rational_comparisons
 #print axioms BKU.of_rational_comparisons
+
+#print BKU.RelativeComparisons
+#print AffinePrincipal.OptimumTest
+#check AffinePrincipal.ControlledPaths.optimumTest_iff
+#check BKU.relativeComparisons_iff
+#print axioms BKU.relativeComparisons_iff
+#check AffinePrincipal.exists_controlledPaths
+#print axioms AffinePrincipal.exists_controlledPaths
+
+#print Fuchsian.Infinitesimal.TraceEvidence.GeometricTest
+#check Fuchsian.Infinitesimal.TraceEvidence.integral_of_geometric
+#check BKU.of_summands_and_bands
+#print axioms BKU.of_summands_and_bands
 
 #print IntegralHodgeLocusConjecture
 #print LocusAtLevel

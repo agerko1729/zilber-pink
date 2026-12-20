@@ -56,7 +56,7 @@ theorem remainingRealizations_iff_ideals : RemainingRealizations ↔ ResidualIde
   exact D.realization_of_zero (by omega)
 
 theorem atypicalLocus_of_residual_ideals (hr : ResidualIdealRealizations)
-    (hp : ArithmeticPowerComparisons) (hg : HigherGeometryBeyondFiniteBoundary) : AtypicalLocusConjecture :=
+    (hp : StablePowerFiniteness) (hg : HigherGeometryBeyondFiniteBoundary) : AtypicalLocusConjecture :=
   atypicalLocus_of_remaining_inputs (remainingRealizations_iff_ideals.mpr hr) hp hg
 
 end

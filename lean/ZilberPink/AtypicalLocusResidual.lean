@@ -31,11 +31,17 @@ def RemainingRealizations : Prop :=
     4 ≤ r → 2 ≤ V.data.a (whole B.X) → (∀ z, 4 ≤ V.monodromyDimension z) →
     ¬ B.HasDominantTarget V → Nonempty (V.MovingLoopRealization B.smooth)
 
+/-- The old blanket premise is false. See `not_arithmeticPowerComparisons`. -/
 def ArithmeticPowerComparisons : Prop :=
   ∀ (B : ModelObj) (W : WeightedVariation B.M 0), B.M.StableOverAlgebraics → B.ComparedPowers W
 
-theorem RemainingRealizations.compare (hr : RemainingRealizations) (hp : ArithmeticPowerComparisons) :
-    CurveAndHigherComparisons := by
+/-- Only finiteness on arithmetic closed subsets of the ordinary powers.
+This property passes from the moving adjoint to the whole system. -/
+def StablePowerFiniteness : Prop :=
+  ∀ (B : ModelObj) (W : WeightedVariation B.M 0), B.M.StableOverAlgebraics → B.OrdinaryPowerFinite W
+
+theorem RemainingRealizations.compare (hr : RemainingRealizations) (hp : StablePowerFiniteness) :
+    CurveAndHigherPowers := by
   intro B r V hB hd hv ha hm
   have h : Nonempty (V.MovingLoopRealization B.smooth) := by
     by_cases hc : B.HasDominantTarget V
@@ -50,12 +56,12 @@ theorem atypicalLocus_of_comparison_and_boundary
     AtypicalLocusConjecture :=
   atypicalLocus_of_curves_and_higher hc (higherPeriodGeometry_iff_beyond_finite_boundary.mpr hg)
 
-/-- A separate arithmetic estimate on all stable weight-zero systems allows
+/-- Arithmetic finiteness on powers of stable weight-zero systems allows
 the realization test to exclude those treated by a dominant morphism. -/
 theorem atypicalLocus_of_remaining_inputs
-    (hr : RemainingRealizations) (hp : ArithmeticPowerComparisons) (hg : HigherGeometryBeyondFiniteBoundary) :
+    (hr : RemainingRealizations) (hp : StablePowerFiniteness) (hg : HigherGeometryBeyondFiniteBoundary) :
     AtypicalLocusConjecture :=
-  atypicalLocus_of_comparison_and_boundary (hr.compare hp) hg
+  ((hr.compare hp).arithmeticFiniteness (higherPeriodGeometry_iff_beyond_finite_boundary.mpr hg)).atypicalLocus
 
 end
 end ZilberPink.Coordinates

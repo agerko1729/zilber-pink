@@ -1,5 +1,7 @@
 # An open trace criterion for complex parameters
 
+See [arithmetic connections on covering curves](CONNECTIONS.md) for a proved sufficient condition for integral conjugate traces and an equivalent test on the original equations.
+
 The [remaining ordinary trace tests](SPECTRA.md#ordinary-conjugate-spectra-for-permuted-three-dimensional-ideals) involve primitive moving systems with no rational simple ideal of dimension three. In rank six any remaining system has a real quadratic multiplier. The other possible ranks are at least eight.
 
 See [the conditional theorem and its three open hypotheses](CERTIFICATES.md) and [the trace results for rank two and tensor subquotients](SPECTRA.md).

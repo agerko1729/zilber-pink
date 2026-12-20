@@ -53,7 +53,7 @@ One can [test numerical finiteness after a regular surjection](POWERS.md#numeric
 [AtypicalLocusResidual](ZilberPink/AtypicalLocusResidual.lean) gives two ways to inspect the outstanding hypotheses. The first needs only comparisons on the powers of the **chosen** realizations. The second separates three propositions.
 
 1. `RemainingRealizations` asks for a moving loop comparison in the required ranks and dimensions when [dominance and finite kernel image](REALIZATION.md#hodge-realization-along-a-dominant-regular-map) do not already give one.
-2. `ArithmeticPowerComparisons` asks for arithmetic comparison estimates on powers of **every** weight-zero system on a stable base. This stronger quantifier lets the first proposition omit the estimates.
+2. `StablePowerFiniteness` asks for finitely many complex optima on each arithmetic closed input in the ordinary powers. It is equivalent to `RationalPointTest`. Lean [disproves the former premise](ARITHMETIC.md) of comparisons for every stable weight-zero system.
 3. `HigherGeometryBeyondFiniteBoundary` asks for the period geometry in higher dimension when there is no compact extension or presentation with [finite monodromy at a boundary with normal crossings](QUOTIENT.md#finite-local-monodromy-at-divisor-crossings), even after regular surjection.
 
 **The first two remain open.** [AnalyticZilberPinkReduction](ZilberPink/AnalyticZilberPinkReduction.lean) proves the third, then derives the finite-union assertion from the first two. The axiom audit applies to the conditional theorem.

@@ -25,10 +25,11 @@ local notation "ν" => n+r*r
 variable {I : Ultrafilter ℕ} {u : ℕ → ℕ} {g : ℝ} {y : ℕ → X} {z : ℕ → Vec (n+r*r)}
 
 
-theorem HasDropJetTest.defect_le {D : V.ArithmeticPatch L} (hj : D.HasDropJetTest I u g y)
+theorem HasRankJetTest.defect_le {D : V.ArithmeticPatch L}
+    {Z : ℕ → Subvariety X} (hj : D.HasRankJetTest I u g y Z)
     (hs : M.Smooth) (hM : M.StableOverAlgebraics) (hu : 0 ≤ g ∧ Tendsto u (I : Filter ℕ) atTop)
     (hy : Tendsto (M.point ∘ y) (I : Filter ℕ) (𝓝 (M.point x)))
-    {k : ℕ} {Z : ℕ → Subvariety X} {W : ℕ → Matrix (Fin ν) (Fin k) ℂ} {s : Fin k → Fin n}
+    {k : ℕ} {W : ℕ → Matrix (Fin ν) (Fin k) ℂ} {s : Fin k → Fin n}
     (hd : ∀ᶠ a in (I : Filter ℕ), (Order.height (Z a)).toNat = k)
     (hW : Samples I u g (D.graph ∘ y) W)
     (hb : ∀ᶠ a in (I : Filter ℕ), ∃ B : M.ImmersedPlot (Z a) (y a) k,
@@ -43,9 +44,9 @@ theorem HasDropJetTest.defect_le {D : V.ArithmeticPatch L} (hj : D.HasDropJetTes
     (hb'.mono fun _ h => h.1) (hb'.mono fun _ h => h.2.1) (hb'.mono fun _ h => h.2.2)
   obtain ⟨t,ht,_,_,_,hm⟩ := P.chartFlag_domain hM hu hy hs
   refine ⟨z,P,?_⟩
-  filter_upwards [hd,hplot,P.rank_at_chartFlag hM hu hy hs,P.corrected_directions hM hu hy hW hb,
+  filter_upwards [hd,P.rank_at_chartFlag hM hu hy hs,P.corrected_directions hM hu hy hW hb,
     P.component_parameters hM hu hy,P.chart_rank hM hu hy,P.chartFlag_parameters hu hy,hF,hm,hj]
-    with a hd hplot hG hv hp hr hφ hF hm hj
+    with a hd hG hv hp hr hφ hF hm hj
   obtain ⟨hG,hdim,hR⟩ := hG
   obtain ⟨v,hi,hk⟩ := hv
   obtain ⟨hd',p,S,H,hp,hp₀,hS,hH,he,hU⟩ := hp
@@ -55,11 +56,9 @@ theorem HasDropJetTest.defect_le {D : V.ArithmeticPatch L} (hj : D.HasDropJetTes
     exact LinearIndependent.of_comp (fderiv ℂ H 0).toLinearMap hi
   have hZ : sdim (Z a) = k := congrArg (fun u : ℕ => (u : ℤ)) hd
   change V.data.a (P.B.Y a) - sdim (P.B.Y a) ≤ V.data.a (Z a) - sdim (Z a)
-  by_cases h : V.pointOrbitRank (y a) < V.data.a (P.B.Y a)
+  by_cases h : V.data.a (Z a) < V.data.a (P.B.Y a)
   swap
-  · obtain ⟨A⟩ := hplot
-    have hr := (V.domain_isGreatest (Z a)).2 ⟨y a,A.center ▸ A.lands.self_of_nhds,rfl⟩
-    have hk : k ≤ Locus.dimension P.B.N.s := by simpa using hv.fintype_card_le_finrank
+  · have hk : k ≤ Locus.dimension P.B.N.s := by simpa using hv.fintype_card_le_finrank
     omega
   obtain ⟨h₀,T,hT,hstep⟩ := hm
   have hpol := (V.polarized D.i t ht).of_realIdentityGroup hT
@@ -76,6 +75,22 @@ theorem HasDropJetTest.defect_le {D : V.ArithmeticPatch L} (hj : D.HasDropJetTes
   rw [hdim] at hb
   have hle : Filtered.rank (parabolicSpace V.label (P.chartFlag a 0)) (lieSpace hA) ≤ V.data.a (Z a) := hf.2.2
   omega
+
+theorem HasDropJetTest.defect_le {D : V.ArithmeticPatch L} (hj : D.HasDropJetTest I u g y)
+    (hs : M.Smooth) (hM : M.StableOverAlgebraics) (hu : 0 ≤ g ∧ Tendsto u (I : Filter ℕ) atTop)
+    (hy : Tendsto (M.point ∘ y) (I : Filter ℕ) (𝓝 (M.point x)))
+    {k : ℕ} {Z : ℕ → Subvariety X} {W : ℕ → Matrix (Fin ν) (Fin k) ℂ} {s : Fin k → Fin n}
+    (hd : ∀ᶠ a in (I : Filter ℕ), (Order.height (Z a)).toNat = k)
+    (hW : Samples I u g (D.graph ∘ y) W)
+    (hb : ∀ᶠ a in (I : Filter ℕ), ∃ B : M.ImmersedPlot (Z a) (y a) k,
+      B.GraphBasis L.j D.graph (FrameTuple.baseMatrix n r) s (W a))
+    (hh : ∀ C : ℕ, ∀ᶠ a in (I : Filter ℕ), C * V.intrinsicHeight (Z a) ≤ u a) :
+    ∃ z, ∃ P : D.Representative I u g y z, ∀ᶠ a in (I : Filter ℕ), V.data.e (P.B.Y a) ≤ V.data.e (Z a) := by
+  have hm : ∀ᶠ a in (I : Filter ℕ), y a ∈ (Z a : Set X) := by
+    filter_upwards [hb] with a h
+    obtain ⟨B,_⟩ := h
+    exact B.center ▸ B.lands.self_of_nhds
+  exact (hj.rankTest hm).defect_le hs hM hu hy hd hW hb hh
 
 end
 end ZilberPink.Coordinates.Variation.ArithmeticPatch

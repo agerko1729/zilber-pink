@@ -31,9 +31,11 @@ Fix a principal open of complex affine space of dimension $d>0$ and a list of at
 
 The strict inequality matters. [Lean gives a counterexample](ZilberPink/BKUSharp.lean) on a one-dimensional principal open, with at most two distinct irreducible moving factors and generic orbit dimension two. A uniform denominator bound exists at losses of two but fails if loss one is admitted. In the [reciprocal Legendre pair](ZilberPink/BKUBorderline.lean) the points of loss exactly one are Zariski dense. A uniform bound on even one certifying pair per point would contradict this density.
 
-An alternative [arithmetic route](ZilberPink/BKUMain.lean) takes three premises concerning conjugate traces, algebraic points and arithmetic envelopes. The route closest to the manuscript takes [moving realizations and comparisons on powers](ZilberPink/AtypicalLocusResidual.lean). The project does not derive these premises from the three comparison preprints. Their precise scope matters even when `#print axioms` reports only standard Lean axioms. See [the manuscript review](../REVIEW.md), [traces](TRACE.md), [energy](ENERGY.md), [filtered descent](DESCENT.md) and [the two graph comparisons](COMPARISON.md).
+An alternative [arithmetic route](ZilberPink/BKUMain.lean) takes three premises concerning conjugate traces, algebraic points and arithmetic envelopes. The route closest to the manuscript takes [moving realizations and stable power finiteness](ZilberPink/BKURealizations.lean). **The previous comparison premise for all stable systems is false.** The [correction and two counterexamples](ARITHMETIC.md) explain why the scope of those estimates matters. The project does not derive these premises from the three comparison preprints. Their precise scope matters even when `#print axioms` reports only standard Lean axioms. See [the manuscript review](../REVIEW.md), [traces](TRACE.md), [energy](ENERGY.md), [filtered descent](DESCENT.md) and [the two graph comparisons](COMPARISON.md).
 
 [A more explicit sufficient condition](ZilberPink/BKUArithmeticRoute.lean) separates ordinary conjugate traces from three tests on rational bases. One is a bound on small invariant tensors and the other two control jets. See the [deduction of the height bound](COMPARISON.md#the-height-input-in-one-tensor-representation) and a [checked obstruction to treating the source itself as a mixed Shimura tile](COMPARISON.md#limits-of-direct-transfer-from-the-mixed-shimura-formalization).
+
+The [restricted criterion](ZilberPink/BKUBandRoute.lean) allows separate comparison systems for each required irreducible input. Its [extra arithmeticity requirements](ZilberPink/BKURelativeModels.lean) are explicit. A [horizontal summand of an arithmetic connection](CONNECTIONS.md) on a covering curve gives the trace condition. The [path estimate](SECTORS.md#marking-the-period-on-a-principal-affine-open) and a [coarse tensor bound](COMPARISON.md#precision-needed-to-distinguish-one-integral-hodge-tensor) are unconditional. The general existence of the summands and the finer estimates remain open.
 
 ## Three choices of scope
 
@@ -53,6 +55,8 @@ The translation uses projective charts and analytic filtrations. It does not giv
 
 [Lean proves emptiness](ZilberPink/BKUAlgebraicCases.lean) in rank at most three, in period dimension zero or in generic domain dimension at most one. It proves [finiteness](ZilberPink/BKUCases.lean) when the period dimension is the full generic domain dimension. That last statement allows singularities of the quotient. In lattice rank at most two it also [constructs an algebraic model](ZilberPink/BBTIndexRankTwo.lean) at every admissible arithmetic level. Neither a proper map nor a supplied period factor is required in this last result.
 
+[A rank-twelve example](ARITHMETIC.md#two-counterexamples) has finitely many complex optima on each closed input and satisfies the analytic conclusion after every regular pullback. It nevertheless has a nonarithmetic optimal singleton where the interior jet inequality fails in every arithmetic chart. The [proof of finiteness](ZilberPink/BKUFrozenTriple.lean) uses the modular triple criterion on curves with two unrestricted parameters and any number of constant transcendental ones.
+
 ## Inspect the actual types
 
 From the repository root, with [elan](https://github.com/leanprover/elan) installed, run
@@ -60,7 +64,7 @@ From the repository root, with [elan](https://github.com/leanprover/elan) instal
 ```sh
 cd lean
 lake exe cache get
-lake build ZilberPink.BKUAlgebraicCases ZilberPink.BKUArithmeticRoute ZilberPink.BKUMembership ZilberPink.BKUSharp
+lake build ZilberPink.BKUAlgebraicCases ZilberPink.BKURelativeModels ZilberPink.BKUFrozenExample ZilberPink.BKUMembership ZilberPink.BKUSharp
 lake env lean -DwarningAsError=true CheckBKU.lean
 ```
 

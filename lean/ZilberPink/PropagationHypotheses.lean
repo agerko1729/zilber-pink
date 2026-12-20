@@ -32,7 +32,7 @@ theorem PositiveLineInputs.tests (h : PositiveLineInputs) : ResidualLineTests :=
   obtain ⟨z,D,P,h⟩ := h B r V hs hd hr ha hm hc hn
   exact ⟨z,D,P.R,P.x,P.D,P.H.spread,_,P.H.family,P.R.transport P.x P.D P.H,P.J,h⟩
 
-theorem atypicalLocus_of_positive_line_inputs (hl : PositiveLineInputs) (hp : ArithmeticPowerComparisons)
+theorem atypicalLocus_of_positive_line_inputs (hl : PositiveLineInputs) (hp : StablePowerFiniteness)
     (hg : HigherGeometryBeyondFiniteBoundary) : AtypicalLocusConjecture :=
   atypicalLocus_of_line_tests hl.tests hp hg
 end

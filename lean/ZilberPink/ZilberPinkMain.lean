@@ -48,13 +48,13 @@ theorem integralHodgeLocusConjecture_of_arithmetic
       ((analyticZilberPink_iff_irreducibleEstimates traces).mpr ⟨algebraicPoints,envelopes⟩))
 
 /-- A comparison route nearer to the manuscript. Geometry at the boundary
-is proved here. Realization and the arithmetic comparisons are premises. -/
+is proved here. Realization and arithmetic finiteness on powers are premises. -/
 theorem integralHodgeLocusConjecture_of_comparisons
     (models : GenericPeriodModels)
-    (realizations : RemainingRealizations) (comparisons : ArithmeticPowerComparisons) :
+    (realizations : RemainingRealizations) (finiteness : StablePowerFiniteness) :
     IntegralHodgeLocusConjecture :=
   integralHodgeLocusConjecture_iff_generic.mpr ⟨models,
-    analyticZilberPink_iff_genericFactored.mp (analyticZilberPink_of_remaining realizations comparisons)⟩
+    analyticZilberPink_iff_genericFactored.mp (analyticZilberPink_of_remaining realizations finiteness)⟩
 
 end
 end ZilberPink.Coordinates

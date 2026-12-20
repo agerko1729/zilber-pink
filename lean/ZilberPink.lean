@@ -129,8 +129,14 @@ import ZilberPink.BBTSquareFull
 import ZilberPink.BKUAlgebraicCases
 import ZilberPink.BKUArithmeticRoute
 import ZilberPink.BKUDetectorInput
+import ZilberPink.BKUFrozenExample
 import ZilberPink.BKUMembership
+import ZilberPink.BKUPathComparisons
+import ZilberPink.BKURelativeModels
 import ZilberPink.BKUSharp
+import ZilberPink.BKUVectorCoefficient
+import ZilberPink.BKUVectorGerm
+import ZilberPink.BKUVectorSeparation
 import ZilberPink.BelyiArithmetic
 import ZilberPink.BelyiSamples
 import ZilberPink.BelyiSplit

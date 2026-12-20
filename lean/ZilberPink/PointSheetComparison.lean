@@ -28,7 +28,7 @@ variable {I : Ultrafilter ℕ} {u : ℕ → ℕ} {g : ℝ} {y : ℕ → X} {z : 
 
 variable {b : ℕ → X} {Z : ℕ → Subvariety X} {A : Set X} {c : ℕ}
 
-theorem exclude_sheet_samples (hs : M.Smooth) (hM : M.StableOverAlgebraics)
+theorem exclude_sheet_samples_rank (hs : M.Smooth) (hM : M.StableOverAlgebraics)
     (hA : Chow.DefinedOverAlgebraics M.chow A) (hh : V.HasPointHeightWitnesses A)
     (hz : ∀ a, Z a ∈ optima V.data.e (M.arithmeticInside A))
     (hu : Tendsto u (I : Filter ℕ) atTop) (heq : u = M.chartCost ∘ Z)
@@ -36,7 +36,7 @@ theorem exclude_sheet_samples (hs : M.Smooth) (hM : M.StableOverAlgebraics)
     (ht : Tendsto (M.point ∘ b) (I : Filter ℕ) (𝓝 (M.point x)))
     (hb : ∀ᶠ a in (I : Filter ℕ), M.SeparatedSheet (Z a) (u a) (u a^c) (b a))
     (hj : ∀ y, Tendsto (M.point ∘ y) (I : Filter ℕ) (𝓝 (M.point x)) →
-      (∀ᶠ a in (I : Filter ℕ), y a ∈ A) → D.HasDropJetTest I u g y) : False := by
+      (∀ᶠ a in (I : Filter ℕ), y a ∈ (Z a : Set X)) → D.HasRankJetTest I u g y Z) : False := by
   have hu' : 0 ≤ g ∧ Tendsto u (I : Filter ℕ) atTop := ⟨(Nat.cast_nonneg _).trans hg.le,hu⟩
   have hdim : ∀ᶠ a in (I : Filter ℕ), ∃ k : Fin (n+1), (Order.height (Z a)).toNat = k.val :=
     .of_forall fun a => ⟨⟨_,Nat.lt_succ_of_le (ENat.toNat_le_of_le_coe (M.height_lt_ambient (Z a)).le)⟩,rfl⟩
@@ -56,7 +56,7 @@ theorem exclude_sheet_samples (hs : M.Smooth) (hM : M.StableOverAlgebraics)
     (hplot.mono fun _ h => h.1) hclose
   obtain ⟨Y,v,hv,hY,hh⟩ := hh.bounds hu hz (fun _ => by rw [heq]; rfl) (N := N)
     (hwZ.mono fun _ h => ⟨h.1,h.2.2⟩)
-  obtain ⟨z,P,he⟩ := (hj y hy ha).defect_le_of_nearby_witness hs hM hu' hy hd hW
+  obtain ⟨z,P,he⟩ := (hj y hy (hplot.mono fun _ h => h.1)).defect_le_of_nearby_witness hs hM hu' hy hd hW
     (hplot.mono fun _ h => h.2.2) hw hw' hY hv hh
   let t := (L.g ∘ L.q ∘ FrameTuple.base n r) ∘ z
   have hP := D.residue_baseSamples hM hu' hy P.close P.gap P.N
@@ -80,6 +80,28 @@ theorem exclude_sheet_samples (hs : M.Smooth) (hM : M.StableOverAlgebraics)
   change M.chartCost (P.B.Y a)^2 ≤ u a at hsmall
   rw [hcost] at hsmall
   nlinarith only [hsmall,hbig]
+
+theorem exclude_sheet_samples_on (hs : M.Smooth) (hM : M.StableOverAlgebraics)
+    (hA : Chow.DefinedOverAlgebraics M.chow A) (hh : V.HasPointHeightWitnesses A)
+    (hz : ∀ a, Z a ∈ optima V.data.e (M.arithmeticInside A))
+    (hu : Tendsto u (I : Filter ℕ) atTop) (heq : u = M.chartCost ∘ Z)
+    (hg : (c:ℝ) < g) (hc : ((5*(2+ν) : ℕ) : ℝ) ≤ g)
+    (ht : Tendsto (M.point ∘ b) (I : Filter ℕ) (𝓝 (M.point x)))
+    (hb : ∀ᶠ a in (I : Filter ℕ), M.SeparatedSheet (Z a) (u a) (u a^c) (b a))
+    (hj : ∀ y, Tendsto (M.point ∘ y) (I : Filter ℕ) (𝓝 (M.point x)) →
+      (∀ᶠ a in (I : Filter ℕ), y a ∈ (Z a : Set X)) → D.HasDropJetTest I u g y) : False :=
+  D.exclude_sheet_samples_rank hs hM hA hh hz hu heq hg hc ht hb (fun y hy hm => (hj y hy hm).rankTest hm)
+
+theorem exclude_sheet_samples (hs : M.Smooth) (hM : M.StableOverAlgebraics)
+    (hA : Chow.DefinedOverAlgebraics M.chow A) (hh : V.HasPointHeightWitnesses A)
+    (hz : ∀ a, Z a ∈ optima V.data.e (M.arithmeticInside A))
+    (hu : Tendsto u (I : Filter ℕ) atTop) (heq : u = M.chartCost ∘ Z)
+    (hg : (c:ℝ) < g) (hc : ((5*(2+ν) : ℕ) : ℝ) ≤ g)
+    (ht : Tendsto (M.point ∘ b) (I : Filter ℕ) (𝓝 (M.point x)))
+    (hb : ∀ᶠ a in (I : Filter ℕ), M.SeparatedSheet (Z a) (u a) (u a^c) (b a))
+    (hj : ∀ y, Tendsto (M.point ∘ y) (I : Filter ℕ) (𝓝 (M.point x)) →
+      (∀ᶠ a in (I : Filter ℕ), y a ∈ A) → D.HasDropJetTest I u g y) : False :=
+  D.exclude_sheet_samples_on hs hM hA hh hz hu heq hg hc ht hb (fun y hy hm => hj y hy (hm.mono fun a h => (hz a).1.1 h))
 
 end
 end ZilberPink.Coordinates.Variation.ArithmeticPatch

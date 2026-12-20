@@ -40,7 +40,7 @@ theorem ResidualLineTests.realizations (h : ResidualLineTests) : ResidualIdealRe
   obtain ⟨z,D,hD⟩ := h B r V hs hd hr ha hm hc hn
   exact ⟨z,D,hD.realization⟩
 
-theorem atypicalLocus_of_line_tests (hl : ResidualLineTests) (hp : ArithmeticPowerComparisons)
+theorem atypicalLocus_of_line_tests (hl : ResidualLineTests) (hp : StablePowerFiniteness)
     (hg : HigherGeometryBeyondFiniteBoundary) : AtypicalLocusConjecture :=
   atypicalLocus_of_residual_ideals hl.realizations hp hg
 

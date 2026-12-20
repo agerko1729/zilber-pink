@@ -97,3 +97,27 @@ The conclusions are relative to an ultrafilter, with test budget `u` tending to 
 * `Variation.WindowGraph.data` constructs the actual sector data from a graph, velocities, and any affine representative with gap and associated prime systems. Such representatives exist by `ProjectiveModel.SampleWindow.Velocities.exists_representative`. `Variation.WindowGraph.displaced` yields `HasDisplacedJets` under agreement with the transported flags and `WindowGraph.OrderTest`. The latter still requires a comparison germ and a strict order bound on rank drops. The affine representative can lie off the analytic graph.
 
 These results do not construct the arithmetic realization, prove a global de Rham comparison, bound arithmetic Hodge-class heights or prove the order estimate. An arithmetic presentation whose poles contain a member needs a valid chart or a new presentation on that locus.
+
+## Marking the period on a principal affine open
+
+Let $p$ be a nonzero complex polynomial on $\mathbb C^d$, let $V$ be an integral polarized variation on $\{p\ne0\}$ and fix a reference point $z$. [The path estimate](ZilberPink/BKUPathPrincipal.lean) gives constants $C>0$, $N\in\mathbb N$ and, for each $x$, a path from $x$ to $z$. In the marking obtained along this path, **all** diagonal entries of the Weil form at $x$ are bounded by
+
+$$
+ C\big(1+\log(1+\|x\|)+\log(1+|p(x)|^{-1})\big)^N .
+$$
+
+There is no growth assumption at the deleted hypersurface or at infinity. The choice of paths need not be continuous. The estimate gives no bound for arbitrary extra turns around loops.
+
+Here is the argument.
+
+1. A [holomorphic disk](ZilberPink/BKUPathMotion.lean) in the base carries any initial path marking to a nearby parameter, with each diagonal increasing by at most a factor of two. The allowed radius depends only on the Hodge data. This uses the horizontal disk estimate and path lifting of the [sector argument](SECTORS.md).
+2. The [complex line through the endpoints](ZilberPink/BKUPathSecant.lean) has at most $\deg p$ deleted parameters. If both endpoints have norm at most $e^R$ and $|p|\ge e^{-R}$, for sufficiently large $R$ the deleted parameters are at least $e^{-(\deg p+3)R}$ from $0$ and $1$.
+3. With at most $n$ deleted values, one of $2n+1$ [intermediate points](ZilberPink/BKUPathAngle.lean) leaves a sector of uniform positive angle free of punctures as seen from each endpoint. In logarithmic radius the [exponential disks](ZilberPink/BKUPathGaps.lean) have a fixed minimum size. Inside any gap between puncture radii one can also use disks as large as the distance to the nearer end of the gap in logarithmic coordinates. On either half of a gap, [geometrically increasing steps](ZilberPink/BKUPathCost.lean) absorb the factors of two into a polynomial in the gap length. [Combining the gaps](ZilberPink/BKUPathBridge.lean) gives a bound uniform even when deleted values approach each other.
+
+[One family of paths](ZilberPink/BKUPathSamples.lean) works for every budget $R\ge 0$ at each point. For $p$ with algebraic coefficients, the low-equation separation and moderate coordinates already required of a displaced sample bound $R$ by a power of the scale. A [polynomial frame carrying the transported flag](ZilberPink/BKUPathJets.lean) thus satisfies the required metric estimate automatically.
+
+For every sufficiently large chart budget $k$, [each subvariety within that budget](ZilberPink/BKUPathHeight.lean) has an intermediate point through which its generic group can be transported to the fixed reference. The marked basis height is at most $k^N$ times the intrinsic height. The latter is at most a constant times the former. The first part of the path lies in the subvariety. For a singleton only the preselected path remains. In weight zero, [the point estimate](ZilberPink/BKUPathBits.lean) and [rational span descent](ZilberPink/BKUPathRational.lean) give an equivalent short-vector test in just the prescribed tensor format, using those same paths.
+
+[The comparison theorem](ZilberPink/BKUPathComparisons.lean) identifies `BKU.RationalComparisons` with `BKU.ChosenComparisons`. The fixed paths work before any closed input, ultrafilter or sample is given. The converse for the escape test uses the fact that the old hypotheses, including the point witnesses, exclude every sequence in its premise. It does **not** transport arbitrary jets between markings.
+
+The short-vector estimate itself remains open. The interior patches, the boundary comparison data matching the transported flag, the strict jet inequality on rank drops, and the conjugate trace input to the universal conjecture also remain open.

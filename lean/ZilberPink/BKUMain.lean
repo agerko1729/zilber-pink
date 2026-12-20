@@ -37,8 +37,8 @@ theorem of_arithmetic
     ((analyticZilberPink_iff_irreducibleEstimates traces).mpr ⟨algebraicPoints,envelopes⟩)
 
 theorem of_comparisons
-    (realizations : RemainingRealizations) (comparisons : ArithmeticPowerComparisons) : Conjecture :=
-  conjecture_iff_analytic.mpr (analyticZilberPink_of_remaining realizations comparisons)
+    (realizations : RemainingRealizations) (finiteness : StablePowerFiniteness) : Conjecture :=
+  conjecture_iff_analytic.mpr (analyticZilberPink_of_remaining realizations finiteness)
 
 /-- The version requiring a dominant algebraic period model at each
 arithmetic level inside the generic group has one more obligation. -/
