@@ -8,7 +8,16 @@
 
 **The general conjecture remains unproved in Lean.** [The algebraic period-image statement](lean/ZilberPink/AlgebraicZilberPink.lean) is equivalent in Lean to existence of algebraic period factorizations together with a degree bound independent of the height cutoff in the point test. Both are open in the library. Given a factorization, [the reduced analytic spaces are isomorphic](lean/SHEAVES.md#algebraic-period-factorizations) and both atypical families coincide. [A piecewise regular map](lean/SHEAVES.md#classifying-periods-without-a-factorization) classifies period fibers and computes all image dimensions unconditionally.
 
+**[An open first-order criterion](lean/MOTION.md#an-equivalent-first-order-test).** For one normalized equation on a punctured line, Lean proves that integrality of ordinary loop traces for all conjugated equations is equivalent to solvability of a degree-bounded polynomial matrix equation for each coefficient velocity tangent to the arithmetic relations. [Universal solvability](lean/ZilberPink/TangentMotionCriterion.lean) together with the [rational point test](lean/POINTS.md) would prove the analytic conjecture. Neither assertion has been proved here.
+
 **[Unconditional case for elliptic pairs](lean/CM.md#arbitrary-integral-elliptic-variations).** Lean proves [Zilber–Pink for the direct sum](lean/ZilberPink/EllipticModularConclusion.lean) of any two polarized integral variations of elliptic type in the model, including all regular pullbacks and eligible arithmetic levels. It constructs a correspondence with finite fibers over the base, using the [Legendre square](lean/CM.md#finiteness-on-the-legendre-square) and uses the formalized [André theorem](lean/ZilberPink/AndreLegendre.lean) on pairs of CM points. Longer sums are covered when their generic orbit dimension is at most two. At orbit dimension at most three, [finiteness of optima](lean/CM.md#every-nonarithmetic-input-in-the-legendre-cube) holds for every irreducible closed input in a Legendre power that is not defined over the algebraic numbers.
+
+The [axiom audit](lean/Audit.lean) allows only `propext`, `Classical.choice` and `Quot.sound`. It checks every project declaration. The workflow also replays the safe, nonpartial declarations in the import closure in a fresh kernel. **An axiom audit does not discharge theorem hypotheses.**
+
+[Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Galois action on curves](lean/COVERS.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Local dimension in §9](lean/GEOMETRY.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
+
+<details>
+<summary>Other proved reductions and guides by topic</summary>
 
 [Arithmetic descent](lean/RIGIDITY.md#the-original-and-moving-connections) of the original connection on a line punctured at algebraic numbers is equivalent to joint descent of the moving connection, filtration and bracket. This holds for rank at most two, finite monodromy, and irreducible positive rigidity index. In rank two with positive period dimension the [original filtration also descends](lean/RIGIDITY.md#arithmeticity-in-rank-two). [On the three-punctured sphere](lean/RIGIDITY.md#simple-moving-factors-and-remaining-three-point-tests) the unproved connection tests reduce to finite lists of moving systems in rank six and ranks at least eight. A [centralizer test](lean/ZilberPink/AdjointMeridianLie.lean) on any algebraically punctured line gives both arithmeticity of the connection and a finite Galois orbit of the dyadic character.
 
@@ -25,8 +34,6 @@
 **[A second route](lean/POINTS.md#imposing-the-level-and-image-conditions-together)** restricts simultaneously to weight one, connected principal level four, and a period map that is itself a closed embedding. Lean proves that the point bound for these systems is equivalent to the analytic conjecture. Hodge indices may be negative. [At the canonical level](lean/EMBEDDED.md), one can also restrict the base to affine hypersurface complements. The proof does not assume the existence of algebraic period images for arbitrary systems.
 
 **[Descent on punctured lines](lean/FRAMES.md#polynomial-equations-for-descent).** For the moving Lie system on a line with algebraic punctures, arithmetic descent is equivalent to solving finitely many polynomial equations for a change of frame to one independent conjugate. Lean proves explicit degree bounds. For a rigid filtered germ there is also a finite scalar test using the inverse Killing form. General solvability remains unproved.
-
-[Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Galois action on curves](lean/COVERS.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Local dimension in §9](lean/GEOMETRY.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
 [Finiteness for each fixed intrinsic height](lean/HEIGHT.md#bounded-height-on-smooth-bases) holds for special subvarieties and optima on arbitrary smooth bases in the model. Two [equivalent estimates](lean/HEIGHT.md#two-equivalent-open-estimates) make the missing uniformity precise.
 
@@ -49,7 +56,7 @@ The [analytic formulation](lean/ZilberPink/AnalyticZilberPink.lean) tests smooth
 | [Complex parameters](lean/PARAMETERS.md#propagation-at-a-generic-complex-parameter) | Nearby separated parameters and finite orbit given an analytic locus, arithmetic leaf germs, approaching twists and finite orbit in the separated case |
 | [Powers](lean/POWERS.md), [heights](lean/HEIGHT.md), [jets](lean/JETS.md) and [sectors](lean/SECTORS.md) | Conditional arithmetic estimates and the deductions from them |
 
-The [axiom audit](lean/Audit.lean) allows only `propext`, `Classical.choice` and `Quot.sound`. It checks every project declaration. The workflow also replays the safe, nonpartial declarations in the import closure in a fresh kernel. **An axiom audit does not discharge theorem hypotheses.**
+</details>
 
 ## What the claim depends on
 

@@ -158,6 +158,8 @@ import ZilberPink.CharacterPositiveIndex
 import ZilberPink.CharacterPrescribedMark
 import ZilberPink.CharacterProfiniteDegree
 import ZilberPink.CharacterRootImage
+import ZilberPink.CharacterSlideScott
+import ZilberPink.CharacterSlideTest
 import ZilberPink.CharacterSmallImage
 import ZilberPink.CharacterZero
 import ZilberPink.ChosenConclusion
@@ -217,6 +219,7 @@ import ZilberPink.DirichletVariation
 import ZilberPink.DirichletWeightedComparison
 import ZilberPink.DirichletWeightedCriterion
 import ZilberPink.DirichletWeightedJet
+import ZilberPink.DisjointCuspSystems
 import ZilberPink.DiskAdelicReturns
 import ZilberPink.DiskMomentsSheet
 import ZilberPink.DiskObstructionProjective
@@ -374,6 +377,7 @@ import ZilberPink.MovingSamplesTest
 import ZilberPink.MultisectionSolvable
 import ZilberPink.NPPropagation
 import ZilberPink.NonDensity
+import ZilberPink.NormalizedFlagBound
 import ZilberPink.OBModel
 import ZilberPink.ODReverse
 import ZilberPink.OGComparison
@@ -427,6 +431,7 @@ import ZilberPink.PropagationHypotheses
 import ZilberPink.ProperSingularCover
 import ZilberPink.ProperZeroProjection
 import ZilberPink.PunctureAlignLie
+import ZilberPink.PunctureRigidityConclusion
 import ZilberPink.PunctureTowerSimultaneous
 import ZilberPink.QCLeaf
 import ZilberPink.QPGeneric
@@ -442,6 +447,7 @@ import ZilberPink.RationalPointMatches
 import ZilberPink.RationalPowerCountable
 import ZilberPink.ReachableReturns
 import ZilberPink.ReadingTangentLower
+import ZilberPink.RealCMHypersurface
 import ZilberPink.RealLieArc
 import ZilberPink.RealOrbit
 import ZilberPink.RealizedFamilyPacket
@@ -492,6 +498,7 @@ import ZilberPink.SubperiodRelation
 import ZilberPink.SurjectiveConjecture
 import ZilberPink.TSArithmetic
 import ZilberPink.TSVariation
+import ZilberPink.TangentMotionCriterion
 import ZilberPink.Tangents
 import ZilberPink.TannakianAdjoint
 import ZilberPink.TateType

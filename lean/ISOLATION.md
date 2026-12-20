@@ -10,6 +10,8 @@ The [total-space construction](TUBES.md) uses local persistence of a Betti marki
 
 The deleted set $P$ is finite in $\mathbb C$. Infinity is omitted too. A marked ordinary point $x$ is algebraic and lies outside $P$. A tuple specializes to another if every polynomial relation of the first tuple over $\overline{\mathbb Q}$ holds at the second.
 
+The [trace criterion and its equivalent forms](MOTION.md) give a shorter sufficient hypothesis. For every normalized equation coming from a variation on a punctured line, all ordinary loop traces of all its conjugates over $\overline{\mathbb Q}$ should be integers. This is equivalent to the absence of universally exceptional finite configurations. It implies algebraicity of the isolated coefficients.
+
 ## A countable set of isolated configurations
 
 [IsolatedData](ZilberPink/IntegralCentersRecover.lean) concerns a presentation $(b,L)$. The coordinates of $b$ specify a rational differential equation, the punctures and auxiliary data. The matrix $L$ is the initial frame at $x$. Returns are integral. Among sufficiently close integral competitors $(b',L')$ where $b$ specializes to $b'$, the tuple $b'$ must equal $b$. The frame is allowed to change. No arithmetic relation on the frame or Hodge filtration on the competitors is required.

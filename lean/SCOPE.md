@@ -297,3 +297,5 @@ The [frame theorem](FRAMES.md) gives a regular connection and a constant filtrat
 ### Elliptic pairs and monodromy levels
 
 [Elliptic pairs](CM.md#arbitrary-integral-elliptic-variations) satisfy the analytic conclusion unconditionally. The [monodromy theorem](LEAVES.md) establishes the local tangent, projection and separation arguments of §6 for normalized split connections on the punctured sphere, with explicit arithmetic hypotheses for separation. General Hodge-locus propagation and the rational point bound remain unproved.
+
+The [trace criterion](MOTION.md) is an open arithmetic assertion about ordinary complex continuation. Its proved equivalences give another route from the rational point test to the analytic conjecture. A pointwise comparison with the Galois action on the profinite fundamental group is not asserted.
