@@ -355,3 +355,100 @@ their rank. The period rank equals the source dimension on
 same system need be frozen, even if the original fixed factor
 had no arithmetic presentation. There is no uniformity in the
 choice of system or list in the equivalent height formulation.
+
+## Testing only point drops of large excess
+
+Write $d$ for the dimension of a principal affine open and $r$
+for the variation rank. Work in weight zero with $d>0$ and $r\ge4$.
+Require generic period rank $d$, full monodromy Lie algebra,
+monodromy Lie dimension $r$ and no invariants under that Lie algebra.
+Choose $f:\mathbb N\to\mathbb N$ with $f(n)/n\to0$.
+At each tested point $x\in Y$ require the excess to satisfy
+
+$$
+a(Y)-a(x)-\dim Y>f(d+r).
+$$
+
+[PointExcessConclusion.lean](ZilberPink/PointExcessConclusion.lean)
+and [PointExcessDirections.lean](ZilberPink/PointExcessDirections.lean)
+give three unconditional **equivalences**. None asserts that
+the corresponding point bound holds.
+
+| Conjecture or test | Base | Input $Y$ | Points above the threshold |
+|---|---|---|---|
+| `AnalyticZilberPink` | Complex principal affine open | Whole base | All complex points |
+| `RationalPointTest` | Rational principal affine open | Each complex subvariety with period rank $\dim Y$ | All complex points |
+| `RationalSweep.ArithmeticTest` | Rational principal affine open | Whole base | Only arithmetic points |
+
+Each row asks that these points be Zariski nondense in $Y$.
+They can lie on larger strict drops. Equivalently, at each
+tested smooth point require one integral Hodge tensor whose
+line is moved by some direction of the generic Lie algebra
+of the germ on $Y$. Use finitely many tensor formats and
+one bound on the self-pairing for the system and input.
+In the first row we can use the prescribed `detectorFormats`
+on the whole base and require the tensor to cease to be
+Hodge arbitrarily near the chosen point. The first row uses
+arbitrary complex coefficients for the affine complement
+and needs **no trace comparison assumption**. The Lean
+specializations `analyticZilberPink_iff_sqrt` and
+`rationalPointTest_iff_sqrt` take $f(u)=\lfloor\sqrt u\rfloor$.
+
+Here is why large excess suffices. A dense set of strict point
+drops provides at least one unit of excess at each point.
+[PointExcessProduct.lean](ZilberPink/PointExcessProduct.lean)
+compares orbit increments successively after fixing the first
+and second coordinates. Their excesses add as a lower bound,
+even if the two Hodge quotients share a common constant summand.
+The independent choices are dense for the algebraic product
+topology. Arithmetic choices remain arithmetic.
+[PointExcessPower.lean](ZilberPink/PointExcessPower.lean) proves
+that on the $n$th power of the moving summand alone the dense
+points have excess at least $n-c$. Here $c$ is the orbit
+dimension of the fixed factor, subtracted just once. The product
+input still has full period rank. The ambient dimension and
+the variation rank both scale linearly in $n$.
+[PointExcessRational.lean](ZilberPink/PointExcessRational.lean)
+identifies the power with a principal open and preserves the
+relevant monodromy properties. The proof only uses
+`SmallOnRays f`, which says that for every natural $a,b$
+there is an $n$ with $f(na)+b<n$. Sublinear growth suffices.
+
+The principle here extends the shared-constant argument in
+[PointUnfreeze.lean](ZilberPink/PointUnfreeze.lean) to
+arbitrary relative inputs, arithmetic points and growing excess.
+It is a reduction over all ranks and base dimensions. It says
+nothing about recovering a one-unit drop estimate in a fixed
+rank from a larger threshold in that same rank.
+
+## Joint Hodge orbit dimensions on dense sets
+
+Given a list of points in the base of one variation, freeze their fibers and form their direct sum. Write $a(L)$ for the orbit dimension of that joint Hodge structure. The points may repeat. The dimension uses the joint rational point group, which can impose relations between different slots.
+
+For any nonempty subset $S$ of the base, let $m_S(n)$ be the largest $a(L)$ for lists of length $n$ from $S$. [JointGrowthAffine](ZilberPink/JointGrowthAffine.lean) proves unconditionally that
+
+$$
+m_S(n)=n\,b(S)+c\qquad(n\ge N).
+$$
+
+Both the threshold $N$ and the intercept $c$ can depend on $S$ and the system. The nonnegative integer $b(S)$ is the least, over all starting lists, of the largest remaining dimension increase upon adding one point from $S$. The minimum is attained inside $S$. Adding samples can only decrease the remaining increase at each point. This gives an upper bound of the form $nb(S)+O(1)$. Extending a maximizing list shows that $m_S(n)-nb(S)$ is nondecreasing. These two facts prove eventual affine growth. For every irreducible closed input $Y$, [JointGrowthPeriod](ZilberPink/JointGrowthPeriod.lean) and [JointGrowthDomain](ZilberPink/JointGrowthDomain.lean) give $p(Y)\le b(Y)\le a(Y)$. Full monodromy Lie algebra on the whole base $B$ implies $b(B)=a(B)$.
+
+The **open** estimate is that for every Zariski dense subset $S$ of $B$ and each $n$, there are $n$ points in $S$ with joint orbit dimension at least $n(a(B)-d)$. [JointGrowthLists](ZilberPink/JointGrowthLists.lean) proves this is equivalent to $\mathrm{AnalyticZilberPink}$ when tested universally on the complex principal affine opens of dimension $d>0$ and the moving weight-zero systems of rank $r\ge4$ in `PointExcess.HasMonodromyRanks` with $p(B)=d$. In particular, the equivalence requires no hypothesis of algebraicity of the sample points or of a period map.
+
+[JointGrowthTest](ZilberPink/JointGrowthTest.lean) gives two distinct rational-base versions for these systems. The full rational point test asks for $b(Y)-b(S)\le\dim Y$ on arbitrary complex irreducible closed inputs of full period rank and their Zariski dense subsets. The arithmetic test uses only the whole input and dense subsets consisting of algebraic points. Any fixed nonnegative integer allowance sublinear on rays in $d+r$ may be added on the right in each universal test. To pass from point bounds to growth, [JointGrowthBound](ZilberPink/JointGrowthBound.lean) applies non-density to the variation enlarged by a minimizing list of frozen fibers. Conversely, projection onto the original variation cannot increase the orbit dimension drop. These proofs do not establish the open estimate.
+
+## The moving orbit dimension and the defect condition
+
+For an irreducible closed input $Y$ the growth formula is exact from the **first** sample. [SlopeMonodromyExact](ZilberPink/SlopeMonodromyExact.lean) proves
+
+$$
+m_Y(n+1)=a(Y)+n\,b(Y).
+$$
+
+Indeed, if a list $L$ contains even one point of $Y$, the enlarged variation obtained by adjoining those frozen fibers has generic orbit rank $a(L)+b(Y)$ on $Y$. This holds also when the listed point is singular on $Y$. Adding its fiber again leaves the orbit dimension unchanged. Projection back from any longer list cannot increase the dimension drop between that point and $Y$. These facts give the formula in [SlopeMonodromyOne](ZilberPink/SlopeMonodromyOne.lean).
+
+[SlopeMonodromyDimension](ZilberPink/SlopeMonodromyDimension.lean) identifies $b(Y)$ with the generic orbit dimension of the moving monodromy summand on any smooth dense open piece of $Y$. It vanishes exactly when the period dimension of $Y$ is zero. The proof uses [preservation under regular image closure](ZilberPink/SlopeMonodromyRestriction.lean) and [removal of the fixed part](ZilberPink/SlopeMonodromyWhole.lean). A single fixed summand represents all its frozen copies, so its contribution to the dimension remains bounded independently of the length.
+
+The loss $b(Y)-b(S)$, for any nonempty $S\subseteq Y$, is exactly the largest drop between the generic orbit rank on $Y$ and the maximum point rank on $S$ obtainable by adjoining a frozen list. [SlopeMonodromyDrop](ZilberPink/SlopeMonodromyDrop.lean) shows that a maximizing list can be chosen in $S$ itself. This comparison is exact for a fixed base, variation and input. It gives no bound by $\dim Y$ for an arbitrary Zariski dense $S$.
+
+The [defect condition of Habegger and Pila, Definition 4.2](https://arxiv.org/pdf/1409.0771#page=11), compares full and geodesic defects. [SlopeMonodromyOptimal](ZilberPink/SlopeMonodromyOptimal.lean) proves the order relation for the orbit dimensions used here. The difference $a(Y)-b(Y)$ decreases under enlargement. Optimality for either full defect implies optimality for the corresponding defect computed with $b$. At a given point $x\in Y$, the latter test on $Y$ is identical to full optimality for the system with the fiber at $x$ adjoined. In particular, the optima for $b(Y)-\dim Y$ **through one given point** form a countable set in any closed input. There is no assertion that those optima over all points are countable, or that $b(Y)$ is the source dimension of a smallest weakly special subvariety.

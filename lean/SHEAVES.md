@@ -58,6 +58,8 @@ For [domain and polarized quotient germs](ZilberPink/AlgebraicLocalQuotient.lean
 
 [Bakker, Brunebarbe and Tsimerman, Theorem 1.1](https://arxiv.org/pdf/1811.12230#page=1), prove that a period map from a reduced separated complex algebraic space of finite type factors through a dominant algebraic map to a reduced quasi-projective variety followed by a closed analytic immersion. The following is a coordinate comparison for such a factorization. **The general existence theorem has not been formalized.**
 
+[Bakker, Brunebarbe and Tsimerman, §6.1](https://arxiv.org/pdf/1811.12230#page=37) take the arithmetic subgroup inside $G(\mathbb Q)$. Here the [definition of level](ZilberPink/ArithmeticFiniteness.lean) also allows domain-preserving finite extensions outside this group. Testing [universal analytic finiteness inside the group](ZilberPink/RestrictedLevelZilberPink.lean) suffices for finiteness at all allowed levels. This does not construct algebraic period images at the extended levels.
+
 At a fixed domain level take [a regular map $f:X\to T$ followed by a closed analytic immersion $i$](ZilberPink/BBTFactor.lean). In local charts of $T$ and the quotient the immersion and its inverse on the image must extend to holomorphic germs in ambient coordinates. Smoothness of $T$ is unnecessary. The hypotheses concern the whole map. Lean proves the comparisons for every irreducible subvariety $Y$ without assuming that any of its images are smooth or that $f$ is proper.
 
 * The classical closure of the periods of $Y$ is the image by $i$ of the complex points of the [Zariski closure](ZilberPink/ABPDescent.lean) of $f(Y)$.

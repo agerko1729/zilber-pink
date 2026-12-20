@@ -146,6 +146,257 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.JointGrowth.ComplexLists
+#print ZilberPink.Coordinates.JointGrowth.RationalGrowth
+#print ZilberPink.Coordinates.PointExcess.SmallOnRays
+#print ZilberPink.Coordinates.PointExcess.HasMonodromyRanks
+#print ZilberPink.Fuchsian.PrimitiveMotion.systems
+#print ZilberPink.Fuchsian.PrimitiveMotion.BoundedTest
+#print ZilberPink.Coordinates.LinearCertificate.OverIdeal
+#print ZilberPink.Coordinates.LinearCertificate.MinorTest
+#print ZilberPink.Coordinates.LinearCertificate.MinorOutside
+#print ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.FiniteTest
+#print ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.GeneratorTest
+#print ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.inputs
+#print ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.code
+#print ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.ideal
+#print ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.passes
+#print ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.Accepts
+#print ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.Avoids
+#check ZilberPink.Coordinates.algebraicZilberPink_iff_growth
+#print axioms ZilberPink.Coordinates.algebraicZilberPink_iff_growth
+#check ZilberPink.Coordinates.analyticZilberPink_iff_rationalGrowth
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_rationalGrowth
+#check ZilberPink.Coordinates.TupleOrbit.mem_closure
+#print axioms ZilberPink.Coordinates.TupleOrbit.mem_closure
+#check ZilberPink.Coordinates.LinearCertificate.overIdeal_iff
+#print axioms ZilberPink.Coordinates.LinearCertificate.overIdeal_iff
+#check ZilberPink.Coordinates.LinearCertificate.block_iff
+#print axioms ZilberPink.Coordinates.LinearCertificate.block_iff
+#check ZilberPink.Coordinates.LinearCertificate.minorTest_iff
+#print axioms ZilberPink.Coordinates.LinearCertificate.minorTest_iff
+#check ZilberPink.Coordinates.LinearCertificate.minorOutside_iff
+#print axioms ZilberPink.Coordinates.LinearCertificate.minorOutside_iff
+#check ZilberPink.Fuchsian.PrimitiveMotion.omissionTest_iff_bounded
+#print axioms ZilberPink.Fuchsian.PrimitiveMotion.omissionTest_iff_bounded
+#check ZilberPink.Fuchsian.PrimitiveMotion.boundedTest_iff
+#print axioms ZilberPink.Fuchsian.PrimitiveMotion.boundedTest_iff
+#check ZilberPink.ArithmeticDerivation.IntegerRelations.finite_integer_equations
+#print axioms ZilberPink.ArithmeticDerivation.IntegerRelations.finite_integer_equations
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.integral_iff_generators
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.integral_iff_generators
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.integral_iff_minors
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.integral_iff_minors
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.integral_iff
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.integral_iff
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.certificate_iff
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.certificate_iff
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.countable_inputs
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.countable_inputs
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.integral_iff_inputs
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.integral_iff_inputs
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.inputs_iff_minors
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.inputs_iff_minors
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.Accepts.near
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.Accepts.near
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.certified_specializes
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.certified_specializes
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.integral_specializes
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.integral_specializes
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.spectra_subset
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.spectra_subset
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.generators_ker
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.IntegerCertificate.generators_ker
+#check ZilberPink.Coordinates.JointGrowth.eventually_affine
+#print axioms ZilberPink.Coordinates.JointGrowth.eventually_affine
+#check ZilberPink.Coordinates.JointGrowth.attained_inside
+#print axioms ZilberPink.Coordinates.JointGrowth.attained_inside
+#check ZilberPink.Coordinates.JointGrowth.period_le_slope
+#print axioms ZilberPink.Coordinates.JointGrowth.period_le_slope
+#check ZilberPink.Coordinates.JointGrowth.slope_eq_of_full
+#print axioms ZilberPink.Coordinates.JointGrowth.slope_eq_of_full
+#check ZilberPink.Coordinates.JointGrowth.analyticZilberPink_iff
+#print axioms ZilberPink.Coordinates.JointGrowth.analyticZilberPink_iff
+#check ZilberPink.Coordinates.JointGrowth.rationalPointTest_iff
+#print axioms ZilberPink.Coordinates.JointGrowth.rationalPointTest_iff
+#check ZilberPink.Coordinates.JointGrowth.arithmeticTest_iff
+#print axioms ZilberPink.Coordinates.JointGrowth.arithmeticTest_iff
+#check ZilberPink.Coordinates.JointGrowth.analyticZilberPink_iff_linear
+#print axioms ZilberPink.Coordinates.JointGrowth.analyticZilberPink_iff_linear
+#check ZilberPink.Coordinates.PointExcess.excess_product
+#print axioms ZilberPink.Coordinates.PointExcess.excess_product
+#check ZilberPink.Coordinates.PointExcess.dense_power
+#print axioms ZilberPink.Coordinates.PointExcess.dense_power
+#check ZilberPink.Coordinates.PointExcess.smallOnRays_of_limit
+#print axioms ZilberPink.Coordinates.PointExcess.smallOnRays_of_limit
+#check ZilberPink.Coordinates.PointExcess.rationalPointTest_iff
+#print axioms ZilberPink.Coordinates.PointExcess.rationalPointTest_iff
+#check ZilberPink.Coordinates.PointExcess.arithmeticTest_iff
+#print axioms ZilberPink.Coordinates.PointExcess.arithmeticTest_iff
+#check ZilberPink.Coordinates.PointExcess.rationalPointTest_iff_sqrt
+#print axioms ZilberPink.Coordinates.PointExcess.rationalPointTest_iff_sqrt
+#check ZilberPink.Coordinates.PointExcess.arithmeticTest_iff_directions
+#print axioms ZilberPink.Coordinates.PointExcess.arithmeticTest_iff_directions
+#check ZilberPink.Coordinates.PointExcess.analyticZilberPink_iff
+#print axioms ZilberPink.Coordinates.PointExcess.analyticZilberPink_iff
+#check ZilberPink.Coordinates.PointExcess.analyticZilberPink_iff_sqrt
+#print axioms ZilberPink.Coordinates.PointExcess.analyticZilberPink_iff_sqrt
+#check ZilberPink.Coordinates.PointExcess.rationalPointTest_iff_arithmetic_loss
+#print axioms ZilberPink.Coordinates.PointExcess.rationalPointTest_iff_arithmetic_loss
+#check ZilberPink.RiemannCover.Substitution.exists_path_correction
+#print axioms ZilberPink.RiemannCover.Substitution.exists_path_correction
+#check ZilberPink.RiemannCover.profiniteAction_change
+#print axioms ZilberPink.RiemannCover.profiniteAction_change
+#check ZilberPink.RiemannCover.finite_character_iff
+#print axioms ZilberPink.RiemannCover.finite_character_iff
+#check ZilberPink.EllipticDyadic.covering
+#print axioms ZilberPink.EllipticDyadic.covering
+#check ZilberPink.EllipticDyadic.paired
+#print axioms ZilberPink.EllipticDyadic.paired
+#check ZilberPink.EllipticDyadic.fourth_trace
+#print axioms ZilberPink.EllipticDyadic.fourth_trace
+#check ZilberPink.EllipticDyadic.finite_traceOrbit
+#print axioms ZilberPink.EllipticDyadic.finite_traceOrbit
+#check ZilberPink.EllipticDyadic.hodgeReturns
+#print axioms ZilberPink.EllipticDyadic.hodgeReturns
+#check ZilberPink.EllipticDyadic.both
+#print axioms ZilberPink.EllipticDyadic.both
+#check ZilberPink.EllipticDyadic.both_of_joint
+#print axioms ZilberPink.EllipticDyadic.both_of_joint
+#check ZilberPink.EllipticDyadic.both_of_virtual
+#print axioms ZilberPink.EllipticDyadic.both_of_virtual
+#check ZilberPink.RiemannCover.PlaneFunction.galois_natural
+#print axioms ZilberPink.RiemannCover.PlaneFunction.galois_natural
+#check ZilberPink.RiemannCover.stable_iff_finite
+#print axioms ZilberPink.RiemannCover.stable_iff_finite
+#check ZilberPink.RiemannCover.PlaneFunction.stable_power
+#print axioms ZilberPink.RiemannCover.PlaneFunction.stable_power
+#check ZilberPink.RiemannCover.PlaneFunction.stable_diagram
+#print axioms ZilberPink.RiemannCover.PlaneFunction.stable_diagram
+#check ZilberPink.RiemannCover.PlaneFunction.exists_paths
+#print axioms ZilberPink.RiemannCover.PlaneFunction.exists_paths
+#check ZilberPink.ScottMotion.omissionTest_iff_cover
+#print axioms ZilberPink.ScottMotion.omissionTest_iff_cover
+#check ZilberPink.ScottMotion.OmissionTest.of_polynomial
+#print axioms ZilberPink.ScottMotion.OmissionTest.of_polynomial
+#check ZilberPink.ScottMotion.RealSites.of_real
+#print axioms ZilberPink.ScottMotion.RealSites.of_real
+#check ZilberPink.ScottMotion.RealSites.normalized_target
+#print axioms ZilberPink.ScottMotion.RealSites.normalized_target
+#check ZilberPink.ScottMotion.RealSites.integral_iff_targets
+#print axioms ZilberPink.ScottMotion.RealSites.integral_iff_targets
+#check ZilberPink.ScottMotion.RealSites.integral_iff_samples
+#print axioms ZilberPink.ScottMotion.RealSites.integral_iff_samples
+#check ZilberPink.ScottMotion.sheet_count_le_degree
+#print axioms ZilberPink.ScottMotion.sheet_count_le_degree
+#check ZilberPink.ScottMotion.omitsDisks_of_pass
+#print axioms ZilberPink.ScottMotion.omitsDisks_of_pass
+#check ZilberPink.ScottMotion.RealSites.admissible_inversePower
+#print axioms ZilberPink.ScottMotion.RealSites.admissible_inversePower
+#check ZilberPink.ScottMotion.RealSites.integral_iff_rankTraces
+#print axioms ZilberPink.ScottMotion.RealSites.integral_iff_rankTraces
+#check ZilberPink.ScottMotion.RealSites.integral_iff_rankSamples
+#print axioms ZilberPink.ScottMotion.RealSites.integral_iff_rankSamples
+#check ZilberPink.ScottMotion.RealSites.analyticZilberPink_iff_rational_of_rankSamples
+#print axioms ZilberPink.ScottMotion.RealSites.analyticZilberPink_iff_rational_of_rankSamples
+#check ZilberPink.ScottMotion.RealSites.RankTargets.rank_lt
+#print axioms ZilberPink.ScottMotion.RealSites.RankTargets.rank_lt
+#check ZilberPink.ScottMotion.RealSites.finite_testedSystems
+#print axioms ZilberPink.ScottMotion.RealSites.finite_testedSystems
+#check ZilberPink.ScottMotion.RealSites.mem_testList
+#print axioms ZilberPink.ScottMotion.RealSites.mem_testList
+#check ZilberPink.ScottMotion.RealSites.integral_iff_finiteLists
+#print axioms ZilberPink.ScottMotion.RealSites.integral_iff_finiteLists
+#check ZilberPink.ScottMotion.RealSites.EquationChoice.degree_bound
+#print axioms ZilberPink.ScottMotion.RealSites.EquationChoice.degree_bound
+#check ZilberPink.ScottMotion.RealSites.EquationChoice.certificate_iff
+#print axioms ZilberPink.ScottMotion.RealSites.EquationChoice.certificate_iff
+#check ZilberPink.ScottMotion.RealSites.integral_iff_finiteCertificates
+#print axioms ZilberPink.ScottMotion.RealSites.integral_iff_finiteCertificates
+#check ZilberPink.ScottMotion.RealSites.integral_iff_irreducibleTraces
+#print axioms ZilberPink.ScottMotion.RealSites.integral_iff_irreducibleTraces
+#check ZilberPink.ScottMotion.RealSites.finite_primitiveSystems
+#print axioms ZilberPink.ScottMotion.RealSites.finite_primitiveSystems
+#check ZilberPink.ScottMotion.RealSites.mem_primitiveList
+#print axioms ZilberPink.ScottMotion.RealSites.mem_primitiveList
+#check ZilberPink.ScottMotion.RealSites.primitiveList_systems
+#print axioms ZilberPink.ScottMotion.RealSites.primitiveList_systems
+#check ZilberPink.ScottMotion.RealSites.integral_iff_primitiveSamples
+#print axioms ZilberPink.ScottMotion.RealSites.integral_iff_primitiveSamples
+#check ZilberPink.ScottMotion.RealSites.integral_iff_primitiveCertificates
+#print axioms ZilberPink.ScottMotion.RealSites.integral_iff_primitiveCertificates
+#check ZilberPink.ScottMotion.RealSites.analyticZilberPink_iff_rational_of_primitiveCertificates
+#print axioms ZilberPink.ScottMotion.RealSites.analyticZilberPink_iff_rational_of_primitiveCertificates
+#check ZilberPink.ScottMotion.RealSites.PoleData.Config.encode_ratio
+#print axioms ZilberPink.ScottMotion.RealSites.PoleData.Config.encode_ratio
+#check ZilberPink.ScottMotion.RealSites.PoleData.Config.table
+#print axioms ZilberPink.ScottMotion.RealSites.PoleData.Config.table
+#check ZilberPink.ScottMotion.RealSites.PoleData.Config.exists_pattern
+#print axioms ZilberPink.ScottMotion.RealSites.PoleData.Config.exists_pattern
+#check ZilberPink.ScottMotion.RealSites.PoleData.Pattern.integral_iff
+#print axioms ZilberPink.ScottMotion.RealSites.PoleData.Pattern.integral_iff
+#check ZilberPink.ScottMotion.RealSites.PoleData.exists_entry
+#print axioms ZilberPink.ScottMotion.RealSites.PoleData.exists_entry
+#check ZilberPink.ScottMotion.RealSites.PoleData.finite_centers
+#print axioms ZilberPink.ScottMotion.RealSites.PoleData.finite_centers
+#check ZilberPink.ScottMotion.RealSites.PoleData.countable_closures
+#print axioms ZilberPink.ScottMotion.RealSites.PoleData.countable_closures
+#check ZilberPink.ScottMotion.RealSites.PoleData.countable_cases
+#print axioms ZilberPink.ScottMotion.RealSites.PoleData.countable_cases
+#check ZilberPink.ScottMotion.RealSites.PoleData.Entry.transfer
+#print axioms ZilberPink.ScottMotion.RealSites.PoleData.Entry.transfer
+#check ZilberPink.ScottMotion.RealSites.PoleData.integral_iff_certificates
+#print axioms ZilberPink.ScottMotion.RealSites.PoleData.integral_iff_certificates
+#check ZilberPink.ScottMotion.RealSites.PoleData.integral_iff_oneCenter
+#print axioms ZilberPink.ScottMotion.RealSites.PoleData.integral_iff_oneCenter
+#check ZilberPink.ScottMotion.RealSites.PoleData.analyticZilberPink_iff_rational_of_certificates
+#print axioms ZilberPink.ScottMotion.RealSites.PoleData.analyticZilberPink_iff_rational_of_certificates
+#check ZilberPink.Coordinates.JointGrowth.slope_moving
+#print axioms ZilberPink.Coordinates.JointGrowth.slope_moving
+#check ZilberPink.Coordinates.JointGrowth.slope_pullback
+#print axioms ZilberPink.Coordinates.JointGrowth.slope_pullback
+#check ZilberPink.Coordinates.JointGrowth.slope_piece_moving
+#print axioms ZilberPink.Coordinates.JointGrowth.slope_piece_moving
+#check ZilberPink.Coordinates.JointGrowth.slope_zero_iff
+#print axioms ZilberPink.Coordinates.JointGrowth.slope_zero_iff
+#check ZilberPink.Coordinates.JointGrowth.adjoin_domain
+#print axioms ZilberPink.Coordinates.JointGrowth.adjoin_domain
+#check ZilberPink.Coordinates.JointGrowth.maximum_exact
+#print axioms ZilberPink.Coordinates.JointGrowth.maximum_exact
+#check ZilberPink.Coordinates.JointGrowth.width_drop_attained
+#print axioms ZilberPink.Coordinates.JointGrowth.width_drop_attained
+#check ZilberPink.Coordinates.JointGrowth.bound_iff
+#print axioms ZilberPink.Coordinates.JointGrowth.bound_iff
+#check ZilberPink.Coordinates.JointGrowth.defect_condition
+#print axioms ZilberPink.Coordinates.JointGrowth.defect_condition
+#check ZilberPink.Coordinates.JointGrowth.source_optimal_iff
+#print axioms ZilberPink.Coordinates.JointGrowth.source_optimal_iff
+#check ZilberPink.Coordinates.JointGrowth.period_optimal_iff
+#print axioms ZilberPink.Coordinates.JointGrowth.period_optimal_iff
+#check ZilberPink.Coordinates.JointGrowth.countable_source_optima_through
+#print axioms ZilberPink.Coordinates.JointGrowth.countable_source_optima_through
+#check ZilberPink.RiemannCover.PlaneFunction.exists_algebraic
+#print axioms ZilberPink.RiemannCover.PlaneFunction.exists_algebraic
+#check ZilberPink.RiemannCover.PlaneFunction.powers_lift
+#print axioms ZilberPink.RiemannCover.PlaneFunction.powers_lift
+#check ZilberPink.RiemannCover.finite_traceOrbit_pullback_iff
+#print axioms ZilberPink.RiemannCover.finite_traceOrbit_pullback_iff
+#check ZilberPink.RiemannCover.both_pullback_iff
+#print axioms ZilberPink.RiemannCover.both_pullback_iff
+#check ZilberPink.RiemannCover.threePointReturns_iff
+#print axioms ZilberPink.RiemannCover.threePointReturns_iff
+#check ZilberPink.RiemannCover.hodgeReturns_of_partition
+#print axioms ZilberPink.RiemannCover.hodgeReturns_of_partition
+#check ZilberPink.RiemannCover.exists_primitive_residual_tests
+#print axioms ZilberPink.RiemannCover.exists_primitive_residual_tests
+#check ZilberPink.RiemannCover.exists_threePoint_arithmetic_tests
+#print axioms ZilberPink.RiemannCover.exists_threePoint_arithmetic_tests
+#check ZilberPink.RiemannCover.threePoint_joint_iff
+#print axioms ZilberPink.RiemannCover.threePoint_joint_iff
+#check ZilberPink.RiemannCover.ThreePointReturns.curve
+#print axioms ZilberPink.RiemannCover.ThreePointReturns.curve
+#check ZilberPink.RiemannCover.exists_tests_by_degree
+#print axioms ZilberPink.RiemannCover.exists_tests_by_degree
 #print ZilberPink.Coordinates.RationalSweep.ArithmeticWitness
 #print ZilberPink.Coordinates.PointWitness.LossDirections
 #print ZilberPink.Coordinates.CMSweep.MovingComparison

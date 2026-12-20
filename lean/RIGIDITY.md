@@ -1,5 +1,7 @@
 # When does a filtered connection descend?
 
+[An unconditional result for rank at most two](SPECTRA.md#rank-two-on-any-line-with-algebraic-punctures) gives a finite orbit of the entire dyadic character on any punctured line over the algebraic numbers, at every algebraic mark. It also applies to certain higher-rank systems.
+
 On the affine complex line punctured at algebraic numbers, [descent of the unfiltered connection](ZilberPink/HiggsScalarFiltered.lean) suffices for the moving Lie system of any monodromy splitting. One may even [test the original connection](ZilberPink/ArithmeticRetractMoving.lean). This reduces an existence question in [the filtered descent tests](FRAMES.md#polynomial-equations-for-descent). It leaves descent of a general unfiltered connection open.
 
 ## Rigidity index and arithmetic descent of a connection

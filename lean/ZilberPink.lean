@@ -237,7 +237,9 @@ import ZilberPink.DominatingSheet
 import ZilberPink.DyadicIndexBound
 import ZilberPink.DyadicIndexConclusion
 import ZilberPink.DyadicIndexSpecial
+import ZilberPink.DyadicPullDegree
 import ZilberPink.EAConclusion
+import ZilberPink.EllipticDyadicAdjoint
 import ZilberPink.EllipticFactorFull
 import ZilberPink.EllipticFactorReduction
 import ZilberPink.EllipticModularCM
@@ -424,6 +426,7 @@ import ZilberPink.PointSectorPowers
 import ZilberPink.PointedLoopBits
 import ZilberPink.PointedSpread
 import ZilberPink.PolarizedQuotient
+import ZilberPink.PoleSpectrumConclusion
 import ZilberPink.PolynomialZilberPink
 import ZilberPink.PrescribedChart
 import ZilberPink.Presentations
@@ -487,6 +490,7 @@ import ZilberPink.SeparatedSpectrumTangents
 import ZilberPink.SheetReturnsFine
 import ZilberPink.SliceWitnessFixed
 import ZilberPink.SliceWitnessModel
+import ZilberPink.SlopeMonodromyOptimal
 import ZilberPink.SmallMovingEveryLevel
 import ZilberPink.SmoothCover
 import ZilberPink.SmoothCurves
@@ -495,6 +499,7 @@ import ZilberPink.SmoothOrbit
 import ZilberPink.SmoothPeriod
 import ZilberPink.SmoothSpecial
 import ZilberPink.SpecialComponent
+import ZilberPink.SpectraSpecialBare
 import ZilberPink.SpectrumPullTangents
 import ZilberPink.SplitCharactersSpread
 import ZilberPink.SpreadExact
@@ -582,6 +587,7 @@ import ZilberPink.ZVLine
 import ZilberPink.ZVRecenter
 import ZilberPink.ZilberPinkCertificates
 import ZilberPink.ZilberPinkConjecture
+import ZilberPink.ZilberPinkGrowth
 
 /-!
 # Partial Lean formalization of the integral Zilber–Pink argument
