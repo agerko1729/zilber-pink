@@ -132,3 +132,5 @@ A [description of the reduction](REALIZATION.md#a-single-match-on-a-punctured-li
 [MatchingTensorElliptic](ZilberPink/MatchingTensorElliptic.lean) proves the full arithmetic match at any weight-zero fiber obtained by a rational representation of the point group of a sum of elliptic Hodge structures. A rational subquotient of a tensor construction with the indicated torus action suffices. Only the chosen fiber needs this description. The [target variation](ZilberPink/MatchingTensorFill.lean) can live on a different stable base. The result does not cover arbitrary fibers.
 
 See also the [complex frame theorem on punctured lines](FRAMES.md). Constructing the frame alone does not give an arithmetic match.
+
+The [global family theorem](TUBES.md) gives a further equivalence. In `OneArithmeticMatch` it suffices to test equations whose distinct roots are exceptional on every pointed arithmetic envelope. Both this restricted test and `RationalPointTest` remain unproved.

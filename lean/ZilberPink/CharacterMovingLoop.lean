@@ -2,7 +2,7 @@ import ZilberPink.CharacterTubeExact
 import ZilberPink.CharacterTransport
 
 /-!
-# Moving an arbitrary based loop along a parameter loop
+# Moving an arbitrary based loop along a parameter path
 -/
 
 namespace ZilberPink.Energy.Characters
@@ -31,9 +31,9 @@ theorem same_evaluation {u v : (D.sheets A).Total} (h : u = v)
   have : α = β := by ext t; exact he t
   rw [this]
 
-variable {x : B} (γ : Path x x) (α : D.Loop x)
+variable {x y : B} (γ : Path x y) (α : D.Loop x)
 
-theorem moving_loops : ∃ a : ∀ s : I, D.Loop (γ s),
+theorem along_path : ∃ a : ∀ s : I, D.Loop (γ s),
     Continuous (fun p : I × I => (a p.1 p.2).val) ∧ ∀ t, (a 0 t).val = (α t).val := by
   let u := fun t : I × I => γ t.1
   obtain ⟨H,h₀,h⟩ := D.advance u (γ.continuous.comp continuous_fst)
@@ -56,6 +56,10 @@ theorem moving_loops : ∃ a : ∀ s : I, D.Loop (γ s),
     source' := Subtype.ext (he s 0 α.source)
     target' := Subtype.ext (he s 1 α.target) }
   exact ⟨a,hw,fun t => h₀ t _⟩
+
+theorem moving_loops (γ : Path x x) (α : D.Loop x) : ∃ a : ∀ s : I, D.Loop (γ s),
+    Continuous (fun p : I × I => (a p.1 p.2).val) ∧ ∀ t, (a 0 t).val = (α t).val :=
+  D.along_path γ α
 
 end Family
 

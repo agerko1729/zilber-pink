@@ -146,6 +146,324 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.ExceptionalArithmeticMatch
+#print ZilberPink.Coordinates.TubeModel.AlwaysExceptional
+#print ZilberPink.Coordinates.TubeModel.Envelope
+#print ZilberPink.Coordinates.TubeModel.Presents
+#print ZilberPink.Fuchsian.ThreePointConnections
+#print ZilberPink.Energy.Characters.Family.VerticalLift.Supported
+#print ZilberPink.Energy.Characters.Family.VerticalLift.Persistent
+#print ZilberPink.Energy.Characters.Family.VerticalLift.HasFlags
+#check ZilberPink.Coordinates.oneArithmeticMatch_iff_exceptional
+#print axioms ZilberPink.Coordinates.oneArithmeticMatch_iff_exceptional
+#check ZilberPink.Coordinates.analyticZilberPink_iff_rationalPoints_of_exceptionalMatch
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_rationalPoints_of_exceptionalMatch
+#check ZilberPink.Coordinates.LowerDimension.Small.analyticOnNhd_removable
+#print axioms ZilberPink.Coordinates.LowerDimension.Small.analyticOnNhd_removable
+#check ZilberPink.Coordinates.LowerDimension.Small.cylinder
+#print axioms ZilberPink.Coordinates.LowerDimension.Small.cylinder
+#check ZilberPink.Coordinates.HorizontalExtension.markedAt_of_small
+#print axioms ZilberPink.Coordinates.HorizontalExtension.markedAt_of_small
+#check ZilberPink.Coordinates.HorizontalExtension.markedSource_of_small_product
+#print axioms ZilberPink.Coordinates.HorizontalExtension.markedSource_of_small_product
+#check ZilberPink.Coordinates.TubeModel.exists_envelope_open
+#print axioms ZilberPink.Coordinates.TubeModel.exists_envelope_open
+#check ZilberPink.Coordinates.TubeModel.exists_ordered_envelope
+#print axioms ZilberPink.Coordinates.TubeModel.exists_ordered_envelope
+#check ZilberPink.Coordinates.TubeModel.exists_envelope
+#print axioms ZilberPink.Coordinates.TubeModel.exists_envelope
+#check ZilberPink.Coordinates.TubeModel.envelope_nonempty
+#print axioms ZilberPink.Coordinates.TubeModel.envelope_nonempty
+#check ZilberPink.Coordinates.TubeModel.Envelope.fullMatches
+#print axioms ZilberPink.Coordinates.TubeModel.Envelope.fullMatches
+#check ZilberPink.Coordinates.TubeModel.stable
+#print axioms ZilberPink.Coordinates.TubeModel.stable
+#check ZilberPink.Coordinates.TubeModel.Presents.fiber_regular
+#print axioms ZilberPink.Coordinates.TubeModel.Presents.fiber_regular
+#check ZilberPink.Coordinates.TubeModel.Presents.section_regular
+#print axioms ZilberPink.Coordinates.TubeModel.Presents.section_regular
+#check ZilberPink.Coordinates.TubeModel.Presents.hasBasis
+#print axioms ZilberPink.Coordinates.TubeModel.Presents.hasBasis
+#check ZilberPink.Coordinates.AffinePrincipal.in_punctureSet
+#print axioms ZilberPink.Coordinates.AffinePrincipal.in_punctureSet
+#check ZilberPink.Coordinates.AffinePrincipal.surjective_unpunctured
+#print axioms ZilberPink.Coordinates.AffinePrincipal.surjective_unpunctured
+#check ZilberPink.Coordinates.AffinePrincipal.regular_unpunctured
+#print axioms ZilberPink.Coordinates.AffinePrincipal.regular_unpunctured
+#check ZilberPink.Coordinates.AffinePrincipal.full_match_of_plane
+#print axioms ZilberPink.Coordinates.AffinePrincipal.full_match_of_plane
+#check ZilberPink.Fuchsian.ArithmeticConnection.iff_polynomial_pull
+#print axioms ZilberPink.Fuchsian.ArithmeticConnection.iff_polynomial_pull
+#check ZilberPink.Fuchsian.ArithmeticConnection.of_push
+#print axioms ZilberPink.Fuchsian.ArithmeticConnection.of_push
+#check ZilberPink.Fuchsian.ThreePointConnections.arithmetic
+#print axioms ZilberPink.Fuchsian.ThreePointConnections.arithmetic
+#check ZilberPink.Fuchsian.threePointConnections_iff
+#print axioms ZilberPink.Fuchsian.threePointConnections_iff
+#check ZilberPink.Fuchsian.exists_threePointConnection_tests
+#print axioms ZilberPink.Fuchsian.exists_threePointConnection_tests
+#check ZilberPink.Energy.Characters.Family.arithmetic_family
+#print axioms ZilberPink.Energy.Characters.Family.arithmetic_family
+#check ZilberPink.Energy.Characters.Family.realization_off_exceptional
+#print axioms ZilberPink.Energy.Characters.Family.realization_off_exceptional
+#check ZilberPink.Energy.Characters.Family.finiteOptima_off_exceptional
+#print axioms ZilberPink.Energy.Characters.Family.finiteOptima_off_exceptional
+#check ZilberPink.Energy.Characters.Family.fullMatches_off_exceptional
+#print axioms ZilberPink.Energy.Characters.Family.fullMatches_off_exceptional
+#check ZilberPink.Energy.Characters.Family.closed_possible
+#print axioms ZilberPink.Energy.Characters.Family.closed_possible
+#check ZilberPink.Energy.Characters.Family.interior_possible
+#print axioms ZilberPink.Energy.Characters.Family.interior_possible
+#check ZilberPink.Energy.Characters.Family.interior_off_low
+#print axioms ZilberPink.Energy.Characters.Family.interior_off_low
+#check ZilberPink.Energy.Characters.Family.propagated
+#print axioms ZilberPink.Energy.Characters.Family.propagated
+#check ZilberPink.Energy.Characters.Family.tracks_edge
+#print axioms ZilberPink.Energy.Characters.Family.tracks_edge
+#check ZilberPink.Energy.Characters.Family.range_across
+#print axioms ZilberPink.Energy.Characters.Family.range_across
+#check ZilberPink.Energy.Characters.Family.before_key
+#print axioms ZilberPink.Energy.Characters.Family.before_key
+#check ZilberPink.Energy.Characters.Family.factors
+#print axioms ZilberPink.Energy.Characters.Family.factors
+#check ZilberPink.Energy.Characters.Family.rectangle
+#print axioms ZilberPink.Energy.Characters.Family.rectangle
+#check ZilberPink.Energy.Characters.Family.near_rectangle
+#print axioms ZilberPink.Energy.Characters.Family.near_rectangle
+#check ZilberPink.Energy.Characters.Family.VerticalLift.Arrival.full
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.Arrival.full
+#check ZilberPink.Energy.Characters.Family.VerticalLift.Arrival.intertwines
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.Arrival.intertwines
+#check ZilberPink.Energy.Characters.Family.VerticalLift.Arrival.change_exit
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.Arrival.change_exit
+#check ZilberPink.Energy.Characters.Family.VerticalLift.Arrival.independent
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.Arrival.independent
+#check ZilberPink.Energy.Characters.Family.VerticalLift.Arrival.near_endpoint
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.Arrival.near_endpoint
+#check ZilberPink.Energy.Characters.Family.VerticalLift.records_all
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.records_all
+#check ZilberPink.Energy.Characters.Family.VerticalLift.frame_polarized
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.frame_polarized
+#check ZilberPink.Energy.Characters.Family.VerticalLift.frame_piece
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.frame_piece
+#check ZilberPink.Energy.Characters.Family.VerticalLift.frame_deck
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.frame_deck
+#check ZilberPink.Energy.Characters.Family.VerticalLift.continuous_frame
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.continuous_frame
+#check ZilberPink.Energy.Characters.Family.VerticalLift.marked_off_low
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.marked_off_low
+#check ZilberPink.Energy.Characters.Family.VerticalLift.marked_source
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.marked_source
+#check ZilberPink.Energy.Characters.Family.VerticalLift.horizontal_chart
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.horizontal_chart
+#check ZilberPink.Energy.Characters.Family.VerticalLift.hasFlags_of_persistent
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.hasFlags_of_persistent
+#check ZilberPink.Energy.Characters.Family.VerticalLift.Persistent.realization
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.Persistent.realization
+#check ZilberPink.Energy.Characters.Family.VerticalLift.Persistent.lift
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.Persistent.lift
+#check ZilberPink.Energy.Characters.Family.VerticalLift.persistent_off_exceptional
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.persistent_off_exceptional
+#check ZilberPink.Energy.Characters.Family.VerticalLift.persistent_of_approach
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.persistent_of_approach
+#check ZilberPink.Energy.Characters.Family.VerticalLift.persistent_of_locus
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.persistent_of_locus
+#check ZilberPink.Energy.Characters.Family.VerticalLift.persistent_of_curve
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.persistent_of_curve
+#check ZilberPink.Coordinates.ClosedFamily.Gauge.horizontal
+#print axioms ZilberPink.Coordinates.ClosedFamily.Gauge.horizontal
+#check ZilberPink.Coordinates.ClosedFamily.exists_weakMinimum
+#print axioms ZilberPink.Coordinates.ClosedFamily.exists_weakMinimum
+#check ZilberPink.Coordinates.ClosedFamily.Gauge.equivariant
+#print axioms ZilberPink.Coordinates.ClosedFamily.Gauge.equivariant
+#check ZilberPink.Coordinates.ClosedFamily.HasDisk.gauge
+#print axioms ZilberPink.Coordinates.ClosedFamily.HasDisk.gauge
+#check ZilberPink.Coordinates.ClosedFamily.bound_deck
+#print axioms ZilberPink.Coordinates.ClosedFamily.bound_deck
+#check ZilberPink.Coordinates.ClosedFamily.Sample.projections
+#print axioms ZilberPink.Coordinates.ClosedFamily.Sample.projections
+#check ZilberPink.Coordinates.ClosedFamily.real_projection
+#print axioms ZilberPink.Coordinates.ClosedFamily.real_projection
+#check ZilberPink.Coordinates.ClosedFamily.exists_contracting_direction
+#print axioms ZilberPink.Coordinates.ClosedFamily.exists_contracting_direction
+#check ZilberPink.Coordinates.ClosedFamily.exists_contracting_gauge
+#print axioms ZilberPink.Coordinates.ClosedFamily.exists_contracting_gauge
+#check ZilberPink.Coordinates.ClosedFamily.Bound.limit_kernel
+#print axioms ZilberPink.Coordinates.ClosedFamily.Bound.limit_kernel
+#check ZilberPink.Coordinates.ClosedFamily.real_symmetric_limit
+#print axioms ZilberPink.Coordinates.ClosedFamily.real_symmetric_limit
+#check ZilberPink.Coordinates.ClosedFamily.isotropic_limit
+#print axioms ZilberPink.Coordinates.ClosedFamily.isotropic_limit
+#check ZilberPink.Coordinates.ClosedFamily.minimum_limit
+#print axioms ZilberPink.Coordinates.ClosedFamily.minimum_limit
+#check ZilberPink.Coordinates.ClosedFamily.bounded_of_minimum
+#print axioms ZilberPink.Coordinates.ClosedFamily.bounded_of_minimum
+#check ZilberPink.Coordinates.ClosedFamily.exists_filtration_limit
+#print axioms ZilberPink.Coordinates.ClosedFamily.exists_filtration_limit
+#check ZilberPink.Coordinates.ClosedFamily.exists_filtration_of_projections
+#print axioms ZilberPink.Coordinates.ClosedFamily.exists_filtration_of_projections
+#check ZilberPink.Coordinates.ClosedFamily.realize_windows_general
+#print axioms ZilberPink.Coordinates.ClosedFamily.realize_windows_general
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.Carries.of_closure_general
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.Carries.of_closure_general
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.Carries.of_tendsto_general
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.Carries.of_tendsto_general
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.isClosed_carries_general
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.isClosed_carries_general
+#check ZilberPink.Coordinates.ProjectiveModel.SampleLocus.project
+#print axioms ZilberPink.Coordinates.ProjectiveModel.SampleLocus.project
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.subset_of_arithmetic_fiber
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.subset_of_arithmetic_fiber
+#check ZilberPink.Coordinates.ModelObj.envelope_image_chartBounded
+#print axioms ZilberPink.Coordinates.ModelObj.envelope_image_chartBounded
+#check ZilberPink.Coordinates.ModelObj.envelope_image_chartCost
+#print axioms ZilberPink.Coordinates.ModelObj.envelope_image_chartCost
+#check ZilberPink.Coordinates.Variation.HasHeightComparison.pullback_of_generic
+#print axioms ZilberPink.Coordinates.Variation.HasHeightComparison.pullback_of_generic
+#check ZilberPink.Coordinates.Variation.HasHeightComparison.pullback_equivariant
+#print axioms ZilberPink.Coordinates.Variation.HasHeightComparison.pullback_equivariant
+#check ZilberPink.Coordinates.ModelObj.heightPowers_iff_pullbacks
+#print axioms ZilberPink.Coordinates.ModelObj.heightPowers_iff_pullbacks
+#check ZilberPink.Coordinates.Variation.moving_end_quotient_of_nonmeagre
+#print axioms ZilberPink.Coordinates.Variation.moving_end_quotient_of_nonmeagre
+#check ZilberPink.Coordinates.ModelObj.ArithmeticPullbacks.moving_heightPowers
+#print axioms ZilberPink.Coordinates.ModelObj.ArithmeticPullbacks.moving_heightPowers
+#check ZilberPink.Coordinates.ModelObj.ArithmeticPullbacks.finite_of_moving_jets
+#print axioms ZilberPink.Coordinates.ModelObj.ArithmeticPullbacks.finite_of_moving_jets
+#check ZilberPink.Arithmetic.skew_adjoint_centralizer
+#print axioms ZilberPink.Arithmetic.skew_adjoint_centralizer
+#check ZilberPink.Coordinates.Variation.genericLie_skew
+#print axioms ZilberPink.Coordinates.Variation.genericLie_skew
+#check ZilberPink.Coordinates.Variation.fullMonodromyLie_of_adjoint
+#print axioms ZilberPink.Coordinates.Variation.fullMonodromyLie_of_adjoint
+#check ZilberPink.Coordinates.Variation.MonodromySplit.fullMonodromyLie_of_le
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.fullMonodromyLie_of_le
+#check ZilberPink.Coordinates.Variation.MonodromySplit.fullMonodromyLie_of_matrices
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.fullMonodromyLie_of_matrices
+#check ZilberPink.Coordinates.Variation.MonodromySplit.fullMonodromyLie_of_conjugate_loops
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.fullMonodromyLie_of_conjugate_loops
+#check ZilberPink.Coordinates.ClosedFamily.derived_trace
+#print axioms ZilberPink.Coordinates.ClosedFamily.derived_trace
+#check ZilberPink.Coordinates.ClosedFamily.grading_difference_selfadjoint
+#print axioms ZilberPink.Coordinates.ClosedFamily.grading_difference_selfadjoint
+#check ZilberPink.Coordinates.ClosedFamily.eq_zero_of_selfadjoint_trace
+#print axioms ZilberPink.Coordinates.ClosedFamily.eq_zero_of_selfadjoint_trace
+#check ZilberPink.Coordinates.ClosedFamily.equal_marked_splitting
+#print axioms ZilberPink.Coordinates.ClosedFamily.equal_marked_splitting
+#check ZilberPink.Coordinates.ClosedFamily.section_parts
+#print axioms ZilberPink.Coordinates.ClosedFamily.section_parts
+#check ZilberPink.Coordinates.ClosedFamily.same_weilFrame
+#print axioms ZilberPink.Coordinates.ClosedFamily.same_weilFrame
+#check ZilberPink.Coordinates.ClosedFamily.deck_parts_unique
+#print axioms ZilberPink.Coordinates.ClosedFamily.deck_parts_unique
+#check ZilberPink.Coordinates.ClosedFamily.tendsto_deck
+#print axioms ZilberPink.Coordinates.ClosedFamily.tendsto_deck
+#check ZilberPink.Coordinates.ClosedFamily.deck_adjValue_unique
+#print axioms ZilberPink.Coordinates.ClosedFamily.deck_adjValue_unique
+#check ZilberPink.Coordinates.ClosedFamily.adjoint_tendsto
+#print axioms ZilberPink.Coordinates.ClosedFamily.adjoint_tendsto
+#check ZilberPink.Coordinates.ClosedFamily.stable_adjoint
+#print axioms ZilberPink.Coordinates.ClosedFamily.stable_adjoint
+#check ZilberPink.Coordinates.ClosedFamily.along_eq
+#print axioms ZilberPink.Coordinates.ClosedFamily.along_eq
+#check ZilberPink.Coordinates.ClosedFamily.moving_along
+#print axioms ZilberPink.Coordinates.ClosedFamily.moving_along
+#check ZilberPink.Coordinates.ClosedFamily.part_interpolation
+#print axioms ZilberPink.Coordinates.ClosedFamily.part_interpolation
+#check ZilberPink.Coordinates.ClosedFamily.movingParts_along
+#print axioms ZilberPink.Coordinates.ClosedFamily.movingParts_along
+#check ZilberPink.Coordinates.ClosedFamily.stable_movingParts
+#print axioms ZilberPink.Coordinates.ClosedFamily.stable_movingParts
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.nearReading_of_stable
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.nearReading_of_stable
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.near_parts
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.near_parts
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.near_torus
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.near_torus
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.near_adjoint
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.near_adjoint
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.near_lie_adjoint
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.near_lie_adjoint
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.NearReading.tendsto_trans
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.NearReading.tendsto_trans
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.near_moving_torus
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.near_moving_torus
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.near_moving_parts
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.near_moving_parts
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.transported
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.transported
+#check ZilberPink.Coordinates.Variation.exists_path_of_intrinsic_height
+#print axioms ZilberPink.Coordinates.Variation.exists_path_of_intrinsic_height
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.path_height
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.path_height
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.intrinsic_bound
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.intrinsic_bound
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.heightComparison
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.heightComparison
+#check ZilberPink.Coordinates.ModelObj.HeightPowers.representation
+#print axioms ZilberPink.Coordinates.ModelObj.HeightPowers.representation
+#check ZilberPink.Energy.Characters.Family.VerticalLift.hasFlags_of_tube
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.hasFlags_of_tube
+#check ZilberPink.Energy.Characters.Family.VerticalLift.hasFlags_of_steps
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.hasFlags_of_steps
+#check ZilberPink.Energy.Characters.Family.VerticalLift.exists_inclusion
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.exists_inclusion
+#check ZilberPink.Energy.Characters.Family.VerticalLift.exists_realization
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.exists_realization
+#check ZilberPink.Energy.Characters.Family.VerticalLift.arithmeticFullMatches
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.arithmeticFullMatches
+#check ZilberPink.Energy.Characters.Family.VerticalLift.finiteOptima
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.finiteOptima
+#check ZilberPink.Fuchsian.TotalFamily.exists_path_endpoint
+#print axioms ZilberPink.Fuchsian.TotalFamily.exists_path_endpoint
+#check ZilberPink.Fuchsian.TotalFamily.exists_path_branch
+#print axioms ZilberPink.Fuchsian.TotalFamily.exists_path_branch
+#check ZilberPink.Fuchsian.TotalFamily.Atlas.loop_near
+#print axioms ZilberPink.Fuchsian.TotalFamily.Atlas.loop_near
+#check ZilberPink.Fuchsian.TotalFamily.Atlas.exists_path_disk
+#print axioms ZilberPink.Fuchsian.TotalFamily.Atlas.exists_path_disk
+#check ZilberPink.Fuchsian.TotalFamily.Atlas.horizontal_branch
+#print axioms ZilberPink.Fuchsian.TotalFamily.Atlas.horizontal_branch
+#check ZilberPink.Fuchsian.TotalFamily.horizontalFrame_of_velocity
+#print axioms ZilberPink.Fuchsian.TotalFamily.horizontalFrame_of_velocity
+#check ZilberPink.Fuchsian.TotalFamily.flat_steps_of_move
+#print axioms ZilberPink.Fuchsian.TotalFamily.flat_steps_of_move
+#check ZilberPink.Fuchsian.TotalFamily.same_along_of_generators
+#print axioms ZilberPink.Fuchsian.TotalFamily.same_along_of_generators
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.same_restricted_near
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.same_restricted_near
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.ExtendsLocally.horizontal_near
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.ExtendsLocally.horizontal_near
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.Exceptional.horizontal_off_low
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.Exceptional.horizontal_off_low
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.Transported.algebraicMonodromy_eq
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.Transported.algebraicMonodromy_eq
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.near_full
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.near_full
+#check ZilberPink.Coordinates.Variation.fullMonodromyLie_iff_torus_at
+#print axioms ZilberPink.Coordinates.Variation.fullMonodromyLie_iff_torus_at
+#check ZilberPink.Coordinates.RationalGroup.torus_le_near_normalizer
+#print axioms ZilberPink.Coordinates.RationalGroup.torus_le_near_normalizer
+#check ZilberPink.Coordinates.RegularHom.of_mem_blockGraph
+#print axioms ZilberPink.Coordinates.RegularHom.of_mem_blockGraph
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.of_transported
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.of_transported
+#check ZilberPink.Coordinates.Variation.localHodgeRepresentation_iff_nonmeagre
+#print axioms ZilberPink.Coordinates.Variation.localHodgeRepresentation_iff_nonmeagre
+#check ZilberPink.Coordinates.Variation.localHodgeRepresentation_iff_joint_max
+#print axioms ZilberPink.Coordinates.Variation.localHodgeRepresentation_iff_joint_max
+#check ZilberPink.Coordinates.ModelObj.HeightPowers.of_nonmeagre
+#print axioms ZilberPink.Coordinates.ModelObj.HeightPowers.of_nonmeagre
+#check ZilberPink.Coordinates.Variation.heightPowers_of_moving_representations
+#print axioms ZilberPink.Coordinates.Variation.heightPowers_of_moving_representations
+#check ZilberPink.Coordinates.ModelObj.ArithmeticPullbacks.heightPowers_of_nonmeagre
+#print axioms ZilberPink.Coordinates.ModelObj.ArithmeticPullbacks.heightPowers_of_nonmeagre
+#check ZilberPink.Energy.Characters.Family.inclusion_off_exceptional
+#print axioms ZilberPink.Energy.Characters.Family.inclusion_off_exceptional
+#check ZilberPink.Energy.Characters.Family.VerticalLift.small_of_no_realization
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.small_of_no_realization
+#check ZilberPink.Energy.Characters.Family.VerticalLift.small_of_missing_match
+#print axioms ZilberPink.Energy.Characters.Family.VerticalLift.small_of_missing_match
 #print ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.ExtendsLocally
 #print ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.Exceptional.lowTuples
 #print ZilberPink.Energy.Characters.Family.FiniteHodgeOrbit
