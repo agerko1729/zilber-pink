@@ -146,6 +146,175 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.TubeModel.generated
+#print ZilberPink.Coordinates.TubeModel.RankBound
+#print ZilberPink.Coordinates.TubeModel.exceptionalTuples
+#print ZilberPink.Coordinates.TubeModel.exceptionalSection
+#print ZilberPink.Coordinates.TubeModel.exceptionalCoefficients
+#print ZilberPink.Coordinates.TubeModel.UniversalBound
+#print ZilberPink.Coordinates.TubeModel.ConjugationInvariance
+#check ZilberPink.Coordinates.TubeModel.small_exceptionalTuples
+#print axioms ZilberPink.Coordinates.TubeModel.small_exceptionalTuples
+#check ZilberPink.Coordinates.TubeModel.exceptionalTuples_meagre
+#print axioms ZilberPink.Coordinates.TubeModel.exceptionalTuples_meagre
+#check ZilberPink.Coordinates.TubeModel.AlwaysExceptional.of_rank
+#print axioms ZilberPink.Coordinates.TubeModel.AlwaysExceptional.of_rank
+#check ZilberPink.Coordinates.TubeModel.countable_deficient_rank_one
+#print axioms ZilberPink.Coordinates.TubeModel.countable_deficient_rank_one
+#check ZilberPink.Coordinates.TubeModel.rank_one_arithmetic_realizations
+#print axioms ZilberPink.Coordinates.TubeModel.rank_one_arithmetic_realizations
+#check ZilberPink.Coordinates.TubeModel.AlwaysExceptional.mono
+#print axioms ZilberPink.Coordinates.TubeModel.AlwaysExceptional.mono
+#check ZilberPink.Coordinates.TubeModel.mem_generated_field
+#print axioms ZilberPink.Coordinates.TubeModel.mem_generated_field
+#check ZilberPink.Coordinates.TubeModel.realization_of_generated
+#print axioms ZilberPink.Coordinates.TubeModel.realization_of_generated
+#check ZilberPink.Coordinates.TubeModel.exceptionalCoefficients_meagre
+#print axioms ZilberPink.Coordinates.TubeModel.exceptionalCoefficients_meagre
+#check ZilberPink.Coordinates.TubeModel.exceptionalSection_meagre
+#print axioms ZilberPink.Coordinates.TubeModel.exceptionalSection_meagre
+#check ZilberPink.Coordinates.TubeModel.match_of_section
+#print axioms ZilberPink.Coordinates.TubeModel.match_of_section
+#check ZilberPink.Coordinates.TubeModel.meagre_missing_matches
+#print axioms ZilberPink.Coordinates.TubeModel.meagre_missing_matches
+#check ZilberPink.Coordinates.TubeModel.fixed_target_of_coefficients
+#print axioms ZilberPink.Coordinates.TubeModel.fixed_target_of_coefficients
+#check ZilberPink.Coordinates.TubeModel.bound_of_generated
+#print axioms ZilberPink.Coordinates.TubeModel.bound_of_generated
+#check ZilberPink.Coordinates.TubeModel.exists_good_conjugate
+#print axioms ZilberPink.Coordinates.TubeModel.exists_good_conjugate
+#check ZilberPink.Coordinates.TubeModel.exists_conjugate_bound
+#print axioms ZilberPink.Coordinates.TubeModel.exists_conjugate_bound
+#check ZilberPink.Coordinates.TubeModel.analyticZilberPink_iff_rational_invariance
+#print axioms ZilberPink.Coordinates.TubeModel.analyticZilberPink_iff_rational_invariance
+#check ZilberPink.Fuchsian.MeridianLimit.conjugateRep_eq
+#print axioms ZilberPink.Fuchsian.MeridianLimit.conjugateRep_eq
+#check ZilberPink.Fuchsian.MeridianLimit.Invariant.conjugate
+#print axioms ZilberPink.Fuchsian.MeridianLimit.Invariant.conjugate
+#check ZilberPink.Fuchsian.FrickeSpin.lift_of_orthogonal
+#print axioms ZilberPink.Fuchsian.FrickeSpin.lift_of_orthogonal
+#check ZilberPink.Fuchsian.FrickeSpin.algebraic_words
+#print axioms ZilberPink.Fuchsian.FrickeSpin.algebraic_words
+#check ZilberPink.Fuchsian.ArithmeticConnection.three_point_rank_three
+#print axioms ZilberPink.Fuchsian.ArithmeticConnection.three_point_rank_three
+#check ZilberPink.Fuchsian.FilteredLine.three_point_le_three
+#print axioms ZilberPink.Fuchsian.FilteredLine.three_point_le_three
+#check ZilberPink.Fuchsian.exists_threePointConnection_tests_higher
+#print axioms ZilberPink.Fuchsian.exists_threePointConnection_tests_higher
+#check ZilberPink.Fuchsian.ArithmeticConnection.three_point_small_monodromy
+#print axioms ZilberPink.Fuchsian.ArithmeticConnection.three_point_small_monodromy
+#check ZilberPink.Fuchsian.exists_threePointConnection_moving_tests
+#print axioms ZilberPink.Fuchsian.exists_threePointConnection_moving_tests
+#check ZilberPink.Fuchsian.FrickeBlock.algebraic_spectrum
+#print axioms ZilberPink.Fuchsian.FrickeBlock.algebraic_spectrum
+#check ZilberPink.Fuchsian.ArithmeticConnection.three_point_blocks
+#print axioms ZilberPink.Fuchsian.ArithmeticConnection.three_point_blocks
+#check ZilberPink.Fuchsian.FrickeIdeal.simple_dimension
+#print axioms ZilberPink.Fuchsian.FrickeIdeal.simple_dimension
+#check ZilberPink.Fuchsian.InvariantSmallIdeals.description
+#print axioms ZilberPink.Fuchsian.InvariantSmallIdeals.description
+#check ZilberPink.Fuchsian.ArithmeticConnection.three_point_ideals
+#print axioms ZilberPink.Fuchsian.ArithmeticConnection.three_point_ideals
+#check ZilberPink.Fuchsian.ArithmeticConnection.three_point_no_permutation
+#print axioms ZilberPink.Fuchsian.ArithmeticConnection.three_point_no_permutation
+#check ZilberPink.Fuchsian.FrickeIdeal.preserves_of_preconnected
+#print axioms ZilberPink.Fuchsian.FrickeIdeal.preserves_of_preconnected
+#check ZilberPink.Fuchsian.ArithmeticConnection.three_point_connected_ideals
+#print axioms ZilberPink.Fuchsian.ArithmeticConnection.three_point_connected_ideals
+#check ZilberPink.Fuchsian.ArithmeticConnection.three_point_prime_small
+#print axioms ZilberPink.Fuchsian.ArithmeticConnection.three_point_prime_small
+#check ZilberPink.Fuchsian.exists_threePointConnection_residual_tests
+#print axioms ZilberPink.Fuchsian.exists_threePointConnection_residual_tests
+#check ZilberPink.Fuchsian.ThreePointResidualTest.disconnected
+#print axioms ZilberPink.Fuchsian.ThreePointResidualTest.disconnected
+#check ZilberPink.Coordinates.Variation.monodromy_dimensions
+#print axioms ZilberPink.Coordinates.Variation.monodromy_dimensions
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.reverse_path_height
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.reverse_path_height
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.heightComparison_iff
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.heightComparison_iff
+#check ZilberPink.Coordinates.ModelObj.heightPowers_iff_moving
+#print axioms ZilberPink.Coordinates.ModelObj.heightPowers_iff_moving
+#check ZilberPink.Coordinates.ModelObj.HeightPowers.of_loopMap
+#print axioms ZilberPink.Coordinates.ModelObj.HeightPowers.of_loopMap
+#check ZilberPink.Coordinates.ModelObj.finite_height_tests
+#print axioms ZilberPink.Coordinates.ModelObj.finite_height_tests
+#check ZilberPink.Coordinates.Variation.MarkedPointBits.of_loopMap
+#print axioms ZilberPink.Coordinates.Variation.MarkedPointBits.of_loopMap
+#check ZilberPink.Coordinates.Variation.MarkedPointBits.of_nonmeagre
+#print axioms ZilberPink.Coordinates.Variation.MarkedPointBits.of_nonmeagre
+#check ZilberPink.Coordinates.Variation.finite_descent_of_exceptional_bits
+#print axioms ZilberPink.Coordinates.Variation.finite_descent_of_exceptional_bits
+#check ZilberPink.Coordinates.rationalPointTest_of_full_measurements
+#print axioms ZilberPink.Coordinates.rationalPointTest_of_full_measurements
+#check ZilberPink.Fuchsian.RegularSingular.exists_normalized_frame
+#print axioms ZilberPink.Fuchsian.RegularSingular.exists_normalized_frame
+#check ZilberPink.Fuchsian.RegularSingular.constant_gauge
+#print axioms ZilberPink.Fuchsian.RegularSingular.constant_gauge
+#check ZilberPink.Fuchsian.RegularSingular.meridian_similar
+#print axioms ZilberPink.Fuchsian.RegularSingular.meridian_similar
+#check ZilberPink.Fuchsian.RegularSingular.conjugate_meridian_similar
+#print axioms ZilberPink.Fuchsian.RegularSingular.conjugate_meridian_similar
+#check ZilberPink.Scott.Circuit.coboundary
+#print axioms ZilberPink.Scott.Circuit.coboundary
+#check ZilberPink.GroupRigidity.fixed_of_conjugate
+#print axioms ZilberPink.GroupRigidity.fixed_of_conjugate
+#check ZilberPink.GroupRigidity.fixed_zero
+#print axioms ZilberPink.GroupRigidity.fixed_zero
+#check ZilberPink.GroupRigidity.algebraic_trace
+#print axioms ZilberPink.GroupRigidity.algebraic_trace
+#check ZilberPink.GroupRigidity.algebraic_conjugate_trace
+#print axioms ZilberPink.GroupRigidity.algebraic_conjugate_trace
+#check ZilberPink.GroupRigidity.arithmeticConnection
+#print axioms ZilberPink.GroupRigidity.arithmeticConnection
+#check ZilberPink.Coordinates.ModelObj.AllFullMatches.of_surjective
+#print axioms ZilberPink.Coordinates.ModelObj.AllFullMatches.of_surjective
+#check ZilberPink.Coordinates.AffineLine.fullMatches_iff_of_affine
+#print axioms ZilberPink.Coordinates.AffineLine.fullMatches_iff_of_affine
+#check ZilberPink.Coordinates.AffineLine.fullMatches_of_card_le_two
+#print axioms ZilberPink.Coordinates.AffineLine.fullMatches_of_card_le_two
+#check ZilberPink.Coordinates.AffineLine.fullMatches_one_parameter
+#print axioms ZilberPink.Coordinates.AffineLine.fullMatches_one_parameter
+#check ZilberPink.Coordinates.AffineLine.fullMatches_three
+#print axioms ZilberPink.Coordinates.AffineLine.fullMatches_three
+#check ZilberPink.PathCover.QuadraticSlice.exists_slices
+#print axioms ZilberPink.PathCover.QuadraticSlice.exists_slices
+#check ZilberPink.PathCover.QuadraticSlice.algebraic_poles
+#print axioms ZilberPink.PathCover.QuadraticSlice.algebraic_poles
+#check ZilberPink.PathCover.QuadraticSlice.exists_bounded_slices
+#print axioms ZilberPink.PathCover.QuadraticSlice.exists_bounded_slices
+#check ZilberPink.Coordinates.Variation.FullMonodromyLie.domain_of_loops
+#print axioms ZilberPink.Coordinates.Variation.FullMonodromyLie.domain_of_loops
+#check ZilberPink.Coordinates.Variation.intrinsicHeight_pullback_point
+#print axioms ZilberPink.Coordinates.Variation.intrinsicHeight_pullback_point
+#check ZilberPink.Coordinates.AffinePrincipal.exists_witness_origin
+#print axioms ZilberPink.Coordinates.AffinePrincipal.exists_witness_origin
+#check ZilberPink.Coordinates.rationalPointTest_of_plane_heights
+#print axioms ZilberPink.Coordinates.rationalPointTest_of_plane_heights
+#check ZilberPink.GroupRigidity.finite_dyadic_of_countable
+#print axioms ZilberPink.GroupRigidity.finite_dyadic_of_countable
+#check ZilberPink.GroupRigidity.algebraic_trace_of_powers
+#print axioms ZilberPink.GroupRigidity.algebraic_trace_of_powers
+#check ZilberPink.GroupRigidity.rank_of_meridian
+#print axioms ZilberPink.GroupRigidity.rank_of_meridian
+#check ZilberPink.GroupRigidity.algebraic_dyadic_trace
+#print axioms ZilberPink.GroupRigidity.algebraic_dyadic_trace
+#check ZilberPink.GroupRigidity.finite_traceOrbit
+#print axioms ZilberPink.GroupRigidity.finite_traceOrbit
+#check ZilberPink.GroupRigidity.arithmetic_and_adjoint
+#print axioms ZilberPink.GroupRigidity.arithmetic_and_adjoint
+#check ZilberPink.GroupRigidity.arithmetic_of_lieCodim
+#print axioms ZilberPink.GroupRigidity.arithmetic_of_lieCodim
+#check ZilberPink.GroupRigidity.arithmetic_of_residue_ranks
+#print axioms ZilberPink.GroupRigidity.arithmetic_of_residue_ranks
+#check ZilberPink.GroupRigidity.finite_traceOrbit_blocks
+#print axioms ZilberPink.GroupRigidity.finite_traceOrbit_blocks
+#check ZilberPink.GroupRigidity.three_point_le_three
+#print axioms ZilberPink.GroupRigidity.three_point_le_three
+#check ZilberPink.GroupRigidity.three_point_small_monodromy
+#print axioms ZilberPink.GroupRigidity.three_point_small_monodromy
+#check ZilberPink.GroupRigidity.three_point_ideals
+#print axioms ZilberPink.GroupRigidity.three_point_ideals
 #print ZilberPink.Coordinates.ExceptionalArithmeticMatch
 #print ZilberPink.Coordinates.TubeModel.AlwaysExceptional
 #print ZilberPink.Coordinates.TubeModel.Envelope

@@ -86,6 +86,9 @@ import ZilberPink.AVSCriterion
 import ZilberPink.AVSProjectAction
 import ZilberPink.AVSWeightZero
 import ZilberPink.AYExtension
+import ZilberPink.AdjointMeridianLie
+import ZilberPink.AdjointMeridianResidue
+import ZilberPink.AdjointMeridianSmall
 import ZilberPink.AdjointTraceTotal
 import ZilberPink.AffineArithmeticRealization
 import ZilberPink.AffineObstruction
@@ -185,6 +188,7 @@ import ZilberPink.CountableFlagOrbits
 import ZilberPink.CountableOptima
 import ZilberPink.CoverReturnProbes
 import ZilberPink.CoverSpread
+import ZilberPink.CrossTubeRatio
 import ZilberPink.CrossingPrincipal
 import ZilberPink.CrossingPullback
 import ZilberPink.CrossingSubvariety
@@ -255,6 +259,7 @@ import ZilberPink.FlatTransport
 import ZilberPink.FrameConjugatePlaces
 import ZilberPink.FrameSpecialization
 import ZilberPink.FreeMarkingVariation
+import ZilberPink.FrickeIdealRankSix
 import ZilberPink.FullPeriod
 import ZilberPink.FullStabilizerBound
 import ZilberPink.GateTransportSuffices
@@ -419,6 +424,7 @@ import ZilberPink.QCLeaf
 import ZilberPink.QPGeneric
 import ZilberPink.QTAffineField
 import ZilberPink.QTRationalArc
+import ZilberPink.QuadraticSliceReduction
 import ZilberPink.QuotientExtension
 import ZilberPink.QuotientFiniteness
 import ZilberPink.RHConnection
@@ -471,6 +477,7 @@ import ZilberPink.SplitCharactersSpread
 import ZilberPink.SpreadExact
 import ZilberPink.StableLift
 import ZilberPink.StalkEmbeddedPoints
+import ZilberPink.StrataTubeEquations
 import ZilberPink.SubperiodRelation
 import ZilberPink.SurjectiveConjecture
 import ZilberPink.TSArithmetic

@@ -264,3 +264,43 @@ On a model stable over the algebraic numbers, [ComparisonTransportSector](Zilber
 For two variations on one smooth irreducible base, [ComparisonGraphGerm](ZilberPink/ComparisonGraphGerm.lean) proves that local rational representations intertwining their Hodge tori exist if and only if such a representation exists at each point of some nonmeagre set in the classical topology. The initial representatives may vary arbitrarily. The proof uses the countability of rational groups in the space of block matrices and recovers the represented torus from the polynomial closure of a graph. It then continues the resulting identity along paths. In equal weight, [ComparisonGraphJoint](ZilberPink/ComparisonGraphJoint.lean) shows that one fiber at which the direct sum has maximal point-group dimension suffices.
 
 This gives height comparison for the entire represented variation on a stable model and for every external power when the source has the corresponding estimates. [ComparisonGraphSources](ZilberPink/ComparisonGraphSources.lean) allows the source to vary, in arbitrary rank, **if the pointwise representations are supplied by its moving adjoint**. Finiteness of trace characters at each rank then allows selection of one source. It also gives transfer from finite lists of arithmetic pullbacks of a measured variation on another stable base.
+
+## Quantitative reductions for arithmetic points
+
+### Inverting the height comparison at full monodromy
+
+A local rational Hodge representation between two variations with **equal generic Lie dimensions** induces an isomorphism on the generic Lie spaces. [ComparisonInversePath](ZilberPink/ComparisonInversePath.lean) uses a linear left inverse for the differential. It recovers the source point Lie spaces, simultaneously for all paths to a generic reference point. In particular the two systems satisfy the [same height comparison on a stable base](ZilberPink/ComparisonInverseLie.lean). This argument needs no inverse homomorphism of algebraic groups.
+
+[ComparisonInversePowers](ZilberPink/ComparisonInversePowers.lean) gives an equivalence of the height tests on external powers between a system with full monodromy Lie algebra and its moving adjoint. The power with $k$ slots has monodromy Lie dimension $k$ times the original dimension, also when no fullness is assumed. A linear comparison of loop matrices thus transfers all height tests from any source to a target with full monodromy Lie algebra. [ComparisonInverseFinite](ZilberPink/ComparisonInverseFinite.lean) gives a common finite set of representatives for the single height test, the tests on all powers and arithmetic joint finiteness in any prescribed family of full systems of fixed rank on a fixed stable base. Exponents can still depend on the system and the power.
+
+The same transfer works for the [subpower bound on bits at arithmetic points in any selected subset](ZilberPink/ComparisonInverseBits.lean). There is an additional term logarithmic in the chart budget. [ComparisonInverseTests](ZilberPink/ComparisonInverseTests.lean) applies this to the rational point test. Interior jets and the escape condition are required of the full system. Only arithmetic points of the given input where its orbit dimension drops by at least two require a bit estimate. A different system may supply this estimate through a linear comparison of loop matrices or rational representations on a nonmeagre set. The quantitative estimate on that source and both jet conditions still have to be proved.
+
+### Reducing the point height estimate to varying punctured planes
+
+[QuadraticSliceAll](ZilberPink/QuadraticSliceAll.lean) chooses an algebraic
+origin and direction on any nonempty principal open of positive-dimensional
+complex affine space. Through every point `x` there is a regular map from a
+punctured plane, surjective on fundamental groups. Its formula is
+`q + n t u + t² (x − q − n u)`. The values at 0 and 1 are `q` and `x`.
+After rescaling, the quadratic coefficient is small enough for finitely many
+generating loops of the original line to deform inside the open set.
+[QuadraticSlicePoles](ZilberPink/QuadraticSlicePoles.lean) controls the field
+of the deleted parameters, and [QuadraticSliceBudget](ZilberPink/QuadraticSliceBudget.lean)
+bounds their number independently of `x`. For an arithmetic equation and
+a point of chart budget `k`, each deleted value has a degree and logarithmic
+height budget polynomial in `k`. The proof uses a dyadic dilation.
+
+[QuadraticSliceVariation](ZilberPink/QuadraticSliceVariation.lean) proves
+exact preservation of the intrinsic height at a point under regular
+pullback. Surjectivity on loops preserves full monodromy Lie, the generic
+orbit rank of a full variation, and the moving tests. Therefore at 0
+the pulled-back systems have a common splitting, polarization and exact
+integral monodromy subgroup. [QuadraticSliceHeight](ZilberPink/QuadraticSliceHeight.lean)
+formulates a uniform subpower bound on the logarithm of intrinsic height at
+1, restricted to moving variations and drops of orbit rank by at least two.
+[QuadraticSliceReduction](ZilberPink/QuadraticSliceReduction.lean)
+shows this *hypothesis* supplies the point height witnesses in all dimensions.
+The punctures and variations vary even for a single fixed original system.
+An estimate on each individual plane with uncontrolled constants does not
+give the required uniformity. The rational point test still requires both
+the interior jet test and the escape test on the original rational bases.
