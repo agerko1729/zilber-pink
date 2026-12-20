@@ -1,6 +1,9 @@
 import ZilberPink.BKUAlgebraicCases
 import ZilberPink.BKURelativeModels
-import ZilberPink.BKUFrozenExample
+import ZilberPink.BKUFieldExceptions
+import ZilberPink.BKUFieldOptimumFrozen
+import ZilberPink.BKUFieldPositiveIndex
+import ZilberPink.BKUFieldTraceMatch
 import ZilberPink.BKUMembership
 import ZilberPink.BKUSharp
 
@@ -71,6 +74,20 @@ open ZilberPink ZilberPink.Coordinates
 #check Fuchsian.Infinitesimal.TraceEvidence.integral_of_geometric
 #check BKU.of_summands_and_bands
 #print axioms BKU.of_summands_and_bands
+
+#check Variation.ArithmeticPatch.short_projector_iff
+#print axioms Variation.ArithmeticPatch.short_projector_iff
+#check FieldProjector.minimum_short
+#check Variation.ArithmeticPatch.leibnizLifts_iff_not_linearFailure
+#check Variation.ArithmeticPatch.LinearFailure.frequently_separated
+#check FieldProjector.allConjugatesMatch_iff
+#check Fuchsian.ArithmeticConnection.max_iff_allConjugatesMatch
+#check Legendre.Reciprocal.fixed_factor_projector_failure
+
+#print FieldProjector.LiftLinear
+#print BKU.ExceptionalDenominators
+#check BKU.iff_arithmetic_exceptions
+#print axioms BKU.iff_arithmetic_exceptions
 
 #print IntegralHodgeLocusConjecture
 #print LocusAtLevel

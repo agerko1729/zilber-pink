@@ -37,6 +37,8 @@ An alternative [arithmetic route](ZilberPink/BKUMain.lean) takes three premises 
 
 The [restricted criterion](ZilberPink/BKUBandRoute.lean) allows separate comparison systems for each required irreducible input. Its [extra arithmeticity requirements](ZilberPink/BKURelativeModels.lean) are explicit. A [horizontal summand of an arithmetic connection](CONNECTIONS.md) on a covering curve gives the trace condition. The [path estimate](SECTORS.md#marking-the-period-on-a-principal-affine-open) and a [coarse tensor bound](COMPARISON.md#precision-needed-to-distinguish-one-integral-hodge-tensor) are unconditional. The general existence of the summands and the finer estimates remain open.
 
+[A test on the arithmetic envelope of one point](FIELD.md) separates a local theorem from two uniform estimates. Given an arithmetic patch, the point Lie projector detects an orbit drop in orders strictly below the fourth power of the rank. [Over rational bases](ZilberPink/BKUFieldExceptions.lean) the point problem is equivalent to the algebraic-point pair estimate together with a uniform denominator bound wherever a first-order test of arithmetic linear relations is unavailable. Neither estimate is proved in general.
+
 ## Three choices of scope
 
 | Formulation | What Lean proves equivalent to it |
@@ -64,7 +66,8 @@ From the repository root, with [elan](https://github.com/leanprover/elan) instal
 ```sh
 cd lean
 lake exe cache get
-lake build ZilberPink.BKUAlgebraicCases ZilberPink.BKURelativeModels ZilberPink.BKUFrozenExample ZilberPink.BKUMembership ZilberPink.BKUSharp
+lake build ZilberPink.BKUAlgebraicCases ZilberPink.BKURelativeModels ZilberPink.BKUMembership ZilberPink.BKUSharp
+lake build ZilberPink.BKUFieldExceptions ZilberPink.BKUFieldOptimumFrozen ZilberPink.BKUFieldPositiveIndex ZilberPink.BKUFieldTraceMatch
 lake env lean -DwarningAsError=true CheckBKU.lean
 ```
 

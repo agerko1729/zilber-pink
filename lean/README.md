@@ -4,6 +4,8 @@
 
 [Lean proves an equivalence](ZilberPink/BKUMain.lean) with [one uniform denominator estimate](FACTORS.md) on pairs of irreducible moving systems. That estimate is open. The version also requiring a dominant algebraic period image at every level needs a separate existence theorem.
 
+[Orbit dimension on the arithmetic envelope of a point](FIELD.md) in a supplied arithmetic chart equals the minimum of the filtered ranks of projectors passing a finite derivative test. The minimum has no proved general bound on the size of a witness.
+
 **[Read the theorem and its hypotheses](THEOREM.md)** · [Inspect the Lean types](CheckBKU.lean) · [Build and replay](README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
 **[Correction to the arithmetic proof route](ARITHMETIC.md)**. Lean refutes a former hypothesis requiring comparisons on every stable weight-zero system. The corrected route requires finiteness on powers, which passes from the moving part to the whole system. [Separate estimates on chosen systems](ZilberPink/BKURelativeModels.lean) and [arithmetic connections on covering curves](CONNECTIONS.md) give more precise sufficient conditions. Their general proofs are missing.

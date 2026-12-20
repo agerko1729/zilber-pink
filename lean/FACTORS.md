@@ -4,6 +4,8 @@
 
 [The equivalence with the proper-map formulation](THEOREM.md) uses the same open estimate.
 
+An [alternative over rational bases](FIELD.md#return-to-zilberpink) requires the pair bound only for algebraic points, together with a different projector bound for specified nonalgebraic points.
+
 ## A uniform bound on one pair
 
 Let $B$ be the complement of the zero set of a nonzero complex polynomial in $d>0$ variables. Fix a list $L$ of distinct weight-zero polarized integral systems on $B$, of length at most $2(d+1)$. Each [factor](ZilberPink/IrredFactorsList.lean) has rationally irreducible monodromy, with full monodromy Lie algebra of dimension equal to its lattice rank. The factors have no monodromy invariants, have positive period dimension and have rank $3$, $6$ or at least $8$. The definition uses a common marking point. Rational irreducibility allows several simple ideals over $\mathbb C$. There is no upper bound on the rank.

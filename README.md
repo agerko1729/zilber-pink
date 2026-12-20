@@ -14,6 +14,8 @@
 
 **[Correction to the arithmetic proof route](lean/ARITHMETIC.md)**. Lean refutes a former hypothesis requiring comparisons on every stable weight-zero system. The corrected route requires finiteness on powers, which passes from the moving part to the whole system. [Separate estimates on chosen systems](lean/ZilberPink/BKURelativeModels.lean) and [arithmetic connections on covering curves](lean/CONNECTIONS.md) give more precise sufficient conditions. Their general proofs are missing.
 
+A [finite derivative test](lean/FIELD.md) detects loss of orbit dimension at one point relative to its arithmetic envelope, given an arithmetic chart. It uses one rational Lie projector in rank $r$ and orders strictly below $r^4$. It supplies no uniform denominator bound.
+
 | Unconditional result | Scope |
 | --- | --- |
 | [Finiteness in the proper-map formulation](lean/ZilberPink/BKUCases.lean) | Lattice rank at most three, constant periods, generic Hodge domain of dimension at most one, or full period dimension |

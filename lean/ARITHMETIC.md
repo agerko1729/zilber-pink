@@ -2,6 +2,8 @@
 
 **Zilber–Pink remains open in this library.** The [main equivalence](THEOREM.md) with the uniform projector estimate does not require arithmetic charts or descent. This page explains a correction to a different route, closer to §§7–9 of the [conditional manuscript](../main.tex).
 
+[A local theorem on the point’s arithmetic envelope](FIELD.md) gives a different route. A relative orbit drop forces failure of a first-order arithmetic relation in one transported projector. Allowing exceptions with uniformly bounded denominators gives an [exact reformulation of the rational point problem](ZilberPink/BKUFieldExceptions.lean).
+
 ## Correction to the power hypothesis
 
 [Lean proves `¬ ArithmeticPowerComparisons`](ZilberPink/BKUPowerObstruction.lean). Through [commit e8ed7ac](https://github.com/agerko1729/zilber-pink/blob/e8ed7acd44b5182672dd6efd1d0b47d4b886d2fa/lean/ZilberPink/AtypicalLocusResidual.lean#L34-L46), one reduction required height, interior and boundary comparisons for **every** weight-zero variation on a base stable over the algebraic numbers. Its implication was vacuous. The [manuscript, §8](../main.tex#L4690-L4712) asks for systems with specified path-geometric presentations. The formal counterexamples below have no such presentation supplied. They refute the unrestricted quantifier in the old Lean reduction. They give no counterexample to the manuscript’s restricted estimates or to Zilber–Pink.

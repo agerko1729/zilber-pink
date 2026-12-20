@@ -129,6 +129,13 @@ import ZilberPink.BBTSquareFull
 import ZilberPink.BKUAlgebraicCases
 import ZilberPink.BKUArithmeticRoute
 import ZilberPink.BKUDetectorInput
+import ZilberPink.BKUFieldExact
+import ZilberPink.BKUFieldExceptions
+import ZilberPink.BKUFieldLineSum
+import ZilberPink.BKUFieldOptimumFrozen
+import ZilberPink.BKUFieldPositiveIndex
+import ZilberPink.BKUFieldSingleton
+import ZilberPink.BKUFieldTraceMatch
 import ZilberPink.BKUFrozenExample
 import ZilberPink.BKUMembership
 import ZilberPink.BKUPathComparisons

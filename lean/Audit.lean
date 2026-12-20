@@ -146,6 +146,189 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.ProjectiveModel.FieldProjection
+#print ZilberPink.Coordinates.CovariantRow.Frame
+#print ZilberPink.Coordinates.CovariantRow.Equation
+#print ZilberPink.Coordinates.CovariantRow.Equation.Solution
+#print ZilberPink.Coordinates.Variation.gradingVector
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch.transported
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch.ShortSlots
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch.LinearFailure
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch.LinearPersistence
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch.HasLeibnizLifts
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch.FirstOrderMatch
+#print ZilberPink.Coordinates.Variation.ArithmeticPatch.AllConjugatesMatch
+#print ZilberPink.Coordinates.FieldRelation.Lifts
+#print ZilberPink.Coordinates.FieldRelation.Consistent
+#print ZilberPink.Coordinates.FieldTransport.Coherent
+#print ZilberPink.Coordinates.FieldTransport.FirstOrderReal
+#print ZilberPink.Coordinates.FieldTransport.Parallel
+#print ZilberPink.Coordinates.FieldProjector.Candidate
+#print ZilberPink.Coordinates.FieldProjector.Candidate.rank
+#print ZilberPink.Coordinates.FieldProjector.LinearAt
+#print ZilberPink.Coordinates.FieldProjector.LiftLinear
+#print ZilberPink.Coordinates.BKU.ProjectorConsistency
+#print ZilberPink.Coordinates.BKU.ExceptionalDenominators
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_fieldProjection
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_fieldProjection
+#check ZilberPink.Coordinates.CovariantRow.Frame.mem_short
+#print axioms ZilberPink.Coordinates.CovariantRow.Frame.mem_short
+#check ZilberPink.Coordinates.CovariantRow.speed
+#print axioms ZilberPink.Coordinates.CovariantRow.speed
+#check ZilberPink.Coordinates.CovariantRow.Equation.word_center
+#print axioms ZilberPink.Coordinates.CovariantRow.Equation.word_center
+#check ZilberPink.Coordinates.CovariantRow.Equation.iterate_pair
+#print axioms ZilberPink.Coordinates.CovariantRow.Equation.iterate_pair
+#check ZilberPink.Coordinates.CovariantRow.Equation.vanishes_iff_short
+#print axioms ZilberPink.Coordinates.CovariantRow.Equation.vanishes_iff_short
+#check ZilberPink.Coordinates.CovariantRow.Equation.crossing
+#print axioms ZilberPink.Coordinates.CovariantRow.Equation.crossing
+#check ZilberPink.Coordinates.Variation.gradingVector_rational
+#print axioms ZilberPink.Coordinates.Variation.gradingVector_rational
+#check ZilberPink.Coordinates.Variation.gradingVector_piece
+#print axioms ZilberPink.Coordinates.Variation.gradingVector_piece
+#check ZilberPink.Coordinates.Variation.gradingVector_persists_iff
+#print axioms ZilberPink.Coordinates.Variation.gradingVector_persists_iff
+#check ZilberPink.Coordinates.Variation.arithmeticSpecials_iff_point_envelope
+#print axioms ZilberPink.Coordinates.Variation.arithmeticSpecials_iff_point_envelope
+#check ZilberPink.Coordinates.Variation.arithmeticSpecials_iff_short
+#print axioms ZilberPink.Coordinates.Variation.arithmeticSpecials_iff_short
+#check ZilberPink.Coordinates.Variation.arithmeticSpecials_iff_surjective
+#print axioms ZilberPink.Coordinates.Variation.arithmeticSpecials_iff_surjective
+#check ZilberPink.Coordinates.Variation.point_envelope_pullback
+#print axioms ZilberPink.Coordinates.Variation.point_envelope_pullback
+#check ZilberPink.Coordinates.Variation.rank_eq_of_represented
+#print axioms ZilberPink.Coordinates.Variation.rank_eq_of_represented
+#check ZilberPink.Coordinates.Variation.optimum_envelope_gap
+#print axioms ZilberPink.Coordinates.Variation.optimum_envelope_gap
+#check ZilberPink.Coordinates.Variation.exists_optimum_projector_failure
+#print axioms ZilberPink.Coordinates.Variation.exists_optimum_projector_failure
+#check ZilberPink.Coordinates.PairDrop.arithmetic_iff_point_envelope
+#print axioms ZilberPink.Coordinates.PairDrop.arithmetic_iff_point_envelope
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.shortSlots_iff
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.shortSlots_iff
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.short_projector_iff
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.short_projector_iff
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.projector_crossing
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.projector_crossing
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.projector_linearFailure
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.projector_linearFailure
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.rank_eq_of_linear
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.rank_eq_of_linear
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.LinearFailure.integer
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.LinearFailure.integer
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.LinearFailure.non_tangent
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.LinearFailure.non_tangent
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.LinearFailure.frequently_separated
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.LinearFailure.frequently_separated
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.linearPersistence_iff
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.linearPersistence_iff
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.leibnizLifts_iff_consistent
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.leibnizLifts_iff_consistent
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.leibnizLift_of_not_linearFailure
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.leibnizLift_of_not_linearFailure
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.leibnizLifts_iff_not_linearFailure
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.leibnizLifts_iff_not_linearFailure
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.rank_eq_of_leibnizLifts
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.rank_eq_of_leibnizLifts
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.FirstOrderMatch.not_failure
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.FirstOrderMatch.not_failure
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.FirstOrderReal.not_failure
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.FirstOrderReal.not_failure
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.FirstOrderReal.exactMatch
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.FirstOrderReal.exactMatch
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.FirstOrderReal.firstOrderMatch
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.FirstOrderReal.firstOrderMatch
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.AllConjugatesMatch.firstOrderReal
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.AllConjugatesMatch.firstOrderReal
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.allConjugatesMatch_iff_regular
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.allConjugatesMatch_iff_regular
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.firstOrderMatch_of_algebraic
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.firstOrderMatch_of_algebraic
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.firstOrderReal_iff_of_algebraic
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.firstOrderReal_iff_of_algebraic
+#check ZilberPink.Coordinates.Variation.ArithmeticPatch.allConjugatesMatch_iff_of_normalized
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPatch.allConjugatesMatch_iff_of_normalized
+#check ZilberPink.Coordinates.FieldRelation.lifts_iff_consistent
+#print axioms ZilberPink.Coordinates.FieldRelation.lifts_iff_consistent
+#check ZilberPink.Coordinates.FieldRelation.consistent_iff_polynomial
+#print axioms ZilberPink.Coordinates.FieldRelation.consistent_iff_polynomial
+#check ZilberPink.Coordinates.FieldTransport.FirstOrderReal.algebraic_over_tuple
+#print axioms ZilberPink.Coordinates.FieldTransport.FirstOrderReal.algebraic_over_tuple
+#check ZilberPink.Coordinates.FieldTransport.firstOrderReal_iff_algebraic_horizontal
+#print axioms ZilberPink.Coordinates.FieldTransport.firstOrderReal_iff_algebraic_horizontal
+#check ZilberPink.Coordinates.FieldTransport.firstOrderReal_iff_algebraic_column
+#print axioms ZilberPink.Coordinates.FieldTransport.firstOrderReal_iff_algebraic_column
+#check ZilberPink.Coordinates.FieldTransport.firstOrderReal_iff_parallel
+#print axioms ZilberPink.Coordinates.FieldTransport.firstOrderReal_iff_parallel
+#check ZilberPink.Coordinates.FieldTransport.Parallel.exactMatch
+#print axioms ZilberPink.Coordinates.FieldTransport.Parallel.exactMatch
+#check ZilberPink.Specialization.conjugate_append_near
+#print axioms ZilberPink.Specialization.conjugate_append_near
+#check ZilberPink.Specialization.Chart.frequently_conjugate
+#print axioms ZilberPink.Specialization.Chart.frequently_conjugate
+#check ZilberPink.Specialization.Chart.exists_append_projection
+#print axioms ZilberPink.Specialization.Chart.exists_append_projection
+#check ZilberPink.Coordinates.FieldProjector.Candidate.rank_bound
+#print axioms ZilberPink.Coordinates.FieldProjector.Candidate.rank_bound
+#check ZilberPink.Coordinates.FieldProjector.minimum_short
+#print axioms ZilberPink.Coordinates.FieldProjector.minimum_short
+#check ZilberPink.Coordinates.FieldProjector.rank_le_of_linear
+#print axioms ZilberPink.Coordinates.FieldProjector.rank_le_of_linear
+#check ZilberPink.Coordinates.FieldProjector.rank_le_of_match
+#print axioms ZilberPink.Coordinates.FieldProjector.rank_le_of_match
+#check ZilberPink.Coordinates.FieldProjector.rank_le_of_leibnizLifts
+#print axioms ZilberPink.Coordinates.FieldProjector.rank_le_of_leibnizLifts
+#check ZilberPink.Coordinates.FieldProjector.Candidate.trace_normalization
+#print axioms ZilberPink.Coordinates.FieldProjector.Candidate.trace_normalization
+#check ZilberPink.Coordinates.FieldProjector.allConjugatesMatch_iff
+#print axioms ZilberPink.Coordinates.FieldProjector.allConjugatesMatch_iff
+#check ZilberPink.Coordinates.FieldProjector.firstOrderMatch_iff_of_mem
+#print axioms ZilberPink.Coordinates.FieldProjector.firstOrderMatch_iff_of_mem
+#check ZilberPink.Coordinates.FieldProjector.linearAt_iff_leibnizLifts
+#print axioms ZilberPink.Coordinates.FieldProjector.linearAt_iff_leibnizLifts
+#check ZilberPink.Coordinates.FieldProjector.LinearAt.bound
+#print axioms ZilberPink.Coordinates.FieldProjector.LinearAt.bound
+#check ZilberPink.Coordinates.FieldProjector.LiftLinear.bound
+#print axioms ZilberPink.Coordinates.FieldProjector.LiftLinear.bound
+#check ZilberPink.Coordinates.BKU.ProjectorConsistency.pointBound
+#print axioms ZilberPink.Coordinates.BKU.ProjectorConsistency.pointBound
+#check ZilberPink.Coordinates.BKU.ProjectorConsistency.exceptions
+#print axioms ZilberPink.Coordinates.BKU.ProjectorConsistency.exceptions
+#check ZilberPink.Coordinates.BKU.iff_arithmetic_of_consistency
+#print axioms ZilberPink.Coordinates.BKU.iff_arithmetic_of_consistency
+#check ZilberPink.Coordinates.BKU.iff_arithmetic_of_realizations_consistency
+#print axioms ZilberPink.Coordinates.BKU.iff_arithmetic_of_realizations_consistency
+#check ZilberPink.Coordinates.BKU.ExceptionalDenominators.nonDense
+#print axioms ZilberPink.Coordinates.BKU.ExceptionalDenominators.nonDense
+#check ZilberPink.Coordinates.BKU.rational_iff_exceptions
+#print axioms ZilberPink.Coordinates.BKU.rational_iff_exceptions
+#check ZilberPink.Coordinates.BKU.iff_arithmetic_exceptions
+#print axioms ZilberPink.Coordinates.BKU.iff_arithmetic_exceptions
+#check ZilberPink.Coordinates.AffineLine.transported_projector_two
+#print axioms ZilberPink.Coordinates.AffineLine.transported_projector_two
+#check ZilberPink.Coordinates.AffineLine.allConjugatesMatch_two
+#print axioms ZilberPink.Coordinates.AffineLine.allConjugatesMatch_two
+#check ZilberPink.Fuchsian.ArithmeticConnection.exists_patch_of_full
+#print axioms ZilberPink.Fuchsian.ArithmeticConnection.exists_patch_of_full
+#check ZilberPink.Fuchsian.exists_patch_of_rank_le_three
+#print axioms ZilberPink.Fuchsian.exists_patch_of_rank_le_three
+#check ZilberPink.Fuchsian.exists_patch_sum_of_rank_le_three
+#print axioms ZilberPink.Fuchsian.exists_patch_sum_of_rank_le_three
+#check ZilberPink.Fuchsian.Realization.near_conjugate_normalizer
+#print axioms ZilberPink.Fuchsian.Realization.near_conjugate_normalizer
+#check ZilberPink.Fuchsian.ArithmeticConnection.max_iff_allConjugatesMatch
+#print axioms ZilberPink.Fuchsian.ArithmeticConnection.max_iff_allConjugatesMatch
+#check ZilberPink.Fuchsian.exists_patch_matching_three
+#print axioms ZilberPink.Fuchsian.exists_patch_matching_three
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.exists_patch_matching_moving
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.exists_patch_matching_moving
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.exists_patch_matching_full
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.exists_patch_matching_full
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.matching_of_commensurable
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.matching_of_commensurable
+#check ZilberPink.Legendre.Reciprocal.fixed_factor_projector_failure
+#print axioms ZilberPink.Legendre.Reciprocal.fixed_factor_projector_failure
 #print ZilberPink.Coordinates.StablePowerFiniteness
 #print ZilberPink.Coordinates.CurveAndHigherPowers
 #print ZilberPink.Coordinates.BKU.RelativeComparisons
