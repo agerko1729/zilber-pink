@@ -1,5 +1,7 @@
 # Filtered connections on a punctured line
 
+[Arithmetic descent](RIGIDITY.md) for the moving Lie system on a line punctured at algebraic numbers is equivalent to descent of its underlying connection. A sufficient condition is irreducibility and positive rigidity index for the **original** complex monodromy. General unfiltered descent remains unproved in Lean.
+
 [Variation.exists_regular_realization](ZilberPink/PlaneVariationExistence.lean) supplies a frame for **every** variation in the library on the complex line minus a finite set $P$. The connection matrix has entries in $\mathbb C[z,1/\prod_{p\in P}(z-p)]$. At every deleted point and at infinity a meromorphic change of frame gives a logarithmic system. All filtration steps are coordinate subspaces in the same global frame. The [degree estimates](#uniform-numerator-degrees-and-arithmetic-conjugation) below give a bounded choice of equations. The existence of a frame over the algebraic numbers still requires an additional comparison.
 
 [PlaneVariationComparison](ZilberPink/PlaneVariationComparison.lean) compares two global frames constructed on the logarithmic extensions. Given a rational filtered flat identification, the gauge and its inverse on the punctured line are represented by polynomial matrices. This relies on using compatible residues on **both** sides.

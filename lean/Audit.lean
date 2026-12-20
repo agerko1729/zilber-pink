@@ -146,6 +146,229 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Fuchsian.Infinitesimal.Equations.parameterClosure
+#print ZilberPink.Fuchsian.Infinitesimal.Equations.FilteredData
+#print ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.HodgeChart
+#print ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.HasPresentationChart
+#print ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.BettiLevel
+#print ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.StableEnds
+#print ZilberPink.Fuchsian.RealizedFamily.PolarizedRealization
+#print ZilberPink.Fuchsian.RealizedFamily.EveryPolar
+#print ZilberPink.Fuchsian.ArithmeticConnection
+#check ZilberPink.Coordinates.FreeCoordinates.frequently_saturated
+#print axioms ZilberPink.Coordinates.FreeCoordinates.frequently_saturated
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.variation_free_leaves
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.variation_free_leaves
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.observed_separation
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.observed_separation
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.filtered_presentation
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.filtered_presentation
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.filtered_iff
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.filtered_iff
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.variation_leaves
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.variation_leaves
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.BettiLevel.realized_iff
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.BettiLevel.realized_iff
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.HodgeChart.central_realized
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.HodgeChart.central_realized
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.HodgeChart.compact
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.HodgeChart.compact
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.HodgeChart.ends_iff
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.HodgeChart.ends_iff
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.HodgeChart.level_closure
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.HodgeChart.level_closure
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.HodgeChart.separated
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.HodgeChart.separated
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.exists_hodge_chart
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.Filtered.exists_hodge_chart
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.ArithmeticLeaves.closure_eq
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.ArithmeticLeaves.closure_eq
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.reframe_approx
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.reframe_approx
+#check ZilberPink.Fuchsian.RealizedFamily.PositiveSystem.exists_variation
+#print axioms ZilberPink.Fuchsian.RealizedFamily.PositiveSystem.exists_variation
+#check ZilberPink.Fuchsian.RealizedFamily.Matches.criterion
+#print axioms ZilberPink.Fuchsian.RealizedFamily.Matches.criterion
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.algebraic_value_budget
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.algebraic_value_budget
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_small_point
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.exists_small_point
+#check ZilberPink.Coordinates.Variation.IsElliptic.point_height
+#print axioms ZilberPink.Coordinates.Variation.IsElliptic.point_height
+#check ZilberPink.Coordinates.Variation.ArithmeticPointHeightBound.optimal_of_period_le_one
+#print axioms ZilberPink.Coordinates.Variation.ArithmeticPointHeightBound.optimal_of_period_le_one
+#check ZilberPink.Legendre.Factors.ellipticSum_zero_bases
+#print axioms ZilberPink.Legendre.Factors.ellipticSum_zero_bases
+#check ZilberPink.Legendre.Factors.ellipticSum_zero_height
+#print axioms ZilberPink.Legendre.Factors.ellipticSum_zero_height
+#check ZilberPink.Legendre.Factors.ellipticSum_optimalHeightBound
+#print axioms ZilberPink.Legendre.Factors.ellipticSum_optimalHeightBound
+#check ZilberPink.ArithmeticOrbit.degree_of_closed_graphs
+#print axioms ZilberPink.ArithmeticOrbit.degree_of_closed_graphs
+#check ZilberPink.Legendre.IsogenyHeight.transcendental_index_of_closed_graphs
+#print axioms ZilberPink.Legendre.IsogenyHeight.transcendental_index_of_closed_graphs
+#check ZilberPink.Legendre.IsogenyHeight.ellipticSum_cost
+#print axioms ZilberPink.Legendre.IsogenyHeight.ellipticSum_cost
+#check ZilberPink.Legendre.IsogenyHeight.ellipticSum_height_of_determinants
+#print axioms ZilberPink.Legendre.IsogenyHeight.ellipticSum_height_of_determinants
+#check ZilberPink.Fuchsian.Physical.kernel_of_positive
+#print axioms ZilberPink.Fuchsian.Physical.kernel_of_positive
+#check ZilberPink.Fuchsian.Physical.comparison_of_similar
+#print axioms ZilberPink.Fuchsian.Physical.comparison_of_similar
+#check ZilberPink.Fuchsian.Physical.comparison_conjugate
+#print axioms ZilberPink.Fuchsian.Physical.comparison_conjugate
+#check ZilberPink.Fuchsian.Physical.codim_log
+#print axioms ZilberPink.Fuchsian.Physical.codim_log
+#check ZilberPink.Fuchsian.Physical.codim_meridian
+#print axioms ZilberPink.Fuchsian.Physical.codim_meridian
+#check ZilberPink.Fuchsian.Physical.cost_eq_local
+#print axioms ZilberPink.Fuchsian.Physical.cost_eq_local
+#check ZilberPink.Fuchsian.Physical.positive_iff_index
+#print axioms ZilberPink.Fuchsian.Physical.positive_iff_index
+#check ZilberPink.Fuchsian.Physical.arithmetic_of_index
+#print axioms ZilberPink.Fuchsian.Physical.arithmetic_of_index
+#check ZilberPink.Fuchsian.Physical.arithmetic_rank_two
+#print axioms ZilberPink.Fuchsian.Physical.arithmetic_rank_two
+#check ZilberPink.Fuchsian.Physical.arithmetic_filtered_of_index
+#print axioms ZilberPink.Fuchsian.Physical.arithmetic_filtered_of_index
+#check ZilberPink.Fuchsian.Physical.arithmetic_moving_of_index
+#print axioms ZilberPink.Fuchsian.Physical.arithmetic_moving_of_index
+#check ZilberPink.Coordinates.HiggsGerm.Section.flat
+#print axioms ZilberPink.Coordinates.HiggsGerm.Section.flat
+#check ZilberPink.Coordinates.HiggsGerm.Section.log_maximum
+#print axioms ZilberPink.Coordinates.HiggsGerm.Section.log_maximum
+#check ZilberPink.Coordinates.HiggsGerm.Field.transport
+#print axioms ZilberPink.Coordinates.HiggsGerm.Field.transport
+#check ZilberPink.Coordinates.HiggsGerm.endVanishing_of_full
+#print axioms ZilberPink.Coordinates.HiggsGerm.endVanishing_of_full
+#check ZilberPink.Coordinates.HiggsGerm.endVanishing_of_irreducible
+#print axioms ZilberPink.Coordinates.HiggsGerm.endVanishing_of_irreducible
+#check ZilberPink.Coordinates.HiggsGerm.TameAt.estimate
+#print axioms ZilberPink.Coordinates.HiggsGerm.TameAt.estimate
+#check ZilberPink.Fuchsian.Realization.preserves_of_infinitesimal
+#print axioms ZilberPink.Fuchsian.Realization.preserves_of_infinitesimal
+#check ZilberPink.ArithmeticDerivation.detects
+#print axioms ZilberPink.ArithmeticDerivation.detects
+#check ZilberPink.ArithmeticDerivation.invariant_upper
+#print axioms ZilberPink.ArithmeticDerivation.invariant_upper
+#check ZilberPink.ArithmeticDerivation.approximate_upper
+#print axioms ZilberPink.ArithmeticDerivation.approximate_upper
+#check ZilberPink.ArithmeticDerivation.FieldComparison.tame
+#print axioms ZilberPink.ArithmeticDerivation.FieldComparison.tame
+#check ZilberPink.ArithmeticDerivation.ArithmeticComparison.vector
+#print axioms ZilberPink.ArithmeticDerivation.ArithmeticComparison.vector
+#check ZilberPink.Fuchsian.ArithmeticConnection.filtered
+#print axioms ZilberPink.Fuchsian.ArithmeticConnection.filtered
+#check ZilberPink.Fuchsian.FilteredLine.arithmetic_iff_connection
+#print axioms ZilberPink.Fuchsian.FilteredLine.arithmetic_iff_connection
+#check ZilberPink.Fuchsian.Physical.filtered_of_index
+#print axioms ZilberPink.Fuchsian.Physical.filtered_of_index
+#check ZilberPink.Fuchsian.Physical.moving_of_index
+#print axioms ZilberPink.Fuchsian.Physical.moving_of_index
+#check ZilberPink.Fuchsian.Physical.filtered_rank_two
+#print axioms ZilberPink.Fuchsian.Physical.filtered_rank_two
+#check ZilberPink.Fuchsian.Retract.of_regular
+#print axioms ZilberPink.Fuchsian.Retract.of_regular
+#check ZilberPink.Fuchsian.ArithmeticConnection.retract
+#print axioms ZilberPink.Fuchsian.ArithmeticConnection.retract
+#check ZilberPink.Fuchsian.ArithmeticConnection.presentation
+#print axioms ZilberPink.Fuchsian.ArithmeticConnection.presentation
+#check ZilberPink.Fuchsian.Physical.moving_of_original_index
+#print axioms ZilberPink.Fuchsian.Physical.moving_of_original_index
+#check ZilberPink.Fuchsian.Physical.both_of_original_index
+#print axioms ZilberPink.Fuchsian.Physical.both_of_original_index
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.partial_image_equation
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.partial_image_equation
+#check ZilberPink.Coordinates.Variation.LocalHodgeQuotient.of_pointwise
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeQuotient.of_pointwise
+#check ZilberPink.Legendre.IsogenyHeight.moving_correspondence
+#print axioms ZilberPink.Legendre.IsogenyHeight.moving_correspondence
+#check ZilberPink.Legendre.IsogenyHeight.ellipticSum_cost_of_frozen
+#print axioms ZilberPink.Legendre.IsogenyHeight.ellipticSum_cost_of_frozen
+#check ZilberPink.Legendre.IsogenyHeight.ellipticSum_subvariety_bases
+#print axioms ZilberPink.Legendre.IsogenyHeight.ellipticSum_subvariety_bases
+#check ZilberPink.Legendre.IsogenyHeight.ellipticSum_full_bases
+#print axioms ZilberPink.Legendre.IsogenyHeight.ellipticSum_full_bases
+#check ZilberPink.Legendre.IsogenyHeight.optimalHeightBound_of_relative_dimension
+#print axioms ZilberPink.Legendre.IsogenyHeight.optimalHeightBound_of_relative_dimension
+#check ZilberPink.Legendre.IsogenyHeight.ellipticSum_numerical_height
+#print axioms ZilberPink.Legendre.IsogenyHeight.ellipticSum_numerical_height
+#check ZilberPink.Legendre.IsogenyHeight.FrozenMatchBits.witnesses
+#print axioms ZilberPink.Legendre.IsogenyHeight.FrozenMatchBits.witnesses
+#check ZilberPink.Legendre.IsogenyHeight.ellipticSum_finite_descent_of_bits
+#print axioms ZilberPink.Legendre.IsogenyHeight.ellipticSum_finite_descent_of_bits
+#check ZilberPink.Fuchsian.BoundaryFamily.Data.Regular.branch
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.Data.Regular.branch
+#check ZilberPink.Fuchsian.BoundaryFamily.Reach.gram
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.Reach.gram
+#check ZilberPink.Fuchsian.BoundaryFamily.Reach.isotropic
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.Reach.isotropic
+#check ZilberPink.Fuchsian.BoundaryFamily.betti_change
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.betti_change
+#check ZilberPink.Fuchsian.BoundaryFamily.central_polar
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.central_polar
+#check ZilberPink.Fuchsian.BoundaryFamily.Data.Regular.compact
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.Data.Regular.compact
+#check ZilberPink.Fuchsian.BoundaryFamily.constant_returns
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.constant_returns
+#check ZilberPink.Fuchsian.BoundaryFamily.Data.Regular.comparison
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.Data.Regular.comparison
+#check ZilberPink.Fuchsian.BoundaryFamily.Motion.exists_links
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.Motion.exists_links
+#check ZilberPink.Fuchsian.BoundaryFamily.nilpotent_fixed
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.nilpotent_fixed
+#check ZilberPink.Fuchsian.BoundaryFamily.ramified_pencil
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.ramified_pencil
+#check ZilberPink.Fuchsian.BoundaryFamily.cyclic_mark
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.cyclic_mark
+#check ZilberPink.Fuchsian.BoundaryFamily.central_pencil
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.central_pencil
+#check ZilberPink.Fuchsian.BoundaryFamily.EndTest.local_polar
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.EndTest.local_polar
+#check ZilberPink.Fuchsian.BoundaryFamily.TestedEnds.global_polar
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.TestedEnds.global_polar
+#check ZilberPink.Fuchsian.BoundaryFamily.logGauge_equation
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.logGauge_equation
+#check ZilberPink.Fuchsian.BoundaryFamily.Normal.exists_comparison
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.Normal.exists_comparison
+#check ZilberPink.Fuchsian.BoundaryFamily.exists_residue_polynomials
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.exists_residue_polynomials
+#check ZilberPink.Fuchsian.BoundaryFamily.cyclic_comparison
+#print axioms ZilberPink.Fuchsian.BoundaryFamily.cyclic_comparison
+#check ZilberPink.Coordinates.BoundaryPositivity.eventually_polarized
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.eventually_polarized
+#check ZilberPink.Coordinates.BoundaryPositivity.compact_propagation
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.compact_propagation
+#check ZilberPink.Coordinates.BoundaryPositivity.weighted_limit
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.weighted_limit
+#check ZilberPink.Coordinates.BoundaryPositivity.flag_limit
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.flag_limit
+#check ZilberPink.Coordinates.BoundaryPositivity.restore_limit
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.restore_limit
+#check ZilberPink.Coordinates.BoundaryPositivity.polarized_limit
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.polarized_limit
+#check ZilberPink.Coordinates.BoundaryPositivity.analytic_radius
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.analytic_radius
+#check ZilberPink.Coordinates.BoundaryPositivity.logDisk_radius
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.logDisk_radius
+#check ZilberPink.Coordinates.BoundaryPositivity.zero_extension
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.zero_extension
+#check ZilberPink.Coordinates.BoundaryPositivity.nilpotent_orbit
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.nilpotent_orbit
+#check ZilberPink.Coordinates.BoundaryPositivity.removable_isomorphism
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.removable_isomorphism
+#check ZilberPink.Coordinates.BoundaryPositivity.Comparisons.residue_gauge
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.Comparisons.residue_gauge
+#check ZilberPink.Coordinates.BoundaryPositivity.weight_eq_level
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.weight_eq_level
+#check ZilberPink.Coordinates.BoundaryPositivity.Comparisons.positive
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.Comparisons.positive
+#check ZilberPink.Coordinates.BoundaryPositivity.exists_marked_comparisons
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.exists_marked_comparisons
+#check ZilberPink.Coordinates.BoundaryPositivity.stratum_regular
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.stratum_regular
+#check ZilberPink.Coordinates.BoundaryPositivity.Comparisons.positive_on_leaf
+#print axioms ZilberPink.Coordinates.BoundaryPositivity.Comparisons.positive_on_leaf
 #print ZilberPink.Coordinates.Variation.IsElliptic
 #print ZilberPink.Fuchsian.FilteredLine.SectionJets.FiniteSampleRatios
 #print ZilberPink.Fuchsian.Infinitesimal.Framed

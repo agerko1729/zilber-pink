@@ -35,7 +35,13 @@ variable [IrreducibleSpace X] {f : X → Vec m} (hM : M.StableOverAlgebraics)
     (hx : M.AvoidsTests L u j Z x)
 include hM hf hu hk hz hx
 
-theorem AvoidsTests.image_locus (N : Locus.MaximalSystem L u (f ∘ x)) :
+omit hf in
+theorem AvoidsTests.image_locus_of_low_graph
+    (hg : ∀ i {z : ℕ → Vec (m+n)} (G : Locus.MaximalSystem L u z) (b : Fin (n+1) ↪ Fin (m+n)),
+      (∀ᶠ a in (L : Filter ℕ), M.rep (x a) j ≠ 0 ∧ z a ∘ b = Fin.cons (f (x a) i) (M.chart j (x a))) →
+      ∀ᶠ a in (L : Filter ℕ), ∀ t ∈ PrimeChart.locus (G.prime a), ∀ y,
+        M.rep y j ≠ 0 → Fin.tail (t ∘ b) = M.chart j y → t (b 0) = f y i)
+    (N : Locus.MaximalSystem L u (f ∘ x)) :
     ∀ᶠ a in (L : Filter ℕ), ∀ᶠ w in 𝓝 (f (x a)), w ∈ PrimeChart.locus (N.prime a) → w ∈ f '' (Z a : Set X) := by
   classical
   let E := fun a => M.chartRelations (Z a) j ((k a+1)^2)
@@ -62,7 +68,7 @@ theorem AvoidsTests.image_locus (N : Locus.MaximalSystem L u (f ∘ x)) :
     have ht : ∀ᶠ a in (L : Filter ℕ), M.rep (x a) j ≠ 0 ∧ t a ∘ b = Fin.cons (f (x a) i) (M.chart j (x a)) := by
       filter_upwards [hx.mem] with a ha
       exact ⟨ha.2,by rw [hb,hr,show t a (l i) = f (x a) i from congrFun (hl a) i]⟩
-    filter_upwards [(hf i).low_graph hu G b ht] with a he w hw y hy heq
+    filter_upwards [hg i G b ht] with a he w hw y hy heq
     exact he w hw y hy (by rw [hb,Fin.tail_cons,heq])
   have hc : Continuous (fun w : Vec (m+n) => w ∘ r) := continuous_pi fun i => continuous_apply (r i)
   filter_upwards [hx.mem,hx.prime_eq B hu hM hE hm,onto_of_eq G N l hu (funext fun a => (hl a).symm),
@@ -78,6 +84,10 @@ theorem AvoidsTests.image_locus (N : Locus.MaximalSystem L u (f ∘ x)) :
   obtain ⟨v,hv,hvG,rfl⟩ := hw hn
   obtain ⟨y,hy,hyj,he⟩ := hv (fun p h => (eval_rename _ _ _).symm.trans (hvG _ (hG p (hB.symm ▸ h))))
   exact ⟨y,hy,funext fun i => (hg i v hvG y hyj he.symm).symm⟩
+
+theorem AvoidsTests.image_locus (N : Locus.MaximalSystem L u (f ∘ x)) :
+    ∀ᶠ a in (L : Filter ℕ), ∀ᶠ w in 𝓝 (f (x a)), w ∈ PrimeChart.locus (N.prime a) → w ∈ f '' (Z a : Set X) := by
+  exact AvoidsTests.image_locus_of_low_graph hM hu hk hz hx (fun i {_} G b h => (hf i).low_graph hu G b h) N
 
 theorem AvoidsTests.image_equation (he : ∀ᶠ a in (L : Filter ℕ), f '' (Z a : Set X) ∉ 𝓝 (f (x a))) :
     ∀ᶠ a in (L : Filter ℕ), ∃ p ∈ tests (Fin m) (u a), p ≠ 0 ∧ eval (f (x a)) p = 0 := by

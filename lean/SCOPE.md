@@ -1,5 +1,9 @@
 # What the Lean files establish
 
+[Arithmetic descent](RIGIDITY.md) for the moving Lie system on a line punctured at algebraic numbers is equivalent to descent of its underlying connection. A sufficient condition is irreducibility and positive rigidity index for the **original** complex monodromy. General unfiltered descent remains unproved in Lean.
+
+[Filtered families](LEAVES.md#from-a-level-to-a-variation) through any integral variation on a punctured line carry a joint level of monodromy and the polarization form. Lean constructs nearby variations given positivity, and proves quantitative separation relative to the original parameter given a suitable arithmetic point on the level. Existence of such a point remains open.
+
 **[Two singleton criteria](POINTS.md).** On complex affine opens the library’s analytic conjecture is equivalent to finiteness of maximal atypical singletons for embedded weight-one systems. On rational affine opens finiteness of optimal singletons suffices for all complex closed inputs on arithmetic bases. A separate [pointwise matching hypothesis](ZilberPink/PointRealizationTest.lean) would extend the rational result to general complex bases. The singleton estimates and the matching hypothesis remain open.
 
 **An open point test equivalent to the library’s analytic conjecture.** [Closed period embeddings in weight one](EMBEDDED.md) suffice for universal analytic finiteness. The test asks for one nonzero polynomial per system, independent of any height cutoff. The proof allows arbitrary integer Hodge indices. Lean also proves that universal finiteness for all supplied algebraic period factorizations is equivalent to analytic finiteness, without assuming existence of such a factorization for each system.

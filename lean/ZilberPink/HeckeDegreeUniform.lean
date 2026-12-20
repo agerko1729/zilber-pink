@@ -67,6 +67,15 @@ private theorem uniform_generic (hM : M.StableOverAlgebraics)
   obtain ⟨a,ha⟩ := (h hu hk hz ha hp).exists
   exact ht a ha
 
+theorem uniform_avoiding_generic (hM : M.StableOverAlgebraics)
+    (P : Subvariety X → X → Prop) (T : Subvariety X → X → ℕ → Prop)
+    (h : ∀ {L : Ultrafilter ℕ} {u k : ℕ → ℕ} {Z : ℕ → Subvariety X} {x : ℕ → X} {j : Fin n},
+      Tendsto u (L : Filter ℕ) atTop → Subpower L k u → (∀ a, Z a ∈ M.chartBounded (k a)) →
+        M.AvoidsTests L u j Z x → (∀ a, P (Z a) (x a)) → ∀ᶠ a in (L : Filter ℕ), T (Z a) (x a) (u a)) :
+    ∃ N : ℕ, ∀ (k : ℕ) (Z : Subvariety X) (x : X), Z ∈ M.chartBounded k → x ∈ (Z : Set X) →
+      (Z : Set X) ⊆ M.arithmeticClosure {x} → P Z x → T Z x ((2+k)^N) :=
+  uniform_generic hM P T h
+
 variable [IrreducibleSpace X] {f : X → Vec m} (hM : M.StableOverAlgebraics)
     (hf : ∀ i, M.ScalarEquations (fun v => f v i) ι)
 include hM hf
