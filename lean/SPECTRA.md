@@ -32,6 +32,80 @@ $$
 
 Choose the rational rotation above sufficiently close to the identity. Its eigenvalue on $v(x)$ is algebraic. Hence $\delta(v(x))$ belongs to the same eigenline. Local compatibility at $(x,x)$ makes $D(x)$ commute with the rotation, since the scalar ambiguity in the commutator vanishes by taking a trace. Thus the whole right side belongs to the highest line. Its motion forces $\delta x=0$. [Varying the derivation](ZilberPink/SpinFieldPoint.lean) gives the contradiction. This argument supplies no bound for the height or degree of $x$.
 
+### Joint orbits of ternary factors
+
+Take two polarized weight-zero ternary Hodge structures with rational forms $Q,S$. Assume that each has [shape](ZilberPink/SpinGraphShape.lean) $(-1,0,1)$ up to reordering and that each point orbit has dimension one. In [SpinJointRank](ZilberPink/SpinJointRank.lean), `Joint.rank_one_iff` and `Joint.rank_two_iff` give a dichotomy for the orbit of their direct sum. Its dimension is one if a rational similitude takes the first highest line onto the second, and two otherwise. [SpinJointRay](ZilberPink/SpinJointRay.lean) tests the same criterion on any prescribed nonzero generators of the two lines. The similitude is a rational change of basis. Integrality of its matrix is not required.
+
+The [cross product](ZilberPink/SpinJointAction.lean) identifies the standard ternary representation with the [full Lie algebra of infinitesimal isometries](ZilberPink/SpinJointLie.lean). When the joint rank is one, the [kernel of projection to the first factor](ZilberPink/SpinJointAxis.lean) vanishes. Both projections are surjective. The resulting [Lie graph](ZilberPink/SpinJointGraph.lean) produces a rational matrix $E$ intertwining the two gradings. The [volume calculation](ZilberPink/SpinJointVolume.lean) and [positivity](ZilberPink/SpinJointLines.lean) give
+
+$$
+E^t S E = d Q,\qquad d=\det E=\det S/\det Q>0.
+$$
+
+This particular normalization also identifies every Hodge piece. When the forms agree it gives a determinant-one isometry. For different forms [SpinJointScale](ZilberPink/SpinJointScale.lean) proves that a rational isometry matching the lines exists exactly when the joint rank is one and the determinant ratio is a rational square. The dichotomy alone gives no arithmetic or finiteness conclusion about the parameters at which the lines match.
+
+### Matching at a transcendental parameter
+
+[SpinCrossMatch](ZilberPink/SpinCrossMatch.lean) compares canonical infinitesimal corrections at regular moving parameters of **two** weight-zero ternary systems. The punctures, rational polarizations, ordering of the Hodge indices and connections may differ. The hypotheses include a rational change of basis $R$ identifying the two highest lines and scaling the polarization by a common nonzero factor. For any field derivation, write $D(x)$ and $E(y)$ for the two discrepancies in the flat markings. Then $E(y)R-RD(x)$ is a scalar multiple of $R$. Removing the scalar traces gives exact intertwining.
+
+The local inverse on the target conic gives a matching graph through the two points. The mixed pair cannot have maximal Mumford–Tate Lie dimension on the product because the source period moves. The countable algebraic cover of this exceptional locus yields a polynomial relation with **complex** coefficients. [SpinCrossBridge](ZilberPink/SpinCrossBridge.lean) compares arithmetic jets using that relation. It gives projective constancy of the discrepancy difference along the graph. Conjugation by $R$ transports the local isometries and the neutrality condition from the target. A constant neutral matrix on a moving conic must be scalar. This comparison needs no algebraicity of the punctures or of the connection coefficients. It presupposes unramified motion on both sides.
+
+For algebraic punctures choose arithmetic adapted equations. If one parameter of the matching is algebraic, [the other is algebraic](ZilberPink/SpinFieldParallel.lean). Indeed, every derivation fixing the algebraic numbers kills the first parameter. The comparison of the two discrepancies gives a scalar multiple of the second highest vector as the only possible variation of the second ray. Its projective derivative is nonzero, so the derivation kills the second parameter too.
+
+The [analytic branch through a match](ZilberPink/SpinFieldGerm.lean) lies locally on a single proper special subvariety of the product. This is a consequence of the countable algebraic cover and the identity theorem. [Infinitely many arithmetic points](ZilberPink/SpinFieldCurve.lean) force this curve to be defined over the algebraic numbers. On the same punctured line, a [transcendental point on the diagonal](ZilberPink/SpinFieldDiagonal.lean) has infinite orbit under field automorphisms fixing the algebraic numbers. If the curve contains such a point it lies entirely on the diagonal. The [matching then persists](ZilberPink/SpinFieldPersist.lean). Both ranks are one at any transcendental point. A strict joint drop there would give a matching, contradicting the [presence of nearby points of maximal joint rank](ZilberPink/SpinFieldSum.lean).
+
+## From punctured lines to special divisors
+
+[`AffinePrincipal.arithmetic_specials_low_rank`](ZilberPink/SpinSliceThree.lean)
+proves that every special subvariety for an integral polarized variation
+of rank at most three on an arithmetic principal open in any affine
+space is defined over the algebraic numbers. The weight is arbitrary.
+The only field hypothesis is on the coefficients of the nonzero
+polynomial defining the principal open. The codimension inequality and
+the bound of one on orbit dimension make each proper special subvariety
+a divisor.
+
+The [transfer for divisors](ZilberPink/SpinSliceTransfer.lean) works in
+every rank. It assumes arithmeticity of special points for regular
+pullbacks to lines with algebraic punctures. It suffices to test
+pullbacks on which each member of a specified finite family of moving
+variations still has positive period dimension.
+
+* At an immersed point of the divisor in any given nonempty Zariski
+  open, choose an algebraic point off the translated tangent space.
+  The [radial map](ZilberPink/SpinSliceCone.lean) through the first
+  point has surjective derivative. Its image contains an open ball,
+  so the [second endpoint](ZilberPink/SpinSliceChord.lean) can be
+  algebraic and avoid a prescribed proper Zariski closed set. The
+  resulting line meets the given open of the divisor. Deleting the
+  roots of the restricted defining equation gives a regular map from
+  a punctured affine line.
+* The [transported group locus](ZilberPink/SpinSliceDrop.lean) of a
+  maximal point of the proper special subvariety is closed and proper.
+  A line that leaves this locus has a special point at every intersection
+  with the subvariety. Otherwise the intersection point would have
+  maximal group dimension on the line and the entire line would belong
+  to the transported locus. Avoiding the [period fibers](ZilberPink/SpinSliceMotion.lean)
+  of the first endpoint for the auxiliary systems keeps each moving.
+* Arithmeticity on the test lines gives a Zariski dense set of
+  algebraic points in the divisor. Arithmeticity of its closure
+  follows. For rank at most three the
+  [punctured-line theorem](ZilberPink/SpinFieldLowRank.lean) supplies
+  the test without auxiliary systems.
+
+This transfer alone gives no arithmeticity of special subvarieties
+of codimension greater than one in higher rank.
+
+### Arithmetic special subvarieties in small moving factors
+
+Let $B$ be the complement in affine $d$-space of the zero set of a nonzero polynomial with algebraic coefficients. Take a finite list of polarized integral variations on $B$ of a common weight. If every factor has lattice rank at most three and positive period dimension, every special subvariety of the sum is defined over the algebraic numbers. This also holds for any variation locally represented by that sum. The source and target weights may differ. See [SpinSweepPrincipal](ZilberPink/SpinSweepPrincipal.lean), in particular `principal_specials` and `principal_represented_specials`.
+
+For a pair of weight-zero ternary factors, [SpinSweepSlices](ZilberPink/SpinSweepSlices.lean) uses [transverse lines](ZilberPink/SpinSliceTransfer.lean) preserving both movements and the [arithmeticity theorem on a punctured line](ZilberPink/SpinFieldPair.lean) to handle special divisors. In [higher codimension](ZilberPink/SpinSweepDivisors.lean) both individual orbit dimensions vanish on the special subvariety. They still vanish on its arithmetic envelope, by [arithmeticity for each factor](ZilberPink/SpinSliceThree.lean). Specialness forces equality with the envelope. [PairDropField](ZilberPink/PairDropField.lean) extends arithmeticity from pairs to lists. [SpinSweepFactors](ZilberPink/SpinSweepFactors.lean) replaces each small moving variation by its ternary adjoint while preserving the orbit dimensions in simultaneous sums.
+
+A second result permits period-zero factors of unrestricted rank and gives a weaker size condition on the moving factors. For each positive-period factor it suffices that its algebraic monodromy Lie algebra have dimension at most five at some mark. [SpinSweepSplit](ZilberPink/SpinSweepSplit.lean) separates the moving ternary systems from a period-zero part. [SpinSweepRanks](ZilberPink/SpinSweepRanks.lean) bounds the orbit losses of a represented weight-zero target with full monodromy Lie algebra by those of the moving list. [SpinSweepLists](ZilberPink/SpinSweepLists.lean) gives arithmetic special subvarieties for this target, for the moving adjoint of any represented target, and for any represented target whose period dimension fills its orbit dimension. No arithmeticity is asserted for a general target retaining arbitrary constant periods.
+
+For any of these arithmeticity conclusions, the excess on a point's own arithmetic envelope equals minus the dimension of that envelope. Thus simultaneous excess on a subvariety and the point's envelope cannot be positive. This does not give nondensity of excess measured on an arithmetic input alone. [SpinSweepProduct](ZilberPink/SpinSweepProduct.lean) and [SpinSweepExternal](ZilberPink/SpinSweepExternal.lean) extend the arithmeticity result to lists of equivariant regular pullbacks to a stable base from different arithmetic principal opens. Each source factor must have rank at most three and positive period dimension on its original base. [SpinSweepSquare](ZilberPink/SpinSweepSquare.lean) includes external squares and all powers with a stable parameter model. Finiteness of the arithmetic competitors remains a separate question.
+
 ## Ordinary conjugate spectra for permuted three-dimensional ideals
 
 Let $V$ be a polarizable integral variation on the complex line minus a finite set $P$. Choose a moving adjoint system $D$ at a base point. Its rank $s$ is the dimension of the Lie algebra of algebraic monodromy. There is no bound on the rank or weight of $V$.

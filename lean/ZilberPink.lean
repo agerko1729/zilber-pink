@@ -303,6 +303,7 @@ import ZilberPink.GroupTransport
 import ZilberPink.HCSubobject
 import ZilberPink.HeckeDegreeThin
 import ZilberPink.HeckeDegreeWitnesses
+import ZilberPink.HeckeSurfaceArithmetic
 import ZilberPink.HeightCost
 import ZilberPink.HiggsScalarTwo
 import ZilberPink.HodgeExceptionCurve
@@ -520,7 +521,9 @@ import ZilberPink.SpectraSpecialBare
 import ZilberPink.SpectrumPullTangents
 import ZilberPink.SpinFieldLowRank
 import ZilberPink.SpinGraphMeridian
+import ZilberPink.SpinJointScale
 import ZilberPink.SpinLiftMeridians
+import ZilberPink.SpinSweepSquare
 import ZilberPink.SplitCharactersSpread
 import ZilberPink.SpreadExact
 import ZilberPink.StableLift
