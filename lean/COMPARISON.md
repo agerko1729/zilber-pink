@@ -304,3 +304,32 @@ The punctures and variations vary even for a single fixed original system.
 An estimate on each individual plane with uncontrolled constants does not
 give the required uniformity. The rational point test still requires both
 the interior jet test and the escape test on the original rational bases.
+
+### Finiteness for each fixed height budget
+
+[PointedLoopFinite](ZilberPink/PointedLoopFinite.lean) proves finiteness
+of the **actual matrix representations** of the fundamental group
+when the smooth base, origin, rank, weight and Weil metric at the
+origin are fixed. Full monodromy is unnecessary here. The proof
+uses the finite list of characters. For rationally isomorphic
+systems of the same weight, joint monodromy normality makes the
+isomorphism intertwine the Weil adjoints of individual loop matrices.
+Consequently the trace of a loop matrix times its adjoint is unchanged.
+The fixed positive metric bounds the entries by that trace, and
+integrality gives finitely many choices on a finite generating set.
+
+For full monodromy and a prescribed label, polarization and splitting
+at the origin, [PointedLoopFunctions](ZilberPink/PointedLoopFunctions.lean)
+deduces finiteness of the possible **functions** sending each point
+to its intrinsic height. It uses equality of the transported tori
+for equal loop representations. The individual functions need not
+be bounded by this argument.
+
+[PointedLoopSets](ZilberPink/PointedLoopSets.lean) combines the result
+with Northcott finiteness for the deleted parameters. Thus the
+punctured-plane test at 1 has a finite set of height values at each
+fixed budget. [PointedLoopBits](ZilberPink/PointedLoopBits.lean)
+defines the least common binary exponent `movingBits`, including
+zero for an empty set. The uniform height input is equivalent to
+subpower growth of this integer function. The growth estimate
+remains open.

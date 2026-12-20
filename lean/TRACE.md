@@ -690,3 +690,20 @@ fiber to the whole new slice.
 The accumulation condition matters. A varying proper subvariety need not
 contain any such branch. The result does not furnish all ambient
 monodromy values inside arbitrary proper subvarieties.
+
+## One word at a time
+
+Fix a rank $r$ and a finite monoid generating alphabet $S$ of the ordinary loop group. Write $W_d$ for the elements represented by words of length at most $d$ in $S$. For the action of the parameter fundamental group on a punctured plane, let $t_b(w)$ be the original integral trace at the image of $w$ under the braid $b$. For the Galois action at an algebraic parameter, use the continuous dyadic trace at the image of the completed word. Let $N_m(w)$ count the distinct residues of $t_b(w)$ modulo $2^m$ as $b$ ranges through **the entire acting group**.
+
+Here are two independent [scalar tests](ZilberPink/ScalarOrbitReadings.lean). Either one is necessary and sufficient for a finite trace orbit.
+
+* For each $w\in W_{2r^2}$ there are arbitrarily large $m$ such that every $b$ fixing all readings on $W_{2r^2}$ modulo $2^m$ fixes the reading at $w$ modulo $2^{m+1}$.
+* For each $w\in W_{2r^2}$ and every positive integer $A$ there is an $m$ with $A N_m(w)<2^m$.
+
+The precisions for different words need not coincide. If the orbit is finite its size is at most $(4^{|W_{4r^2}|})!$. If it is infinite, one word in $W_{2r^2}$ has $N_m(w)\ge 2^{m-n}$ for every $m\ge n$, with $n$ depending on the system. Indeed, at precision $n+k$, the first $2^k$ powers of one substitution attain all residues lifting the original reading at precision $n$.
+
+The [family theorem](ZilberPink/ScalarOrbitFamily.lean) applies at any parameter, without a separation or arithmetic genericity condition. Its first test is also equivalent to existence of the moving integral extension over a subgroup of finite index in the total space. On [a faithful spread](ZilberPink/ScalarOrbitSpread.lean) these tests characterize inclusion of the Betti representation in a pullback from a stable model. For [arithmetic punctured planes and projected curves](ZilberPink/ScalarOrbitArithmetic.lean), using the original trace, they characterize existence of the moving dyadic adjoint extension. The displayed bound estimates the size of the original trace orbit. It does not bound every index in the construction of those extensions.
+
+Here is the reason one fixed word suffices. For every pair of integral dyadic traces of rank $r$, divide their difference by any common power of two, then reduce modulo four. [Four traces at a time](ZilberPink/ScalarOrbitWords.lean) and [the local-ring short word lemma](ZilberPink/WeilResidueAlgebra.lean) show that $W_{4r^2}$ determines every such function even when comparing different divisors. Substitution [permutes a finite set of these functions](ZilberPink/ScalarOrbitDifferences.lean). If an element of the kernel moves a trace, a first unequal digit occurs at some short word. [Squaring](ZilberPink/ScalarOrbitIncrement.lean) moves that digit up one place at the *same* word. [Induction on the digits](ZilberPink/ScalarOrbitBall.lean) fills a whole residue class. Consequently the kernel fixes every finite orbit point. The proof works without semisimplicity. It is a scalar version of the displacement argument in [§2.1](../main.tex).
+
+This implication does not supply the scalar hypotheses in general. Lifts tested only on an approximating curve concern its subgroup of the parameter group. The argument does not replace these subgroups by the full braid group, or identify arithmetic and Betti period transports.

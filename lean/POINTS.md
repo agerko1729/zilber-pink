@@ -134,3 +134,5 @@ A [description of the reduction](REALIZATION.md#a-single-match-on-a-punctured-li
 See also the [complex frame theorem on punctured lines](FRAMES.md). Constructing the frame alone does not give an arithmetic match.
 
 The [global family theorem](TUBES.md) gives a further equivalence. In `OneArithmeticMatch` it suffices to test equations whose distinct roots are exceptional on every pointed arithmetic envelope. Both this restricted test and `RationalPointTest` remain unproved.
+
+Three [sufficient tests on moving punctures](ISOLATION.md) give alternative approaches to exceptional matching. They do not bound the arithmetic points in the rational test. Even the [finiteness of the height budget at each fixed cost](COMPARISON.md#finiteness-for-each-fixed-height-budget) leaves open the required growth estimate.
