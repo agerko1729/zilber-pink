@@ -1,6 +1,6 @@
 # What the Lean files establish
 
-**The general claim is conditional.** See [arithmetic curves](COVERS.md) for the precise scope of finite-cover realization, [height comparison](HEIGHT.md#exact-scope-of-the-height-comparison) for the remaining arithmetic bound, and [normal crossings](QUOTIENT.md#bounded-classes-at-arbitrary-crossings) for the scope of the bounded-class theorem.
+**The general claim is conditional.** Start with [the formal conjecture and its exact open estimate](THEOREM.md). The [modular guide](MODULAR.md) describes the algebraic models, special subvarieties and boundary cases. See [arithmetic curves](COVERS.md) for the precise scope of finite-cover realization, [height comparison](HEIGHT.md#exact-scope-of-the-height-comparison) for the remaining arithmetic bound, and [normal crossings](QUOTIENT.md#bounded-classes-at-arbitrary-crossings) for the scope of the bounded-class theorem.
 
 **[An equivalent estimate at one fiber](PROJECTORS.md)** asks for a single denominator bound per moving system. At every point a rational projector with that bound must certify an upper bound for the Hodge orbit dimension within the dimension of the base. Lean constructs exact projectors at every point. The uniform estimate allowing this error remains open.
 

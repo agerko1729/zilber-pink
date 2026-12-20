@@ -11,7 +11,7 @@ permissions:
 jobs:
   verify:
     runs-on: ubuntu-latest
-    timeout-minutes: 240
+    timeout-minutes: 330
     env:
       LEAN_NUM_THREADS: "2"
     steps:
@@ -25,6 +25,9 @@ jobs:
           build: true
           use-github-cache: false
           use-mathlib-cache: true
+      - name: Show the conjecture and the hypotheses of the reduction
+        working-directory: lean
+        run: lake env lean -DwarningAsError=true CheckBKU.lean
       - name: Inspect statements and transitive axioms
         working-directory: lean
         run: lake env lean -DwarningAsError=true Audit.lean

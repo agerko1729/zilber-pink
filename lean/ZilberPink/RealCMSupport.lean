@@ -13,24 +13,18 @@ noncomputable section
 open Coordinates Factors ModelObj TriangleCusp AffineLine
 variable {k : ℕ} {Y : Subvariety (power k).X}
 
-theorem finite_of_two_support {A : Set (Vec k)} (hd : (joint k).V.data.e Y ≤ 1)
-    (hi : ∀ x ∈ (Y : Set (power k).X), js (origin.slot line k) x ∈ A)
-    (hf : (simultaneous {v ∈ A | ¬TwoValues v}).Finite) :
+theorem finite_of_small_support {R : Set (power k).X} (hR : IsClosed R)
+    (hr : ∀ x ∈ R, (joint k).V.pointOrbitRank x ≤ 2) (hd : (joint k).V.data.e Y ≤ 1)
+    (hc : {x ∈ (Y : Set (power k).X) | (joint k).V.pointOrbitRank x = 0 ∧ x ∉ R}.Finite) :
     (optima (joint k).V.data.e (inside (Y : Set (power k).X))).Finite := by
   let S := power k
   let V := (joint k).V
   let P := standardParameters.power origin line k
   let f := external_regular origin line k regular_axis_gain
   letI := S.M.t1
-  let C := {x ∈ (Y : Set S.X) | V.pointOrbitRank x = 0 ∧ x ∉ twoLocus k}
-  have hc : C.Finite := by
-    have he : Injective (values (origin.slot line k)) := by
-      intro x y h
-      exact origin.power_ext line (Subsingleton.elim ..) (fun i => coord_injective (congrFun h i))
-    refine (hf.preimage he.injOn).subset fun x hx => ?_
-    exact ⟨fun i => (P.point_zero_iff x).mp hx.2.1 (i,0),hi _ hx.1,hx.2.2⟩
-  let H := (Y : Set S.X) ∩ (twoLocus k ∪ C)
-  have hH : IsClosed H := Y.isClosed.inter (twoLocus_closed.union hc.isClosed)
+  let C := {x ∈ (Y : Set S.X) | V.pointOrbitRank x = 0 ∧ x ∉ R}
+  let H := (Y : Set S.X) ∩ (R ∪ C)
+  have hH : IsClosed H := Y.isClosed.inter (hR.union hc.isClosed)
   have ht : (optima V.data.e (inside H)).Finite := by
     apply P.finite_optima_of_components_le_two f hH
     intro Z hZ
@@ -38,7 +32,7 @@ theorem finite_of_two_support {A : Set (Vec k)} (hd : (joint k).V.data.e Y ≤ 1
     change V.data.a Z ≤ 2
     rw [←he]
     rcases (hZ.1 hx).2 with h | h
-    · exact twoLocus_rank h
+    · exact hr x h
     rw [h.2.1]
     norm_num
   refine (ht.insert Y).subset fun Z hz => ?_
@@ -62,8 +56,24 @@ theorem finite_of_two_support {A : Set (Vec k)} (hd : (joint k).V.data.e Y ≤ 1
   rw [← P.dense_CM_of_dimension hg f hu he']
   refine closure_minimal ?_ hH
   intro x hx
-  by_cases h : x ∈ twoLocus k
+  by_cases h : x ∈ R
   · exact ⟨hz.1 hx.1,Or.inl h⟩
   exact ⟨hz.1 hx.1,Or.inr ⟨hz.1 hx.1,(P.point_zero_iff x).mpr hx.2,h⟩⟩
+
+theorem finite_of_two_support {A : Set (Vec k)} (hd : (joint k).V.data.e Y ≤ 1)
+    (hi : ∀ x ∈ (Y : Set (power k).X), js (origin.slot line k) x ∈ A)
+    (hf : (simultaneous {v ∈ A | ¬TwoValues v}).Finite) :
+    (optima (joint k).V.data.e (inside (Y : Set (power k).X))).Finite := by
+  let S := power k
+  let V := (joint k).V
+  let P := standardParameters.power origin line k
+  let C := {x ∈ (Y : Set S.X) | V.pointOrbitRank x = 0 ∧ x ∉ twoLocus k}
+  have hc : C.Finite := by
+    have he : Injective (values (origin.slot line k)) := by
+      intro x y h
+      exact origin.power_ext line (Subsingleton.elim ..) (fun i => coord_injective (congrFun h i))
+    refine (hf.preimage he.injOn).subset fun x hx => ?_
+    exact ⟨fun i => (P.point_zero_iff x).mp hx.2.1 (i,0),hi _ hx.1,hx.2.2⟩
+  exact finite_of_small_support twoLocus_closed (fun _ hx => twoLocus_rank hx) hd hc
 end
 end ZilberPink.Legendre.RealCM

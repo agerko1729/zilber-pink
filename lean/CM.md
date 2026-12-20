@@ -1,5 +1,7 @@
 # Complex multiplication in the Legendre family
 
+[Further finiteness theorems](MODULAR.md) treat special members with up to two constant coordinates in any codimension and simultaneous CM tuples under explicit boundary conditions.
+
 [Two full period images](#two-ordered-modular-period-images) give an example where the singular-image clause accounts for every atypical point. The computations here use the full ordered modular level.
 
 [Examples and their Hodge loci](EXAMPLES.md) · [Conjecture and scope](SCOPE.md) · [Axiom audit](Audit.lean)

@@ -2,6 +2,8 @@
 
 **Open in Lean.** The uniform estimate below is [equivalent](ZilberPink/ZilberPinkFactors.lean) to Zilber–Pink for the analytic period closure. The equivalence includes the singularity clause and period dimension zero. [Existence of algebraic period models](SHEAVES.md#levels-in-the-generic-group) is a separate assertion in the algebraic formulation. The [scope of the translation](README.md#statement-and-hypotheses) and [axiom audit](Audit.lean) are independent of these mathematical hypotheses.
 
+[The equivalence with the proper-map formulation](THEOREM.md) uses the same open estimate.
+
 ## A uniform bound on one pair
 
 Let $B$ be the complement of the zero set of a nonzero complex polynomial in $d>0$ variables. Fix a list $L$ of distinct weight-zero polarized integral systems on $B$, of length at most $2(d+1)$. Each [factor](ZilberPink/IrredFactorsList.lean) has rationally irreducible monodromy, with full monodromy Lie algebra of dimension equal to its lattice rank. The factors have no monodromy invariants, have positive period dimension and have rank $3$, $6$ or at least $8$. The definition uses a common marking point. Rational irreducibility allows several simple ideals over $\mathbb C$. There is no upper bound on the rank.
@@ -18,6 +20,8 @@ choose two members $U,V$ of $L$, possibly equal. They can depend on $x$. Put $W=
 * an integer of absolute value between $1$ and $N$ clears the entries of the orthogonal projector onto $R$ for the induced polarization.
 
 The [certificate](ZilberPink/PairProjectorBound.lean) gives only a strict loss on the selected pair. It does not require that loss to exceed $d$ and does not bound the sizes of the cleared entries. [The single-system test](PROJECTORS.md) uses different quantifiers.
+
+The strict inequality matters. [Lean gives a counterexample](ZilberPink/BKUSharp.lean) on a one-dimensional principal open, with at most two distinct irreducible moving factors and generic orbit dimension two. A uniform denominator bound exists at losses of two but fails if loss one is admitted. In the [reciprocal Legendre pair](ZilberPink/BKUBorderline.lean) the points of loss exactly one are Zariski dense. A uniform bound on even one certifying pair per point would contradict this density.
 
 ## Proof of the equivalence
 
@@ -42,7 +46,9 @@ The second inequality excludes algebraic points. [Taking external powers](Zilber
 
 ## Unconditional finiteness for split ternary ideals
 
-[Lean proves analytic Zilber–Pink](ZilberPink/MatchSpinConclusion.lean) on arbitrary smooth models, at every admissible level and after regular pullback, under the following structural hypotheses.
+[Arbitrary fixed factors](ZilberPink/MatchSpinSmall.lean) are allowed if the generic Hodge orbit of the original variation has dimension at most two. Require rational three-dimensional simple monodromy ideals, each containing a nonzero rational vector null for the induced polarization on the moving adjoint. This case has no fullness or weight hypothesis. [The proper-map conclusion](ZilberPink/BKUCases.lean) includes the singularity clause.
+
+There is a second version. [Lean proves analytic Zilber–Pink](ZilberPink/MatchSpinConclusion.lean) on arbitrary smooth models, at every admissible level and after regular pullback, under the following structural hypotheses.
 
 1. The generic Hodge and monodromy Lie algebras agree. The dimension of the monodromy Lie algebra is at most six.
 2. Each simple complex monodromy ideal is three-dimensional and rational.
@@ -81,3 +87,23 @@ import ZilberPink.MatchSpinConclusion
 #check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.zilberPink_le_six
 #print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.zilberPink_le_six
 ```
+
+## Fixed summands and the test on a single power
+
+For a weighted variation `W` on a smooth irreducible model `B`, [`ShortPower.Test d W`](ZilberPink/ShortPowerTest.lean) asks for finitely many optima of the defect $a(Y)-\dim Y$ on every irreducible closed input of dimension at most $d$ in the external power with $2(d+1)$ slots. Here $a$ is the generic Hodge orbit dimension. The generic period dimension is denoted by $p$.
+
+A [match](ZilberPink/ShortPowerCriterion.lean) assigns to each source point some finite tuple of target points such that adjoining the source fiber preserves the tuple’s orbit rank. Both the tuple and its length may vary without a regularity requirement. [Joining two matches](ZilberPink/FrozenPowerJoin.lean) uses simultaneous projection to the two target tuples. This works even when the tuples share Hodge relations.
+
+[`Test.finite_fixed` and `Test.finite_moving`](ZilberPink/FrozenPowerTest.lean) allow an arbitrary period-zero summand. In particular, when the source has $p\le d$, it suffices to match its moving adjoint to a weight-zero target satisfying the test. The proof pairs the moving system with one frozen moving fiber at a time. Adding a period-zero system [preserves every period dimension](ZilberPink/FrozenPowerPeriod.lean). The conclusion is finiteness of optima on every closed input. For a [locally represented system](ZilberPink/FrozenPowerInputs.lean), the period bound is needed only on the final system. The [test itself is invariant](ZilberPink/FrozenPowerInvariant.lean) under adding a period-zero summand or passing to the moving adjoint.
+
+[`test_iff_relative_pairs`](ZilberPink/FrozenPowerRelative.lean) gives an equivalent condition entirely on the same power. Write $g(x,y)$ for the [joint orbit rank of the two fibers minus the orbit rank at $x$](ZilberPink/GradingOrbitPair.lean). Take any irreducible closed $Y$ there with $p(Y)=\dim Y\le d$. For every Zariski dense subset $S\subseteq Y$ and every $u,v\in Y$, one must find $x,y\in S$ with
+
+$$
+g(u,v)\le g(x,y)+\dim Y.
+$$
+
+There is no restriction to algebraic points. An [alternative criterion](ZilberPink/FrozenPowerCriterion.lean) uses matched weight-zero systems of lattice rank at least four on arbitrary smooth irreducible bases with $0<p=\dim\le d$. Their monodromy Lie algebra must be full, have dimension equal to the lattice rank and have zero invariant space. In that setting [the pair inequality](ZilberPink/FrozenPowerPairs.lean) uses the generic orbit dimension on the left. A [finite intersection of open sets](ZilberPink/FrozenPowerPoints.lean) handles the fixed summand.
+
+For [pointwise elliptic decompositions](ZilberPink/FrozenPowerElliptic.lean), the Legendre test is necessary and sufficient for finiteness in the entire class with arbitrary weight-one period-zero summands and generic period dimension at most $d$. Necessity uses the empty summand. At $d=1$ the equivalent conditions are [`ArithmeticTriples` and `RemainingPairs`](ZilberPink/DisjointCuspResidual.lean). These equivalences leave the estimates themselves open.
+
+A [pointwise match of the moving adjoint](ZilberPink/MatchGenerated.lean) by a weight-zero target passes to local Hodge representations, [sums](ZilberPink/MatchGeneratedSum.lean) and [regular pullbacks](ZilberPink/MatchGeneratedPull.lean). For the endomorphism system of the Legendre variation, [finiteness on an individual closed input](ZilberPink/MatchEllipticMoving.lean) only requires the orbit dimension bound of two on that input.

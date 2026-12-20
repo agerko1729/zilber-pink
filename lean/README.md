@@ -1,19 +1,23 @@
 # Lean formalization
 
-**Partial. The general Zilber–Pink conjecture is unproved here.** This library uses complex projective coordinates, locally constant changes of integral lattice basis and polarized horizontal Hodge filtrations. OpenAI’s Codex was used to write and check the files.
+**The general conjecture remains unproved in Lean.** The [formal statement](ZilberPink/BKUStatement.lean) uses the codimension inequality of Baldi, Klingler and Ullmo and their convention of a proper period map. The singularity clause tests the entire period image of each special subvariety.
 
-The [main Lean equivalence](ZilberPink/ZilberPinkFactors.lean) separates two outstanding tasks.
+[Lean proves an equivalence](ZilberPink/BKUMain.lean) with [one uniform denominator estimate](FACTORS.md) on pairs of irreducible moving systems. That estimate is open. The version also requiring a dominant algebraic period image at every level needs a separate existence theorem.
 
-1. Prove [one uniform denominator bound](FACTORS.md) for each short list of moving systems on a principal open of complex affine space. At a point of excessive orbit-dimension loss, a certificate for **any one pair** in the list suffices. This bound is equivalent to analytic finiteness.
-2. Construct [algebraic period images](SHEAVES.md#levels-in-the-generic-group) in general. For a supplied image, Lean identifies the reduced period spaces and their atypical families at the chosen level. Changing levels can change which periods are singular.
+**[Read the theorem and its hypotheses](THEOREM.md)** · [Inspect the Lean types](CheckBKU.lean) · [Build and replay](README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
 | Unconditional result | Scope |
 | --- | --- |
-| [Zilber–Pink for split ternary factors](FACTORS.md#unconditional-finiteness-for-split-ternary-ideals) | Full monodromy Lie algebra of dimension at most six, with rational three-dimensional simple ideals isotropic over $\mathbb Q$ |
-| [Arithmeticity in every codimension](SPECTRA.md#arithmetic-special-subvarieties-for-permuted-factors) | Special subvarieties for moving adjoints with rational three-dimensional ideals on arithmetic principal opens, without isotropy or a dimension bound |
-| [Zilber–Pink for elliptic pairs](ZilberPink/EllipticModularConclusion.lean) | Two arbitrary elliptic systems on the same smooth complex base, also under regular pullback |
-| [Strict-drop divisors in Legendre powers](CM.md#divisors-and-contractions-to-arithmetic-curves) | Finitely many on which every varying parameter still varies |
+| [Finiteness in the proper-map formulation](ZilberPink/BKUCases.lean) | Lattice rank at most three, constant periods, generic Hodge domain of dimension at most one, or full period dimension |
+| [Finiteness with fixed factors](FACTORS.md#unconditional-finiteness-for-split-ternary-ideals) | Rational isotropic three-dimensional simple monodromy ideals and original generic orbit dimension at most two |
+| [Algebraic period models](MODULAR.md) | Every admissible arithmetic level in rank at most two, with empty atypical locus. Explicit ordered modular squares are also treated |
+| [Finiteness for elliptic pairs](ZilberPink/EllipticModularConclusion.lean) | Two elliptic systems on the same smooth complex base |
+| [Finiteness in Legendre powers](MODULAR.md#allowing-constant-coordinates) | Maximal special members with at most two constant coordinates in any closed input |
 | [Bounded Hodge height](HEIGHT.md#bounded-height-on-smooth-bases) | Optimal finiteness for each fixed height cutoff |
+
+The [axiom audit](Audit.lean) checks every project declaration and allows only `propext`, `Classical.choice` and `Quot.sound`. The workflow also replays the safe, nonpartial declarations in the import closure in a fresh kernel. **An axiom audit does not discharge theorem hypotheses.**
+
+This library uses complex projective coordinates, locally constant changes of integral lattice basis and polarized horizontal Hodge filtrations. OpenAI’s Codex was used to write and check the files.
 
 <details>
 <summary>Further results and equivalent open estimates</summary>
@@ -106,6 +110,7 @@ The only direct library dependency is [Mathlib](https://github.com/leanprover-co
 cd lean
 lake exe cache get
 lake build
+lake env lean -DwarningAsError=true CheckBKU.lean
 lake env lean -DwarningAsError=true Audit.lean
 lake env leanchecker --fresh ZilberPink
 ```
