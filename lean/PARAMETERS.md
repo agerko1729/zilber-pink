@@ -836,3 +836,7 @@ strict saving at that radius. The exponent-zero theorem also does
 not find a moderate gap tuple on every prescribed sector of a
 varying locus. These are distinct requirements in the fine and
 coarse returns of the source's §14.2.
+
+## Application to monodromy levels
+
+The [punctured-line result](LEAVES.md) constructs the tangent frame from the differential equation for monodromy, and proves that the arithmetic closure of the slice image equals the closure of the full projected level germ. An algebraic starting tuple on that level is still required.

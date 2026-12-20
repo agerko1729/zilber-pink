@@ -213,6 +213,8 @@ import ZilberPink.DyadicIndexSpecial
 import ZilberPink.EAConclusion
 import ZilberPink.EllipticFactorFull
 import ZilberPink.EllipticFactorReduction
+import ZilberPink.EllipticModularCM
+import ZilberPink.EllipticPowerInputs
 import ZilberPink.EmbeddedArithmetic
 import ZilberPink.EmbeddedPeriodCriterion
 import ZilberPink.EmbeddedZilberPink
@@ -229,6 +231,8 @@ import ZilberPink.Filtered
 import ZilberPink.FineCostProbes
 import ZilberPink.FinitePrecisionLifts
 import ZilberPink.FiniteTurnCompact
+import ZilberPink.FirstMonodromyComparison
+import ZilberPink.FirstMonodromyMarked
 import ZilberPink.Fixed
 import ZilberPink.FlagRank
 import ZilberPink.FlatTransport
@@ -273,6 +277,10 @@ import ZilberPink.HorizontalCoverMoving
 import ZilberPink.ImageCurves
 import ZilberPink.InducedTraceAdjoint
 import ZilberPink.InertProbes
+import ZilberPink.InfinitesimalArithmetic
+import ZilberPink.InfinitesimalChartKernel
+import ZilberPink.InfinitesimalMonodromy
+import ZilberPink.InfinitesimalVariation
 import ZilberPink.IntegralZilberPink
 import ZilberPink.IsogenyHeightField
 import ZilberPink.IsogenyHeightWitnesses
@@ -420,6 +428,7 @@ import ZilberPink.RootChartContinuation
 import ZilberPink.SMDomain
 import ZilberPink.SampleFlagTests
 import ZilberPink.SchottkyParameter
+import ZilberPink.SectionRatiosFinite
 import ZilberPink.SectorJetBands
 import ZilberPink.SheetReturnsFine
 import ZilberPink.SliceWitnessFixed

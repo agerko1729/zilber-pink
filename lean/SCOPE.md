@@ -287,3 +287,7 @@ The [OpenAI Shimura formalization](https://github.com/openai/math/blob/d8a83e95f
 ### Frames on the punctured line
 
 The [frame theorem](FRAMES.md) gives a regular connection and a constant filtration over the complex numbers, without any arithmetic hypothesis on the punctures or supplied system of differential equations. On a line with algebraic punctures, [one global comparison with an independent conjugate](ZilberPink/GaugeBoundedDescent.lean) is necessary and sufficient for an arithmetic filtered Lie realization. [A finite local test](ZilberPink/DiskGaugeOne.lean) suffices under a rigidity hypothesis. Producing the comparison remains open.
+
+### Elliptic pairs and monodromy levels
+
+[Elliptic pairs](CM.md#arbitrary-integral-elliptic-variations) satisfy the analytic conclusion unconditionally. The [monodromy theorem](LEAVES.md) establishes the local tangent, projection and separation arguments of §6 for normalized split connections on the punctured sphere, with explicit arithmetic hypotheses for separation. General Hodge-locus propagation and the rational point bound remain unproved.

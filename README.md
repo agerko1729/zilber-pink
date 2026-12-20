@@ -6,7 +6,9 @@
 
 ## Lean formalization
 
-**[Proved for the Legendre square](lean/CM.md#finiteness-on-the-legendre-square).** Lean proves [Zilber–Pink for every regular pullback](lean/ZilberPink/SchneiderConclusion.lean) of the direct sum of the two coordinate elliptic variations, at every eligible arithmetic level in the model. The proof includes [André’s criterion for curves containing infinitely many pairs of CM points](lean/ZilberPink/AndreLegendre.lean) and a quantitative form of Schneider’s period estimate. No arithmetic comparison hypothesis is used in this case.
+**[Unconditional case for elliptic pairs](lean/CM.md#arbitrary-integral-elliptic-variations).** Lean proves [Zilber–Pink for the direct sum](lean/ZilberPink/EllipticModularConclusion.lean) of any two polarized integral variations of elliptic type in the model, including all regular pullbacks and eligible arithmetic levels. It constructs a correspondence with finite fibers over the base, using the [Legendre square](lean/CM.md#finiteness-on-the-legendre-square) and uses the formalized [André theorem](lean/ZilberPink/AndreLegendre.lean) on pairs of CM points. Longer sums are covered when their generic orbit dimension is at most two.
+
+**[Monodromy leaves on punctured lines](lean/LEAVES.md).** Lean constructs local holomorphic coordinates for the framed monodromy levels through a normalized presentation of any variation in this setting. It proves quantitative separation on the projected level through a nearby algebraic presentation. Finding such a presentation on a prescribed Hodge locus remains open.
 
 **[Two remaining tests](lean/POINTS.md).** A [Lean theorem](lean/ZilberPink/MatchingOneConclusion.lean) reduces the analytic conjecture to finiteness of optimal singletons on rational affine opens with closed period embeddings, assuming one arithmetic match per eligible system on a punctured complex line. **Neither test is proved.** The matching condition compares the orbit dimensions of independently chosen fibers. Only this condition has been reduced to dimension one.
 

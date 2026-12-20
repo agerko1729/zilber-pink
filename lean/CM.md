@@ -387,3 +387,63 @@ This formulation does not require irreducibility or algebraic coefficients. It u
 For a closed input whose components each have at most two independent non-CM period classes generically, [all optima are finite in number](ZilberPink/AndreParametersOptima.lean). A strict improvement in source defect below an irreducible such input is possible only for a divisor of orbit dimension zero. If the generic orbit dimension on the entire base is at most two, this proves the pullback Zilber–Pink conclusion for the tuple.
 
 [AndreParametersPowers](ZilberPink/AndreParametersPowers.lean) proves density of simultaneous CM points on every special subvariety of every finite power of the Legendre line. A [rational correspondence on a germ](ZilberPink/AndreParametersPattern.lean) lies on a fixed Hecke determinant locus throughout its Zariski closure. Projection to one coordinate per independent non-CM class then [has finite fibers and is dominant](ZilberPink/AndreParametersDense.lean). In ordinary powers, Zariski density of simultaneous CM points also implies specialness for **every curve**, and for higher-dimensional inputs of generic orbit dimension at most two. This does not settle arbitrary intersections with several isogeny relations among non-CM coordinates.
+
+### Arbitrary integral elliptic variations
+
+[EllipticModularConclusion](ZilberPink/EllipticModularConclusion.lean)
+proves `Variation.IsElliptic.zilberPink_pair` for any two polarized integral
+rank-two systems on a smooth irreducible model. Each has weight one and
+types `(1,0)` and `(0,1)`, in either order. The theorem includes every
+regular pullback and every allowed arithmetic level of the pullback.
+`IsElliptic.finiteOptima_pair` works on all closed inputs.
+`IsElliptic.factored_pair` gives the image formulation whenever an
+algebraic period factor is supplied. Neither of the first two statements
+requires a period model, a compact base or a Legendre parameter map.
+
+For a finite sum, `Legendre.Factors.ellipticSum_zilberPink` assumes
+generic orbit dimension at most two. The closed-input version
+`ellipticSum_finite_optima` only needs that bound on the components of
+the input. [EllipticModularCM](ZilberPink/EllipticModularCM.lean) drops the
+upper bound for the simultaneous CM test. On a subvariety of generic
+orbit dimension at least two, only finitely many divisors can have zero
+orbit dimension. On a curve with that independence condition, only
+finitely many points have all summands of orbit rank zero. This test
+does not cover every possible drop of rank for longer tuples.
+
+[EllipticModularSystems](ZilberPink/EllipticModularSystems.lean)
+constructs half-plane charts after changing to a reference marking,
+orienting the alternating form and ordering the Hodge basis.
+The identification of pure Hodge pieces uses integral changes of marking.
+[EllipticModularValues](ZilberPink/EllipticModularValues.lean)
+identifies the classical modular invariant with a single-valued
+holomorphic function of the base point. Its fibers are Zariski closed
+by the period fiber theorem in period dimension at most one.
+[EllipticModularGraphs](ZilberPink/EllipticModularGraphs.lean)
+uses meromorphic test disks and the omission lemma to deduce closedness
+of the graph from closedness of individual fibers.
+
+Equating modular invariants in
+[EllipticModularLifts](ZilberPink/EllipticModularLifts.lean) gives a
+closed correspondence with a tuple of Legendre parameters. Every point
+of the base has a nonempty finite fiber. The modular invariants preserve
+the count of rational projective classes of nonquadratic Hodge lines,
+so pointwise orbit ranks agree. The general
+[transfer theorem](ZilberPink/EllipticModularTransfer.lean) lifts each
+optimum to one of the same source and orbit dimensions over the
+correspondence. This allows [the Legendre finiteness
+theorem](ZilberPink/AndreParametersOptima.lean) to apply even when the
+correspondence is singular or reducible.
+
+[EllipticPowerTest](ZilberPink/EllipticPowerTest.lean) gives another
+route that extends to a weight-one system of arbitrary rank. In
+`Legendre.Factors.PointDecomposable.zilberPink_of_domain_le_two`,
+at each point there must be a finite family of rational elliptic
+quotients intertwining the Hodge tori. An element of the point Lie
+algebra preserves the filtration if and only if all its images do.
+The quotient maps and the number of factors may vary from point to
+point. One quotient per nonquadratic rational projective class
+suffices, so the power of the Legendre line needed to match that
+point has exponent equal to the point orbit rank. For ranks at most
+two, finiteness on those powers already holds.
+[EllipticPowerInputs](ZilberPink/EllipticPowerInputs.lean) only needs
+the decompositions and the point-rank bound on the given closed input.
