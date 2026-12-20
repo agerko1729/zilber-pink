@@ -8,8 +8,10 @@ import ZilberPink.CompactFullDomain
 This is the coordinate version of Baldi, Klingler and Ullmo,
 Definition 2.2 and Conjecture 2.5 (arXiv:2107.08838), with
 the singularity test on the classical closure in the chosen
-domain quotient. Comparison with the usual analytic image
-germs is incomplete in general. The universal claim is open.
+domain quotient. Later modules identify this test on the
+reduced period closure and compare it with a supplied
+algebraic period image. The universal finiteness statement
+and general existence of such models remain open in Lean.
 -/
 
 namespace ZilberPink.Coordinates

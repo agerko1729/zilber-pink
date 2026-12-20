@@ -146,6 +146,362 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.IrreducibleFactors.Factor
+#print ZilberPink.Coordinates.IrreducibleFactors.ComplexTest
+#print ZilberPink.Coordinates.IrreducibleFactors.ArithmeticTest
+#print ZilberPink.Coordinates.IrreducibleFactors.exceptional
+#print ZilberPink.Coordinates.IrreducibleFactors.cutoff
+#print ZilberPink.Coordinates.IrreducibleFactors.EnvelopeTest
+#print ZilberPink.Coordinates.PairProjector.Witness
+#print ZilberPink.Coordinates.PairProjector.Bound
+#print ZilberPink.Coordinates.PairProjector.ComplexEstimate
+#print ZilberPink.Coordinates.PairProjector.ArithmeticEstimate
+#print ZilberPink.Coordinates.PairProjector.EnvelopeEstimate
+#print ZilberPink.Coordinates.PairProjector.ResidualEnvelope
+#print ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals
+#print ZilberPink.Fuchsian.SpinSquare.Dimension.NullIdeals
+#print ZilberPink.Fuchsian.SpinSquare.Dimension.SplitFiber
+#print ZilberPink.Fuchsian.SpinSquare.Dimension.Splits
+#print ZilberPink.Coordinates.SpinProduct.FullTernary
+#print ZilberPink.Legendre.Factors.EllipticFiber
+#print ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame
+#print ZilberPink.Coordinates.ShortPower.gap
+#check ZilberPink.Coordinates.analyticZilberPink_iff_pairProjectors
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_pairProjectors
+#check ZilberPink.Coordinates.genericAlgebraicZilberPink_iff_pairProjectors
+#print axioms ZilberPink.Coordinates.genericAlgebraicZilberPink_iff_pairProjectors
+#check ZilberPink.Coordinates.algebraicZilberPink_iff_pairProjectors
+#print axioms ZilberPink.Coordinates.algebraicZilberPink_iff_pairProjectors
+#check ZilberPink.Coordinates.analyticZilberPink_iff_irreducibleEstimates
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_irreducibleEstimates
+#check ZilberPink.Coordinates.IrreducibleFactors.decompose
+#print axioms ZilberPink.Coordinates.IrreducibleFactors.decompose
+#check ZilberPink.Coordinates.IrreducibleFactors.analytic_iff_complex
+#print axioms ZilberPink.Coordinates.IrreducibleFactors.analytic_iff_complex
+#check ZilberPink.Coordinates.IrreducibleFactors.arithmetic_iff
+#print axioms ZilberPink.Coordinates.IrreducibleFactors.arithmetic_iff
+#check ZilberPink.Coordinates.IrreducibleFactors.rational_iff
+#print axioms ZilberPink.Coordinates.IrreducibleFactors.rational_iff
+#check ZilberPink.Coordinates.IrreducibleFactors.dense_exceptional
+#print axioms ZilberPink.Coordinates.IrreducibleFactors.dense_exceptional
+#check ZilberPink.Coordinates.IrreducibleFactors.exceptional_empty
+#print axioms ZilberPink.Coordinates.IrreducibleFactors.exceptional_empty
+#check ZilberPink.Coordinates.PairProjector.point_iff
+#print axioms ZilberPink.Coordinates.PairProjector.point_iff
+#check ZilberPink.Coordinates.PairProjector.Bound.nonDense
+#print axioms ZilberPink.Coordinates.PairProjector.Bound.nonDense
+#check ZilberPink.Coordinates.PairProjector.of_finite
+#print axioms ZilberPink.Coordinates.PairProjector.of_finite
+#check ZilberPink.Coordinates.PairProjector.of_arithmetic
+#print axioms ZilberPink.Coordinates.PairProjector.of_arithmetic
+#check ZilberPink.Coordinates.PairProjector.arithmetic_iff_estimate
+#print axioms ZilberPink.Coordinates.PairProjector.arithmetic_iff_estimate
+#check ZilberPink.Coordinates.PairProjector.rational_iff_estimates
+#print axioms ZilberPink.Coordinates.PairProjector.rational_iff_estimates
+#check ZilberPink.Coordinates.PairProjector.envelope_iff_residual
+#print axioms ZilberPink.Coordinates.PairProjector.envelope_iff_residual
+#check ZilberPink.Coordinates.PairProjector.rational_iff_residual
+#print axioms ZilberPink.Coordinates.PairProjector.rational_iff_residual
+#check ZilberPink.Coordinates.PairProjector.analytic_iff_residual
+#print axioms ZilberPink.Coordinates.PairProjector.analytic_iff_residual
+#check ZilberPink.Coordinates.ShortPower.gap_bounds
+#print axioms ZilberPink.Coordinates.ShortPower.gap_bounds
+#check ZilberPink.Coordinates.ShortPower.gap_congr
+#print axioms ZilberPink.Coordinates.ShortPower.gap_congr
+#check ZilberPink.Coordinates.ShortPower.compress
+#print axioms ZilberPink.Coordinates.ShortPower.compress
+#check ZilberPink.Coordinates.ShortPower.compress_power
+#print axioms ZilberPink.Coordinates.ShortPower.compress_power
+#check ZilberPink.Coordinates.ShortPower.Matches.short
+#print axioms ZilberPink.Coordinates.ShortPower.Matches.short
+#check ZilberPink.Coordinates.ShortPower.Matches.finite_of_orbit
+#print axioms ZilberPink.Coordinates.ShortPower.Matches.finite_of_orbit
+#check ZilberPink.Coordinates.ShortPower.Test.adjoint
+#print axioms ZilberPink.Coordinates.ShortPower.Test.adjoint
+#check ZilberPink.Coordinates.ShortPower.represented_match
+#print axioms ZilberPink.Coordinates.ShortPower.represented_match
+#check ZilberPink.Legendre.Factors.EllipticFiber.shortMatch
+#print axioms ZilberPink.Legendre.Factors.EllipticFiber.shortMatch
+#check ZilberPink.Legendre.Factors.matches_endStandard
+#print axioms ZilberPink.Legendre.Factors.matches_endStandard
+#check ZilberPink.Legendre.Factors.finite_of_elliptic_fibers
+#print axioms ZilberPink.Legendre.Factors.finite_of_elliptic_fibers
+#check ZilberPink.Legendre.Factors.PointEllipticThrough.represented
+#print axioms ZilberPink.Legendre.Factors.PointEllipticThrough.represented
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.SplitFiber.elliptic
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.SplitFiber.elliptic
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.NullIdeals.isotropic
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.NullIdeals.isotropic
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.finite_of_split_fibers
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.finite_of_split_fibers
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.zilberPink_of_split_fibers
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.zilberPink_of_split_fibers
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.moving_specials
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.moving_specials
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.arithmetic_specials
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.arithmetic_specials
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.represented_specials
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.represented_specials
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.filling_specials
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.filling_specials
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.line_full
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.line_full
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.line_moving
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.line_moving
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.splitFiber
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.splitFiber
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.finite_moving_le_six
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.finite_moving_le_six
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.finite_full_le_six
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.finite_full_le_six
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.zilberPink_le_six
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.zilberPink_le_six
+#check ZilberPink.Fuchsian.SpinSquare.Drift.zero_germ
+#print axioms ZilberPink.Fuchsian.SpinSquare.Drift.zero_germ
+#check ZilberPink.Fuchsian.SpinSquare.Sample.step_germ
+#print axioms ZilberPink.Fuchsian.SpinSquare.Sample.step_germ
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.arithFrame_of_ternary
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.arithFrame_of_ternary
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.algebraic_of_ternary_drop
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.algebraic_of_ternary_drop
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.moving_specials
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.moving_specials
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.BetweenBlocks.comparison
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.BetweenBlocks.comparison
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.BetweenBlocks.persists
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.BetweenBlocks.persists
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.inner
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.inner
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.traceless
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.traceless
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.pinned
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.pinned
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.rank_nonzero
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.rank_nonzero
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.neutral_frames
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.neutral_frames
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.algebraic_of_drop
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.algebraic_of_drop
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.Frame.Matches.rank_eq
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.Frame.Matches.rank_eq
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.delta_one_plus
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.delta_one_plus
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.increment_one
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.increment_one
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.size_eq_length
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.size_eq_length
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.compare_size
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.compare_size
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.rank_eq
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.rank_eq
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.drop_iff
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.drop_iff
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.compare
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.compare
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.dimension_eq
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.dimension_eq
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.centralizer_bound
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.centralizer_bound
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.full_of_finrank
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.full_of_finrank
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.moving_domain_eq
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.moving_domain_eq
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.moving_drop_iff
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.moving_drop_iff
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.supported_shape
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.supported_shape
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.domain_eq_blocks
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.domain_eq_blocks
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.drop_iff_of_blocks
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.drop_iff_of_blocks
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.drop_of_ternary
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.drop_of_ternary
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.projections
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.projections
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.eq_zero_of_fixed_step
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.eq_zero_of_fixed_step
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.shape_of_frame
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.shape_of_frame
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.local_splittings
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.local_splittings
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.domain_eq
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.domain_eq
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.of_equiv
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.of_equiv
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.of_conjugate
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.of_conjugate
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.iff_of_finite_index
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.iff_of_finite_index
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.pullback_iff
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.pullback_iff
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.exists_line_pullback
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.exists_line_pullback
+#check ZilberPink.Coordinates.HorizontalExtension.near_step_eq_of_no_adjacent
+#print axioms ZilberPink.Coordinates.HorizontalExtension.near_step_eq_of_no_adjacent
+#check ZilberPink.Coordinates.Variation.FullMonodromyLie.pullback_of_finite_index
+#print axioms ZilberPink.Coordinates.Variation.FullMonodromyLie.pullback_of_finite_index
+#check ZilberPink.Coordinates.Variation.FullMonodromyLie.domain_of_finite_index
+#print axioms ZilberPink.Coordinates.Variation.FullMonodromyLie.domain_of_finite_index
+#check ZilberPink.Coordinates.ScalarIncidence.roots_near
+#print axioms ZilberPink.Coordinates.ScalarIncidence.roots_near
+#check ZilberPink.Coordinates.ScalarIncidence.projects_onto_open
+#print axioms ZilberPink.Coordinates.ScalarIncidence.projects_onto_open
+#check ZilberPink.Coordinates.ScalarIncidence.finite_cover
+#print axioms ZilberPink.Coordinates.ScalarIncidence.finite_cover
+#check ZilberPink.Coordinates.ScalarIncidence.isolated_on_specializations
+#print axioms ZilberPink.Coordinates.ScalarIncidence.isolated_on_specializations
+#check ZilberPink.Coordinates.ScalarIncidence.persists_of_polynomial
+#print axioms ZilberPink.Coordinates.ScalarIncidence.persists_of_polynomial
+#check ZilberPink.Coordinates.ScalarIncidence.finite_divisor_cover
+#print axioms ZilberPink.Coordinates.ScalarIncidence.finite_divisor_cover
+#check ZilberPink.Coordinates.ScalarIncidence.persists
+#print axioms ZilberPink.Coordinates.ScalarIncidence.persists
+#check ZilberPink.Coordinates.ScalarIncidence.rank_near
+#print axioms ZilberPink.Coordinates.ScalarIncidence.rank_near
+#check ZilberPink.Coordinates.ScalarIncidence.arithmetic_specials
+#print axioms ZilberPink.Coordinates.ScalarIncidence.arithmetic_specials
+#check ZilberPink.Coordinates.AffinePrincipal.exists_surjective_line
+#print axioms ZilberPink.Coordinates.AffinePrincipal.exists_surjective_line
+#check ZilberPink.Coordinates.AffinePrincipal.exists_surjective_special_line
+#print axioms ZilberPink.Coordinates.AffinePrincipal.exists_surjective_special_line
+#check ZilberPink.Coordinates.AffinePrincipal.arithmetic_special_divisor_of_loops
+#print axioms ZilberPink.Coordinates.AffinePrincipal.arithmetic_special_divisor_of_loops
+#check ZilberPink.Coordinates.AffinePrincipal.arithmetic_specials_of_loops
+#print axioms ZilberPink.Coordinates.AffinePrincipal.arithmetic_specials_of_loops
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.highest_germ
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.highest_germ
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.HighGerm.exists_equation
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.HighGerm.exists_equation
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.detects_of_splittings
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.detects_of_splittings
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.detects
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.detects
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.moving_of_loops
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.moving_of_loops
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.moving_of_source_loops
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.moving_of_source_loops
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.arithmetic_of_loops
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals.arithmetic_of_loops
+#check ZilberPink.Legendre.DisjointCusp.finite_curve_of_nonarithmetic_triples
+#print axioms ZilberPink.Legendre.DisjointCusp.finite_curve_of_nonarithmetic_triples
+#check ZilberPink.Legendre.DisjointCusp.GeometricTriples.zilberPink
+#print axioms ZilberPink.Legendre.DisjointCusp.GeometricTriples.zilberPink
+#check ZilberPink.Legendre.DisjointCusp.GeometricTriples.system
+#print axioms ZilberPink.Legendre.DisjointCusp.GeometricTriples.system
+#check ZilberPink.Legendre.HeckeDivisor.finite_without_contraction
+#print axioms ZilberPink.Legendre.HeckeDivisor.finite_without_contraction
+#check ZilberPink.Legendre.HeckeDivisor.finite_retaining
+#print axioms ZilberPink.Legendre.HeckeDivisor.finite_retaining
+#check ZilberPink.Legendre.HeckeDivisor.finite_of_nonarithmetic_triples
+#print axioms ZilberPink.Legendre.HeckeDivisor.finite_of_nonarithmetic_triples
+#check ZilberPink.Legendre.HeckeDivisor.ordinaryDivisors_iff_arithmetic
+#print axioms ZilberPink.Legendre.HeckeDivisor.ordinaryDivisors_iff_arithmetic
+#check ZilberPink.Coordinates.CodimensionTest.inputs_iff_finite
+#print axioms ZilberPink.Coordinates.CodimensionTest.inputs_iff_finite
+#check ZilberPink.Coordinates.CodimensionTest.relative_fiber
+#print axioms ZilberPink.Coordinates.CodimensionTest.relative_fiber
+#check ZilberPink.Coordinates.CodimensionTest.period_optima_subset
+#print axioms ZilberPink.Coordinates.CodimensionTest.period_optima_subset
+#check ZilberPink.Coordinates.CodimensionTest.inputs_iff_finitePeriod
+#print axioms ZilberPink.Coordinates.CodimensionTest.inputs_iff_finitePeriod
+#check ZilberPink.Coordinates.CodimensionTest.inputs_iff_periodInputs
+#print axioms ZilberPink.Coordinates.CodimensionTest.inputs_iff_periodInputs
+#check ZilberPink.Coordinates.CodimensionTest.inputs_iff_periodUnion
+#print axioms ZilberPink.Coordinates.CodimensionTest.inputs_iff_periodUnion
+#check ZilberPink.Coordinates.CodimensionTest.test_iff
+#print axioms ZilberPink.Coordinates.CodimensionTest.test_iff
+#check ZilberPink.Coordinates.CodimensionTest.arithmetic_optima
+#print axioms ZilberPink.Coordinates.CodimensionTest.arithmetic_optima
+#check ZilberPink.Coordinates.CodimensionTest.inputs_iff_arithmetic
+#print axioms ZilberPink.Coordinates.CodimensionTest.inputs_iff_arithmetic
+#check ZilberPink.Legendre.HeckeDivisor.pointDivisors_iff_arithmetic
+#print axioms ZilberPink.Legendre.HeckeDivisor.pointDivisors_iff_arithmetic
+#check ZilberPink.Legendre.HeckeDivisor.periodUnion_without_contraction
+#print axioms ZilberPink.Legendre.HeckeDivisor.periodUnion_without_contraction
+#check ZilberPink.Legendre.HeckeDivisor.pointPeriodUnion_iff_arithmetic
+#print axioms ZilberPink.Legendre.HeckeDivisor.pointPeriodUnion_iff_arithmetic
+#check ZilberPink.Legendre.HeckeDivisor.independent_projection
+#print axioms ZilberPink.Legendre.HeckeDivisor.independent_projection
+#check ZilberPink.Legendre.HeckeDivisor.pointEllipticThrough_steps_iff
+#print axioms ZilberPink.Legendre.HeckeDivisor.pointEllipticThrough_steps_iff
+#check ZilberPink.Legendre.HeckeDivisor.pointEllipticThrough_two_iff
+#print axioms ZilberPink.Legendre.HeckeDivisor.pointEllipticThrough_two_iff
+#check ZilberPink.Coordinates.SpinProduct.external_ternary
+#print axioms ZilberPink.Coordinates.SpinProduct.external_ternary
+#check ZilberPink.Coordinates.SpinProduct.FullTernary.external
+#print axioms ZilberPink.Coordinates.SpinProduct.FullTernary.external
+#check ZilberPink.Coordinates.SpinProduct.arithmetic_external
+#print axioms ZilberPink.Coordinates.SpinProduct.arithmetic_external
+#check ZilberPink.Coordinates.SpinProduct.principal_pair
+#print axioms ZilberPink.Coordinates.SpinProduct.principal_pair
+#check ZilberPink.Coordinates.SpinProduct.pullbacks_specials
+#print axioms ZilberPink.Coordinates.SpinProduct.pullbacks_specials
+#check ZilberPink.Coordinates.SpinProduct.principal_list
+#print axioms ZilberPink.Coordinates.SpinProduct.principal_list
+#check ZilberPink.Coordinates.SpinProduct.principal_square
+#print axioms ZilberPink.Coordinates.SpinProduct.principal_square
+#check ZilberPink.Coordinates.SpinProduct.principal_powers
+#print axioms ZilberPink.Coordinates.SpinProduct.principal_powers
+#check ZilberPink.Coordinates.SpinProduct.full_moving
+#print axioms ZilberPink.Coordinates.SpinProduct.full_moving
+#check ZilberPink.Coordinates.SpinProduct.HasTernaryIdeals.of_period_zero
+#print axioms ZilberPink.Coordinates.SpinProduct.HasTernaryIdeals.of_period_zero
+#check ZilberPink.Coordinates.SpinProduct.principal_moving
+#print axioms ZilberPink.Coordinates.SpinProduct.principal_moving
+#check ZilberPink.Coordinates.SpinProduct.principal_represented_full
+#print axioms ZilberPink.Coordinates.SpinProduct.principal_represented_full
+#check ZilberPink.Coordinates.SpinProduct.principal_represented_filling
+#print axioms ZilberPink.Coordinates.SpinProduct.principal_represented_filling
+#check ZilberPink.Coordinates.GradingProjector.projectLie_trace
+#print axioms ZilberPink.Coordinates.GradingProjector.projectLie_trace
+#check ZilberPink.Coordinates.GradingProjector.projectLie_selfAdjoint
+#print axioms ZilberPink.Coordinates.GradingProjector.projectLie_selfAdjoint
+#check ZilberPink.Coordinates.GradingProjector.commute_ad_of_normalizer
+#print axioms ZilberPink.Coordinates.GradingProjector.commute_ad_of_normalizer
+#check ZilberPink.Fuchsian.SpinSquare.Sample.discrepancy_end
+#print axioms ZilberPink.Fuchsian.SpinSquare.Sample.discrepancy_end
+#check ZilberPink.Fuchsian.SpinSquare.Sample.endomorphisms
+#print axioms ZilberPink.Fuchsian.SpinSquare.Sample.endomorphisms
+#check ZilberPink.Fuchsian.SpinSquare.Sample.real_persists
+#print axioms ZilberPink.Fuchsian.SpinSquare.Sample.real_persists
+#check ZilberPink.Fuchsian.SpinSquare.Sample.rank_of_normalizes
+#print axioms ZilberPink.Fuchsian.SpinSquare.Sample.rank_of_normalizes
+#check ZilberPink.Fuchsian.SpinSquare.Sample.not_special_of_normalizes
+#print axioms ZilberPink.Fuchsian.SpinSquare.Sample.not_special_of_normalizes
+#check ZilberPink.Fuchsian.SpinSquare.Sample.not_special_of_mem_lie
+#print axioms ZilberPink.Fuchsian.SpinSquare.Sample.not_special_of_mem_lie
+#check ZilberPink.Fuchsian.SpinSquare.Sample.hodgeAlong_of_normalizes
+#print axioms ZilberPink.Fuchsian.SpinSquare.Sample.hodgeAlong_of_normalizes
+#check ZilberPink.Fuchsian.SpinSquare.LieTest.not_special
+#print axioms ZilberPink.Fuchsian.SpinSquare.LieTest.not_special
+#check ZilberPink.Fuchsian.SpinSquare.LieTest.arithmetic_specials
+#print axioms ZilberPink.Fuchsian.SpinSquare.LieTest.arithmetic_specials
+#check ZilberPink.Fuchsian.SpinSquare.LieTest.velocity_iff
+#print axioms ZilberPink.Fuchsian.SpinSquare.LieTest.velocity_iff
+#check ZilberPink.Fuchsian.SpinSquare.LieTest.integer_obstruction
+#print axioms ZilberPink.Fuchsian.SpinSquare.LieTest.integer_obstruction
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.raw_in_point_of_max
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.raw_in_point_of_max
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.maximal_iff_in_point
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.maximal_iff_in_point
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.not_special_iff_normalizes
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.not_special_iff_normalizes
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.arithmetic_iff_normalizes
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.arithmetic_iff_normalizes
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.special_iff_obstruction
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.ArithFrame.special_iff_obstruction
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.Frame.ellipticLift
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.Frame.ellipticLift
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.EllipticLift.representation_end
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.EllipticLift.representation_end
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.exists_elliptic
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.exists_elliptic
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.preserves_elliptic
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.preserves_elliptic
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.exists_elliptic_ranked
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.exists_elliptic_ranked
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.exists_elliptic_compressed
+#print axioms ZilberPink.Fuchsian.SpinSquare.Dimension.Splits.exists_elliptic_compressed
 #print ZilberPink.Legendre.DisjointCusp.ArithmeticPairs
 #print ZilberPink.Legendre.DisjointCusp.ArithmeticTriples
 #check ZilberPink.Fuchsian.SpinSquare.PointField.specials_pair

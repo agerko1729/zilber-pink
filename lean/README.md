@@ -2,6 +2,22 @@
 
 **Partial. The general Zilber–Pink conjecture is unproved here.** This library uses complex projective coordinates, locally constant changes of integral lattice basis and polarized horizontal Hodge filtrations. OpenAI’s Codex was used to write and check the files.
 
+The [main Lean equivalence](ZilberPink/ZilberPinkFactors.lean) separates two outstanding tasks.
+
+1. Prove [one uniform denominator bound](FACTORS.md) for each short list of moving systems on a principal open of complex affine space. At a point of excessive orbit-dimension loss, a certificate for **any one pair** in the list suffices. This bound is equivalent to analytic finiteness.
+2. Construct [algebraic period images](SHEAVES.md#levels-in-the-generic-group) in general. For a supplied image, Lean identifies the reduced period spaces and their atypical families at the chosen level. Changing levels can change which periods are singular.
+
+| Unconditional result | Scope |
+| --- | --- |
+| [Zilber–Pink for split ternary factors](FACTORS.md#unconditional-finiteness-for-split-ternary-ideals) | Full monodromy Lie algebra of dimension at most six, with rational three-dimensional simple ideals isotropic over $\mathbb Q$ |
+| [Arithmeticity in every codimension](SPECTRA.md#arithmetic-special-subvarieties-for-permuted-factors) | Special subvarieties for moving adjoints with rational three-dimensional ideals on arithmetic principal opens, without isotropy or a dimension bound |
+| [Zilber–Pink for elliptic pairs](ZilberPink/EllipticModularConclusion.lean) | Two arbitrary elliptic systems on the same smooth complex base, also under regular pullback |
+| [Strict-drop divisors in Legendre powers](CM.md#divisors-and-contractions-to-arithmetic-curves) | Finitely many on which every varying parameter still varies |
+| [Bounded Hodge height](HEIGHT.md#bounded-height-on-smooth-bases) | Optimal finiteness for each fixed height cutoff |
+
+<details>
+<summary>Further results and equivalent open estimates</summary>
+
 **[An equivalent estimate at one fiber](PROJECTORS.md)** asks for a single denominator bound per moving system. At every point a rational projector with that bound must certify an upper bound for the Hodge orbit dimension within the dimension of the base. Lean constructs exact projectors at every point. The uniform estimate allowing this error remains open.
 
 [Finiteness of optima for curves in all Legendre powers](CM.md#two-disjoint-matches-on-a-surface) now reduces to two tests on algebraic points of curves defined over the algebraic numbers, in the third and fourth powers. Both tests are open in Lean.
@@ -41,6 +57,8 @@ Lean proves [finiteness at each fixed intrinsic Hodge height](HEIGHT.md#bounded-
 **[One equivalent open problem](PROJECTIONS.md)** concerns points alone. On affine hypersurface complements of dimension $d$, for each generically immersive weight-zero system satisfying the specified monodromy conditions, find a nonzero polynomial vanishing at all $x$ with $a(x)+d<a(X)$. [Lean proves the equivalence](ZilberPink/PolynomialZilberPink.lean). The existence of that polynomial in general is unproved. A separate [arithmetic test](ZilberPink/AffineRationalTest.lean) uses all optima on whole rational affine complements. For period dimension at most one on stable bases, it suffices to test [the thrice-punctured sphere](CURVES.md#one-arithmetic-base-for-period-dimension-at-most-one).
 
 [The algebraic period-image statement](ZilberPink/AlgebraicZilberPink.lean) is equivalent in Lean to existence of algebraic period factorizations together with a degree bound independent of the height cutoff in the point test. Both are open in the library. Given a factorization, [the reduced analytic spaces are isomorphic](SHEAVES.md#algebraic-period-factorizations) and both atypical families coincide. [A piecewise regular map](SHEAVES.md#classifying-periods-without-a-factorization) classifies period fibers and computes all image dimensions unconditionally.
+
+</details>
 
 ## Statement and hypotheses
 

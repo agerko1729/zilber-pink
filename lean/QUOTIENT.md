@@ -114,15 +114,7 @@ The [general implication](ZilberPink/MRConclusion.lean) uses arithmetic realizat
 
 [The power reduction](ZilberPink/CFConclusion.lean) proves `PowerInputs → ArithmeticFiniteness`. It uses an actual [Hodge quotient on a cover](ZilberPink/CFRealization.lean), arithmetic finiteness for a variation on the stable model and its external powers, and geometry of the original periods on noncompact bases. The quotient construction and the arithmetic finiteness hypothesis remain open in general. Lean proves the [passage to arbitrary complex inputs](COMPARISON.md#powers-and-complex-inputs) using joint orbit dimensions, uniform component bounds and coefficient families. It does not construct the general arithmetic family of §6.
 
-Except for the alternative at full period rank on noncompact bases, [`arithmeticFiniteness_of_inputs`](ZilberPink/ArithmeticReduction.lean) asks, in integral arithmetic presentations only, for [arithmetic comparison families](COMPARISON.md) on a finite list and the remaining geometric inputs below.
-
-| Base | Period dimension | Additional geometric inputs |
-| --- | --- | --- |
-| Compact, $p<a$ | Any | None |
-| Noncompact | One | [None](ZilberPink/ADHGeometry.lean) |
-| Noncompact | At least two | Properness and Zariski closedness of the singular preimage, and algebraicity of the transported group loci |
-
-[Classical closedness](ZilberPink/ClosedDomainSingular.lean) of the singular preimage is proved in all ranks at the allowed rational levels. Zariski closedness in the table is stronger.
+The earlier [arithmetic reduction](ZilberPink/ArithmeticReduction.lean) separates [arithmetic comparison families](COMPARISON.md) from hypotheses on the transported group loci and the singular preimage. [PeriodGeometry](ZilberPink/PeriodGeometry.lean) discharges those geometric hypotheses in all period dimensions on noncompact bases. In particular the singular preimage is a proper Zariski closed subset at the chosen level.
 
 A sufficient [period model](ZilberPink/PeriodModel.lean) consists of a Zariski-continuous dominant map into an irreducible quasi-projective model and a comparison of pointed closure germs at every attained period. The comparison identifies the relative holomorphic functions. The model’s [analytic singular set is proper and Zariski closed](ZilberPink/SingularLocus.lean). Regularity is characterized by a projection to the intrinsic dimension that is injective on the germ. [Germ injectivity](ZilberPink/RegularProjection.lean) is Zariski open by removing the diagonal from the locus of pairs with equal projections, then taking classical closure. The inverse of the projection on the germ is holomorphic.
 

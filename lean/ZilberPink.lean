@@ -169,6 +169,7 @@ import ZilberPink.ClassAlgebraicity
 import ZilberPink.ClassModel
 import ZilberPink.ClosedFamilyContinuityProjection
 import ZilberPink.ClosedFamilyRelative
+import ZilberPink.CodimensionTestThreshold
 import ZilberPink.CoefficientMotionTest
 import ZilberPink.CommonGeometryConclusion
 import ZilberPink.CompactBasisCriterion
@@ -234,6 +235,7 @@ import ZilberPink.DomainSlice
 import ZilberPink.DominantNoCover
 import ZilberPink.DominantPresentations
 import ZilberPink.DominatingSheet
+import ZilberPink.DriftLieJacobian
 import ZilberPink.DyadicIndexBound
 import ZilberPink.DyadicIndexConclusion
 import ZilberPink.DyadicIndexSpecial
@@ -366,6 +368,7 @@ import ZilberPink.Main
 import ZilberPink.MarkedGermConclusion
 import ZilberPink.MarkedLieDescent
 import ZilberPink.MarkingHomotopyEnergy
+import ZilberPink.MatchSpinConclusion
 import ZilberPink.MatchingOneConclusion
 import ZilberPink.MatchingTensorElliptic
 import ZilberPink.MeasuredPowerCriterion
@@ -403,6 +406,7 @@ import ZilberPink.OrbitSpread
 import ZilberPink.OwnEnvelopeWitness
 import ZilberPink.PairDropFiniteness
 import ZilberPink.PairGainAffine
+import ZilberPink.PairProjectorResidual
 import ZilberPink.ParallelAmbient
 import ZilberPink.ParameterImageCurve
 import ZilberPink.PatchComparison
@@ -519,6 +523,7 @@ import ZilberPink.SmoothSpecial
 import ZilberPink.SpecialComponent
 import ZilberPink.SpectraSpecialBare
 import ZilberPink.SpectrumPullTangents
+import ZilberPink.SpinEllipticRank
 import ZilberPink.SpinFieldLowRank
 import ZilberPink.SpinGraphMeridian
 import ZilberPink.SpinJointScale

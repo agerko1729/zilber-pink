@@ -6,6 +6,28 @@
 
 ## Lean formalization
 
+**The general conjecture remains unproved in Lean.** The [formal statement](lean/ZilberPink/AnalyticZilberPink.lean) concerns a single pure weight and includes period dimension zero and singularities of the reduced period closure.
+
+The [main Lean equivalence](lean/ZilberPink/ZilberPinkFactors.lean) separates two outstanding tasks.
+
+1. Prove [one uniform denominator bound](lean/FACTORS.md) for each short list of moving systems on a principal open of complex affine space. At a point of excessive orbit-dimension loss, a certificate for **any one pair** in the list suffices. This bound is equivalent to analytic finiteness.
+2. Construct [algebraic period images](lean/SHEAVES.md#levels-in-the-generic-group) in general. For a supplied image, Lean identifies the reduced period spaces and their atypical families at the chosen level. Changing levels can change which periods are singular.
+
+| Unconditional result | Scope |
+| --- | --- |
+| [Zilber–Pink for split ternary factors](lean/FACTORS.md#unconditional-finiteness-for-split-ternary-ideals) | Full monodromy Lie algebra of dimension at most six, with rational three-dimensional simple ideals isotropic over $\mathbb Q$ |
+| [Arithmeticity in every codimension](lean/SPECTRA.md#arithmetic-special-subvarieties-for-permuted-factors) | Special subvarieties for moving adjoints with rational three-dimensional ideals on arithmetic principal opens, without isotropy or a dimension bound |
+| [Zilber–Pink for elliptic pairs](lean/ZilberPink/EllipticModularConclusion.lean) | Two arbitrary elliptic systems on the same smooth complex base, also under regular pullback |
+| [Strict-drop divisors in Legendre powers](lean/CM.md#divisors-and-contractions-to-arithmetic-curves) | Finitely many on which every varying parameter still varies |
+| [Bounded Hodge height](lean/HEIGHT.md#bounded-height-on-smooth-bases) | Optimal finiteness for each fixed height cutoff |
+
+The [axiom audit](lean/Audit.lean) allows only `propext`, `Classical.choice` and `Quot.sound`. It checks every project declaration. The workflow also replays the safe, nonpartial declarations in the import closure in a fresh kernel. **An axiom audit does not discharge theorem hypotheses.**
+
+[Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Galois action on curves](lean/COVERS.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Local dimension in §9](lean/GEOMETRY.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
+
+<details>
+<summary>Other proved reductions and guides by topic</summary>
+
 **The general conjecture remains unproved in Lean.** [The algebraic period-image statement](lean/ZilberPink/AlgebraicZilberPink.lean) is equivalent in Lean to existence of algebraic period factorizations together with a degree bound independent of the height cutoff in the point test. Both are open in the library. Given a factorization, [the reduced analytic spaces are isomorphic](lean/SHEAVES.md#algebraic-period-factorizations) and both atypical families coincide. [A piecewise regular map](lean/SHEAVES.md#classifying-periods-without-a-factorization) classifies period fibers and computes all image dimensions unconditionally.
 
 **[An equivalent estimate at one fiber](lean/PROJECTORS.md)** asks for a single denominator bound per moving system. At every point a rational projector with that bound must certify an upper bound for the Hodge orbit dimension within the dimension of the base. Lean constructs exact projectors at every point. The uniform estimate allowing this error remains open.
@@ -27,13 +49,6 @@ Here $a$ denotes the Hodge orbit dimension for the joint fiber, the first fiber,
 **[Unconditional case for elliptic pairs](lean/CM.md#arbitrary-integral-elliptic-variations).** Lean proves [Zilber–Pink for the direct sum](lean/ZilberPink/EllipticModularConclusion.lean) of any two polarized integral variations of elliptic type in the model, including all regular pullbacks and eligible arithmetic levels. It constructs a correspondence with finite fibers over the base, using the [Legendre square](lean/CM.md#finiteness-on-the-legendre-square) and uses the formalized [André theorem](lean/ZilberPink/AndreLegendre.lean) on pairs of CM points. Longer sums are covered when their generic orbit dimension is at most two. At orbit dimension at most three, [finiteness of optima](lean/CM.md#every-nonarithmetic-input-in-the-legendre-cube) holds for every irreducible closed input in a Legendre power that is not defined over the algebraic numbers.
 
 Further checked cases cover [arithmetic curves in every Legendre power of size at least three](lean/CM.md#arithmetic-curves-in-all-modular-powers) and [hypersurfaces with controlled real directions at infinity](lean/CM.md#algebraic-slopes-at-infinity). The [ordinary trace comparison](lean/SPECTRA.md#ordinary-conjugate-traces-in-rank-three) also holds in any rank with monodromy dimension at most five.
-
-The [axiom audit](lean/Audit.lean) allows only `propext`, `Classical.choice` and `Quot.sound`. It checks every project declaration. The workflow also replays the safe, nonpartial declarations in the import closure in a fresh kernel. **An axiom audit does not discharge theorem hypotheses.**
-
-[Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Galois action on curves](lean/COVERS.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Local dimension in §9](lean/GEOMETRY.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
-
-<details>
-<summary>Other proved reductions and guides by topic</summary>
 
 [Arithmetic descent](lean/RIGIDITY.md#the-original-and-moving-connections) of the original connection on a line punctured at algebraic numbers is equivalent to joint descent of the moving connection, filtration and bracket. This holds for rank at most three, finite monodromy, and irreducible positive rigidity index. In rank two with positive period dimension the [original filtration also descends](lean/RIGIDITY.md#arithmeticity-in-rank-two). [On the three-punctured sphere](lean/RIGIDITY.md#simple-moving-factors-and-remaining-three-point-tests) the unproved connection tests reduce to finite lists of moving systems in rank six and ranks at least eight. A [centralizer test](lean/ZilberPink/AdjointMeridianLie.lean) on any algebraically punctured line gives both arithmeticity of the connection and a finite Galois orbit of the dyadic character.
 

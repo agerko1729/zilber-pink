@@ -527,3 +527,30 @@ For strict source defect drops take $k=\dim Y-\dim Z+1$. [A finite union of prop
 For one fixed system $W$, the [short power criterion](ZilberPink/ShortPowerCriterion.lean) tests only complex irreducible inputs of dimension at most $d$ on the ordinary external power with $2(d+1)$ slots. It is equivalent to optimal finiteness on all closed inputs of each same-weight system of generic period rank at most $d$ whose points are orbit-matched by powers of $W$. Matching means that adjoining the source fiber does not raise the target orbit rank. Neither the number of target slots nor their positions need be fixed as the source point varies. [Multisections](ZilberPink/ShortPowerMatch.lean) of dominant correspondences keep the dimension of the target inputs within the bound. [Constant slots](ZilberPink/ShortPowerTest.lean) pad the selected shorter sums to the one prescribed length.
 
 For [pointwise elliptic decompositions](ZilberPink/ShortPowerElliptic.lean) of weight one this gives an exact test on the Legendre power with $2(d+1)$ slots. At period rank at most one, in any ambient dimension, optimal finiteness for all these systems is equivalent to finiteness on curve inputs of the fourth Legendre power. Equivalently one needs both [the arithmetic triple and residual disjoint pair tests](ZilberPink/DisjointCuspResidual.lean). These implications also give finiteness on a closed input when the decomposition and period-rank bound hold just there. The two residual tests remain open in this library.
+
+### Small inputs and small codimension
+
+Fix one variation on a smooth irreducible model, a natural number $d$, and write $s$ for source dimension, $p$ for period rank and $a$ for generic orbit dimension. The [source](ZilberPink/CodimensionTestFinite.lean) and [period](ZilberPink/CodimensionTestPeriod.lean) theorems prove the following equivalent tests. Each quantifies over all irreducible closed inputs $Y$ of this **same** variation.
+
+* When $s(Y)\le d$, the optimal members for $e=a-s$ are finite. Equivalently, this holds whenever $p(Y)\le d$.
+* In any $Y$, the $e$-optimal members $Z$ with $s(Y)-s(Z)\le d$ are finite.
+* In any $Y$, the $\delta$-optimal members $Z$ with $p(Y)-p(Z)\le d$ are finite, where $\delta=a-p$.
+* In any $Y$, the union of the $Z$ with $\delta(Z)<\delta(Y)$ and $p(Y)-p(Z)\le d$ is covered by finitely many such members.
+
+It also suffices that the strict drops of the prescribed source or period codimension lie in a proper closed subset of each $Y$. The tests need no immersion or compactness hypothesis. They concern numerical defects and do not add a period-image singularity test.
+
+For $s(Y)>d$, relevant source drops are positive dimensional. On a [smooth piece contained in one affine chart](ZilberPink/CodimensionTestPiece.lean) finitely many regular functions separate points. If the drops were dense, so would be the union of those on which one such function varies. [Slicing](ZilberPink/CodimensionTestSlice.lean) preserves density in the fiber outside a countable exceptional set. One can choose a fiber component retaining maximal orbit rank. The intersections there still give strict drops of codimension at most $d$, allowing induction. For the comparison of defects, [relative isolation](ZilberPink/CodimensionTestFiber.lean) gives $s(Y)-s(Z)\le p(Y)-p(Z)$ whenever orbit dimension increases on every strict enlargement of $Z$ in $Y$. This applies to both kinds of optimum, even when $Y$ is singular. Every period optimum is a source optimum. In the converse test, the argument uses the generic bound on period fibers on a smooth piece.
+
+The [test on one power](ZilberPink/CodimensionTestPowers.lean) is consequently equivalent to finiteness of optima of source codimension at most $d$ for **all** pointwise orbit matches to powers, with no period-rank bound on these inputs. For a stable model with all special subvarieties defined over the algebraic numbers, [the arithmetic test](ZilberPink/CodimensionTestArithmetic.lean) need only bound the union of arithmetic source drops of codimension at most $d$ on arithmetic inputs. Optimality on an arithmetic input can then also be tested entirely among arithmetic subvarieties.
+
+### Successive arithmetic tests for elliptic systems
+
+For pointwise elliptic decompositions, [source codimension one](ZilberPink/CodimensionTestElliptic.lean) and [loss of at most one period dimension](ZilberPink/CodimensionTestVertical.lean) both reduce to the two arithmetic curve tests. This includes sums of arbitrary integral elliptic variations. For systems presented by regular Legendre parameters the latter file also proves an **unconditional finite-union** statement without arithmetic contractions, in particular for members retaining every varying parameter. It does not assert that all numerical drops in the union are finite in number.
+
+For larger $d$, [independent projection](ZilberPink/CodimensionTestModular.lean) keeps one coordinate for each generic non-CM class. This projection preserves source dimension on **every** subvariety of the input. It preserves the defect of the input and cannot increase the defect of its subvarieties. In particular, [the exact equivalence](ZilberPink/CodimensionTestThreshold.lean) for pointwise elliptic systems of period rank at most $d$ has one arithmetic test for each $1\le c\le d$.
+
+* Take $\max(3,c+1)\le k\le 2(c+1)$ and an irreducible closed $Y$ in the $k$-fold Legendre power, with $a(Y)=k$ and $c\le s(Y)<k$.
+* Among $Z\subseteq Y$, take only $s(Y)-s(Z)=c$ and $a(Z)+c<k$.
+* Both $Y$ and $Z$ must be defined over the algebraic numbers. Require a proper Zariski closed subset of $Y$ containing the union of these $Z$.
+
+For example, period rank at most two requires the two arithmetic curve tests and this single additional test at $c=2$ in powers three through six. The results identify the outstanding non-density assertions. They do not prove them.
