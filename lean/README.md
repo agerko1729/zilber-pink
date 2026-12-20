@@ -2,6 +2,8 @@
 
 **Partial. The general Zilber–Pink conjecture is unproved here.** This library uses complex projective coordinates, locally constant changes of integral lattice basis and polarized horizontal Hodge filtrations. OpenAI’s Codex was used to write and check the files.
 
+**[An equivalent estimate at one fiber](PROJECTORS.md)** asks for a single denominator bound per moving system. At every point a rational projector with that bound must certify an upper bound for the Hodge orbit dimension within the dimension of the base. Lean constructs exact projectors at every point. The uniform estimate allowing this error remains open.
+
 **[An open estimate on two fibers](POINTS.md#two-fibers-suffice-for-the-open-growth-tests)** is equivalent to the analytic conjecture. Take any of the specified moving weight-zero systems on a complex principal open $B$ of dimension $d$. In every Zariski dense subset of $B$, find $x,y$ satisfying
 
 $$
@@ -14,7 +16,7 @@ Here $a$ denotes the Hodge orbit dimension for the joint fiber, the first fiber,
 
 [Arithmetic descent](RIGIDITY.md#the-original-and-moving-connections) of the original connection on a line punctured at algebraic numbers is equivalent to joint descent of the moving connection, filtration and bracket. This holds for rank at most two, finite monodromy, and irreducible positive rigidity index. In rank two with positive period dimension the [original filtration also descends](RIGIDITY.md#arithmeticity-in-rank-two). [On the three-punctured sphere](RIGIDITY.md#simple-moving-factors-and-remaining-three-point-tests) the unproved connection tests reduce to finite lists of moving systems in rank six and ranks at least eight. A [centralizer test](ZilberPink/AdjointMeridianLie.lean) on any algebraically punctured line gives both arithmeticity of the connection and a finite Galois orbit of the dyadic character.
 
-**[Three open premises](CERTIFICATES.md)** suffice for the [analytic conjecture](ZilberPink/ZilberPinkCertificates.lean). One is a [finite Jacobian rank test](MOTION.md#an-equivalent-first-order-test) for each normalized differential equation on a punctured line. The other two bound a single Hodge tensor at specified points of systems on rational affine opens. Lean proves the trace test [in every rank up to two](SPECTRA.md) for arbitrary complex punctures, and for higher-rank systems obtained as virtual tensor subquotients of systems that pass. It does not prove the two point bounds.
+**[Three open premises](CERTIFICATES.md)** suffice for the [analytic conjecture](ZilberPink/ZilberPinkCertificates.lean). One is a [finite Jacobian rank test](MOTION.md#an-equivalent-first-order-test) for each normalized differential equation on a punctured line. The other two bound a single Hodge tensor at specified points of systems on rational affine opens. Lean proves the trace test [in every rank up to three](SPECTRA.md) for arbitrary complex punctures, and for higher-rank systems obtained as virtual tensor subquotients of systems that pass. It does not prove the two point bounds.
 
 **[An open criterion in terms of traces](MOTION.md).** For any normalized equation of a variation on a punctured plane, conjugate the coefficients over the algebraic numbers. If the resulting ordinary monodromy has integer trace on every loop, for all such equations and conjugations, the analytic conjecture is equivalent to the open [rational point test](POINTS.md). Lean proves that this hypothesis is equivalent to passing the exceptional trace test and to the absence of universally exceptional configurations.
 

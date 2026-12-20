@@ -374,9 +374,11 @@ import ZilberPink.MetricVolumeSwap
 import ZilberPink.MixedCuspStrict
 import ZilberPink.MixedWordsMoving
 import ZilberPink.ModularDescentRankTwo
+import ZilberPink.ModularSharpFull
 import ZilberPink.ModularValuationSmooth
 import ZilberPink.MotionReturnConclusion
 import ZilberPink.MotionUniform
+import ZilberPink.MovingFieldElliptic
 import ZilberPink.MovingPicardGraph
 import ZilberPink.MovingPrimeField
 import ZilberPink.MovingPuncturesNonconstant
@@ -398,6 +400,7 @@ import ZilberPink.OrbitPacketsCoarse
 import ZilberPink.OrbitPacketsFine
 import ZilberPink.OrbitSpread
 import ZilberPink.OwnEnvelopeWitness
+import ZilberPink.PairDropFiniteness
 import ZilberPink.PairGainAffine
 import ZilberPink.ParallelAmbient
 import ZilberPink.ParameterImageCurve
@@ -507,6 +510,7 @@ import ZilberPink.SmoothSpecial
 import ZilberPink.SpecialComponent
 import ZilberPink.SpectraSpecialBare
 import ZilberPink.SpectrumPullTangents
+import ZilberPink.SpinGraphMeridian
 import ZilberPink.SpinLiftMeridians
 import ZilberPink.SplitCharactersSpread
 import ZilberPink.SpreadExact
@@ -596,6 +600,7 @@ import ZilberPink.ZilberPinkCertificates
 import ZilberPink.ZilberPinkConjecture
 import ZilberPink.ZilberPinkGrowth
 import ZilberPink.ZilberPinkPairs
+import ZilberPink.ZilberPinkProjectors
 
 /-!
 # Partial Lean formalization of the integral Zilber–Pink argument

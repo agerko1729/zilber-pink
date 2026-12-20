@@ -2,6 +2,8 @@
 
 **The general claim is conditional.** See [arithmetic curves](COVERS.md) for the precise scope of finite-cover realization, [height comparison](HEIGHT.md#exact-scope-of-the-height-comparison) for the remaining arithmetic bound, and [normal crossings](QUOTIENT.md#bounded-classes-at-arbitrary-crossings) for the scope of the bounded-class theorem.
 
+**[An equivalent estimate at one fiber](PROJECTORS.md)** asks for a single denominator bound per moving system. At every point a rational projector with that bound must certify an upper bound for the Hodge orbit dimension within the dimension of the base. Lean constructs exact projectors at every point. The uniform estimate allowing this error remains open.
+
 **[An open estimate on two fibers](POINTS.md#two-fibers-suffice-for-the-open-growth-tests)** is equivalent to the analytic conjecture. Take any of the specified moving weight-zero systems on a complex principal open $B$ of dimension $d$. In every Zariski dense subset of $B$, find $x,y$ satisfying
 
 $$
@@ -10,7 +12,7 @@ $$
 
 Here $a$ denotes the Hodge orbit dimension for the joint fiber, the first fiber, or the generic fiber of $B$, respectively. Lean proves [the equivalence](ZilberPink/ZilberPinkPairs.lean). The lower bound remains open. For the [algebraic formulation](ZilberPink/GenericLevelImages.lean) at levels inside the generic group one also needs algebraic period images. [A fixed summand can be handled](POINTS.md#a-single-square-for-eliminating-a-fixed-summand) by proving optimal finiteness on all closed inputs of the moving system’s square.
 
-**[Three open premises](CERTIFICATES.md)** suffice for the [analytic conjecture](ZilberPink/ZilberPinkCertificates.lean). One is a [finite Jacobian rank test](MOTION.md#an-equivalent-first-order-test) for each normalized differential equation on a punctured line. The other two bound a single Hodge tensor at specified points of systems on rational affine opens. Lean proves the trace test [in every rank up to two](SPECTRA.md) for arbitrary complex punctures, and for higher-rank systems obtained as virtual tensor subquotients of systems that pass. It does not prove the two point bounds.
+**[Three open premises](CERTIFICATES.md)** suffice for the [analytic conjecture](ZilberPink/ZilberPinkCertificates.lean). One is a [finite Jacobian rank test](MOTION.md#an-equivalent-first-order-test) for each normalized differential equation on a punctured line. The other two bound a single Hodge tensor at specified points of systems on rational affine opens. Lean proves the trace test [in every rank up to three](SPECTRA.md) for arbitrary complex punctures, and for higher-rank systems obtained as virtual tensor subquotients of systems that pass. It does not prove the two point bounds.
 
 [Arithmetic descent](RIGIDITY.md#the-original-and-moving-connections) of the original connection on a line punctured at algebraic numbers is equivalent to joint descent of the moving connection, filtration and bracket. This holds for rank at most two, finite monodromy, and irreducible positive rigidity index. In rank two with positive period dimension the [original filtration also descends](RIGIDITY.md#arithmeticity-in-rank-two). General connection descent remains open.
 

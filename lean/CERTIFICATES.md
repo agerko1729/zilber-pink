@@ -1,5 +1,7 @@
 # Three open statements in a Lean reduction of Zilber–Pink
 
+The [ordinary trace result in rank three](SPECTRA.md#ordinary-conjugate-traces-in-rank-three) reduces the open universal trace test on the finite lists to ranks six and at least eight.
+
 [ZilberPinkCertificates.lean](ZilberPink/ZilberPinkCertificates.lean) is the entry point. It gives a short conditional theorem whose conclusion is the [universal analytic conjecture](ZilberPink/AnalyticZilberPink.lean) in the project’s coordinates. **There is no unconditional Lean proof of that conjecture here.** A parameter to a theorem can carry an entire unproved mathematical assertion even when the theorem passes the axiom audit.
 
 For another route see [the two-fiber lower bound](POINTS.md#two-fibers-suffice-for-the-open-growth-tests). [Lean proves its equivalence to the analytic conjecture](ZilberPink/ZilberPinkPairs.lean) without assuming any of the three hypotheses below. The lower bound itself remains open.

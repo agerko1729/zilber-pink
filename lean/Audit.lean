@@ -146,6 +146,290 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.GradingLie.Closed
+#print ZilberPink.Coordinates.GradingLie.step
+#print ZilberPink.Coordinates.GradingLie.tower
+#print ZilberPink.Coordinates.GradingLie.hull
+#print ZilberPink.Coordinates.GradingLie.value
+#print ZilberPink.Coordinates.GradingLie.rowRank
+#print ZilberPink.Coordinates.GradingLie.rank
+#print ZilberPink.Coordinates.GradingLie.MatrixTest
+#print ZilberPink.Fuchsian.SpinSquare.Neutral
+#print ZilberPink.Coordinates.GradingProjector.Projector
+#print ZilberPink.Coordinates.GradingProjector.Cert
+#print ZilberPink.Coordinates.GradingProjector.Uniform
+#print ZilberPink.Coordinates.GradingProjector.Estimate
+#print ZilberPink.Coordinates.GradingProjector.ComplexDenominators
+#print ZilberPink.Coordinates.GradingProjector.Arithmetic
+#print ZilberPink.Coordinates.GradingProjector.Loss
+#print ZilberPink.ScottMotion.RealSites.remainingList
+#print ZilberPink.ScottMotion.RealSites.RemainingCertificates
+#check ZilberPink.Coordinates.analyticZilberPink_iff_projectors
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_projectors
+#check ZilberPink.Coordinates.genericAlgebraicZilberPink_iff_projectors
+#print axioms ZilberPink.Coordinates.genericAlgebraicZilberPink_iff_projectors
+#check ZilberPink.Coordinates.algebraicZilberPink_iff_projectors
+#print axioms ZilberPink.Coordinates.algebraicZilberPink_iff_projectors
+#check ZilberPink.Coordinates.estimate_iff_matrices
+#print axioms ZilberPink.Coordinates.estimate_iff_matrices
+#check ZilberPink.Coordinates.analyticZilberPink_iff_rationalProjectors
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_rationalProjectors
+#check ZilberPink.Coordinates.GradingProjector.exists_projector_lie
+#print axioms ZilberPink.Coordinates.GradingProjector.exists_projector_lie
+#check ZilberPink.Coordinates.GradingProjector.Projector.pairing
+#print axioms ZilberPink.Coordinates.GradingProjector.Projector.pairing
+#check ZilberPink.Coordinates.GradingProjector.Projector.commute
+#print axioms ZilberPink.Coordinates.GradingProjector.Projector.commute
+#check ZilberPink.Coordinates.GradingProjector.exists_cert_iff
+#print axioms ZilberPink.Coordinates.GradingProjector.exists_cert_iff
+#check ZilberPink.Coordinates.GradingProjector.no_persistence
+#print axioms ZilberPink.Coordinates.GradingProjector.no_persistence
+#check ZilberPink.Coordinates.GradingProjector.has_vector
+#print axioms ZilberPink.Coordinates.GradingProjector.has_vector
+#check ZilberPink.Coordinates.GradingProjector.Bound.nonDense
+#print axioms ZilberPink.Coordinates.GradingProjector.Bound.nonDense
+#check ZilberPink.Coordinates.GradingProjector.uniform_of_optima
+#print axioms ZilberPink.Coordinates.GradingProjector.uniform_of_optima
+#check ZilberPink.Coordinates.GradingProjector.analytic_iff_denominators
+#print axioms ZilberPink.Coordinates.GradingProjector.analytic_iff_denominators
+#check ZilberPink.Coordinates.GradingProjector.analytic_iff_estimate
+#print axioms ZilberPink.Coordinates.GradingProjector.analytic_iff_estimate
+#check ZilberPink.Coordinates.GradingProjector.arithmetic_iff
+#print axioms ZilberPink.Coordinates.GradingProjector.arithmetic_iff
+#check ZilberPink.Coordinates.GradingProjector.rational_iff
+#print axioms ZilberPink.Coordinates.GradingProjector.rational_iff
+#check ZilberPink.Coordinates.grading_orbit_rank
+#print axioms ZilberPink.Coordinates.grading_orbit_rank
+#check ZilberPink.Coordinates.GradingLie.point_normalizes
+#print axioms ZilberPink.Coordinates.GradingLie.point_normalizes
+#check ZilberPink.Coordinates.GradingLie.rank_le
+#print axioms ZilberPink.Coordinates.GradingLie.rank_le
+#check ZilberPink.Coordinates.GradingLie.closed_hull
+#print axioms ZilberPink.Coordinates.GradingLie.closed_hull
+#check ZilberPink.Coordinates.GradingLie.rank_generated
+#print axioms ZilberPink.Coordinates.GradingLie.rank_generated
+#check ZilberPink.Coordinates.GradingLie.map_generated
+#print axioms ZilberPink.Coordinates.GradingLie.map_generated
+#check ZilberPink.Coordinates.GradingLie.mem_conjugates_iff
+#print axioms ZilberPink.Coordinates.GradingLie.mem_conjugates_iff
+#check ZilberPink.Coordinates.GradingLie.exists_rows
+#print axioms ZilberPink.Coordinates.GradingLie.exists_rows
+#check ZilberPink.Coordinates.GradingLie.rank_of_span
+#print axioms ZilberPink.Coordinates.GradingLie.rank_of_span
+#check ZilberPink.Coordinates.GradingLie.rank_of_polarized
+#print axioms ZilberPink.Coordinates.GradingLie.rank_of_polarized
+#check ZilberPink.Coordinates.GradingLie.rank_max
+#print axioms ZilberPink.Coordinates.GradingLie.rank_max
+#check ZilberPink.Coordinates.GradingLie.pair_eq
+#print axioms ZilberPink.Coordinates.GradingLie.pair_eq
+#check ZilberPink.Coordinates.GradingLie.analytic_iff_matrices
+#print axioms ZilberPink.Coordinates.GradingLie.analytic_iff_matrices
+#check ZilberPink.Coordinates.WeightedVariation.countable_selfMatch
+#print axioms ZilberPink.Coordinates.WeightedVariation.countable_selfMatch
+#check ZilberPink.Legendre.ModularValuation.ArrayData.curve_ranks
+#print axioms ZilberPink.Legendre.ModularValuation.ArrayData.curve_ranks
+#check ZilberPink.Legendre.ModularValuation.ArrayData.infinite_drop
+#print axioms ZilberPink.Legendre.ModularValuation.ArrayData.infinite_drop
+#check ZilberPink.Legendre.ModularValuation.ArrayData.infinite_full
+#print axioms ZilberPink.Legendre.ModularValuation.ArrayData.infinite_full
+#check ZilberPink.Fuchsian.SpinSquare.exists_inner
+#print axioms ZilberPink.Fuchsian.SpinSquare.exists_inner
+#check ZilberPink.Fuchsian.SpinSquare.exists_scalar
+#print axioms ZilberPink.Fuchsian.SpinSquare.exists_scalar
+#check ZilberPink.Fuchsian.SpinSquare.pieces_eq_top
+#print axioms ZilberPink.Fuchsian.SpinSquare.pieces_eq_top
+#check ZilberPink.Fuchsian.SpinSquare.equation_of_isom
+#print axioms ZilberPink.Fuchsian.SpinSquare.equation_of_isom
+#check ZilberPink.Fuchsian.SpinSquare.moving_column
+#print axioms ZilberPink.Fuchsian.SpinSquare.moving_column
+#check ZilberPink.Fuchsian.SpinSquare.Neutral.remark
+#print axioms ZilberPink.Fuchsian.SpinSquare.Neutral.remark
+#check ZilberPink.Fuchsian.SpinSquare.exists_neutral
+#print axioms ZilberPink.Fuchsian.SpinSquare.exists_neutral
+#check ZilberPink.Fuchsian.SpinSquare.omits_three
+#print axioms ZilberPink.Fuchsian.SpinSquare.omits_three
+#check ZilberPink.Fuchsian.SpinSquare.of_rank_le_three
+#print axioms ZilberPink.Fuchsian.SpinSquare.of_rank_le_three
+#check ZilberPink.Fuchsian.SpinSquare.integral_spectra_le_three
+#print axioms ZilberPink.Fuchsian.SpinSquare.integral_spectra_le_three
+#check ZilberPink.Fuchsian.SpinSquare.realization_le_three
+#print axioms ZilberPink.Fuchsian.SpinSquare.realization_le_three
+#check ZilberPink.PlaneBranch.exists_loops
+#print axioms ZilberPink.PlaneBranch.exists_loops
+#check ZilberPink.Fuchsian.SpinSquare.paired_return
+#print axioms ZilberPink.Fuchsian.SpinSquare.paired_return
+#check ZilberPink.Fuchsian.SpinSquare.scalar_of_axis
+#print axioms ZilberPink.Fuchsian.SpinSquare.scalar_of_axis
+#check ZilberPink.Fuchsian.SpinSquare.Branch.paired_powers
+#print axioms ZilberPink.Fuchsian.SpinSquare.Branch.paired_powers
+#check ZilberPink.Fuchsian.SpinSquare.Branch.transfer_spectrum
+#print axioms ZilberPink.Fuchsian.SpinSquare.Branch.transfer_spectrum
+#check ZilberPink.Fuchsian.SpinSquare.Branch.algebraic_spectrum
+#print axioms ZilberPink.Fuchsian.SpinSquare.Branch.algebraic_spectrum
+#check ZilberPink.OrbitDescent.Jet.GermPair.inv
+#print axioms ZilberPink.OrbitDescent.Jet.GermPair.inv
+#check ZilberPink.Fuchsian.SpinSquare.Branch.exists_simple
+#print axioms ZilberPink.Fuchsian.SpinSquare.Branch.exists_simple
+#check ZilberPink.Fuchsian.SpinSquare.Branch.conjugate
+#print axioms ZilberPink.Fuchsian.SpinSquare.Branch.conjugate
+#check ZilberPink.Fuchsian.SpinSquare.Branch.omitsDisks
+#print axioms ZilberPink.Fuchsian.SpinSquare.Branch.omitsDisks
+#check ZilberPink.Fuchsian.SpinSquare.Branch.integral_spectra
+#print axioms ZilberPink.Fuchsian.SpinSquare.Branch.integral_spectra
+#check ZilberPink.Fuchsian.SpinSquare.omits_of_isotropic
+#print axioms ZilberPink.Fuchsian.SpinSquare.omits_of_isotropic
+#check ZilberPink.Fuchsian.SpinSquare.integral_spectra_of_isotropic
+#print axioms ZilberPink.Fuchsian.SpinSquare.integral_spectra_of_isotropic
+#check ZilberPink.Fuchsian.SpinSquare.realization_of_isotropic
+#print axioms ZilberPink.Fuchsian.SpinSquare.realization_of_isotropic
+#check ZilberPink.Fuchsian.SpinSquare.anisotropic_meridian
+#print axioms ZilberPink.Fuchsian.SpinSquare.anisotropic_meridian
+#check ZilberPink.Fuchsian.SpinSquare.omits_of_infinite_meridian
+#print axioms ZilberPink.Fuchsian.SpinSquare.omits_of_infinite_meridian
+#check ZilberPink.Fuchsian.SpinSquare.exists_branch
+#print axioms ZilberPink.Fuchsian.SpinSquare.exists_branch
+#check ZilberPink.Fuchsian.SpinSquare.equation_of_axis
+#print axioms ZilberPink.Fuchsian.SpinSquare.equation_of_axis
+#check ZilberPink.Coordinates.WeightedVariation.countable_cover_orbitMatch
+#print axioms ZilberPink.Coordinates.WeightedVariation.countable_cover_orbitMatch
+#check ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.scalarGraph_of_algebraic_values
+#print axioms ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.scalarGraph_of_algebraic_values
+#check ZilberPink.Coordinates.EllipticField.algebraic_value
+#print axioms ZilberPink.Coordinates.EllipticField.algebraic_value
+#check ZilberPink.Coordinates.EllipticField.principal_arithmetic_graph
+#print axioms ZilberPink.Coordinates.EllipticField.principal_arithmetic_graph
+#check ZilberPink.Coordinates.EllipticField.classes_conjugate
+#print axioms ZilberPink.Coordinates.EllipticField.classes_conjugate
+#check ZilberPink.Coordinates.EllipticField.period_zero
+#print axioms ZilberPink.Coordinates.EllipticField.period_zero
+#check ZilberPink.Coordinates.EllipticField.Blocks.excess
+#print axioms ZilberPink.Coordinates.EllipticField.Blocks.excess
+#check ZilberPink.Coordinates.EllipticField.Separated.finiteOptima_of_square
+#print axioms ZilberPink.Coordinates.EllipticField.Separated.finiteOptima_of_square
+#check ZilberPink.Coordinates.EllipticField.principal_specials
+#print axioms ZilberPink.Coordinates.EllipticField.principal_specials
+#check ZilberPink.Coordinates.EllipticField.principal_square
+#print axioms ZilberPink.Coordinates.EllipticField.principal_square
+#check ZilberPink.Coordinates.EllipticField.principal_powers_iff
+#print axioms ZilberPink.Coordinates.EllipticField.principal_powers_iff
+#check ZilberPink.Coordinates.MovingField.generic_gain
+#print axioms ZilberPink.Coordinates.MovingField.generic_gain
+#check ZilberPink.Coordinates.MovingField.gain_zero
+#print axioms ZilberPink.Coordinates.MovingField.gain_zero
+#check ZilberPink.Coordinates.MovingField.drop_le
+#print axioms ZilberPink.Coordinates.MovingField.drop_le
+#check ZilberPink.Coordinates.MovingField.special_subset
+#print axioms ZilberPink.Coordinates.MovingField.special_subset
+#check ZilberPink.Coordinates.MovingField.optima_subset
+#print axioms ZilberPink.Coordinates.MovingField.optima_subset
+#check ZilberPink.Coordinates.MovingField.arithmeticSpecials
+#print axioms ZilberPink.Coordinates.MovingField.arithmeticSpecials
+#check ZilberPink.Coordinates.EllipticField.principal_moving_specials
+#print axioms ZilberPink.Coordinates.EllipticField.principal_moving_specials
+#check ZilberPink.Coordinates.EllipticField.principal_full_excess
+#print axioms ZilberPink.Coordinates.EllipticField.principal_full_excess
+#check ZilberPink.Fuchsian.SpinSquare.Isom.torus
+#print axioms ZilberPink.Fuchsian.SpinSquare.Isom.torus
+#check ZilberPink.Fuchsian.SpinSquare.rotation_basis
+#print axioms ZilberPink.Fuchsian.SpinSquare.rotation_basis
+#check ZilberPink.Fuchsian.SpinSquare.Drift.implicit
+#print axioms ZilberPink.Fuchsian.SpinSquare.Drift.implicit
+#check ZilberPink.Fuchsian.SpinSquare.motion_of_solution
+#print axioms ZilberPink.Fuchsian.SpinSquare.motion_of_solution
+#check ZilberPink.Fuchsian.SpinSquare.cleared_comparison
+#print axioms ZilberPink.Fuchsian.SpinSquare.cleared_comparison
+#check ZilberPink.Fuchsian.SpinSquare.comparison_agrees
+#print axioms ZilberPink.Fuchsian.SpinSquare.comparison_agrees
+#check ZilberPink.Fuchsian.SpinSquare.MovingRay.coherent
+#print axioms ZilberPink.Fuchsian.SpinSquare.MovingRay.coherent
+#check ZilberPink.Fuchsian.SpinSquare.Neutral.unique
+#print axioms ZilberPink.Fuchsian.SpinSquare.Neutral.unique
+#check ZilberPink.Fuchsian.SpinSquare.localCorrections
+#print axioms ZilberPink.Fuchsian.SpinSquare.localCorrections
+#check ZilberPink.Fuchsian.SpinSquare.omits_of_dimension_le_five
+#print axioms ZilberPink.Fuchsian.SpinSquare.omits_of_dimension_le_five
+#check ZilberPink.Fuchsian.SpinSquare.integral_spectra_of_dimension_le_five
+#print axioms ZilberPink.Fuchsian.SpinSquare.integral_spectra_of_dimension_le_five
+#check ZilberPink.Fuchsian.Infinitesimal.omitsDisks_iff_localCorrections
+#print axioms ZilberPink.Fuchsian.Infinitesimal.omitsDisks_iff_localCorrections
+#check ZilberPink.ScottMotion.RealSites.integral_iff_remainingSamples
+#print axioms ZilberPink.ScottMotion.RealSites.integral_iff_remainingSamples
+#check ZilberPink.ScottMotion.RealSites.integral_iff_remainingCertificates
+#print axioms ZilberPink.ScottMotion.RealSites.integral_iff_remainingCertificates
+#check ZilberPink.ScottMotion.RealSites.integral_iff_remainingCodes
+#print axioms ZilberPink.ScottMotion.RealSites.integral_iff_remainingCodes
+#check ZilberPink.ScottMotion.RealSites.analyticZilberPink_iff_rational_of_remainingCertificates
+#print axioms ZilberPink.ScottMotion.RealSites.analyticZilberPink_iff_rational_of_remainingCertificates
+#check ZilberPink.ScottMotion.RealSites.PoleData.integral_iff_remainingCertificates
+#print axioms ZilberPink.ScottMotion.RealSites.PoleData.integral_iff_remainingCertificates
+#check ZilberPink.ScottMotion.RealSites.PoleData.analyticZilberPink_iff_rational_of_remainingCertificates
+#print axioms ZilberPink.ScottMotion.RealSites.PoleData.analyticZilberPink_iff_rational_of_remainingCertificates
+#check ZilberPink.Coordinates.GradingProjector.exists_marked_group
+#print axioms ZilberPink.Coordinates.GradingProjector.exists_marked_group
+#check ZilberPink.Coordinates.GradingProjector.exists_marked_lie
+#print axioms ZilberPink.Coordinates.GradingProjector.exists_marked_lie
+#check ZilberPink.Coordinates.GradingProjector.Projector.transport
+#print axioms ZilberPink.Coordinates.GradingProjector.Projector.transport
+#check ZilberPink.Coordinates.GradingProjector.Projector.exists_marked
+#print axioms ZilberPink.Coordinates.GradingProjector.Projector.exists_marked
+#check ZilberPink.Coordinates.GradingProjector.cert_of_clears
+#print axioms ZilberPink.Coordinates.GradingProjector.cert_of_clears
+#check ZilberPink.Coordinates.GradingProjector.uniform_cert
+#print axioms ZilberPink.Coordinates.GradingProjector.uniform_cert
+#check ZilberPink.Fuchsian.Infinitesimal.SolvesAt.setTrace
+#print axioms ZilberPink.Fuchsian.Infinitesimal.SolvesAt.setTrace
+#check ZilberPink.Fuchsian.Infinitesimal.extend_ordinary
+#print axioms ZilberPink.Fuchsian.Infinitesimal.extend_ordinary
+#check ZilberPink.Fuchsian.Infinitesimal.LocalCorrections.solution
+#print axioms ZilberPink.Fuchsian.Infinitesimal.LocalCorrections.solution
+#check ZilberPink.Fuchsian.Infinitesimal.gauge_velocity
+#print axioms ZilberPink.Fuchsian.Infinitesimal.gauge_velocity
+#check ZilberPink.Fuchsian.Infinitesimal.tracePrimitive_logarithmic
+#print axioms ZilberPink.Fuchsian.Infinitesimal.tracePrimitive_logarithmic
+#check ZilberPink.Fuchsian.Infinitesimal.Equations.arithVel_clears
+#print axioms ZilberPink.Fuchsian.Infinitesimal.Equations.arithVel_clears
+#check ZilberPink.Fuchsian.Infinitesimal.localCorrections_iff_solution
+#print axioms ZilberPink.Fuchsian.Infinitesimal.localCorrections_iff_solution
+#check ZilberPink.Fuchsian.Infinitesimal.omitsDisks_iff_solutions
+#print axioms ZilberPink.Fuchsian.Infinitesimal.omitsDisks_iff_solutions
+#check ZilberPink.Fuchsian.Infinitesimal.omitsDisks_of_localCorrections
+#print axioms ZilberPink.Fuchsian.Infinitesimal.omitsDisks_of_localCorrections
+#check ZilberPink.Coordinates.JointGrowth.gain_pair
+#print axioms ZilberPink.Coordinates.JointGrowth.gain_pair
+#check ZilberPink.Fuchsian.SpinSquare.Rotation.space_eq_top
+#print axioms ZilberPink.Fuchsian.SpinSquare.Rotation.space_eq_top
+#check ZilberPink.Fuchsian.SpinSquare.Rotation.near_cayley
+#print axioms ZilberPink.Fuchsian.SpinSquare.Rotation.near_cayley
+#check ZilberPink.Fuchsian.SpinSquare.exists_coordinate
+#print axioms ZilberPink.Fuchsian.SpinSquare.exists_coordinate
+#check ZilberPink.Fuchsian.SpinSquare.scalar_of_ray
+#print axioms ZilberPink.Fuchsian.SpinSquare.scalar_of_ray
+#check ZilberPink.Fuchsian.SpinSquare.adjust_neutral
+#print axioms ZilberPink.Fuchsian.SpinSquare.adjust_neutral
+#check ZilberPink.Fuchsian.SpinSquare.Neutral.constant
+#print axioms ZilberPink.Fuchsian.SpinSquare.Neutral.constant
+#check ZilberPink.Coordinates.PairDrop.triple_block
+#print axioms ZilberPink.Coordinates.PairDrop.triple_block
+#check ZilberPink.Coordinates.PairDrop.triple_max
+#print axioms ZilberPink.Coordinates.PairDrop.triple_max
+#check ZilberPink.Coordinates.PairDrop.max_iff
+#print axioms ZilberPink.Coordinates.PairDrop.max_iff
+#check ZilberPink.Coordinates.PairDrop.lt_iff
+#print axioms ZilberPink.Coordinates.PairDrop.lt_iff
+#check ZilberPink.Coordinates.PairDrop.arithmetic_iff
+#print axioms ZilberPink.Coordinates.PairDrop.arithmetic_iff
+#check ZilberPink.Coordinates.PairDrop.square_iff_lists
+#print axioms ZilberPink.Coordinates.PairDrop.square_iff_lists
+#check ZilberPink.Coordinates.PairDrop.power_arithmetic
+#print axioms ZilberPink.Coordinates.PairDrop.power_arithmetic
+#check ZilberPink.Coordinates.PairDrop.moving_arithmetic
+#print axioms ZilberPink.Coordinates.PairDrop.moving_arithmetic
+#check ZilberPink.Coordinates.PairDrop.powers_iff
+#print axioms ZilberPink.Coordinates.PairDrop.powers_iff
+#check ZilberPink.Coordinates.PairDrop.joint_of_arithmeticTest
+#print axioms ZilberPink.Coordinates.PairDrop.joint_of_arithmeticTest
+#check ZilberPink.Coordinates.PairDrop.finite_pullbacks
+#print axioms ZilberPink.Coordinates.PairDrop.finite_pullbacks
 #print ZilberPink.Coordinates.GenericPeriodModels
 #print ZilberPink.Coordinates.GenericFactoredZilberPink
 #print ZilberPink.Coordinates.GenericAlgebraicZilberPink
