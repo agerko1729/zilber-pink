@@ -51,6 +51,40 @@ private theorem arithmetic_implicit :
     exact he
   exact hr
 
+/-- At most one relation per coordinate suffices for the tangent test.
+This concerns the differentials at this point, not global generation of
+the ideal of all relations. -/
+theorem finite_tangent_equations :
+    ∃ q : Fin m → JetRing m,
+      (∀ i, (∀ e, IsAlgebraic ℚ ((q i).coeff e)) ∧ eval p (q i) = 0) ∧
+      ∀ v, v ∈ relationTangent p ↔ ∀ i, fderiv ℂ (fun z => eval z (q i)) p v = 0 := by
+  obtain ⟨s,q,B,hq,hB⟩ := arithmetic_implicit p
+  let a := fun i => if i ∈ s then q i else 0
+  have ha (i) : (∀ e, IsAlgebraic ℚ ((a i).coeff e)) ∧ eval p (a i) = 0 := by
+    unfold a
+    split
+    · rename_i hi;exact hq i hi
+    exact ⟨fun _ => isAlgebraic_zero,map_zero _⟩
+  refine ⟨a,ha,fun v => ⟨fun h i => (mem_relationTangent _ _).mp h _ (ha i).1 (ha i).2,fun h => ?_⟩⟩
+  have hJ : (Locus.atPoint q p).mulVec v ∈ Locus.free s := by
+    intro i hi
+    have he := h i
+    rw [show a i = q i from if_pos hi] at he
+    exact (Locus.differential _ _ _).symm.trans he
+  obtain ⟨w,hw⟩ := (B.tangent v).mpr hJ
+  rw [←hw]
+  apply (mem_relationTangent _ _).mpr
+  intro u hu hz
+  let f := fun z : Vec m => eval z u
+  have hf : AnalyticAt ℂ f (B.c 0) := AnalyticAt.aeval_mvPolynomial (analyticAt_pi_iff.mp analyticAt_id) u
+  have he : f ∘ B.c =ᶠ[𝓝 0] fun _ => 0 := by
+    obtain ⟨u',rfl⟩ := Chow.exists_algebraic_lift hu
+    rw [eval_map] at hz
+    exact hB.mono fun _ h => (eval_map _ _ _).trans (h u' hz)
+  have ht := he.fderiv_eq (𝕜:=ℂ)
+  rw [fderiv_comp _ hf.differentiableAt B.analytic.differentiableAt,B.center,fderiv_const_apply] at ht
+  exact DFunLike.congr_fun ht w
+
 variable {p}
 
 theorem Chart.tangent_range (C : Chart p d) :

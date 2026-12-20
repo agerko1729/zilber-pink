@@ -1,5 +1,7 @@
 # Two different point tests
 
+See [the conditional theorem and its three open hypotheses](CERTIFICATES.md) and [the trace results for rank two and tensor subquotients](SPECTRA.md).
+
 **The universal finiteness statements are open.** Lean proves the equivalences below and the height-cutoff results. In particular, it proves no theorem of type `AnalyticZilberPink` without a mathematical hypothesis.
 
 | Systems tested | Singletons to count | Equivalent finiteness statement |
@@ -136,3 +138,220 @@ See also the [complex frame theorem on punctured lines](FRAMES.md). Constructing
 The [global family theorem](TUBES.md) gives a further equivalence. In `OneArithmeticMatch` it suffices to test equations whose distinct roots are exceptional on every pointed arithmetic envelope. Both this restricted test and `RationalPointTest` remain unproved.
 
 Three [sufficient tests on moving punctures](ISOLATION.md) give alternative approaches to exceptional matching. They do not bound the arithmetic points in the rational test. Even the [finiteness of the height budget at each fixed cost](COMPARISON.md#finiteness-for-each-fixed-height-budget) leaves open the required growth estimate.
+
+## Separating arithmetic point drops from transcendental losses
+
+[CMSweepMoving.lean](ZilberPink/CMSweepMoving.lean) proves
+`rationalPointTest_iff_loss`. The rational point test is equivalent
+to the conjunction of two statements. Both remain open.
+
+* On rational principal affine opens, test arbitrary integral
+  weight-one variations, with unrestricted Hodge indices. For each
+  irreducible closed input $Y$ defined over $\overline{\mathbb Q}$,
+  all arithmetic points $x\in Y$ with $a(x)<a(Y)-\dim Y$ must lie
+  in a proper closed subset of $Y$. This includes points lying on
+  larger strict drops. The variation and its constant factors have
+  no field-of-definition hypothesis.
+* In the weight-zero systems of `RationalMovingTest`, consider any
+  irreducible complex input $Y$ with period rank $\dim Y$. Write
+  $Z^{\rm ar}$ for the smallest arithmetic subvariety containing
+  $Z$. Among transcendental points maximal by inclusion as strict
+  defect drops inside $Y$, require
+  $a(Y^{\rm ar})-a(\{x\}^{\rm ar})\ge a(Y)-a(x)$
+  outside a proper closed subset of $Y$. Those systems have full
+  monodromy Lie algebra, monodromy dimension equal to the
+  representation rank, and no monodromy Lie invariants. The test
+  omits the previously resolved small ranks and zero period rank.
+
+The second condition also works with just
+$e(\{x\}^{\rm ar})<e(Y^{\rm ar})$ off a proper closed subset.
+[CMSweepTransfer.lean](ZilberPink/CMSweepTransfer.lean) deduces
+this weaker inequality using the generic dimension gain under
+arithmetic closure. One conjugate of $Y$ escapes the exceptional
+set for the arithmetic drops of its envelope. Pulling back that
+set works even when $Y$ itself has no arithmetic equations.
+On an arithmetic $Y$ a transcendental isolated drop cannot
+satisfy the weaker inequality, since its envelope inside $Y$
+would be a larger drop. The condition there asks for nondensity
+of those isolated transcendental drops.
+
+The arithmetic test uses only points.
+[CMSweepPoints.lean](ZilberPink/CMSweepPoints.lean) deduces
+nondensity of all arithmetic drops on arithmetic inputs. On a
+smaller rational open choose a coordinate varying on a proposed
+positive-dimensional drop. Pull back enough independent integer
+translates of the Legendre family along this coordinate to exceed
+the original orbit dimension on the input. Retain the first
+summands that force a strict increase. The summands already
+retained preserve every original rank difference by the quotient
+inequality. The last summand has orbit rank zero above each
+complex multiplication parameter. Hence every fiber component
+there, of codimension one in the drop, is a strict drop for the
+new variation. These components are arithmetic and together
+dense in the proposed drop. A single choice of variation works
+for every drop varying along the chosen coordinate. Induction on
+dimension and a finite union over the coordinates finish the
+argument. Only the auxiliary translates have to be independent
+of one another.
+
+[CMSweepCompetitors.lean](ZilberPink/CMSweepCompetitors.lean)
+and [CMSweepConclusion.lean](ZilberPink/CMSweepConclusion.lean)
+identify the universal arithmetic point test with finiteness
+on arbitrary closed inputs when **both candidates and competitors**
+are restricted to arithmetic subvarieties. This includes finiteness
+of the arithmetic members of the ordinary optima. The second test
+can also ask for bounded intrinsic Hodge heights just on the
+points where the displayed rank inequality fails. Every such point
+belongs to a nonarithmetic special subvariety of its own orbit
+rank, at least two below the ambient orbit rank. Each fixed such
+special subvariety accounts for finitely many points on $Y$.
+Consequently the arithmetic point test alone gives optimal
+finiteness for any system on a rational principal open with
+finitely many such nonarithmetic special subvarieties. These
+reductions use the arithmetic closure argument in [ArithmeticGainDrops](ZilberPink/ArithmeticGainDrops.lean)
+and the earlier Legendre and moving-system arguments.
+
+## Height of one Hodge class at the point
+
+[PointSeparatorHeights.lean](ZilberPink/PointSeparatorHeights.lean)
+proves `PointSeparator.rationalPointTest_iff`. The arithmetic and
+transcendental parts of the preceding equivalence can both ask
+for **one** nonzero integral Hodge tensor at each of the points in
+question. In the arithmetic test these are *all* strict arithmetic
+point drops on each arithmetic input. In the moving test these
+are the isolated transcendental drops on full-period-rank inputs
+where the arithmetic-envelope rank inequality fails.
+
+Concretely, fix the variation and the input $Y$. Use the finite
+list of formats `detectorFormats`, fixed by the rank, weight and
+Hodge indices. There must be a common real bound $H$ such that
+at each tested $x$ some tensor $v$ in one of these formats has
+self-pairing at most $H$ and the solution space of
+$d\rho(T)v\in\mathbb C v$ has dimension less than $g(Y)$.
+The tensor is in the preferred integral marking at $x$, has a
+single total weight, and is balanced in the Hodge frame at $x$.
+[PointSeparatorEquations.lean](ZilberPink/PointSeparatorEquations.lean)
+proves this formulation and gives integral linear equations for
+the matrix $T$ with coefficients bounded quadratically in the
+coordinate norm of $v$. **The height test bounds the self-pairing.**
+No estimate of coordinate norm by self-pairing at degenerations
+is used.
+
+[PointSeparatorClass.lean](ZilberPink/PointSeparatorClass.lean)
+proves nondensity for any fixed bound, using algebraicity and
+finiteness of the bounded tensor orbit loci. All points on the
+locus of this tensor have point-group dimension less than
+$g(Y)$. Conversely, finitely many optima for the restricted
+arithmetic competitor problem cover every strict arithmetic
+point drop by subvarieties of smaller generic group dimension.
+Transport a detector from a generic point of one such
+subvariety to $x$ by an integral isometry. The height is
+unchanged. This argument allows the stabilizer to be strictly
+larger than the point group. It does not assert a uniform bound
+for all the Hodge classes or for a full basis at these points.
+The two bounds themselves remain open.
+
+## A single tensor that changes on the input
+
+[PointWitnessLie.lean](ZilberPink/PointWitnessLie.lean) proves
+`PointWitness.rationalPointTest_iff_directions`. In each part of
+the arithmetic and transcendental test one can use a single
+integral Hodge tensor $v$ in the preferred marking at $x$.
+The test is only at points admitting a full-dimensional immersed
+plot of the input $Y$. Require that **some** $T$ in the Lie algebra
+of the generic group of the germ of $Y$ at $x$ satisfy
+$d\rho(T)v\notin\mathbb C v$. The set of tensor formats must
+be finite and the self-pairing bounded above. The formats and
+bound can depend on the variation and $Y$, but must work
+simultaneously at all its tested points. **Both bounds are open.**
+
+This Lie criterion means that in every classical neighborhood
+on $Y$, somewhere the locally flat tensor ceases to be Hodge.
+It imposes no derivative condition on the period map at $x$.
+[PointWitnessInput.lean](ZilberPink/PointWitnessInput.lean)
+proves nondensity for tensors with this property and fixed bounds,
+including on singular inputs. In markings obtained by transport
+from a common reference point the transitions normalize the
+generic group. This allows selecting whole orbits of bounded
+classes by failure of line stability under that group. The
+bounded Hodge locus theorem of Cattani, Deligne and Kaplan, in
+the form proved earlier in this project, gives a closed locus.
+It misses every generic point. A smooth dense piece suffices
+for nondensity on each input.
+
+[PointWitnessPoints.lean](ZilberPink/PointWitnessPoints.lean) gives
+a separate equivalence for each fixed closed input $A$.
+Finiteness of optimal singleton subvarieties is equivalent to
+a uniform upper bound on the self-pairing of **one isolating
+integral Hodge tensor** at each of those points. Here one uses the
+fixed formats `detectorFormats`. In a classical neighborhood in
+$A$, the tensor must be Hodge only at the chosen point. Isolation
+holds individually by optimality and a detector of the point group.
+At any fixed bound there are only finitely many such isolated
+points. Indeed they cannot be dense on any positive-dimensional
+component of their Zariski closure.
+
+## Testing only the whole base for arithmetic points
+
+[RationalSweepWhole.lean](ZilberPink/RationalSweepWhole.lean)
+proves `arithmeticTest_iff_competitors`. The arithmetic part
+of the test requires only a proper Zariski closed set covering
+the arithmetic points $x$ with $a(x)<a(B)-\dim B$ on each
+**whole rational principal affine base** $B$ with a weight-one
+closed period embedding as in `EmbeddedSystem`. There are no
+input subvarieties in this test. The tested points can lie on
+larger strict drops. The test is equivalent to finiteness of
+optima with **both** candidates and competitors restricted to
+arithmetic subvarieties, on arbitrary closed inputs of every
+smooth stable model in every weight.
+
+[RationalSweepProjection.lean](ZilberPink/RationalSweepProjection.lean)
+takes a smooth stable dense piece of an arithmetic input. A
+finite covering projects this piece onto a smaller rational
+principal open. The projection and inclusion intertwine the
+actions of automorphisms fixing the algebraic numbers. Hence
+the closure of the projected image of any arithmetic drop
+meeting the piece remains arithmetic. Both steps preserve its
+dimension. Induction on the sheets, weight-one realization
+and adjoining Legendre markers preserve or increase its
+relative orbit-rank loss. The transfer works with any fixed
+upper bound on the dimension of the drops. Starting at dimension
+zero, the earlier complex-multiplication sweep gives the result
+at every dimension.
+
+[RationalSweepWitness.lean](ZilberPink/RationalSweepWitness.lean)
+then replaces nondensity in this whole-base arithmetic test
+by a uniform bound on the self-pairing of one integral Hodge
+tensor ceasing to be Hodge arbitrarily near each tested point.
+It uses the prescribed `detectorFormats`. Together with the
+moving test on isolated transcendental losses this is equivalent
+to `RationalPointTest`. Both tests are unresolved.
+
+## Choosing frozen fibers among the arithmetic drops
+
+[ArithmeticSamplesComparison.lean](ZilberPink/ArithmeticSamplesComparison.lean)
+proves `MonodromySplit.exists_samples_on`. Specify **any**
+set of points. A single finite list from that set works
+simultaneously on every irreducible input $Y$. Adjoin the
+moving fibers at those points to the moving system as constants.
+At each specified $x\in Y$, the resulting orbit loss $a(Y)-a(x)$
+is at least the original loss. The length is bounded by the
+Lie dimension of the original fixed point group.
+
+The proof minimizes the dimension of the independent Lie
+directions of the fixed factor, only adding points from the
+specified set. The resulting space bounds the independent
+directions at every point of the entire base. At each specified
+point this bound is attained. That one-sided comparison
+suffices even when the specified set contains no generic point.
+
+[ArithmeticSamplesTest.lean](ZilberPink/ArithmeticSamplesTest.lean)
+uses this lemma with the arithmetic point drops on an embedded
+rational base. The open arithmetic test can equivalently use
+weight-zero moving systems of full monodromy Lie algebra with
+no monodromy Lie invariants. Their monodromy dimension equals
+their rank. The period rank equals the source dimension on
+**every** irreducible input. Only arithmetic fibers of the
+same system need be frozen, even if the original fixed factor
+had no arithmetic presentation. There is no uniformity in the
+choice of system or list in the equivalent height formulation.

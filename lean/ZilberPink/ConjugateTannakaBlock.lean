@@ -89,5 +89,8 @@ theorem plus_acted (σ : ArithmeticAut) (g : G) :
     show σ.toRingHom.mapMatrix (S.plus T).L = block (σ.toRingHom.mapMatrix S.L) (σ.toRingHom.mapMatrix T.L) from block_map _ _ _]
   exact return_block (S.acted σ) (T.acted σ) (S.map_det σ) (T.map_det σ) γ
 
+alias analytic_diagonal := analytic_block
+alias return_diagonal := return_block
+
 end
 end ZilberPink.Fuchsian.IntegralSystem

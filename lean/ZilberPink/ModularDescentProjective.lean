@@ -42,6 +42,12 @@ private theorem scalar_of_fixed {W : Mat 2} {z : ℂ} (hc : ContinuousAt b z) (h
   ext i j
   fin_cases i <;> fin_cases j <;> simp [he,ha,hb]
 
+theorem scalar_of_ratio {W : Mat 2} {z : ℂ} (hc : ContinuousAt b z) (h₀ : b z = 0)
+    (hn : ∃ᶠ t in 𝓝 z, b t ≠ 0)
+    (h : ∀ᶠ t in 𝓝 z, b t * (W 0 1 * b t + W 0 0 - W 1 1) - W 1 0 = 0) :
+    W = W 0 0 • (1 : Mat 2) :=
+  scalar_of_fixed hc h₀ hn h
+
 theorem projective_trace_norm (ha : AnalyticOnNhd ℂ A D) (hb : AnalyticOnNhd ℂ B D) (γ : Path x x)
     (hu : ∀ᶠ t in 𝓝 x.val, LinearAt A U t) (hv : ∀ᶠ t in 𝓝 x.val, LinearAt B V t)
     (hd : (U x.val).det ≠ 0) (he : (V x.val).det ≠ 0)

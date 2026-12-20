@@ -24,9 +24,9 @@ theorem form_det {V : Variation (AffineLine.model P) r} (R : Realization V A) {z
   rw [det_mul,det_mul,hv,mul_zero,zero_mul] at he
   exact hn he.symm
 
-theorem return_det_norm (ha : AnalyticOnNhd ℂ A (punctured P)) (h : Horizontal P A (dual A) F)
+theorem return_det_sq (ha : AnalyticOnNhd ℂ A (punctured P)) (h : Horizontal P A (dual A) F)
     (hd : (F x.val).det ≠ 0) (hL : L.det ≠ 0) (γ : Path x x) :
-    ‖(returnMatrix A γ L).det‖ = 1 := by
+    (returnMatrix A γ L).det ^ 2 = 1 := by
   let H : Mat r →L[ℂ] Mat r := LinearMap.toContinuousLinearMap
     { toFun := transpose, map_add' := transpose_add, map_smul' := fun _ _ => rfl }
   have hb : AnalyticOnNhd ℂ (dual A) (punctured P) := fun t ht => ((H.analyticAt _).comp (ha t ht)).neg
@@ -60,6 +60,13 @@ theorem return_det_norm (ha : AnalyticOnNhd ℂ A (punctured P)) (h : Horizontal
   have he' := congrArg Matrix.det he
   rw [det_mul,det_mul,det_transpose] at he'
   have hi : X.det ^ 2 = 1 := mul_right_cancel₀ hB (by linear_combination he')
+  exact hi
+
+theorem return_det_norm (ha : AnalyticOnNhd ℂ A (punctured P)) (h : Horizontal P A (dual A) F)
+    (hd : (F x.val).det ≠ 0) (hL : L.det ≠ 0) (γ : Path x x) :
+    ‖(returnMatrix A γ L).det‖ = 1 := by
+  let X := returnMatrix A γ L
+  have hi : X.det ^ 2 = 1 := return_det_sq ha h hd hL γ
   have hn := congrArg norm hi
   rw [norm_pow,norm_one] at hn
   change ‖X.det‖ = 1

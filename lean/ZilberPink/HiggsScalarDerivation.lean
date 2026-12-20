@@ -44,8 +44,8 @@ private def transport {K R S : Type} [Field K] [CommRing R] [CommRing S] [Algebr
     change e (f (e.symm (a*b))) = a * e (f (e.symm b)) + b * e (f (e.symm a))
     rw [map_mul,f.leibniz,smul_eq_mul,smul_eq_mul,map_add,map_mul,map_mul,e.apply_symm_apply,e.apply_symm_apply]
 
-private theorem at_basis {K ι : Type} [Field K] [Algebra K ℂ] {b : ι → ℂ}
-    (h : IsTranscendenceBasis K b) (i : ι) : ∃ g : Derivation K ℂ ℂ, g (b i) = 1 := by
+theorem basis_partial {K ι : Type} [Field K] [Algebra K ℂ] [DecidableEq ι] {b : ι → ℂ}
+    (h : IsTranscendenceBasis K b) (i : ι) : ∃ g : Derivation K ℂ ℂ, ∀ j, g (b j) = if j = i then 1 else 0 := by
   let R := Algebra.adjoin K (Set.range b)
   let S := IntermediateField.adjoin K (Set.range b)
   haveI : Algebra.IsAlgebraic S ℂ := h.isAlgebraic_field
@@ -54,11 +54,20 @@ private theorem at_basis {K ι : Type} [Field K] [Algebra K ℂ] {b : ι → ℂ
   haveI : Algebra.FormallyEtale R ℂ := Algebra.FormallyEtale.comp R S ℂ
   let e : MvPolynomial ι K ≃ₐ[K] R := h.1.aevalEquiv
   obtain ⟨g,hg⟩ := extend_etale K R (transport e (MvPolynomial.pderiv i))
-  refine ⟨g,?_⟩
-  have he := hg (e (MvPolynomial.X i))
-  change g (MvPolynomial.aeval b (MvPolynomial.X i)) =
-    algebraMap R ℂ (e (MvPolynomial.pderiv i (e.symm (e (MvPolynomial.X i))))) at he
-  simpa only [MvPolynomial.aeval_X,e.symm_apply_apply,MvPolynomial.pderiv_X_self,map_one] using he
+  refine ⟨g,fun j => ?_⟩
+  have he := hg (e (MvPolynomial.X j))
+  change g (MvPolynomial.aeval b (MvPolynomial.X j)) =
+    algebraMap R ℂ (e (MvPolynomial.pderiv i (e.symm (e (MvPolynomial.X j))))) at he
+  rw [MvPolynomial.aeval_X,e.symm_apply_apply] at he
+  by_cases hi : j = i
+  · subst j;simpa only [if_pos rfl,MvPolynomial.pderiv_X_self,map_one] using he
+  simpa only [if_neg hi,MvPolynomial.pderiv_X_of_ne hi,map_zero] using he
+
+private theorem at_basis {K ι : Type} [Field K] [Algebra K ℂ] {b : ι → ℂ}
+    (h : IsTranscendenceBasis K b) (i : ι) : ∃ g : Derivation K ℂ ℂ, g (b i) = 1 := by
+  classical
+  obtain ⟨g,hg⟩ := basis_partial h i
+  exact ⟨g,by simpa only [if_pos rfl] using hg i⟩
 
 theorem detects {x : ℂ} (h : ∀ δ : ArithmeticDerivation, δ x = 0) : IsAlgebraic ℚ x := by
   by_contra ht

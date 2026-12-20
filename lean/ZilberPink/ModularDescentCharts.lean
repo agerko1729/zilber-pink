@@ -61,18 +61,19 @@ private theorem upper_column {T : SL(2,ℤ)} {M : Mat 2} {u w z : ℂ} (hu : 0 <
   simp [adj]
   linear_combination -(M 1 0 * i.b z) * hh
 
-theorem exists_witness (h : Adapted C (fun _ => 1)) (hp : ∀ t ∈ P, IsAlgebraic ℚ t)
-    (hn : ¬ ∃ c, ∀ y, U.jValue y = c) (hx : x ∉ P) (ha : IsAlgebraic ℚ x)
-    (hd : deriv (modularFunction U) x ≠ 0) : Nonempty (ProjectiveWitness A x) := by
-  obtain ⟨T,f,hf,hs,hr,hv⟩ := exists_normalized U hp hn hx ha hd
+theorem adapted_column (h : Adapted C (fun _ => 1)) (hx : x ∉ P) {T : SL(2,ℤ)} {f : ℂ → ℂ}
+    (hf : f 0 ∉ twice)
+    (hv : ∀ᶠ t in 𝓝 0, CM.frac T (U.value (line P x) (line P (x+t))) = (Patch.pick (f 0)).value (f t)) :
+    ∃ W : ℂ → Mat 2, (∀ᶠ t in 𝓝 x, Infinitesimal.LinearAt A W t) ∧ (W x).det ≠ 0 ∧
+      ∀ᶠ t in 𝓝 0, (W (x+t) * normalized f t) 1 0 = 0 := by
   let y := line P x
   let B := PlaneGraph.frame (f 0) (f 0)
   let L := adj T * B
   have hB : B.det ≠ 0 := PlaneGraph.det_frame hf
   have hh := C.equation_near y
   rw [show AffineLine.coord y = x from coord_line hx] at hh
-  refine ⟨⟨fun t => C.C y t * L,hh.mono fun t ht => (ht.2.mul_const L).congr_deriv (mul_assoc ..),
-    ?_,normalized f,initial hf,hs,hr,?_⟩⟩
+  refine ⟨fun t => C.C y t * L,hh.mono fun t ht => (ht.2.mul_const L).congr_deriv (mul_assoc ..),
+    ?_,?_⟩
   · change (C.C y x * (adj T * B)).det ≠ 0
     rw [det_mul,det_mul]
     exact mul_ne_zero hh.self_of_nhds.1 (mul_ne_zero (adj_det T) hB)
@@ -80,6 +81,13 @@ theorem exists_witness (h : Adapted C (fun _ => 1)) (hp : ∀ t ∈ P, IsAlgebra
   change (C.C y (x+t) * (adj T * B) * (B⁻¹ * PlaneGraph.frame (f 0) (f t))) 1 0 = 0
   rw [← mul_assoc (C.C y _) (adj T) B,mul_assoc _ B,mul_nonsing_inv_cancel_left _ _ (isUnit_iff_ne_zero.mpr hB)]
   exact upper_column hu.1 hu.2 ht
+
+theorem exists_witness (h : Adapted C (fun _ => 1)) (hp : ∀ t ∈ P, IsAlgebraic ℚ t)
+    (hn : ¬ ∃ c, ∀ y, U.jValue y = c) (hx : x ∉ P) (ha : IsAlgebraic ℚ x)
+    (hd : deriv (modularFunction U) x ≠ 0) : Nonempty (ProjectiveWitness A x) := by
+  obtain ⟨T,f,hf,hs,hr,hv⟩ := exists_normalized U hp hn hx ha hd
+  obtain ⟨W,hW,hd',hu⟩ := adapted_column h hx hf hv
+  exact ⟨⟨W,hW,hd',normalized f,initial hf,hs,hr,hu⟩⟩
 
 theorem arithmetic_upper (hp : ∀ t ∈ P, IsAlgebraic ℚ t) (hn : ¬ ∃ c, ∀ x, U.jValue x = c) :
     ArithmeticConnection U.variation := by

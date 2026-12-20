@@ -77,4 +77,6 @@ theorem closure_separatedOn_of_arc (hu : AnalyticOnNhd ℂ u (closedBall 0 1))
   obtain ⟨z,⟨hz,ht⟩,he⟩ := exists_on_arc hu hs hj (inter_mem (hc hU) hT)
   exact ⟨u z,hz,ht,he⟩
 
+alias disk_cost_bound := diskCost_le
+
 end ZilberPink.Separation

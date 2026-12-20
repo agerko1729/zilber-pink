@@ -1,5 +1,7 @@
 # An open trace criterion for complex parameters
 
+See [the conditional theorem and its three open hypotheses](CERTIFICATES.md) and [the trace results for rank two and tensor subquotients](SPECTRA.md).
+
 [ProjectionMotionCriterion](ZilberPink/ProjectionMotionCriterion.lean) proves
 $$
   \texttt{IntegralConjugateTraces}
@@ -75,6 +77,8 @@ Let $P$ be a finite set of complex punctures, $V$ an integral polarized variatio
 To recover the last assertion, the [continuation argument](ZilberPink/CharacterSlideContinuation.lean) propagates the unmarked integral spectrum along a connected arithmetic model. Integer traces vary continuously on a finite character test as the sites move locally. Hence the joint character is locally constant up to slides. [Moving the mark](ZilberPink/CharacterSlideMark.lean) removes the algebraicity restriction on it. Semisimplicity and equality of matrix spans give the intertwiner. This argument gives no distinguished slide, integral intertwiner, or identification with a specified action on the profinite completion.
 
 ## Finiteness under all slides
+
+The [Legendre example](SPECTRA.md#an-arithmetic-system-with-infinitely-many-characters-under-pure-slides) disproves finiteness in this full configuration space even for an integral rank-two system with an arithmetic connection. The arithmetic criterion uses a choice of slide for each conjugate.
 
 Under disk omission, [the set of whole characters](ZilberPink/CharacterSlideOrbit.lean) obtained at **each** conjugate equals the original orbit under slides fixing every puncture individually. [CharacterSlideGroup](ZilberPink/CharacterSlideGroup.lean) proves that the union over all conjugates is finite exactly when disk omission holds and every single such slide gives finitely many traces on every loop under its nonnegative powers. For an infinite integral orbit, [dyadic congruences](ZilberPink/CharacterSlideCyclic.lean) detect infinitely many values on one word of length at most $2r^2$ under powers of one automorphism. [CharacterSlideCriteria](ZilberPink/CharacterSlideCriteria.lean) bounds a finite character set and proves it is a singleton under physical rigidity. [Scott's Lie centralizer inequality](ZilberPink/CharacterSlideScott.lean) gives finiteness regardless of the punctures.
 

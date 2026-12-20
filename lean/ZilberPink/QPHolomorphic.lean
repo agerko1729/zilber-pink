@@ -69,4 +69,6 @@ theorem exists_separated_holomorphic {I : Type} (F : ℕ → Finset I) (f : I �
   rw [dist_zero_right, lt_min_iff] at hz
   exact ⟨z,hz.1,h.mono fun k hh hF i hi hb => he k hF i hi hb z hz.2.le hh⟩
 
+alias cover_holomorphic_scale := disks_at_scale
+
 end ZilberPink.Separation
