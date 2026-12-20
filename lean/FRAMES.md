@@ -104,3 +104,27 @@ $$
 [The bracket comparison preserves this trace form](ZilberPink/KillingJetMatrix.lean). It is [nondegenerate](ZilberPink/KillingJetInverse.lean) by the [semisimplicity result for the moving Lie algebra](ZilberPink/AYMonodromy.lean). For any normalized fundamental matrix, [the scalar tests with this prescribed $Q$](ZilberPink/KillingJetCriterion.lean) are equivalent to local filtered Lie comparisons with all conjugates, without a rigidity hypothesis. At a rigid ordinary algebraic center, the [uniform finite criterion](ZilberPink/KillingJetFinite.lean) for a bounded presentation is equivalent to the existence of an adapted arithmetic realization. It uses the prescribed $Q$ and the jets of any normalized fundamental matrix. This removes the search for basis changes or auxiliary tensors from the scalar test. The test still requires proofs of algebraicity, and the uniform bounds are existential.
 
 [The algebraic testing center](ZilberPink/KillingJetCenter.lean) can be chosen independently of the base point used to define the moving system. Triviality of the local automorphism group at any ordinary point is equivalent to $D.\mathrm{flatIdeal}=0$. Under this condition `killing_test_of_flatIdeal` also supplies the bounded presentation and normalized flow.
+
+## Which sampled period data suffice for arithmetic descent?
+
+On the affine line with a finite set $P$ of algebraic punctures, take the rank $r$ moving Lie system, its normalized logarithmic extension to the sphere, and any splitting of this extension with degrees $a_j$. Choose a finite set $S$ of distinct ordinary algebraic parameters with
+
+$$ |S|>|P|+\operatorname{operationBound}(r,|P|)+2\operatorname{gaugeBound}(r,|P|). $$
+
+[PeriodSectionJetsCriterion](ZilberPink/PeriodSectionJetsCriterion.lean) proves that the filtered Lie connection has a simultaneous arithmetic model if and only if the following test succeeds. The same theorem gives a particular choice of integer parameters.
+
+* At each node choose invertible complex linear coordinates taking the Hodge filtration to the standard flag and the Lie bracket to one with algebraic structure constants.
+* For column $j$ take all holomorphic sections of the normalized extension with order at least $a_j$ at infinity, allowing a pole when $a_j<0$. Record their values and first derivatives in the local flat chart at each node. Apply the chosen linear coordinates to both parts of each jet.
+* The joint image of these section spaces must have a spanning set of vectors with algebraic coordinates. The nodes can use different coordinate changes, but the same section is evaluated at every node. The transformations need no differentiability.
+
+The criterion puts no algebraicity requirement on period values in the integral Betti frames. In split coordinates the sections in column $j$ are exactly polynomial vectors with nonzero entries of degree at most $a_i-a_j$ in row $i$. Their first derivatives in local flat coordinates correspond to the covariant derivatives in the split coordinates. A global arithmetic model makes the joint space invariant under field automorphisms fixing the algebraic numbers, by the sharp comparison bound. Conversely, invariance gives polynomial comparison matrices by applying the matching of jets to the identity sections in each direction. Equality of the first derivatives enforces the horizontal equation at the nodes. Polynomial interpolation in the adapted frame gives a global comparison. The descent theorem then gives an arithmetic model.
+
+This result requires no local rigidity or comparison on a covering. It leaves open whether the sampled space has such algebraic coordinates in general. Algebraicity of the Hodge flags at the nodes alone would not establish the test.
+
+## Filtered vector comparisons suffice globally
+
+Let $D$ be a monodromy splitting of a pure integral variation on the affine line minus a finite algebraic set $P$. Write $W$ for its moving adjoint variation. Given a complex filtered Lie presentation of $W$, a globally invertible horizontal comparison of its underlying vector system with any arithmetic conjugate suffices, provided it preserves the filtration. The comparison may need to be changed to respect the bracket. In particular, arithmetic descent of the filtered vector connection implies simultaneous arithmetic descent of the Lie operation.
+
+The Lie argument works over any smooth connected model here. A second flat operation linearly isomorphic to the moving bracket at one fiber is equivalent to it by a global flat filtration-preserving automorphism. Conjugation by the initial identification puts every loop in the bracket group. On Lie algebras it normalizes the inner derivations, which form the entire monodromy Lie algebra of the moving system. Its induced action on inner derivations defines a genuine bracket automorphism. Comparing the two identifications gives a centralizer of the loops. Full Lie monodromy ensures that this correction preserves every filtration after transport. For a conjugated presentation the horizontal operation comes from the conjugated rational differential equations, and agreement of its abstract Lie type at one fiber comes from the rational Betti structure constants.
+
+See [the sample test without bracket data](ZilberPink/GaugeCorrectionSections.lean). One can omit the condition on structure constants at every node of the previous test. The global section spaces and the labeled Hodge flags remain necessary. The Lie correction works because the operation belongs to a moving adjoint variation.

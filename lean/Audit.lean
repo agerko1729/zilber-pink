@@ -146,6 +146,76 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Legendre.Andre.j
+#print ZilberPink.Legendre.Andre.singular
+#print ZilberPink.Legendre.Andre.ContainsSpecial
+#print ZilberPink.Legendre.Andre.CMZeros
+#print ZilberPink.RatioLog.Bounded
+#print ZilberPink.Fuchsian.FilteredLine.SectionJets.BettiVector
+#check ZilberPink.Legendre.PeriodSquare.zilberPink
+#print axioms ZilberPink.Legendre.PeriodSquare.zilberPink
+#check ZilberPink.Legendre.PeriodSquare.finiteOptima
+#print axioms ZilberPink.Legendre.PeriodSquare.finiteOptima
+#check ZilberPink.Legendre.PeriodSquare.factored_pullback
+#print axioms ZilberPink.Legendre.PeriodSquare.factored_pullback
+#check ZilberPink.Legendre.PeriodSquare.ordered_factor_pullback
+#print axioms ZilberPink.Legendre.PeriodSquare.ordered_factor_pullback
+#check ZilberPink.Legendre.PeriodSquare.arithmeticCurves
+#print axioms ZilberPink.Legendre.PeriodSquare.arithmeticCurves
+#check ZilberPink.Legendre.PeriodSquare.finite_simultaneous
+#print axioms ZilberPink.Legendre.PeriodSquare.finite_simultaneous
+#check ZilberPink.Legendre.PeriodSquare.infinite_iff_specialCurve
+#print axioms ZilberPink.Legendre.PeriodSquare.infinite_iff_specialCurve
+#check ZilberPink.Legendre.PeriodSquare.dense_CM_iff_special
+#print axioms ZilberPink.Legendre.PeriodSquare.dense_CM_iff_special
+#check ZilberPink.Legendre.Dilation.half_finite
+#print axioms ZilberPink.Legendre.Dilation.half_finite
+#check ZilberPink.Legendre.Dilation.moving_finite_with_center
+#print axioms ZilberPink.Legendre.Dilation.moving_finite_with_center
+#check ZilberPink.Legendre.Andre.infinite_iff_containsSpecial
+#print axioms ZilberPink.Legendre.Andre.infinite_iff_containsSpecial
+#check ZilberPink.Legendre.Factors.standard_power_dense_CM_iff
+#print axioms ZilberPink.Legendre.Factors.standard_power_dense_CM_iff
+#check ZilberPink.Legendre.Factors.standard_power_dense_CM
+#print axioms ZilberPink.Legendre.Factors.standard_power_dense_CM
+#check ZilberPink.Legendre.Factors.Parameters.zilberPink_of_domain_le_two
+#print axioms ZilberPink.Legendre.Factors.Parameters.zilberPink_of_domain_le_two
+#check ZilberPink.Legendre.Factors.Parameters.finite_cm_divisors
+#print axioms ZilberPink.Legendre.Factors.Parameters.finite_cm_divisors
+#check ZilberPink.Schneider.separation
+#print axioms ZilberPink.Schneider.separation
+#check ZilberPink.Schneider.transcendental
+#print axioms ZilberPink.Schneider.transcendental
+#check ZilberPink.Schneider.degreeGap
+#print axioms ZilberPink.Schneider.degreeGap
+#check ZilberPink.Schneider.ellipticEstimate
+#print axioms ZilberPink.Schneider.ellipticEstimate
+#check ZilberPink.Schneider.multiplicity_bound
+#print axioms ZilberPink.Schneider.multiplicity_bound
+#check ZilberPink.Coordinates.Variation.MonodromySplit.exists_adjoint_intertwiner
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.exists_adjoint_intertwiner
+#check ZilberPink.Coordinates.Variation.MonodromySplit.correct_global_bracket
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.correct_global_bracket
+#check ZilberPink.Fuchsian.FilteredLine.Presents.iso_iff_vector
+#print axioms ZilberPink.Fuchsian.FilteredLine.Presents.iso_iff_vector
+#check ZilberPink.Fuchsian.FilteredLine.Presents.arithmetic_iff_vectorData
+#print axioms ZilberPink.Fuchsian.FilteredLine.Presents.arithmetic_iff_vectorData
+#check ZilberPink.Fuchsian.FilteredLine.SectionJets.arithmetic_iff_vector_sample
+#print axioms ZilberPink.Fuchsian.FilteredLine.SectionJets.arithmetic_iff_vector_sample
+#check ZilberPink.Coordinates.PlaneBundle.Atlas.Splitting.twisted_iff
+#print axioms ZilberPink.Coordinates.PlaneBundle.Atlas.Splitting.twisted_iff
+#check ZilberPink.Fuchsian.FilteredLine.SectionJets.first_betti
+#print axioms ZilberPink.Fuchsian.FilteredLine.SectionJets.first_betti
+#check ZilberPink.Fuchsian.FilteredLine.SectionJets.bettiSpace_eq
+#print axioms ZilberPink.Fuchsian.FilteredLine.SectionJets.bettiSpace_eq
+#check ZilberPink.Fuchsian.FilteredLine.SectionJets.comparison_of_space_le
+#print axioms ZilberPink.Fuchsian.FilteredLine.SectionJets.comparison_of_space_le
+#check ZilberPink.Fuchsian.FilteredLine.SectionJets.System.arithmetic_iff_sample
+#print axioms ZilberPink.Fuchsian.FilteredLine.SectionJets.System.arithmetic_iff_sample
+#check ZilberPink.Fuchsian.FilteredLine.SectionJets.arithmetic_iff_betti
+#print axioms ZilberPink.Fuchsian.FilteredLine.SectionJets.arithmetic_iff_betti
+#check ZilberPink.Fuchsian.FilteredLine.SectionJets.arithmetic_iff_betti_sample
+#print axioms ZilberPink.Fuchsian.FilteredLine.SectionJets.arithmetic_iff_betti_sample
 #print ZilberPink.Fuchsian.FilteredLine.ComparisonBound
 #print ZilberPink.Fuchsian.FilteredLine.Identities
 #print ZilberPink.Fuchsian.FilteredLine.PolyTest

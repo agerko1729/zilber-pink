@@ -4,7 +4,9 @@
 
 [Examples and their Hodge loci](EXAMPLES.md) · [Conjecture and scope](SCOPE.md) · [Axiom audit](Audit.lean)
 
-The [shifted pair](#the-shifted-legendre-pair) and the [fractional linear pair](#a-rational-curve-with-exactly-two-numerical-exceptions) satisfy the analytic Zilber–Pink conclusion in this library. A [criterion for equations in two modular invariants](#two-equations-at-infinity) gives more examples. In each case the arithmetic step is finiteness of simultaneous complex multiplication (CM). This is a special case of the classical André–Oort theory for modular curves. See André's result for the modular square and [Pila's theorem for arbitrary powers](https://annals.math.princeton.edu/2011/173-3/p11). The Lean arguments below prove the stated cases directly. They give no proof for arbitrary products of modular curves or arbitrary integral variations.
+The [Legendre square theorem](#finiteness-on-the-legendre-square) gives the analytic Zilber–Pink conclusion for **all regular pullbacks** of the direct sum of the two coordinate variations. The [shifted pair](#the-shifted-legendre-pair) and [fractional linear pair](#a-rational-curve-with-exactly-two-numerical-exceptions) also have explicit descriptions of their exceptional loci.
+
+The arithmetic step is the classical theorem of [André on pairs of singular moduli](https://doi.org/10.1515/crll.1998.505.203). For effective results and the use of conjugates near the cusp and Diophantine estimates, see [Kühne](https://annals.math.princeton.edu/2012/176-1/p13) and [Bilu, Masser and Zannier](https://doi.org/10.1017/S0305004112000461). See also [Pila’s theorem for arbitrary powers](https://annals.math.princeton.edu/2011/173-3/p11). The Lean proof of the square constructs its own estimates. It gives no computable threshold for all curves or general theorem for arbitrary variations.
 
 ## Elliptic periods and integral modular values
 
@@ -314,7 +316,7 @@ their zeros. These losses cannot absorb the power saving.
 The [arithmetic alternative](ZilberPink/CuspBranchesEquation.lean)
 is a bound on one of the two discriminants or a match of bounded
 determinant. Any of these cases contributes finitely many CM pairs
-to a curve of joint rank two. The extension below treats arbitrary nonzero oblique coefficients. The case of a general non-CM finite limit remains open.
+to a curve of joint rank two. The extension below treats arbitrary nonzero oblique coefficients. Finite non-CM limits are handled by the [period approximation estimate](#finiteness-on-the-legendre-square).
 
 ## Complex oblique slopes
 
@@ -342,4 +344,46 @@ The proof uses the classical [Gelfond–Schneider method](https://encyclopediaof
 
 $$|j_{\rm principal}(-n)|\,|j(y)-c|^k>A$$
 
-for every CM parameter `y` of absolute discriminant greater than `B` and at most `n`. [The singular-modulus case](ZilberPink/CuspFaceLeading.lean) is proved. The reduction constructs [nonzero equations on every curve](ZilberPink/CuspFaceCurve.lean) using the dimension of its regular image in the affine plane. Proving the remaining approximation hypothesis would settle the square in this formulation. The logarithm estimate alone does not supply the required separation at finite non-CM values.
+for every CM parameter `y` of absolute discriminant greater than `B` and at most `n`. [The singular-modulus case](ZilberPink/CuspFaceLeading.lean) is proved. The reduction constructs [nonzero equations on every curve](ZilberPink/CuspFaceCurve.lean) using the dimension of its regular image in the affine plane. The proof below supplies the separation at finite non-CM values, using elliptic functions.
+
+## Finiteness on the Legendre square
+
+[SchneiderConclusion](ZilberPink/SchneiderConclusion.lean) proves `Legendre.PeriodSquare.finiteOptima` and `Legendre.PeriodSquare.zilberPink` without a comparison hypothesis. The variation is the direct sum of the two coordinate Legendre systems on $(\mathbb C\setminus\{0,1\})^2$. The first theorem gives finitely many optimal subvarieties inside **each** closed input. The [second](ZilberPink/PullbackZilberPink.lean) gives the finite-union conclusion for the sheaf definition of atypicality at every eligible arithmetic level of every regular pullback to a smooth irreducible model.
+
+[AndreLegendre](ZilberPink/AndreLegendre.lean) also states the result directly in terms of complex multiplication. An irreducible closed curve contains infinitely many simultaneous CM parameters if and only if it is a [CM coordinate line or the Zariski closure of a rational period correspondence germ](ZilberPink/CorrespondencePointCurves.lean). More generally, an irreducible closed subset of the square is special if and only if its simultaneous CM parameters are Zariski dense in it. The [converse for curves](ZilberPink/AndreSpecialCurves.lean) uses the density of quadratic slopes and openness of the local period coordinate. The curves need no field of definition hypothesis. This is the Legendre-coordinate form of [André’s theorem on pairs of singular moduli](https://doi.org/10.1515/crll.1998.505.203).
+
+### The approximation estimate
+
+Fix a nonquadratic $\tau$ in the upper half-plane with algebraic $j(\tau)$ and an integer degree bound $d$. For all sufficiently large integers $m$, [`Schneider.separation`](ZilberPink/SchneiderConclusion.lean) gives
+
+$$|\beta-\tau| > 2^{-m^{72}}$$
+
+whenever $\beta$ belongs to a number field of degree at most $d$ and some positive integer $a\le 2^m$ makes $a\beta$ an algebraic integer with all conjugates of absolute value at most $2^m$. The threshold may depend on $\tau$ and $d$. Taking $\beta=\tau$ if $\tau$ were algebraic gives Schneider’s transcendence theorem in this normalization. For background see T. Schneider, *Arithmetische Untersuchungen elliptischer Integrale* (1937), and [S. David and N. Hirata-Kohno on linear forms in elliptic logarithms](https://doi.org/10.1515/CRELLE.2009.018). The proof here constructs a bound for the two periods directly.
+
+Use the [rescaled elliptic function](ZilberPink/SchneiderScaled.lean) $X=w^2\wp$ with periods $1,\tau$. Choose [a regular argument](ZilberPink/SchneiderPole.lean) $u$ where $X(u)$ and $w^3\wp'(u)$ are algebraic and the latter is nonzero. The auxiliary function is $P(X(u+z),X(u+\beta z))$. It has two competing bounds on its order of vanishing.
+
+* [Cubic differential equations](ZilberPink/SchneiderCurve.lean) give an [integral recurrence](ZilberPink/SchneiderRecurrence.lean) for the derivatives after scaling. The fixed entries and $\beta$ lie in [fields of uniformly bounded degree](ZilberPink/SchneiderFields.lean). A [counting argument](ZilberPink/SchneiderEntry.lean) produces a nonzero integer polynomial of degree below $m^{10}$ in each variable with the first $2m^{19}$ coefficients of the auxiliary function zero. If $|\beta-\tau|\le 2^{-m^{72}}$, [periodicity and interpolation](ZilberPink/SchneiderExtrapolation.lean) at $m^2$ integer nodes bound the next two Taylor coefficients. [The product formula](ZilberPink/SchneiderArithmetic.lean) forces both to vanish. The [estimates](ZilberPink/SchneiderMargins.lean) allow [iteration](ZilberPink/SchneiderPropagation.lean) up to order $2m^{66}$.
+* [The multiplicity bound](ZilberPink/SchneiderMultiplicity.lean) guarantees a nonzero Taylor coefficient of order at most $(m^{10}+2)^6\le m^{66}$. Crucially, an irreducible equation involving both coordinates cannot be tangent to the pair of cubic flows. Otherwise, [choosing a sign of the second direction at a smooth point](ZilberPink/SchneiderIrrational.lean) would yield a polynomial identity along translated elliptic functions. [Translation by periods](ZilberPink/SchneiderTranslate.lean) would make the lattices commensurable under multiplication by a nonreal number, [forcing a quadratic equation for $\tau$](ZilberPink/SchneiderPeriods.lean).
+
+[Local analytic estimates](ZilberPink/SchneiderLocal.lean) transfer separation of periods to separation of $j$-values, including at possible critical points by using finite order of vanishing. Reduced CM periods of absolute discriminant at most $n$ [fit the degree-two bound](ZilberPink/SchneiderQuadratic.lean) with $m=O(\log n)$. [A compact truncated modular domain and the estimate at the cusp](ZilberPink/SchneiderReduction.lean) give the required uniform bound over these CM periods for each fixed algebraic non-CM value. The exponential size of the principal modulus dominates every fixed power of the reciprocal error. This [discharges the remaining hypothesis on the modular square](ZilberPink/CuspFaceReduction.lean). The proof gives neither an explicit enumeration of the exceptional pairs nor the finiteness statement for arbitrary variations or all higher powers.
+
+## Modular equations, period models and larger tuples
+
+[The scalar criterion](ZilberPink/AndreModular.lean) uses an arbitrary complex bivariate polynomial $P$. There are infinitely many **distinct pairs of singular moduli** where it vanishes exactly when at least one of the following holds.
+
+* It vanishes identically on a vertical or horizontal line whose fixed coordinate is a singular modulus.
+* There is an integral two-by-two matrix $H$ of positive determinant with $P(j(z),j(H z))=0$ for every $z$ in the upper half-plane. Here $H z$ is the fractional linear action.
+
+This formulation does not require irreducibility or algebraic coefficients. It uses the [global identity on the upper half-plane](ZilberPink/AndreModularBranch.lean) that follows from the polynomial equation on a single rational correspondence germ. The [definition of singular modulus](ZilberPink/AndreModularBranch.lean) uses $j$ of an imaginary quadratic argument.
+
+[The algebraic period formulation](ZilberPink/AndreFactored.lean) gives finite union for any supplied algebraic factor of a regular pullback of the Legendre square at a domain level. It uses the reduced Zariski image of the factor, its algebraic dimensions and the local regular-ring singularity test. For two regular parameters of generic orbit dimension two, the [ordered product level](ZilberPink/BBTSquareDomain.lean) is arithmetic and the two $j$-invariants [give such a factor](ZilberPink/AndrePeriodPullback.lean). Restricting to the reduced image gives a dominant factor. No assumption that the period image fills the plane is required.
+
+[The centered dilation](ZilberPink/AndreDilation.lean) $t\mapsto(t,1/2+c(t-1/2))$ has a finite simultaneous CM set for every $c\ne 0,1,-1$. In particular, `Dilation.half_finite` proves finiteness and membership of $t=1/2$ at the rational slope $c=1/2$. The moving rank-six variation has finite optima. At every domain level its atypical locus is a finite union, and the center is an atypical point. These results do not enumerate all the points at rational slope.
+
+### Several elliptic parameters
+
+[AndreParameters](ZilberPink/AndreParameters.lean) treats a finite tuple of regular Legendre parameters on a smooth irreducible model. Inside any irreducible closed input $Y$ of generic orbit dimension at least two, only finitely many irreducible divisors have all parameters CM. Indeed, two coordinates are non-CM and unrelated at a point attaining the generic orbit dimension. Every simultaneous CM divisor is optimal for the pullback of that pair. For a curve this gives finiteness of simultaneous CM points regardless of how many independent period classes occur generically.
+
+For a closed input whose components each have at most two independent non-CM period classes generically, [all optima are finite in number](ZilberPink/AndreParametersOptima.lean). A strict improvement in source defect below an irreducible such input is possible only for a divisor of orbit dimension zero. If the generic orbit dimension on the entire base is at most two, this proves the pullback Zilber–Pink conclusion for the tuple.
+
+[AndreParametersPowers](ZilberPink/AndreParametersPowers.lean) proves density of simultaneous CM points on every special subvariety of every finite power of the Legendre line. A [rational correspondence on a germ](ZilberPink/AndreParametersPattern.lean) lies on a fixed Hecke determinant locus throughout its Zariski closure. Projection to one coordinate per independent non-CM class then [has finite fibers and is dominant](ZilberPink/AndreParametersDense.lean). In ordinary powers, Zariski density of simultaneous CM points also implies specialness for **every curve**, and for higher-dimensional inputs of generic orbit dimension at most two. This does not settle arbitrary intersections with several isogeny relations among non-CM coordinates.

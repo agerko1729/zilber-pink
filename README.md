@@ -6,6 +6,8 @@
 
 ## Lean formalization
 
+**[Proved for the Legendre square](lean/CM.md#finiteness-on-the-legendre-square).** Lean proves [Zilber–Pink for every regular pullback](lean/ZilberPink/SchneiderConclusion.lean) of the direct sum of the two coordinate elliptic variations, at every eligible arithmetic level in the model. The proof includes [André’s criterion for curves containing infinitely many pairs of CM points](lean/ZilberPink/AndreLegendre.lean) and a quantitative form of Schneider’s period estimate. No arithmetic comparison hypothesis is used in this case.
+
 **[Two remaining tests](lean/POINTS.md).** A [Lean theorem](lean/ZilberPink/MatchingOneConclusion.lean) reduces the analytic conjecture to finiteness of optimal singletons on rational affine opens with closed period embeddings, assuming one arithmetic match per eligible system on a punctured complex line. **Neither test is proved.** The matching condition compares the orbit dimensions of independently chosen fibers. Only this condition has been reduced to dimension one.
 
 **[A second route](lean/POINTS.md#imposing-the-level-and-image-conditions-together)** restricts simultaneously to weight one, connected principal level four, and a period map that is itself a closed embedding. Lean proves that the point bound for these systems is equivalent to the analytic conjecture. Hodge indices may be negative. [At the canonical level](lean/EMBEDDED.md), one can also restrict the base to affine hypersurface complements. The proof does not assume the existence of algebraic period images for arbitrary systems.

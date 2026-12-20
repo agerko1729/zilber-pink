@@ -94,6 +94,10 @@ import ZilberPink.AlgebraicLocalQuotient
 import ZilberPink.AlgebraicLocalRatios
 import ZilberPink.AlgebraicLocalSmooth
 import ZilberPink.AnalyticZilberPinkReduction
+import ZilberPink.AndreDilation
+import ZilberPink.AndreModular
+import ZilberPink.AndreParametersPowers
+import ZilberPink.AndrePeriodPullback
 import ZilberPink.ArbitraryCoordinates
 import ZilberPink.Arithmetic
 import ZilberPink.ArithmeticCurveAdjoint
@@ -233,6 +237,7 @@ import ZilberPink.FullPeriod
 import ZilberPink.FullStabilizerBound
 import ZilberPink.GateTransportSuffices
 import ZilberPink.GaugeBoundedDescent
+import ZilberPink.GaugeCorrectionSections
 import ZilberPink.GaugeDescentClasses
 import ZilberPink.GaugePolynomialTarget
 import ZilberPink.GaugeRigidityFactor

@@ -235,7 +235,7 @@ With the bounded class hypotheses, [BoundedOrbits](ZilberPink/BoundedOrbits.lean
 
 The separate proposition `StrongFiniteness` allows **any** closed input for the second class. For the actual coordinate test the [singular inverse image](ZilberPink/PeriodGeometry.lean) is already proved Zariski closed and proper at each domain level. [The two singularity tests coincide](ZilberPink/BBTSingular.lean) under the factorization hypothesis. [A piecewise regular code](SHEAVES.md#classifying-periods-without-a-factorization) already gives all image dimensions unconditionally.
 
-[Worked elliptic examples](EXAMPLES.md) include a rank-four variation with $0<p(X)=1<a(X)=2$ satisfying the conclusion, with a nonempty numerical atypical locus. A separate rational example meets the input conditions of the rank-six moving criterion. Finiteness for that centered dilation of slope $1/2$ is open in this library. [Two rational examples with finiteness proofs](CM.md) use a translation and a fractional linear transformation.
+[Worked elliptic examples](EXAMPLES.md) include a rank-four variation with $0<p(X)=1<a(X)=2$ satisfying the conclusion, with a nonempty numerical atypical locus. A separate rational example meets the input conditions of the rank-six moving criterion. [Finiteness holds](ZilberPink/AndreDilation.lean) for that centered dilation of slope $1/2$ and its moving system. More generally, Lean proves [the finite-union conclusion for every regular pullback of the Legendre square](CM.md#finiteness-on-the-legendre-square). [Two rational examples with finiteness proofs](CM.md) use a translation and a fractional linear transformation.
 
 ## Checked proof structure
 
