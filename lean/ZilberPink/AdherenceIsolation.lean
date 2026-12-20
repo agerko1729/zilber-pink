@@ -35,15 +35,14 @@ structure ApproachingTwists where
 
 variable {S x} (B : ApproachingTwists S x)
 
-theorem ApproachingTwists.frequently_other :
-    ∃ᶠ z in 𝓝 x, z ∈ S ∩ B.C ∧ z ≠ x := by
-  intro hn
-  obtain ⟨r,hr,hb⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (inter_mem B.near hn)
+theorem ApproachingTwists.on_sphere {r : ℝ} (hr : 0 < r)
+    (hb : Metric.closedBall x r ⊆ B.V) :
+    ∃ z ∈ S ∩ B.C, dist z x = r := by
   let K := Metric.closedBall x r ∩ B.C
   let W := Metric.ball x r
   have hk : IsCompact K := (isCompact_closedBall x r).inter_right B.closed
-  have hw : W ⊆ B.V := fun _ h => (hb (Metric.ball_subset_closedBall h)).1
-  have hp : ContinuousOn B.P K := (continuousOn_pi.mpr B.continuous).mono fun _ h => ⟨(hb h.1).1,h.2⟩
+  have hw : W ⊆ B.V := fun _ h => hb (Metric.ball_subset_closedBall h)
+  have hp : ContinuousOn B.P K := (continuousOn_pi.mpr B.continuous).mono fun _ h => ⟨hb h.1,h.2⟩
   have he : ∃ᶠ t in 𝓝 x, ExitsWith W K B.P t := by
     refine B.approaches.mono ?_
     rintro t ⟨L,a,rfl,hc,hl⟩
@@ -55,7 +54,15 @@ theorem ApproachingTwists.frequently_other :
       ⟨b,fun h => hb (Metric.ball_subset_closedBall h)⟩ (fun i y h => hl i y (hw h)) a
   have hx : x ∈ K ∩ W := ⟨⟨Metric.mem_closedBall_self hr.le,B.center⟩,Metric.mem_ball_self hr⟩
   obtain ⟨z,⟨⟨hz,hc⟩,hz'⟩,he⟩ := match_on_boundary hx Metric.isOpen_ball hk hp he
-  exact (hb hz).2 ⟨⟨B.detects z ⟨(hb hz).1,hc⟩ he,hc⟩,fun h => hz' (h.symm ▸ hx.2)⟩
+  exact ⟨z,⟨B.detects z ⟨hb hz,hc⟩ he,hc⟩,
+    le_antisymm (Metric.mem_closedBall.mp hz) (le_of_not_gt (fun hd => hz' (Metric.mem_ball.mpr hd)))⟩
+
+theorem ApproachingTwists.frequently_other :
+    ∃ᶠ z in 𝓝 x, z ∈ S ∩ B.C ∧ z ≠ x := by
+  intro hn
+  obtain ⟨r,hr,hb⟩ := Metric.nhds_basis_closedBall.mem_iff.mp (inter_mem B.near hn)
+  obtain ⟨z,hz,he⟩ := B.on_sphere hr (fun _ h => (hb h).1)
+  exact (hb (Metric.mem_closedBall.mpr he.le)).2 ⟨hz,dist_pos.mp (he.symm ▸ hr)⟩
 
 include B in
 theorem ApproachingTwists.not_isolated : ¬ IsolatedBySlice S x := by

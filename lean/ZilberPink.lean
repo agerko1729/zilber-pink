@@ -166,6 +166,7 @@ import ZilberPink.Compactification
 import ZilberPink.ComparisonFamilies
 import ZilberPink.ComparisonLoci
 import ZilberPink.ComparisonMovingWitnesses
+import ZilberPink.ComparisonTensorTests
 import ZilberPink.CompatibleFlag
 import ZilberPink.ComplexPaths
 import ZilberPink.ConnectedDomain
@@ -283,6 +284,8 @@ import ZilberPink.HeckeDegreeThin
 import ZilberPink.HeckeDegreeWitnesses
 import ZilberPink.HeightCost
 import ZilberPink.HiggsScalarTwo
+import ZilberPink.HodgeExceptionCurve
+import ZilberPink.HodgePatchesOrbit
 import ZilberPink.HodgeRamifiedFlag
 import ZilberPink.HodgeResidueGrowth
 import ZilberPink.HorizontalCoverMoving
@@ -344,6 +347,7 @@ import ZilberPink.MeasuredPowerCriterion
 import ZilberPink.MetricCompleteSwap
 import ZilberPink.MetricVolumeSwap
 import ZilberPink.MixedCuspStrict
+import ZilberPink.ModularDescentRankTwo
 import ZilberPink.MotionUniform
 import ZilberPink.MovingPicardGraph
 import ZilberPink.MovingPrimeField
@@ -434,6 +438,7 @@ import ZilberPink.ResolvedComparisons
 import ZilberPink.RestrictedLevelAffine
 import ZilberPink.RestrictedLevelFree
 import ZilberPink.RestrictedLevelZilberPink
+import ZilberPink.ReturnTraceMoving
 import ZilberPink.RiemannArithmeticEquivariant
 import ZilberPink.RiemannArithmeticMarkedCurve
 import ZilberPink.RiemannCurveChange
@@ -471,6 +476,7 @@ import ZilberPink.ThermalConstant
 import ZilberPink.ThermalGathering
 import ZilberPink.ThermalPackets
 import ZilberPink.ThermalSelection
+import ZilberPink.TotalFamilyExistence
 import ZilberPink.TowerProfileNorm
 import ZilberPink.Trace
 import ZilberPink.TransvectionClassification

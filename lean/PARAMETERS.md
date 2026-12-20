@@ -839,4 +839,4 @@ coarse returns of the source's §14.2.
 
 ## Application to monodromy levels
 
-The [punctured-line result](LEAVES.md) constructs the tangent frame from the differential equation for monodromy, and proves that the arithmetic closure of the slice image equals the closure of the full projected level germ. An algebraic starting tuple on that level is still required.
+The [punctured-line result](LEAVES.md) constructs the tangent frame from the differential equation for monodromy, and proves that the arithmetic closure of the slice image equals the closure of the full projected level germ. The [marked transport criteria](PATCHES.md) address the existence of a suitable starting presentation. On a one-dimensional arithmetic relation locus, an uncountable germ of parameters supporting the transport suffices, independently of connection descent.

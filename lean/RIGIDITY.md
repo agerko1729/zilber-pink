@@ -83,3 +83,54 @@ One consequence applies when the original complex monodromy is irreducible with 
 #print axioms ZilberPink.Fuchsian.Physical.moving_of_original_index
 #print axioms ZilberPink.Fuchsian.Physical.both_of_original_index
 ```
+
+## Ordinary monodromy tests for an arithmetic connection
+
+Fix any logarithmic realization of the given variation over an algebraic punctured line. Choose a finite family of ordinary loops generating the fundamental group as a monoid. For each automorphism of ℂ fixing the algebraic numbers, conjugate the coefficients of the differential system and solve the resulting system analytically along those loops.
+
+The underlying system has an arithmetic logarithmic realization if and only if, for each conjugate separately, there is a complex frame at the base point making the return matrices for the generating loops algebraic. One does not need a common frame or a common number field across conjugates. The proof uses countability of finite arrays of algebraic numbers and the global horizontal comparison supplied by coincident marked returns.
+
+There is also a one-conjugate criterion. Take an automorphism independent for the connection coefficients in the sense of `FilteredLine.IndependentAt`. Such an automorphism exists. Arithmetic descent is equivalent to the existence of one initial frame in which the conjugate generator matrices **equal** the original Betti generator matrices. Algebraicity of just one conjugate's matrices is not the stated test.
+
+Applied to the moving Lie system, both criteria characterize joint arithmetic descent of its filtration, connection, and bracket. Applied to the original system, the all-conjugates condition suffices. These tests concern re-solving scalar-conjugate differential equations. No identity between their analytic continuation and scalar conjugation of the original analytic continuation is presumed or proved. The arithmetic monodromy tests remain to be established for general variations.
+
+```lean
+#print axioms ZilberPink.Fuchsian.ConjugateReturn.iff_one
+#print axioms ZilberPink.Fuchsian.ConjugateReturn.iff_algebraic
+#print axioms ZilberPink.Fuchsian.ConjugateReturn.of_conjugate_realizations
+#print axioms ZilberPink.Fuchsian.ConjugateReturn.moving_iff_algebraic
+#print axioms ZilberPink.Fuchsian.ConjugateReturn.moving_iff_one
+```
+
+## Ordinary scalar monodromy after changing the coefficient embedding
+
+Fix a pure variation of rank \(r\) on the affine line with finitely many algebraic punctures. Choose a logarithmic realization, an algebraic base point in the complement, and a finite set of loops generating its fundamental group as a monoid. The formal test takes one loop from each homotopy class represented by a word of length at most \(2r^2\). It first applies a field automorphism fixing all algebraic numbers to the **connection coefficients**, then solves the complex differential equation again along the chosen loop. It uses the trace of the actual return matrix. The resulting trace is independent of the initial frame.
+
+An arithmetic unfiltered logarithmic realization exists precisely when one independent coefficient conjugate gives the same scalar traces as the original integral system on that list. Another necessary and sufficient condition asks, for each tested loop separately, that the traces over **all** coefficient conjugates fail to be dense in the complex plane. Countability, algebraicity, realness, or boundedness of these values on each loop are also each necessary and sufficient. If descent fails, on a single short loop the conjugate traces must form a dense, uncountable subset of the complex plane.
+
+The proof transfers the commutant at an algebraic base point by conjugating regular horizontal endomorphisms. Jacobson density puts the new representation inside the complex span of the old one. Equal characters then give equal spans, semisimplicity and an intertwiner. There is no semisimplicity hypothesis on the conjugate. For the second criterion the return trace depends holomorphically on the numerator coefficients over the whole parameter space. Arithmetic conjugates are classically dense in their arithmetic envelope. If a scalar function on that envelope omits an open disk, its reciprocal after translation is bounded. Removable singularities on meromorphic disk tests give an algebraic scalar graph. Projection to the affine line then has finite image. A Baire argument also forces constancy directly from a countable set of orbit values.
+
+Applied to the moving system this characterizes simultaneous descent of its filtered presentation and bracket. Applied to the original system it suffices for that descent. These results do not assert that the general conjugate system is a variation, or transfer an automorphism across analytic continuation. Neither the short ordinary trace condition nor finiteness of the separate dyadic trace orbit follows simply by applying a field automorphism to the original integral return matrices.
+
+Audit names under `ZilberPink.Fuchsian.ConjugateReturn` include `conjugate_span_le`, `finite_shortLoops`, `iff_one_short`, `iff_countable_short`, `iff_algebraic_short`, `iff_real_short`, `iff_bounded_short`, `iff_nondense_short`, `exists_dense_trace`, `moving_iff_one_short`, `moving_iff_nondense_short`, and `moving_of_original_short`. Other standalone results are `ZilberPink.Coordinates.ProjectiveModel.finite_range_of_nondense`, `ZilberPink.Coordinates.ProjectiveModel.StableOverAlgebraics.constant_of_countable_values`, and `ZilberPink.Arithmetic.matrix_match_of_trace`.
+
+## Arithmeticity in rank two
+
+Let the base be the complex line with a finite set of algebraic punctures removed. [Every integral polarized variation](ZilberPink/ModularDescentRankTwo.lean) of rank two with positive period dimension admits a global filtered logarithmic realization over the algebraic numbers. This holds for arbitrary weight and without a rigidity index hypothesis. The realization uses a regular connection matrix in coordinates adapted to the filtration and has logarithmic ends in the sense of meromorphic changes of frame. The simultaneous filtered presentation with bracket also descends for any moving monodromy split. The result concerns existence of these presentations. It gives no arithmetic size bound or control of a Betti comparison matrix.
+
+First consider an integral half-plane atlas. A nonconstant modular invariant has finite fibers on the line, hence extends meromorphically at the ends and is rational. Write it as $p/b$, with $b$ an algebraic power of the puncture polynomial, and put $q=p-1728b$. The local Legendre coordinate shows that away from algebraic inputs every root of $p$ has multiplicity at least three, every root of $q$ multiplicity at least two, and the roots are disjoint. For a field derivation over the rationals the coefficient derivatives of $p$ and $q$ coincide. If their common value $r$ is nonzero, root multiplicities give
+$$4\deg p+3\deg q\le 6\deg r+\deg\gcd(p,q).$$
+Both degrees on the right are at most the smaller of the two degrees on the left. Equality forces proportionality and contradicts nonconstancy. Hence all coefficients of $p$ are algebraic.
+
+At an algebraic ordinary point a normalized Legendre solution has algebraic Taylor coefficients. This uses a nonsingular branch equation and the rational Legendre differential system. The same nonconstant projective solution works in suitable local bases of every arithmetic conjugate of the adapted connection. Analytic continuation of the vanishing cross product along a loop makes the two return matrices proportional. The horizontal polarization enforces absolute determinant one on both systems, so their traces have the same absolute value. The bounded trace theorem then gives an arithmetic connection. Positive period forces adjacent Hodge indices and irreducible monodromy in rank two. Re-marking after a Tate shift yields the upper-half-plane presentation, and irreducibility permits simultaneous filtration descent.
+
+Key declarations in namespace `ZilberPink` include
+
+- `ArithmeticDerivation.algebraic_of_ramification`
+- `Legendre.ModularDescent.arithmetic_j`
+- `Fuchsian.ProjectiveWitness.arithmetic`
+- `Legendre.ModularDescent.arithmetic_upper`
+- `Coordinates.Variation.elliptic_shift`
+- `Fuchsian.arithmetic_rank_two_positive`
+- `Fuchsian.filtered_rank_two_positive`
+- `Fuchsian.moving_rank_two_positive`
