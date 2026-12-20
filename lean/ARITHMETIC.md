@@ -1,5 +1,7 @@
 # Arithmetic comparisons and their limits
 
+[Arithmetic closure and powers](ENVELOPES.md) explains when descent holds at singular as well as smooth points, and what changes if only arithmetic competitors are counted.
+
 **Zilber–Pink remains open in this library.** The [main equivalence](THEOREM.md) with the uniform projector estimate does not require arithmetic charts or descent. This page explains a correction to a different route, closer to §§7–9 of the [conditional manuscript](../main.tex).
 
 [A local theorem on the point’s arithmetic envelope](FIELD.md) gives a different route. A relative orbit drop forces failure of a first-order arithmetic relation in one transported projector. Allowing exceptions with uniformly bounded denominators gives an [exact reformulation of the rational point problem](ZilberPink/BKUFieldExceptions.lean).

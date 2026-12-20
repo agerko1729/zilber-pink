@@ -1,5 +1,7 @@
 # Detecting a drop in Hodge orbit dimension at one point
 
+[Descent from one point](ENVELOPES.md#contraction-and-descent) strengthens the optimum criterion below. If an optimum in an arithmetic input fails to descend, **every point** on it must fail the short projector test in every supplied arithmetic chart.
+
 **Proved locally.** Given an arithmetic chart at $x$, a single rational projector detects whether the Hodge orbit dimension at $x$ is smaller than on its arithmetic envelope. For a variation of rank $r$, only mixed partials of total order **strictly below $r^4$** are needed.
 
 **Open globally.** This bound controls the order of differentiation. It gives no bound on the projector’s denominator, the degree of a polynomial relation or the number of exceptional points. See [the exact remaining estimates](#return-to-zilberpink).

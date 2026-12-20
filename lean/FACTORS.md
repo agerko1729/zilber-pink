@@ -1,5 +1,7 @@
 # Testing Zilber–Pink on pairs of irreducible factors
 
+[A smaller set of exceptional points](ENVELOPES.md#the-remaining-points-on-a-complex-input) suffices for the second estimate over rational bases.
+
 **Open in Lean.** The uniform estimate below is [equivalent](ZilberPink/ZilberPinkFactors.lean) to Zilber–Pink for the analytic period closure. The equivalence includes the singularity clause and period dimension zero. [Existence of algebraic period models](SHEAVES.md#levels-in-the-generic-group) is a separate assertion in the algebraic formulation. The [scope of the translation](README.md#statement-and-hypotheses) and [axiom audit](Audit.lean) are independent of these mathematical hypotheses.
 
 [The equivalence with the proper-map formulation](THEOREM.md) uses the same open estimate.

@@ -7,9 +7,10 @@ import ZilberPink.Hodge
 
 The rational equations cut out complex points in GL. The point group
 contains the full Hodge torus (including the weight). We count tangent
-directions modulo the parabolic stabilizing the whole flag. Identifying
-the maxima below with the usual generic dimensions is an open comparison
-problem in this formalization.
+directions modulo the parabolic stabilizing the whole flag. On smooth bases,
+`very_general_group` and `domain_realOrbit_of_max_group_smooth`
+compare the maximum with the generic orbit dimension. For the
+dimension of the period image at a proper level see `BKUImages`.
 -/
 
 namespace ZilberPink.Coordinates

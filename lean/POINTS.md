@@ -1,5 +1,7 @@
 # Two different point tests
 
+[Joint excess on one power](ENVELOPES.md#one-power-of-a-fixed-system) gives a further reformulation of the rational test below. It still requires the open algebraic-point estimate.
+
 **[An equivalent estimate at one fiber](PROJECTORS.md)** asks for a single denominator bound per moving system. At every point a rational projector with that bound must certify an upper bound for the Hodge orbit dimension within the dimension of the base. Lean constructs exact projectors at every point. The uniform estimate allowing this error remains open.
 
 See [the conditional theorem and its three open hypotheses](CERTIFICATES.md) and [the trace results for rank two and tensor subquotients](SPECTRA.md).

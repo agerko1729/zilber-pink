@@ -1,5 +1,7 @@
 # From ordinary powers to the atypical Hodge locus
 
+[An exact power identity](ENVELOPES.md#products) bounds the change of orbit dimension under arithmetic closure independently of the exponent. The same page explains why the bound through a prescribed point does not imply total finiteness.
+
 The [correction to the power hypothesis](ARITHMETIC.md) distinguishes finiteness on an arithmetic input from descent of its optima. Lean disproves the unrestricted comparison hypothesis and proves that `StablePowerFiniteness` is exactly the rational point test.
 
 **The general conjecture is open in this library.** The implications below are the closest formal counterparts to the argument of §§7–9. Their hypotheses are ordinary arguments of Lean theorems. The axiom audit does not establish those hypotheses.

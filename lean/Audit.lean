@@ -146,6 +146,223 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.Variation.AnchorGraph
+#print ZilberPink.Coordinates.Variation.envelopeGain
+#print ZilberPink.Coordinates.Variation.envelopeGainSpecials
+#print ZilberPink.Coordinates.Variation.envelopeGainLocus
+#print ZilberPink.Coordinates.Variation.ProperMonodromyIdealIn
+#print ZilberPink.Coordinates.Variation.ProperNormalMonodromyIn
+#print ZilberPink.Coordinates.Variation.connectedMonodromy
+#print ZilberPink.Coordinates.Variation.anchoredMaxima
+#print ZilberPink.Coordinates.Variation.residualDrops
+#print ZilberPink.Coordinates.PairProjector.fromArithmetic
+#print ZilberPink.Coordinates.PairProjector.ResidualDropEstimate
+#print ZilberPink.Coordinates.IrreducibleFactors.AnchoredMaximaTest
+#print ZilberPink.Coordinates.OwnEnvelope.powerEnvelope
+#print ZilberPink.Coordinates.OwnEnvelope.arithmeticPowerOptima
+#print ZilberPink.Coordinates.OwnEnvelope.conjugatesThrough
+#print ZilberPink.Coordinates.RelativeExcess.points
+#print ZilberPink.Coordinates.RelativeExcess.tuple
+#print ZilberPink.Coordinates.RelativeExcess.value
+#print ZilberPink.Coordinates.RelativeExcess.gain
+#print ZilberPink.Coordinates.RelativeExcess.dimension
+#print ZilberPink.Coordinates.RelativeExcess.Increases
+#print ZilberPink.Coordinates.RelativeExcess.GrowthTest
+#print ZilberPink.Coordinates.RelativeExcess.RationalGrowth
+#print ZilberPink.Coordinates.RelativeExcess.OneArity
+#print ZilberPink.Coordinates.RelativeExcess.RationalOneArity
+#check ZilberPink.Coordinates.Variation.exists_generic_piece_mark
+#print axioms ZilberPink.Coordinates.Variation.exists_generic_piece_mark
+#check ZilberPink.Coordinates.Variation.finiteOrbit_gradingVector
+#print axioms ZilberPink.Coordinates.Variation.finiteOrbit_gradingVector
+#check ZilberPink.Coordinates.Variation.frequently_same_restriction
+#print axioms ZilberPink.Coordinates.Variation.frequently_same_restriction
+#check ZilberPink.Coordinates.Variation.exists_anchor_isometry
+#print axioms ZilberPink.Coordinates.Variation.exists_anchor_isometry
+#check ZilberPink.Coordinates.Variation.near_conjugate_joint
+#print axioms ZilberPink.Coordinates.Variation.near_conjugate_joint
+#check ZilberPink.Coordinates.Variation.near_joint_graph
+#print axioms ZilberPink.Coordinates.Variation.near_joint_graph
+#check ZilberPink.Coordinates.Variation.anchor_kernel
+#print axioms ZilberPink.Coordinates.Variation.anchor_kernel
+#check ZilberPink.Coordinates.Variation.exists_chartLie_le_conjugate
+#print axioms ZilberPink.Coordinates.Variation.exists_chartLie_le_conjugate
+#check ZilberPink.Coordinates.Variation.increment_le_of_near_kernel
+#print axioms ZilberPink.Coordinates.Variation.increment_le_of_near_kernel
+#check ZilberPink.Coordinates.Variation.point_gain_le_of_graph
+#print axioms ZilberPink.Coordinates.Variation.point_gain_le_of_graph
+#check ZilberPink.Coordinates.Variation.envelopeGain_le_point
+#print axioms ZilberPink.Coordinates.Variation.envelopeGain_le_point
+#check ZilberPink.Coordinates.Variation.envelopeGain_minimum
+#print axioms ZilberPink.Coordinates.Variation.envelopeGain_minimum
+#check ZilberPink.Coordinates.Variation.envelopeGain_antitone
+#print axioms ZilberPink.Coordinates.Variation.envelopeGain_antitone
+#check ZilberPink.Coordinates.Variation.envelope_contraction
+#print axioms ZilberPink.Coordinates.Variation.envelope_contraction
+#check ZilberPink.Coordinates.Variation.exists_defect_noncontraction
+#print axioms ZilberPink.Coordinates.Variation.exists_defect_noncontraction
+#check ZilberPink.Coordinates.Variation.envelopeGain_very_general
+#print axioms ZilberPink.Coordinates.Variation.envelopeGain_very_general
+#check ZilberPink.Coordinates.Variation.envelopeGainLocus_eq_iUnion
+#print axioms ZilberPink.Coordinates.Variation.envelopeGainLocus_eq_iUnion
+#check ZilberPink.Coordinates.Variation.countable_envelopeGainSpecials
+#print axioms ZilberPink.Coordinates.Variation.countable_envelopeGainSpecials
+#check ZilberPink.Coordinates.Variation.domain_envelope_iff_point
+#print axioms ZilberPink.Coordinates.Variation.domain_envelope_iff_point
+#check ZilberPink.Coordinates.Variation.pathSpecial_defined_iff_algebraicPoint
+#print axioms ZilberPink.Coordinates.Variation.pathSpecial_defined_iff_algebraicPoint
+#check ZilberPink.Coordinates.Variation.pathSpecial_defined_iff_point
+#print axioms ZilberPink.Coordinates.Variation.pathSpecial_defined_iff_point
+#check ZilberPink.Coordinates.Variation.domain_envelope_iff_all_specials_defined
+#print axioms ZilberPink.Coordinates.Variation.domain_envelope_iff_all_specials_defined
+#check ZilberPink.Coordinates.Variation.domain_envelope_iff_exists_defined_special
+#print axioms ZilberPink.Coordinates.Variation.domain_envelope_iff_exists_defined_special
+#check ZilberPink.Coordinates.Variation.arithmetic_optima_eq
+#print axioms ZilberPink.Coordinates.Variation.arithmetic_optima_eq
+#check ZilberPink.Coordinates.Variation.optimum_defined_iff_contains_neutral
+#print axioms ZilberPink.Coordinates.Variation.optimum_defined_iff_contains_neutral
+#check ZilberPink.Coordinates.Variation.optimum_point_gain
+#print axioms ZilberPink.Coordinates.Variation.optimum_point_gain
+#check ZilberPink.Coordinates.Variation.optimum_all_projector_failure
+#print axioms ZilberPink.Coordinates.Variation.optimum_all_projector_failure
+#check ZilberPink.Coordinates.Variation.optimum_defined_of_lift
+#print axioms ZilberPink.Coordinates.Variation.optimum_defined_of_lift
+#check ZilberPink.Coordinates.Variation.envelopeGain_pullback
+#print axioms ZilberPink.Coordinates.Variation.envelopeGain_pullback
+#check ZilberPink.Coordinates.Variation.envelopeGain_le_source
+#print axioms ZilberPink.Coordinates.Variation.envelopeGain_le_source
+#check ZilberPink.Coordinates.Variation.residual_gain
+#print axioms ZilberPink.Coordinates.Variation.residual_gain
+#check ZilberPink.Coordinates.Variation.residual_not_lift
+#print axioms ZilberPink.Coordinates.Variation.residual_not_lift
+#check ZilberPink.Coordinates.Variation.domain_envelope_le_normalizer
+#print axioms ZilberPink.Coordinates.Variation.domain_envelope_le_normalizer
+#check ZilberPink.Coordinates.Variation.pathSpecial_defined_of_fullMonodromyLie
+#print axioms ZilberPink.Coordinates.Variation.pathSpecial_defined_of_fullMonodromyLie
+#check ZilberPink.Coordinates.Variation.domain_eq_monodromy_add_centralizer
+#print axioms ZilberPink.Coordinates.Variation.domain_eq_monodromy_add_centralizer
+#check ZilberPink.Coordinates.Variation.envelopeGain_le_centralizer_increment
+#print axioms ZilberPink.Coordinates.Variation.envelopeGain_le_centralizer_increment
+#check ZilberPink.Coordinates.Variation.domain_envelope_of_scalar_centralizer
+#print axioms ZilberPink.Coordinates.Variation.domain_envelope_of_scalar_centralizer
+#check ZilberPink.Coordinates.Variation.domain_envelope_of_irreducible_monodromyLie
+#print axioms ZilberPink.Coordinates.Variation.domain_envelope_of_irreducible_monodromyLie
+#check ZilberPink.Coordinates.Variation.exists_finiteOrbit_envelope_directions
+#print axioms ZilberPink.Coordinates.Variation.exists_finiteOrbit_envelope_directions
+#check ZilberPink.Coordinates.Variation.pointOrbitRank_eq_iff_monodromy_le
+#print axioms ZilberPink.Coordinates.Variation.pointOrbitRank_eq_iff_monodromy_le
+#check ZilberPink.Coordinates.Variation.genericGroup_eq_of_full_orbit
+#print axioms ZilberPink.Coordinates.Variation.genericGroup_eq_of_full_orbit
+#check ZilberPink.Coordinates.Variation.properMonodromyIdealIn_envelope
+#print axioms ZilberPink.Coordinates.Variation.properMonodromyIdealIn_envelope
+#check ZilberPink.Coordinates.Variation.properNormalMonodromyIn_envelope
+#print axioms ZilberPink.Coordinates.Variation.properNormalMonodromyIn_envelope
+#check ZilberPink.Coordinates.Variation.pathSpecial_defined_of_no_properNormalMonodromyIn
+#print axioms ZilberPink.Coordinates.Variation.pathSpecial_defined_of_no_properNormalMonodromyIn
+#check ZilberPink.Coordinates.Variation.maximal_pathSpecial_defined_of_simple
+#print axioms ZilberPink.Coordinates.Variation.maximal_pathSpecial_defined_of_simple
+#check ZilberPink.Coordinates.Variation.MonodromySplit.maximal_pathSpecial_defined_of_simple_rat
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.maximal_pathSpecial_defined_of_simple_rat
+#check ZilberPink.Coordinates.Variation.pathSpecial_defined_of_simple_envelope
+#print axioms ZilberPink.Coordinates.Variation.pathSpecial_defined_of_simple_envelope
+#check ZilberPink.Coordinates.RationalGroup.component_normal_of_ideal
+#print axioms ZilberPink.Coordinates.RationalGroup.component_normal_of_ideal
+#check ZilberPink.Coordinates.RationalGroup.frameClosure_component
+#print axioms ZilberPink.Coordinates.RationalGroup.frameClosure_component
+#check ZilberPink.Coordinates.RationalGroup.frameClosure_diff_component
+#print axioms ZilberPink.Coordinates.RationalGroup.frameClosure_diff_component
+#check ZilberPink.Coordinates.CMSweep.arithmeticCompetitors_iff_complex
+#print axioms ZilberPink.Coordinates.CMSweep.arithmeticCompetitors_iff_complex
+#check ZilberPink.Coordinates.RationalSweep.arithmeticTest_iff_complex
+#print axioms ZilberPink.Coordinates.RationalSweep.arithmeticTest_iff_complex
+#check ZilberPink.Coordinates.IrreducibleFactors.estimate_iff_anchoredMaxima
+#print axioms ZilberPink.Coordinates.IrreducibleFactors.estimate_iff_anchoredMaxima
+#check ZilberPink.Coordinates.PairProjector.exists_finite_fromArithmetic
+#print axioms ZilberPink.Coordinates.PairProjector.exists_finite_fromArithmetic
+#check ZilberPink.Coordinates.PairProjector.bound_fromArithmetic
+#print axioms ZilberPink.Coordinates.PairProjector.bound_fromArithmetic
+#check ZilberPink.Coordinates.PairProjector.residual_eq_diff
+#print axioms ZilberPink.Coordinates.PairProjector.residual_eq_diff
+#check ZilberPink.Coordinates.PairProjector.bound_iff_residual
+#print axioms ZilberPink.Coordinates.PairProjector.bound_iff_residual
+#check ZilberPink.Coordinates.PairProjector.rational_iff_residual_drops
+#print axioms ZilberPink.Coordinates.PairProjector.rational_iff_residual_drops
+#check ZilberPink.Coordinates.OwnEnvelope.power_eq
+#print axioms ZilberPink.Coordinates.OwnEnvelope.power_eq
+#check ZilberPink.Coordinates.OwnEnvelope.domain_envelope_power_succ
+#print axioms ZilberPink.Coordinates.OwnEnvelope.domain_envelope_power_succ
+#check ZilberPink.Coordinates.OwnEnvelope.optimum_slice_powerEnvelope
+#print axioms ZilberPink.Coordinates.OwnEnvelope.optimum_slice_powerEnvelope
+#check ZilberPink.Coordinates.OwnEnvelope.optimum_sdim_powerEnvelope
+#print axioms ZilberPink.Coordinates.OwnEnvelope.optimum_sdim_powerEnvelope
+#check ZilberPink.Coordinates.OwnEnvelope.optimum_defect_powerEnvelope
+#print axioms ZilberPink.Coordinates.OwnEnvelope.optimum_defect_powerEnvelope
+#check ZilberPink.Coordinates.OwnEnvelope.optimum_dimension_gain_antitone
+#print axioms ZilberPink.Coordinates.OwnEnvelope.optimum_dimension_gain_antitone
+#check ZilberPink.Coordinates.OwnEnvelope.uniform_conjugatesThrough
+#print axioms ZilberPink.Coordinates.OwnEnvelope.uniform_conjugatesThrough
+#check ZilberPink.Coordinates.OwnEnvelope.finite_relations_of_arithmetic_power
+#print axioms ZilberPink.Coordinates.OwnEnvelope.finite_relations_of_arithmetic_power
+#check ZilberPink.Coordinates.OwnEnvelope.uniform_conjugates_of_arithmetic_power
+#print axioms ZilberPink.Coordinates.OwnEnvelope.uniform_conjugates_of_arithmetic_power
+#check ZilberPink.Coordinates.OwnEnvelope.uniform_optima_of_arithmetic_power
+#print axioms ZilberPink.Coordinates.OwnEnvelope.uniform_optima_of_arithmetic_power
+#check ZilberPink.Coordinates.RelativeExcess.fiber_bound
+#print axioms ZilberPink.Coordinates.RelativeExcess.fiber_bound
+#check ZilberPink.Coordinates.RelativeExcess.lower_bound
+#print axioms ZilberPink.Coordinates.RelativeExcess.lower_bound
+#check ZilberPink.Coordinates.RelativeExcess.minimum
+#print axioms ZilberPink.Coordinates.RelativeExcess.minimum
+#check ZilberPink.Coordinates.RelativeExcess.finite_minimum
+#print axioms ZilberPink.Coordinates.RelativeExcess.finite_minimum
+#check ZilberPink.Coordinates.RelativeExcess.fiber_optimum_of_optimum
+#print axioms ZilberPink.Coordinates.RelativeExcess.fiber_optimum_of_optimum
+#check ZilberPink.Coordinates.RelativeExcess.append_lower
+#print axioms ZilberPink.Coordinates.RelativeExcess.append_lower
+#check ZilberPink.Coordinates.RelativeExcess.finite_append
+#print axioms ZilberPink.Coordinates.RelativeExcess.finite_append
+#check ZilberPink.Coordinates.RelativeExcess.optimal_tuple
+#print axioms ZilberPink.Coordinates.RelativeExcess.optimal_tuple
+#check ZilberPink.Coordinates.RelativeExcess.value_zero_iff
+#print axioms ZilberPink.Coordinates.RelativeExcess.value_zero_iff
+#check ZilberPink.Coordinates.RelativeExcess.value_le_cons
+#print axioms ZilberPink.Coordinates.RelativeExcess.value_le_cons
+#check ZilberPink.Coordinates.RelativeExcess.finite_no_increase
+#print axioms ZilberPink.Coordinates.RelativeExcess.finite_no_increase
+#check ZilberPink.Coordinates.RelativeExcess.exists_list
+#print axioms ZilberPink.Coordinates.RelativeExcess.exists_list
+#check ZilberPink.Coordinates.RelativeExcess.increases_sublist
+#print axioms ZilberPink.Coordinates.RelativeExcess.increases_sublist
+#check ZilberPink.Coordinates.RelativeExcess.length_le_value
+#print axioms ZilberPink.Coordinates.RelativeExcess.length_le_value
+#check ZilberPink.Coordinates.RelativeExcess.gain_dimension_mono
+#print axioms ZilberPink.Coordinates.RelativeExcess.gain_dimension_mono
+#check ZilberPink.Coordinates.RelativeExcess.value_eq_of_entries
+#print axioms ZilberPink.Coordinates.RelativeExcess.value_eq_of_entries
+#check ZilberPink.Coordinates.RelativeExcess.finite_iff_saturated
+#print axioms ZilberPink.Coordinates.RelativeExcess.finite_iff_saturated
+#check ZilberPink.Coordinates.RelativeExcess.finite_iff_bounded_gain
+#print axioms ZilberPink.Coordinates.RelativeExcess.finite_iff_bounded_gain
+#check ZilberPink.Coordinates.RelativeExcess.finite_iff_growth
+#print axioms ZilberPink.Coordinates.RelativeExcess.finite_iff_growth
+#check ZilberPink.Coordinates.RelativeExcess.finite_iff_oneArity
+#print axioms ZilberPink.Coordinates.RelativeExcess.finite_iff_oneArity
+#check ZilberPink.Coordinates.RelativeExcess.rational_iff_growth
+#print axioms ZilberPink.Coordinates.RelativeExcess.rational_iff_growth
+#check ZilberPink.Coordinates.RelativeExcess.rational_iff_oneArity
+#print axioms ZilberPink.Coordinates.RelativeExcess.rational_iff_oneArity
+#check ZilberPink.Coordinates.BKU.iff_residual_drops_of_traces
+#print axioms ZilberPink.Coordinates.BKU.iff_residual_drops_of_traces
+#check ZilberPink.Coordinates.BKU.iff_residual_drops_of_realizations
+#print axioms ZilberPink.Coordinates.BKU.iff_residual_drops_of_realizations
+#check ZilberPink.Coordinates.BKU.iff_growth_of_traces
+#print axioms ZilberPink.Coordinates.BKU.iff_growth_of_traces
+#check ZilberPink.Coordinates.BKU.iff_growth_of_realizations
+#print axioms ZilberPink.Coordinates.BKU.iff_growth_of_realizations
+#check ZilberPink.Coordinates.BKU.iff_oneArity_of_traces
+#print axioms ZilberPink.Coordinates.BKU.iff_oneArity_of_traces
+#check ZilberPink.Coordinates.BKU.iff_oneArity_of_realizations
+#print axioms ZilberPink.Coordinates.BKU.iff_oneArity_of_realizations
 #print ZilberPink.Coordinates.ProjectiveModel.FieldProjection
 #print ZilberPink.Coordinates.CovariantRow.Frame
 #print ZilberPink.Coordinates.CovariantRow.Equation

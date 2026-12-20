@@ -4,6 +4,8 @@
 
 [Lean proves an equivalence](ZilberPink/BKUMain.lean) with [one uniform denominator estimate](FACTORS.md) on pairs of irreducible moving systems. That estimate is open. The version also requiring a dominant algebraic period image at every level needs a separate existence theorem.
 
+[Arithmetic closure contracts differences of Hodge orbit dimensions](ENVELOPES.md). This unconditional theorem gives descent criteria and exact identities on powers. Assuming the algebraic-point estimate, a strict inequality on one power per system would settle the rational point problem. That inequality remains open.
+
 [Orbit dimension on the arithmetic envelope of a point](FIELD.md) in a supplied arithmetic chart equals the minimum of the filtered ranks of projectors passing a finite derivative test. The minimum has no proved general bound on the size of a witness.
 
 **[Read the theorem and its hypotheses](THEOREM.md)** · [Inspect the Lean types](CheckBKU.lean) · [Build and replay](README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)

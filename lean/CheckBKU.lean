@@ -6,6 +6,17 @@ import ZilberPink.BKUFieldPositiveIndex
 import ZilberPink.BKUFieldTraceMatch
 import ZilberPink.BKUMembership
 import ZilberPink.BKUSharp
+import ZilberPink.BKUAnchorEstimate
+import ZilberPink.BKUAnchorFiberDimension
+import ZilberPink.BKUAnchorFiberUniform
+import ZilberPink.BKUAnchorOneArity
+import ZilberPink.BKUAnchorOptimaTest
+import ZilberPink.BKUAnchorPoint
+import ZilberPink.BKUAnchorSimpleGroups
+import ZilberPink.BKUAnchorStrata
+import ZilberPink.BKUAnchorTupleOptimal
+import ZilberPink.BKUAnchorCentralizer
+import ZilberPink.BKUAnchorDefect
 
 /-!
 # Inspect the conjecture, the remaining premise and proved cases
@@ -88,6 +99,40 @@ open ZilberPink ZilberPink.Coordinates
 #print BKU.ExceptionalDenominators
 #check BKU.iff_arithmetic_exceptions
 #print axioms BKU.iff_arithmetic_exceptions
+
+#print Variation.envelopeGain
+#check Variation.envelopeGain_minimum
+#check Variation.envelope_contraction
+#print axioms Variation.envelope_contraction
+#check Variation.exists_defect_noncontraction
+#check Variation.pathSpecial_defined_iff_algebraicPoint
+#check Variation.arithmetic_optima_eq
+#check Variation.optimum_all_projector_failure
+#check Variation.envelopeGain_le_centralizer_increment
+#print Variation.ProperNormalMonodromyIn
+#check Variation.properNormalMonodromyIn_envelope
+#check Variation.MonodromySplit.maximal_pathSpecial_defined_of_simple_rat
+#check OwnEnvelope.power_eq
+#check OwnEnvelope.optimum_defect_powerEnvelope
+#check OwnEnvelope.uniform_conjugates_of_arithmetic_power
+#print axioms OwnEnvelope.uniform_conjugates_of_arithmetic_power
+
+#check RelativeExcess.minimum
+#check RelativeExcess.optimal_tuple
+#check RelativeExcess.exists_list
+#print RelativeExcess.OneArity
+#print RelativeExcess.RationalOneArity
+#check RelativeExcess.finite_iff_oneArity
+#check RelativeExcess.rational_iff_oneArity
+#check BKU.iff_oneArity_of_traces
+#print axioms BKU.iff_oneArity_of_traces
+
+#print Variation.residualDrops
+#print PairProjector.ResidualDropEstimate
+#check IrreducibleFactors.estimate_iff_anchoredMaxima
+#check PairProjector.rational_iff_residual_drops
+#check BKU.iff_residual_drops_of_realizations
+#print axioms BKU.iff_residual_drops_of_realizations
 
 #print IntegralHodgeLocusConjecture
 #print LocusAtLevel

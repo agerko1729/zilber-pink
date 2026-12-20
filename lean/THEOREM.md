@@ -39,6 +39,8 @@ The [restricted criterion](ZilberPink/BKUBandRoute.lean) allows separate compari
 
 [A test on the arithmetic envelope of one point](FIELD.md) separates a local theorem from two uniform estimates. Given an arithmetic patch, the point Lie projector detects an orbit drop in orders strictly below the fourth power of the rank. [Over rational bases](ZilberPink/BKUFieldExceptions.lean) the point problem is equivalent to the algebraic-point pair estimate together with a uniform denominator bound wherever a first-order test of arithmetic linear relations is unavailable. Neither estimate is proved in general.
 
+[Contraction under arithmetic closure](ENVELOPES.md) is unconditional. On a stable base it gives exact descent criteria and a fiber inequality for optima. The [rational point problem](ZilberPink/BKUAnchorOneArity.lean) is equivalent to the algebraic-point estimate together with a bound on joint excess for tuples of optimal singletons. The bound is needed at just one positive arity per embedded weight-one system. A second [equivalent estimate](ZilberPink/BKUAnchorEstimate.lean) isolates the points that remain after accounting for arithmetic defect drops. These bounds are open.
+
 ## Three choices of scope
 
 | Formulation | What Lean proves equivalent to it |
@@ -68,6 +70,9 @@ cd lean
 lake exe cache get
 lake build ZilberPink.BKUAlgebraicCases ZilberPink.BKURelativeModels ZilberPink.BKUMembership ZilberPink.BKUSharp
 lake build ZilberPink.BKUFieldExceptions ZilberPink.BKUFieldOptimumFrozen ZilberPink.BKUFieldPositiveIndex ZilberPink.BKUFieldTraceMatch
+lake build ZilberPink.BKUAnchorEstimate ZilberPink.BKUAnchorFiberDimension ZilberPink.BKUAnchorFiberUniform ZilberPink.BKUAnchorOneArity
+lake build ZilberPink.BKUAnchorOptimaTest ZilberPink.BKUAnchorPoint ZilberPink.BKUAnchorSimpleGroups ZilberPink.BKUAnchorStrata
+lake build ZilberPink.BKUAnchorTupleOptimal ZilberPink.BKUAnchorCentralizer ZilberPink.BKUAnchorDefect
 lake env lean -DwarningAsError=true CheckBKU.lean
 ```
 

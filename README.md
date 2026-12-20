@@ -10,6 +10,8 @@
 
 [Lean proves an equivalence](lean/ZilberPink/BKUMain.lean) with [one uniform denominator estimate](lean/FACTORS.md) on pairs of irreducible moving systems. That estimate is open. The version also requiring a dominant algebraic period image at every level needs a separate existence theorem.
 
+[Arithmetic closure contracts differences of Hodge orbit dimensions](lean/ENVELOPES.md). This unconditional theorem gives descent criteria and exact identities on powers. Assuming the algebraic-point estimate, a strict inequality on one power per system would settle the rational point problem. That inequality remains open.
+
 **[Read the theorem and its hypotheses](lean/THEOREM.md)** · [Inspect the Lean types](lean/CheckBKU.lean) · [Build and replay](lean/README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
 **[Correction to the arithmetic proof route](lean/ARITHMETIC.md)**. Lean refutes a former hypothesis requiring comparisons on every stable weight-zero system. The corrected route requires finiteness on powers, which passes from the moving part to the whole system. [Separate estimates on chosen systems](lean/ZilberPink/BKURelativeModels.lean) and [arithmetic connections on covering curves](lean/CONNECTIONS.md) give more precise sufficient conditions. Their general proofs are missing.
