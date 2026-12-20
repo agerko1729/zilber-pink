@@ -10,7 +10,7 @@
 
 **[A second route](lean/POINTS.md#imposing-the-level-and-image-conditions-together)** restricts simultaneously to weight one, connected principal level four, and a period map that is itself a closed embedding. Lean proves that the point bound for these systems is equivalent to the analytic conjecture. Hodge indices may be negative. [At the canonical level](lean/EMBEDDED.md), one can also restrict the base to affine hypersurface complements. The proof does not assume the existence of algebraic period images for arbitrary systems.
 
-**[Descent on punctured lines](lean/FRAMES.md).** Complex filtered equations exist with numerator degrees bounded in terms of rank and number of punctures. On an algebraic punctured line one global Lie comparison with an independent conjugate would yield an arithmetic presentation with the same bounds. A finite local test suffices when the filtered Lie germ has no nonidentity automorphism. There is no general proof of either comparison.
+**[Descent on punctured lines](lean/FRAMES.md#polynomial-equations-for-descent).** For the moving Lie system on a line with algebraic punctures, arithmetic descent is equivalent to solving finitely many polynomial equations for a change of frame to one independent conjugate. Lean proves explicit degree bounds. For a rigid filtered germ there is also a finite scalar test using the inverse Killing form. General solvability remains unproved.
 
 [Build and check the Lean project](lean/README.md) · [Proved results and remaining obligations](lean/SCOPE.md) · [Galois action on curves](lean/COVERS.md) · [Graph comparisons in §8](lean/COMPARISON.md) · [Local dimension in §9](lean/GEOMETRY.md) · [Automated checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 

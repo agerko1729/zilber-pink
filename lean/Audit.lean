@@ -146,6 +146,98 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Fuchsian.FilteredLine.ComparisonBound
+#print ZilberPink.Fuchsian.FilteredLine.Identities
+#print ZilberPink.Fuchsian.FilteredLine.PolyTest
+#print ZilberPink.Fuchsian.FilteredLine.PolynomialIso
+#print ZilberPink.Fuchsian.FilteredLine.gaugeBound
+#print ZilberPink.Fuchsian.FilteredLine.nodes
+#print ZilberPink.Fuchsian.FilteredLine.LineJet.JointRatios
+#print ZilberPink.Legendre.CuspFace.NonCMSeparation
+#check ZilberPink.Legendre.CuspFace.alternative
+#print axioms ZilberPink.Legendre.CuspFace.alternative
+#check ZilberPink.Legendre.PeriodSquare.zilberPink_of_singular_limits
+#print axioms ZilberPink.Legendre.PeriodSquare.zilberPink_of_singular_limits
+#check ZilberPink.Legendre.PeriodSquare.zilberPink_of_polynomials
+#print axioms ZilberPink.Legendre.PeriodSquare.zilberPink_of_polynomials
+#check ZilberPink.Legendre.PeriodSquare.zilberPink_of_nonCMSeparation
+#print axioms ZilberPink.Legendre.PeriodSquare.zilberPink_of_nonCMSeparation
+#check ZilberPink.Fuchsian.FilteredLine.arithmetic_iff_bounded_gauge
+#print axioms ZilberPink.Fuchsian.FilteredLine.arithmetic_iff_bounded_gauge
+#check ZilberPink.Fuchsian.FilteredLine.arithmetic_iff_polynomial_test
+#print axioms ZilberPink.Fuchsian.FilteredLine.arithmetic_iff_polynomial_test
+#check ZilberPink.Fuchsian.FilteredLine.polynomial_descent
+#print axioms ZilberPink.Fuchsian.FilteredLine.polynomial_descent
+#check ZilberPink.Fuchsian.FilteredLine.poly_iff_nodes
+#print axioms ZilberPink.Fuchsian.FilteredLine.poly_iff_nodes
+#check ZilberPink.Coordinates.Variation.MonodromySplit.le_flatIdeal_iff
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.le_flatIdeal_iff
+#check ZilberPink.Coordinates.Variation.MonodromySplit.flatIdeal_eq_bot_of_rational_factors
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.flatIdeal_eq_bot_of_rational_factors
+#check ZilberPink.Coordinates.Variation.MonodromySplit.bounded_orbit_invisible
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.bounded_orbit_invisible
+#check ZilberPink.Coordinates.Variation.MonodromySplit.ideal_algebraic
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.ideal_algebraic
+#check ZilberPink.Coordinates.Variation.MonodromySplit.finite_conjugates_invisible
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.finite_conjugates_invisible
+#check ZilberPink.Coordinates.LogDegree.removable_horizontal
+#print axioms ZilberPink.Coordinates.LogDegree.removable_horizontal
+#check ZilberPink.Coordinates.LogDegree.NormalSplit.conjugate
+#print axioms ZilberPink.Coordinates.LogDegree.NormalSplit.conjugate
+#check ZilberPink.Coordinates.LogDegree.NormalSplit.comparison_bound
+#print axioms ZilberPink.Coordinates.LogDegree.NormalSplit.comparison_bound
+#check ZilberPink.Coordinates.PlaneVariation.Global.split_horizontal_conjugate
+#print axioms ZilberPink.Coordinates.PlaneVariation.Global.split_horizontal_conjugate
+#check ZilberPink.Coordinates.PlaneVariation.Global.bounded_horizontal_conjugate
+#print axioms ZilberPink.Coordinates.PlaneVariation.Global.bounded_horizontal_conjugate
+#check ZilberPink.Fuchsian.FilteredLine.exists_comparison_frame
+#print axioms ZilberPink.Fuchsian.FilteredLine.exists_comparison_frame
+#check ZilberPink.Fuchsian.FilteredLine.exists_comparison_bound
+#print axioms ZilberPink.Fuchsian.FilteredLine.exists_comparison_bound
+#check ZilberPink.Fuchsian.FilteredLine.Presents.killing_det_ne
+#print axioms ZilberPink.Fuchsian.FilteredLine.Presents.killing_det_ne
+#check ZilberPink.Fuchsian.FilteredLine.Presents.germs_iff_killing_ratios
+#print axioms ZilberPink.Fuchsian.FilteredLine.Presents.germs_iff_killing_ratios
+#check ZilberPink.Fuchsian.FilteredLine.Presents.arithmetic_iff_killing_ratios
+#print axioms ZilberPink.Fuchsian.FilteredLine.Presents.arithmetic_iff_killing_ratios
+#check ZilberPink.Fuchsian.FilteredLine.arithmetic_iff_finite_killing_ratios
+#print axioms ZilberPink.Fuchsian.FilteredLine.arithmetic_iff_finite_killing_ratios
+#check ZilberPink.Fuchsian.FilteredLine.Presents.rigidAt_iff_off
+#print axioms ZilberPink.Fuchsian.FilteredLine.Presents.rigidAt_iff_off
+#check ZilberPink.Fuchsian.FilteredLine.killing_test_of_flatIdeal
+#print axioms ZilberPink.Fuchsian.FilteredLine.killing_test_of_flatIdeal
+#check ZilberPink.Fuchsian.FilteredLine.LineJet.Flow.flat_of_presents
+#print axioms ZilberPink.Fuchsian.FilteredLine.LineJet.Flow.flat_of_presents
+#check ZilberPink.Fuchsian.FilteredLine.LineJet.Flow.Flat.acted
+#print axioms ZilberPink.Fuchsian.FilteredLine.LineJet.Flow.Flat.acted
+#check ZilberPink.Fuchsian.FilteredLine.LineJet.exists_bracket_scale
+#print axioms ZilberPink.Fuchsian.FilteredLine.LineJet.exists_bracket_scale
+#check ZilberPink.Fuchsian.FilteredLine.LineJet.Flow.upper_of_jets
+#print axioms ZilberPink.Fuchsian.FilteredLine.LineJet.Flow.upper_of_jets
+#check ZilberPink.Fuchsian.FilteredLine.Presents.germ_of_jointRatios
+#print axioms ZilberPink.Fuchsian.FilteredLine.Presents.germ_of_jointRatios
+#check ZilberPink.Fuchsian.FilteredLine.LineJet.JointRatios.of_germ
+#print axioms ZilberPink.Fuchsian.FilteredLine.LineJet.JointRatios.of_germ
+#check ZilberPink.Fuchsian.FilteredLine.ArithmeticModel.jointRatios
+#print axioms ZilberPink.Fuchsian.FilteredLine.ArithmeticModel.jointRatios
+#check ZilberPink.Fuchsian.FilteredLine.Presents.arithmetic_iff_jointRatios
+#print axioms ZilberPink.Fuchsian.FilteredLine.Presents.arithmetic_iff_jointRatios
+#check ZilberPink.Fuchsian.FilteredLine.LineJet.exists_length
+#print axioms ZilberPink.Fuchsian.FilteredLine.LineJet.exists_length
+#check ZilberPink.Fuchsian.FilteredLine.LineJet.uniform_short_iff
+#print axioms ZilberPink.Fuchsian.FilteredLine.LineJet.uniform_short_iff
+#check ZilberPink.Fuchsian.FilteredLine.arithmetic_iff_shortRatios
+#print axioms ZilberPink.Fuchsian.FilteredLine.arithmetic_iff_shortRatios
+#check ZilberPink.OrbitDescent.exists_span_bound
+#print axioms ZilberPink.OrbitDescent.exists_span_bound
+#check ZilberPink.OrbitDescent.exists_power_bound
+#print axioms ZilberPink.OrbitDescent.exists_power_bound
+#check ZilberPink.OrbitDescent.exists_list_bound
+#print axioms ZilberPink.OrbitDescent.exists_list_bound
+#check ZilberPink.Fuchsian.FilteredLine.LineJet.uniform_finite_iff
+#print axioms ZilberPink.Fuchsian.FilteredLine.LineJet.uniform_finite_iff
+#check ZilberPink.Fuchsian.FilteredLine.arithmetic_iff_finiteRatios
+#print axioms ZilberPink.Fuchsian.FilteredLine.arithmetic_iff_finiteRatios
 #print ZilberPink.Fuchsian.FilteredLine.Data
 #print ZilberPink.Fuchsian.FilteredLine.bracket
 #print ZilberPink.Fuchsian.FilteredLine.upper

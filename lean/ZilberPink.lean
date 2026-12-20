@@ -176,6 +176,7 @@ import ZilberPink.CurveOptima
 import ZilberPink.CurvePowerSectors
 import ZilberPink.CurveReduction
 import ZilberPink.CuspBranchesConclusion
+import ZilberPink.CuspFaceReduction
 import ZilberPink.CuspGeneralConclusion
 import ZilberPink.CuspLatticeFull
 import ZilberPink.CuspSymmetryFinite
@@ -233,7 +234,9 @@ import ZilberPink.FullStabilizerBound
 import ZilberPink.GateTransportSuffices
 import ZilberPink.GaugeBoundedDescent
 import ZilberPink.GaugeDescentClasses
+import ZilberPink.GaugePolynomialTarget
 import ZilberPink.GaugeRigidityFactor
+import ZilberPink.GaugeRigidityGalois
 import ZilberPink.GenericContainment
 import ZilberPink.GenericPeriodRank
 import ZilberPink.GramFieldGate
@@ -272,6 +275,7 @@ import ZilberPink.JointCuspVariation
 import ZilberPink.JointDominanceSimple
 import ZilberPink.JointDominanceTargets
 import ZilberPink.JointRanks
+import ZilberPink.KillingJetCenter
 import ZilberPink.KummerProbes
 import ZilberPink.LatticeNaturality
 import ZilberPink.LegendreAbsoluteCM
