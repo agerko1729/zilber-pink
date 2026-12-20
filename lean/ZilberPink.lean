@@ -420,6 +420,9 @@ import ZilberPink.PeriodRationalModel
 import ZilberPink.PeriodSource
 import ZilberPink.PeriodSquareJConclusion
 import ZilberPink.PeriodSquarePullback
+import ZilberPink.PermutedCentroidLinear
+import ZilberPink.PermutedSpinCountable
+import ZilberPink.PermutedSpinInduction
 import ZilberPink.PlaneBracketHorizontal
 import ZilberPink.PlaneBundleBirkhoff
 import ZilberPink.PlaneBundleInterpolate
@@ -456,6 +459,10 @@ import ZilberPink.QuotientExtension
 import ZilberPink.QuotientFiniteness
 import ZilberPink.RHConnection
 import ZilberPink.RTGraded
+import ZilberPink.RationalAdvanceCompact
+import ZilberPink.RationalAdvanceFixed
+import ZilberPink.RationalAdvanceMax
+import ZilberPink.RationalAdvancePoints
 import ZilberPink.RationalPointDescent
 import ZilberPink.RationalPointMatches
 import ZilberPink.RationalPowerCountable
@@ -497,6 +504,7 @@ import ZilberPink.SeparatedSpectrumCount
 import ZilberPink.SeparatedSpectrumFinite
 import ZilberPink.SeparatedSpectrumTangents
 import ZilberPink.SheetReturnsFine
+import ZilberPink.ShortPowerElliptic
 import ZilberPink.SliceWitnessFixed
 import ZilberPink.SliceWitnessModel
 import ZilberPink.SlopeMonodromyOptimal
@@ -510,6 +518,7 @@ import ZilberPink.SmoothSpecial
 import ZilberPink.SpecialComponent
 import ZilberPink.SpectraSpecialBare
 import ZilberPink.SpectrumPullTangents
+import ZilberPink.SpinFieldLowRank
 import ZilberPink.SpinGraphMeridian
 import ZilberPink.SpinLiftMeridians
 import ZilberPink.SplitCharactersSpread

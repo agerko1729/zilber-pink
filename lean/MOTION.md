@@ -1,6 +1,6 @@
 # An open trace criterion for complex parameters
 
-The [ordinary trace result in rank three](SPECTRA.md#ordinary-conjugate-traces-in-rank-three) reduces the open universal trace test on the finite lists to ranks six and at least eight.
+The [remaining ordinary trace tests](SPECTRA.md#ordinary-conjugate-spectra-for-permuted-three-dimensional-ideals) involve primitive moving systems with no rational simple ideal of dimension three. In rank six any remaining system has a real quadratic multiplier. The other possible ranks are at least eight.
 
 See [the conditional theorem and its three open hypotheses](CERTIFICATES.md) and [the trace results for rank two and tensor subquotients](SPECTRA.md).
 

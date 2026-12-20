@@ -4,6 +4,8 @@
 
 **[An equivalent estimate at one fiber](PROJECTORS.md)** asks for a single denominator bound per moving system. At every point a rational projector with that bound must certify an upper bound for the Hodge orbit dimension within the dimension of the base. Lean constructs exact projectors at every point. The uniform estimate allowing this error remains open.
 
+**Unconditional results** include [arithmeticity of special subvarieties in rank at most three on lines with algebraic punctures](SPECTRA.md#fields-of-definition-of-special-points-in-rank-three) and [ordinary trace integrality for rational three-dimensional monodromy ideals](SPECTRA.md#ordinary-conjugate-spectra-for-permuted-three-dimensional-ideals). With the indicated site or compactness hypotheses, the [denominator of the full Lie projector and Hodge height bound one another polynomially](PROJECTORS.md#comparing-the-denominator-with-hodge-height). A [test on $2(d+1)$ Legendre factors](POINTS.md#how-many-summands-suffice-for-finiteness) is equivalent to finiteness of optima for the pointwise elliptic systems of period rank at most $d$. That test remains open in general.
+
 **[An open estimate on two fibers](POINTS.md#two-fibers-suffice-for-the-open-growth-tests)** is equivalent to the analytic conjecture. Take any of the specified moving weight-zero systems on a complex principal open $B$ of dimension $d$. In every Zariski dense subset of $B$, find $x,y$ satisfying
 
 $$
@@ -14,7 +16,7 @@ Here $a$ denotes the Hodge orbit dimension for the joint fiber, the first fiber,
 
 **[Three open premises](CERTIFICATES.md)** suffice for the [analytic conjecture](ZilberPink/ZilberPinkCertificates.lean). One is a [finite Jacobian rank test](MOTION.md#an-equivalent-first-order-test) for each normalized differential equation on a punctured line. The other two bound a single Hodge tensor at specified points of systems on rational affine opens. Lean proves the trace test [in every rank up to three](SPECTRA.md) for arbitrary complex punctures, and for higher-rank systems obtained as virtual tensor subquotients of systems that pass. It does not prove the two point bounds.
 
-[Arithmetic descent](RIGIDITY.md#the-original-and-moving-connections) of the original connection on a line punctured at algebraic numbers is equivalent to joint descent of the moving connection, filtration and bracket. This holds for rank at most two, finite monodromy, and irreducible positive rigidity index. In rank two with positive period dimension the [original filtration also descends](RIGIDITY.md#arithmeticity-in-rank-two). General connection descent remains open.
+[Arithmetic descent](RIGIDITY.md#the-original-and-moving-connections) of the original connection on a line punctured at algebraic numbers is equivalent to joint descent of the moving connection, filtration and bracket. This holds for rank at most three, finite monodromy, and irreducible positive rigidity index. In rank two with positive period dimension the [original filtration also descends](RIGIDITY.md#arithmeticity-in-rank-two). General connection descent remains open.
 
 [Global arithmetic realization](TUBES.md) holds for the moving monodromy of all integral fiber variations outside one meagre set in a smooth arithmetic family of punctured lines. In dimension one the set is countable. The [remaining complex matching test](ZilberPink/TubeExceptionalMatch.lean) asks only about punctures exceptional on every arithmetic envelope. This test and the rational point test are unproved.
 

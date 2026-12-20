@@ -1,6 +1,6 @@
 # Three open statements in a Lean reduction of Zilber–Pink
 
-The [ordinary trace result in rank three](SPECTRA.md#ordinary-conjugate-traces-in-rank-three) reduces the open universal trace test on the finite lists to ranks six and at least eight.
+The [remaining ordinary trace tests](SPECTRA.md#ordinary-conjugate-spectra-for-permuted-three-dimensional-ideals) involve primitive moving systems with no rational simple ideal of dimension three. In rank six any remaining system has a real quadratic multiplier. The other possible ranks are at least eight.
 
 [ZilberPinkCertificates.lean](ZilberPink/ZilberPinkCertificates.lean) is the entry point. It gives a short conditional theorem whose conclusion is the [universal analytic conjecture](ZilberPink/AnalyticZilberPink.lean) in the project’s coordinates. **There is no unconditional Lean proof of that conjecture here.** A parameter to a theorem can carry an entire unproved mathematical assertion even when the theorem passes the axiom audit.
 
