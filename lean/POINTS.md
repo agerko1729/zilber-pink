@@ -452,3 +452,56 @@ Indeed, if a list $L$ contains even one point of $Y$, the enlarged variation obt
 The loss $b(Y)-b(S)$, for any nonempty $S\subseteq Y$, is exactly the largest drop between the generic orbit rank on $Y$ and the maximum point rank on $S$ obtainable by adjoining a frozen list. [SlopeMonodromyDrop](ZilberPink/SlopeMonodromyDrop.lean) shows that a maximizing list can be chosen in $S$ itself. This comparison is exact for a fixed base, variation and input. It gives no bound by $\dim Y$ for an arbitrary Zariski dense $S$.
 
 The [defect condition of Habegger and Pila, Definition 4.2](https://arxiv.org/pdf/1409.0771#page=11), compares full and geodesic defects. [SlopeMonodromyOptimal](ZilberPink/SlopeMonodromyOptimal.lean) proves the order relation for the orbit dimensions used here. The difference $a(Y)-b(Y)$ decreases under enlargement. Optimality for either full defect implies optimality for the corresponding defect computed with $b$. At a given point $x\in Y$, the latter test on $Y$ is identical to full optimality for the system with the fiber at $x$ adjoined. In particular, the optima for $b(Y)-\dim Y$ **through one given point** form a countable set in any closed input. There is no assertion that those optima over all points are countable, or that $b(Y)$ is the source dimension of a smallest weakly special subvariety.
+
+## Generic sequences with equal dimension increments
+
+[ZariskiSamplesTest](ZilberPink/ZariskiSamplesTest.lean) gives a smaller class of configurations for the open growth estimates. Consider an injective sequence $x_i\in Y$ eventually outside every proper Zariski closed subset of $Y$. Suppose there is one finite list $L$ in $Y$ and one integer $t$ such that, after the fibers of $L$ are adjoined, **every finite subsequence** of length $m$ increases the joint orbit dimension by exactly $mt$. The required inequality is
+
+$$
+b(Y)-t\le\dim Y.
+$$
+
+In the arithmetic test both the sequence and $L$ must consist of algebraic points. This restriction is an equivalence on each input with the corresponding dense-set growth bound, including with a nonnegative allowance on the right. The complex, rational and arithmetic universal versions retain their earlier hypotheses. No bound on the length of $L$ or on the heights of its points is claimed.
+
+The selection argument is unconditional. Start with an arbitrary dense subset and choose a countable dense subset of minimal slope $t$. On this subset a finite list attains width $t$. For every longer list, points contributing at least $t$ remain dense. Otherwise a dense subset would have a still smaller slope. Projection of a list onto selected slots then gives the [equal increments](ZilberPink/ZariskiSamplesGains.lean). To enforce the condition on every closed subset, [ZariskiSamplesRestrictions](ZilberPink/ZariskiSamplesRestrictions.lean) proves that closed subsets induce only countably many different intersections with a given countable set. Each family of equations has a Noetherian parameter space, where a closed incidence condition at any collection of points is determined by a finite subcollection. [ZariskiSamplesGeneric](ZilberPink/ZariskiSamplesGeneric.lean) avoids the resulting restrictions successively.
+
+## Two fibers suffice for the open growth tests
+
+The open estimates can be stated using **just two points at a time**. Put $g(x,y)=a(x,y)-a(x)$, where $a(x,y)$ is the orbit dimension of the joint Hodge structure. For any irreducible closed input $Y$ and any $x\in Y$, the maximum of $g(x,y)$ over $y\in Y$ is $b(Y)$.
+
+[PairGainBound](ZilberPink/PairGainBound.lean) proves that the estimate on an input is equivalent to asking, for **every** Zariski dense subset $S\subseteq Y$, for two points $x,y\in S$ with
+
+$$
+g(x,y)\ge b(Y)-\dim Y.
+$$
+
+In the arithmetic version only sets $S$ of algebraic points are tested. Equivalently, for each allowed $x\in Y$, the allowed points $y$ violating the inequality must lie in a proper closed subset of $Y$. This closed subset may depend on $x$. The global equivalences retain the hypotheses of the preceding growth tests, and admit the same small allowance on the right. For the complex whole-base test $b(Y)=a(Y)$.
+
+Here is why an arbitrarily long initial list can be removed. Fix a list attaining the slope on $S$. At each point, take the ideal of infinitesimal directions of that list which act trivially on the added fiber. Intersect this ideal with the derived Lie algebra of the list. The latter is [semisimple](ZilberPink/PairGainWeil.lean), so only finitely many intersections occur. Some part of this finite partition remains dense. For points in that part, [PairGainIndependent](ZilberPink/PairGainIndependent.lean) lifts a tangent to the joint group of the list and the two points. Taking a commutator puts the first component in the common ideal, where it can be removed. The grading commutator recovers all directions modulo the flag stabilizer. Thus [the increment after another point alone](ZilberPink/PairGainDense.lean) is at most the increment after the full list.
+
+[PairGainSequence](ZilberPink/PairGainSequence.lean) goes further. In any Zariski dense set on an infinite irreducible closed input, one can find an injective sequence eventually outside each proper closed subset, and integers $c,t$, such that the joint orbit of **every** nonempty finite subsequence of length $m$ has dimension $c+(m-1)t$. No extra fibers enter this formula. The increment $t$ is at most the slope of the original set. [PairGainAffine](ZilberPink/PairGainAffine.lean) proves the equivalent universal tests on just these sequences. The inequality $t\ge b(Y)-\dim Y$ in the prescribed cases remains open.
+
+## A single square for eliminating a fixed summand
+
+On a smooth irreducible base consider two systems $W,C$ of the same weight with $p_C(X)=0$. For **any** set $S$ of base points, [FrozenOneOptima](ZilberPink/FrozenOneOptima.lean) chooses a finite set $F\subseteq S$. For any collection of allowed subvarieties, each optimum for $W\oplus C$ meeting $S$ is an optimum among the same competitors for $W_u\oplus W$ for some $u\in F$. The defect throughout is $a-\dim$. The sampled summand $W_u$ is constant. The choice of $F$ is independent of the competitors.
+
+To see why one sample at a time suffices, identify the constant flag of $C$ in a reference marking and take $K_x$ to be the ideal of its derived Hodge Lie algebra acting independently of $W_x$. There are only finitely many such ideals. [FrozenOneJoint](ZilberPink/FrozenOneJoint.lean) proves that the corresponding ideal for two fibers is exactly $K_x\cap K_u$. It lifts two independent actions to the triple and uses brackets to kill the two other blocks. The intersection is perfect. [FrozenOneComparison](ZilberPink/FrozenOneComparison.lean) shows that if $K_u\subseteq K_x$, adjoining $C$ to $W_u\oplus W$ increases the orbit dimension by the same amount on every irreducible input containing $x$. Choosing one point for each occurring ideal gives the result.
+
+[FrozenOneSquare](ZilberPink/FrozenOneSquare.lean) deduces that finiteness of optima **on all complex closed inputs of the ordinary square** of the moving system suffices for the original variation. [FrozenOneCover](ZilberPink/FrozenOneCover.lean) allows a comparison with a regular pullback on a surjective cover with finite fibers. In that version one tests the square of the system supplying the comparison. These results make no field-of-definition assumption on the fixed summand.
+
+For arithmetic competitors [FrozenOneArithmeticSquare](ZilberPink/FrozenOneArithmeticSquare.lean) uses only arithmetic samples. On stable bases it allows pullback by regular maps commuting with the field action. Its conclusion concerns competitors defined over the algebraic numbers. To infer unrestricted optimal finiteness on the square one still needs control of transcendental drops there. For example, arithmetic competitors and the generic loss condition together are necessary and sufficient. The single-square reduction does not prove either open estimate or remove the higher powers used to derive such estimates elsewhere.
+
+## Exceptional points on their own arithmetic envelopes
+
+Write $\widehat x$ for the smallest closed subvariety defined over the algebraic numbers containing $x$. Define
+
+$$
+E_Y(x)=a(Y)-\dim Y-a(x),\qquad
+E_{\widehat x}(x)=a(\widehat x)-\dim\widehat x-a(x).
+$$
+
+[OwnEnvelopeComparison](ZilberPink/OwnEnvelopeComparison.lean) separates the rational point test into two necessary and jointly sufficient estimates. The first is the arithmetic whole-base point test. The second requires nondensity on $Y$ **only for points where both excesses are positive**. Here one tests full moving systems of weight zero on rational principal opens of positive dimension, with monodromy Lie dimension equal to the rank and no monodromy invariants. The base and the possibly singular complex input $Y$ must both have full period rank. Algebraic points have zero excess on their own envelopes. The second estimate involves no rank or dimension of the arithmetic envelope of $Y$.
+
+Both excesses may instead be required to exceed $f(d+r)$ for the same prescribed nonnegative integer allowance as in the preceding excess tests. The key step is a bound independent of $n$ on $\dim\widehat{Y^n}-\dim Y^n$. [OwnEnvelopeDimension](ZilberPink/OwnEnvelopeDimension.lean) writes every power using the same tuple of coefficients. Its arithmetic envelope gives this bound. Assuming control of arithmetic drops, [OwnEnvelopeDrops](ZilberPink/OwnEnvelopeDrops.lean) shows that outside one proper closed subset, $E_Y(x)\le E_{\widehat x}(x)+\dim\widehat Y-\dim Y$. A hypothetical dense strict drop in the original system would give excess growing linearly on powers of its moving part. This overcomes both the cost of the fixed summand and the bounded extra dimension from the coefficient tuple.
+
+[OwnEnvelopeWitness](ZilberPink/OwnEnvelopeWitness.lean) gives the equivalent height test using one integral Hodge tensor moved by a direction in the generic Lie algebra of the input at a smooth point. On the transcendental side, it also allows a local marked graph over $\widehat x$ with persistent flag relations and a filtered marking rank within the stated allowance of $a(\widehat x)$. [OwnEnvelopeRank](ZilberPink/OwnEnvelopeRank.lean) gives the stronger sufficient condition that the pointwise excess on its own envelope always stays within that allowance in the indicated moving systems. No existence of these certificates or universal pointwise bound has been proved. With unrestricted fixed parts [OwnEnvelopeLine](ZilberPink/OwnEnvelopeLine.lean) gives arbitrarily large excess at any prescribed transcendental line coordinate as the rank and rational open vary.

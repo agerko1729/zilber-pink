@@ -269,6 +269,7 @@ import ZilberPink.FrameConjugatePlaces
 import ZilberPink.FrameSpecialization
 import ZilberPink.FreeMarkingVariation
 import ZilberPink.FrickeIdealRankSix
+import ZilberPink.FrozenOneArithmeticSquare
 import ZilberPink.FullPeriod
 import ZilberPink.FullStabilizerBound
 import ZilberPink.GateTransportSuffices
@@ -349,6 +350,7 @@ import ZilberPink.LoopProjectionConclusion
 import ZilberPink.LowDomainOptima
 import ZilberPink.LowFamilyConclusion
 import ZilberPink.LowRank
+import ZilberPink.LowRealResidue
 import ZilberPink.MDMonodromy
 import ZilberPink.MHFiniteImage
 import ZilberPink.MLFiniteIndex
@@ -372,6 +374,7 @@ import ZilberPink.MetricVolumeSwap
 import ZilberPink.MixedCuspStrict
 import ZilberPink.MixedWordsMoving
 import ZilberPink.ModularDescentRankTwo
+import ZilberPink.ModularValuationSmooth
 import ZilberPink.MotionReturnConclusion
 import ZilberPink.MotionUniform
 import ZilberPink.MovingPicardGraph
@@ -394,6 +397,8 @@ import ZilberPink.OrbitLineSmall
 import ZilberPink.OrbitPacketsCoarse
 import ZilberPink.OrbitPacketsFine
 import ZilberPink.OrbitSpread
+import ZilberPink.OwnEnvelopeWitness
+import ZilberPink.PairGainAffine
 import ZilberPink.ParallelAmbient
 import ZilberPink.ParameterImageCurve
 import ZilberPink.PatchComparison
@@ -453,6 +458,7 @@ import ZilberPink.RationalPointMatches
 import ZilberPink.RationalPowerCountable
 import ZilberPink.ReachableReturns
 import ZilberPink.ReadingTangentLower
+import ZilberPink.RealCMDifferences
 import ZilberPink.RealCMHypersurface
 import ZilberPink.RealLieArc
 import ZilberPink.RealOrbit
@@ -501,6 +507,7 @@ import ZilberPink.SmoothSpecial
 import ZilberPink.SpecialComponent
 import ZilberPink.SpectraSpecialBare
 import ZilberPink.SpectrumPullTangents
+import ZilberPink.SpinLiftMeridians
 import ZilberPink.SplitCharactersSpread
 import ZilberPink.SpreadExact
 import ZilberPink.StableLift
@@ -588,6 +595,7 @@ import ZilberPink.ZVRecenter
 import ZilberPink.ZilberPinkCertificates
 import ZilberPink.ZilberPinkConjecture
 import ZilberPink.ZilberPinkGrowth
+import ZilberPink.ZilberPinkPairs
 
 /-!
 # Partial Lean formalization of the integral Zilber–Pink argument

@@ -2,7 +2,7 @@
 
 [ZilberPinkCertificates.lean](ZilberPink/ZilberPinkCertificates.lean) is the entry point. It gives a short conditional theorem whose conclusion is the [universal analytic conjecture](ZilberPink/AnalyticZilberPink.lean) in the project’s coordinates. **There is no unconditional Lean proof of that conjecture here.** A parameter to a theorem can carry an entire unproved mathematical assertion even when the theorem passes the axiom audit.
 
-[A single open estimate](POINTS.md#joint-hodge-orbit-dimensions-on-dense-sets) is equivalent to the analytic conjecture. Test specified weight-zero variations on complex affine opens. In any Zariski dense set, one must be able to choose $n$ fibers with joint Hodge orbit dimension at least $n(a-d)$, for every $n$. Here $a$ is the generic orbit dimension and $d$ the base dimension. Lean proves [the equivalence](ZilberPink/JointGrowthLists.lean) and eventual linear growth of the maximum, but gives no general lower bound of this size. [The algebraic version](ZilberPink/ZilberPinkGrowth.lean) also needs the existence of algebraic period images.
+For another route see [the two-fiber lower bound](POINTS.md#two-fibers-suffice-for-the-open-growth-tests). [Lean proves its equivalence to the analytic conjecture](ZilberPink/ZilberPinkPairs.lean) without assuming any of the three hypotheses below. The lower bound itself remains open.
 
 Write $a(Y)$ for the dimension of the generic Hodge orbit of $Y$. The defect used in the optimality arguments is $a(Y)-\dim Y$. A strict drop inside $Y$ is a subvariety with smaller defect than $Y$. A point is **arithmetic** when the singleton it defines is defined over $\overline{\mathbb Q}$.
 

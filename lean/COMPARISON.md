@@ -333,3 +333,9 @@ defines the least common binary exponent `movingBits`, including
 zero for an empty set. The uniform height input is equivalent to
 subpower growth of this integer function. The growth estimate
 remains open.
+
+## Real affine representatives
+
+In the [affine representative construction](AFFINE.md#affine-representatives-with-gap), assume the starting tuple has negligible imaginary parts. [LowRealResidue](ZilberPink/LowRealResidue.lean) gives representatives **real at every index**, negligibly close coordinate by coordinate. For every varying low-height polynomial, negligible evaluation on the original tuple is equivalent to eventual vanishing on the new tuple, or to eventual membership in its prime ideal. Eventuality is along the given ultrafilter and may depend on the polynomial sequence. [Nearby roots over an independent tuple](ZilberPink/LowRealUnique.lean) agree eventually. Apply the gap lemma to the tuple with both roots adjoined and test their difference. This works with the conjugate polynomial, even if the chosen equation has nonreal coefficients.
+
+For **fixed** polynomials a [second construction](ZilberPink/RealScaleRepresentative.lean) permits arbitrary complex coefficients. It lifts roots over the ring of moderate sequences modulo negligible ones. [On a smooth real chart of the residue locus](ZilberPink/RealScaleCountable.lean), Baire’s theorem gives a single real solution avoiding a prescribed countable family of polynomials nonzero in the residue. This single solution need not be close to a prescribed sample. The [modular application](CM.md#algebraic-slopes-at-infinity) uses it for all algebraic slopes at once. Neither construction forces a representative to stay on an arbitrary analytic period graph.

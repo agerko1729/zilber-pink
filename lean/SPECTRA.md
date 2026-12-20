@@ -182,3 +182,31 @@ On a line with different algebraic punctures, enlarge the puncture set to obtain
 The [pullback theorem](ZilberPink/DyadicPullRegular.lean) preserves and reflects finite dyadic trace orbit for **every nonconstant regular map** between two lines with algebraic punctures. The algebraic marks may be chosen independently. When the target omits at least two finite points, the [map automatically admits algebraic coefficients](ZilberPink/DyadicPullOmitted.lean). For each omitted value the numerator of the corresponding difference has roots only among the source punctures. Comparing the two differences under automorphisms fixing all algebraic numbers removes the scalar ambiguity. With fewer punctures the target has constant periods. In the nonconstant case [finite index](ZilberPink/DyadicPullLoop.lean) supplies lifts of one fixed power of every completed loop. Galois equivariance and change of mark then give the result by [power traces](ZilberPink/DyadicPullCharacter.lean). The [joint pullback statement](ZilberPink/DyadicPullInduced.lean) also uses the ordinary conjugate-spectrum theorem.
 
 These reductions do not prove that the remaining representatives pass either test or that an arithmetic transport has the comparison with ordinary energy required in the manuscript.
+
+## Rank three in a split integral marking
+
+[SpinSquareSpectrum.lean](ZilberPink/SpinSquareSpectrum.lean) proves integral traces of all ordinary conjugate returns, as well as existence of a moving loop realization, for a class of rank-three variations on **arbitrary complex punctured lines**. It suffices for the polarization at one point to have
+
+$$
+ Q(v,v) = c (v_0v_2-v_1^2),\qquad c\ne 0 .
+$$
+
+One can also use a different polarization and lattice, provided they satisfy [ReferenceLattice](ZilberPink/ReferenceLattice.lean) and give this formula in the new integral basis. The input is a condition on a ternary quadratic form. There is no rank-two system or character identity to supply.
+
+[Integral isometries](ZilberPink/SpinSquareIsometry.lean) in this marking are symmetric squares of unimodular matrices up to sign. The proof uses the primitive rays of the conic. An [adapted holomorphic frame](ZilberPink/SpinSquareLocal.lean) gives a nowhere vanishing top column, multiplied by the determinant of the frame to account for the determinant twist. Its line lies on the conic and is nonreal by polarization. After orienting each patch, holomorphic square roots give vectors with slopes in the upper half-plane. These vectors select unique integral transitions of determinant one, with the cocycle identity on triple overlaps. This constructs an [actual rank-two integral variation](ZilberPink/SpinSquareAtlas.lean). On every path its symmetric-square transport agrees with the original transport twisted by the determinant, in the corresponding oriented markings. Squaring a loop removes the twist. The result follows from the [rank-two theorem](ZilberPink/EllipticMotionConclusion.lean) and the [power trace criterion](ZilberPink/TensorMotionConclusion.lean).
+
+The split integral marking is a restriction. An arbitrary indefinite rational ternary form may have no rational null ray. Even with null rays, a rational basis putting the form in these coordinates need not preserve an integral monodromy lattice. This argument does not eliminate rank three from the open test.
+
+Audit names under `ZilberPink.Fuchsian.SpinSquare` include `Isometry.decompose`, `SplitForm.top`, `exists_roots`, `Roots.atlas`, `Roots.transport`, `Roots.trace_square`, `Roots.character`, `omits_of_lattice`, `omits_of_splitForm`, `integral_spectra`, and `realization`.
+
+## An unconditional case with unipotent meridians
+
+Given a rank-three integral variation on $\mathbb C \setminus P$, fix a [generating circuit](ZilberPink/ScottGenerators.lean) of meridians for $P$ and infinity. Omit any one place. If the return matrices at the remaining places are unipotent, [ordinary conjugate traces are integral](ZilberPink/SpinLiftMeridians.lean), and a moving loop realization exists. There is no restriction on the number or arithmetic nature of the punctures. In fact one may test unipotence of $T(A)=\det(A)A$, allowing a sign. The circuit can omit one place because the partial products start and finish at the identity and generate the fundamental group.
+
+Another sufficient test is that the polarization has a nonzero rational null vector and $1+\operatorname{tr}(T(A))$ is a **nonzero** rational square on a generating set. This also allows some matrices that are not unipotent up to sign. In the unipotent test the null vector is automatic whenever some $T(A)$ is nonidentity. Indeed $T(A)-1$ then has a nonzero rational vector in both its kernel and its image. Isometry forces this vector to be null. If every tested $T(A)$ is the identity the monodromy group is finite.
+
+The null vector yields [rational split coordinates](ZilberPink/SpinLiftForm.lean). A special orthogonal matrix in these coordinates is the symmetric square of a complex matrix $B$ of determinant one. The trace test ensures $\operatorname{tr}(B)$ is rational and nonzero. A [matrix identity](ZilberPink/SpinLiftTrace.lean) expresses $2\operatorname{tr}(B)B$ in the entries of the symmetric square. This gives rational lifts for the generators. By [commensurability](ZilberPink/SpinLiftLattice.lean), the lifts preserve a common lattice. Its symmetric square gives a new integral marking of the entire original system in which the polarization has the required split form. No choice of lifts compatible with group relations is needed at this step. The [root charts](ZilberPink/SpinSquareAtlas.lean) supply compatible integral transitions.
+
+The square test need only hold for generators. It is not asserted for all quasi-unipotent matrices. The proof leaves open general rank-three systems, including those with anisotropic rational polarization.
+
+Audit names under `ZilberPink.Fuchsian.SpinSquare` include `Standard.rational_lift`, `exists_integral_basis`, `Isotropic.coordinates`, `exists_split_lattice`, `isotropic_of_unipotent`, `omits_of_generators`, `omits_of_projective_unipotents`, `omits_of_square_meridians`, `omits_of_unipotent_meridians`, `integral_spectra_of_meridians`, and `realization_of_meridians`. Also see `ZilberPink.Coordinates.Variation.closure_meridians_except`.

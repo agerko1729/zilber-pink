@@ -146,6 +146,209 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.GenericPeriodModels
+#print ZilberPink.Coordinates.GenericFactoredZilberPink
+#print ZilberPink.Coordinates.GenericAlgebraicZilberPink
+#print ZilberPink.Coordinates.JointGrowth.PairBound
+#print ZilberPink.Coordinates.JointGrowth.ComplexPairs
+#print ZilberPink.Coordinates.JointGrowth.RationalPairs
+#print ZilberPink.Legendre.RealCM.Linked
+#print ZilberPink.Legendre.RealCM.LinkedDirections
+#print ZilberPink.Legendre.RealCM.AlgebraicRay
+#check ZilberPink.Coordinates.analyticZilberPink_iff_genericFactored
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_genericFactored
+#check ZilberPink.Coordinates.analyticZilberPink_iff_pairs
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_pairs
+#check ZilberPink.Coordinates.genericAlgebraicZilberPink_iff_pairs
+#print axioms ZilberPink.Coordinates.genericAlgebraicZilberPink_iff_pairs
+#check ZilberPink.Coordinates.algebraicZilberPink_iff_pairs
+#print axioms ZilberPink.Coordinates.algebraicZilberPink_iff_pairs
+#check ZilberPink.Coordinates.analyticZilberPink_iff_rationalPairs
+#print axioms ZilberPink.Coordinates.analyticZilberPink_iff_rationalPairs
+#check ZilberPink.Coordinates.algebraicZilberPink_iff_genericAlgebraic
+#print axioms ZilberPink.Coordinates.algebraicZilberPink_iff_genericAlgebraic
+#check ZilberPink.Coordinates.JointGrowth.pair_max
+#print axioms ZilberPink.Coordinates.JointGrowth.pair_max
+#check ZilberPink.Coordinates.JointGrowth.bound_iff_pair
+#print axioms ZilberPink.Coordinates.JointGrowth.bound_iff_pair
+#check ZilberPink.Precision.LowReal.Root.unique
+#print axioms ZilberPink.Precision.LowReal.Root.unique
+#check ZilberPink.Precision.LowReal.Root.real
+#print axioms ZilberPink.Precision.LowReal.Root.real
+#check ZilberPink.Precision.LowReal.real_gap
+#print axioms ZilberPink.Precision.LowReal.real_gap
+#check ZilberPink.Precision.LowReal.almost_real_gap
+#print axioms ZilberPink.Precision.LowReal.almost_real_gap
+#check ZilberPink.Precision.LowReal.exists_residue_prime
+#print axioms ZilberPink.Precision.LowReal.exists_residue_prime
+#check ZilberPink.Precision.RealScale.Data.exact_real_tuple
+#print axioms ZilberPink.Precision.RealScale.Data.exact_real_tuple
+#check ZilberPink.Precision.RealScale.Data.exists_real_avoiding
+#print axioms ZilberPink.Precision.RealScale.Data.exists_real_avoiding
+#check ZilberPink.Legendre.RealCM.oblique_direction
+#print axioms ZilberPink.Legendre.RealCM.oblique_direction
+#check ZilberPink.Legendre.RealCM.LinkedDirections.finite_off_two
+#print axioms ZilberPink.Legendre.RealCM.LinkedDirections.finite_off_two
+#check ZilberPink.Legendre.RealCM.finite_optima_of_slopes
+#print axioms ZilberPink.Legendre.RealCM.finite_optima_of_slopes
+#check ZilberPink.Legendre.RealCM.finite_optima_of_real_rays
+#print axioms ZilberPink.Legendre.RealCM.finite_optima_of_real_rays
+#check ZilberPink.Legendre.RealCM.finite_CMs_of_different_ratios
+#print axioms ZilberPink.Legendre.RealCM.finite_CMs_of_different_ratios
+#check ZilberPink.Legendre.RealCM.finite_optima_differences
+#print axioms ZilberPink.Legendre.RealCM.finite_optima_differences
+#check ZilberPink.Legendre.RealCM.rational_hypersurface_of_slopes
+#print axioms ZilberPink.Legendre.RealCM.rational_hypersurface_of_slopes
+#check ZilberPink.Coordinates.ZariskiSamples.countable_closed_restrictions
+#print axioms ZilberPink.Coordinates.ZariskiSamples.countable_closed_restrictions
+#check ZilberPink.Coordinates.ZariskiSamples.exists_generic
+#print axioms ZilberPink.Coordinates.ZariskiSamples.exists_generic
+#check ZilberPink.Coordinates.JointGrowth.exists_equalGains
+#print axioms ZilberPink.Coordinates.JointGrowth.exists_equalGains
+#check ZilberPink.Coordinates.JointGrowth.bound_iff_sequence
+#print axioms ZilberPink.Coordinates.JointGrowth.bound_iff_sequence
+#check ZilberPink.Coordinates.JointGrowth.analyticZilberPink_iff_sequences
+#print axioms ZilberPink.Coordinates.JointGrowth.analyticZilberPink_iff_sequences
+#check ZilberPink.Coordinates.JointGrowth.rationalPointTest_iff_sequences
+#print axioms ZilberPink.Coordinates.JointGrowth.rationalPointTest_iff_sequences
+#check ZilberPink.Coordinates.JointGrowth.arithmeticTest_iff_sequences
+#print axioms ZilberPink.Coordinates.JointGrowth.arithmeticTest_iff_sequences
+#check ZilberPink.Coordinates.PairGain.semisimple_point_derived
+#print axioms ZilberPink.Coordinates.PairGain.semisimple_point_derived
+#check ZilberPink.Coordinates.PairGain.axis_rank_le
+#print axioms ZilberPink.Coordinates.PairGain.axis_rank_le
+#check ZilberPink.Coordinates.JointGrowth.dense_pair_bound
+#print axioms ZilberPink.Coordinates.JointGrowth.dense_pair_bound
+#check ZilberPink.Coordinates.JointGrowth.bound_iff_one
+#print axioms ZilberPink.Coordinates.JointGrowth.bound_iff_one
+#check ZilberPink.Coordinates.JointGrowth.analyticZilberPink_iff_pairs
+#print axioms ZilberPink.Coordinates.JointGrowth.analyticZilberPink_iff_pairs
+#check ZilberPink.Coordinates.JointGrowth.rationalPointTest_iff_pairs
+#print axioms ZilberPink.Coordinates.JointGrowth.rationalPointTest_iff_pairs
+#check ZilberPink.Coordinates.JointGrowth.arithmeticTest_iff_pairs
+#print axioms ZilberPink.Coordinates.JointGrowth.arithmeticTest_iff_pairs
+#check ZilberPink.Coordinates.JointGrowth.exists_affineRanks
+#print axioms ZilberPink.Coordinates.JointGrowth.exists_affineRanks
+#check ZilberPink.Coordinates.JointGrowth.analyticZilberPink_iff_affineRanks
+#print axioms ZilberPink.Coordinates.JointGrowth.analyticZilberPink_iff_affineRanks
+#check ZilberPink.Coordinates.JointGrowth.rationalPointTest_iff_affineRanks
+#print axioms ZilberPink.Coordinates.JointGrowth.rationalPointTest_iff_affineRanks
+#check ZilberPink.Coordinates.JointGrowth.arithmeticTest_iff_affineRanks
+#print axioms ZilberPink.Coordinates.JointGrowth.arithmeticTest_iff_affineRanks
+#check ZilberPink.Coordinates.PairGain.restriction_plus
+#print axioms ZilberPink.Coordinates.PairGain.restriction_plus
+#check ZilberPink.Coordinates.FrozenOne.exists_finite_samples
+#print axioms ZilberPink.Coordinates.FrozenOne.exists_finite_samples
+#check ZilberPink.Coordinates.FrozenOne.fixed_of_square
+#print axioms ZilberPink.Coordinates.FrozenOne.fixed_of_square
+#check ZilberPink.Coordinates.FrozenOne.zilberPink_of_moving_square
+#print axioms ZilberPink.Coordinates.FrozenOne.zilberPink_of_moving_square
+#check ZilberPink.Coordinates.Variation.MonodromySplit.finiteOptima_of_represented_square
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.finiteOptima_of_represented_square
+#check ZilberPink.Coordinates.Variation.MovingLoopRealization.finiteOptima_of_square
+#print axioms ZilberPink.Coordinates.Variation.MovingLoopRealization.finiteOptima_of_square
+#check ZilberPink.Coordinates.FrozenOne.moving_arithmetic_square
+#print axioms ZilberPink.Coordinates.FrozenOne.moving_arithmetic_square
+#check ZilberPink.Coordinates.FrozenOne.square_iff_competitors_loss
+#print axioms ZilberPink.Coordinates.FrozenOne.square_iff_competitors_loss
+#check ZilberPink.Legendre.ModularValuation.polynomial_coeff
+#print axioms ZilberPink.Legendre.ModularValuation.polynomial_coeff
+#check ZilberPink.Legendre.ModularValuation.periodMatch_iff
+#print axioms ZilberPink.Legendre.ModularValuation.periodMatch_iff
+#check ZilberPink.Legendre.ModularValuation.exists_over_prime
+#print axioms ZilberPink.Legendre.ModularValuation.exists_over_prime
+#check ZilberPink.Legendre.ModularValuation.exists_array
+#print axioms ZilberPink.Legendre.ModularValuation.exists_array
+#check ZilberPink.Legendre.ModularValuation.ArrayData.pattern
+#print axioms ZilberPink.Legendre.ModularValuation.ArrayData.pattern
+#check ZilberPink.Legendre.ModularValuation.Pattern.rank_bound
+#print axioms ZilberPink.Legendre.ModularValuation.Pattern.rank_bound
+#check ZilberPink.Legendre.ModularValuation.Pattern.optima_eq
+#print axioms ZilberPink.Legendre.ModularValuation.Pattern.optima_eq
+#check ZilberPink.Legendre.ModularValuation.Pattern.arithmeticPoints
+#print axioms ZilberPink.Legendre.ModularValuation.Pattern.arithmeticPoints
+#check ZilberPink.Legendre.ModularValuation.Pattern.coincidences_empty
+#print axioms ZilberPink.Legendre.ModularValuation.Pattern.coincidences_empty
+#check ZilberPink.Legendre.ModularValuation.exists_arithmetic_curve
+#print axioms ZilberPink.Legendre.ModularValuation.exists_arithmetic_curve
+#check ZilberPink.Legendre.ModularValuation.Pattern.zilberPink
+#print axioms ZilberPink.Legendre.ModularValuation.Pattern.zilberPink
+#check ZilberPink.Legendre.ModularValuation.exists_smooth_system
+#print axioms ZilberPink.Legendre.ModularValuation.exists_smooth_system
+#check ZilberPink.Fuchsian.SpinSquare.Isometry.decompose
+#print axioms ZilberPink.Fuchsian.SpinSquare.Isometry.decompose
+#check ZilberPink.Fuchsian.SpinSquare.SplitForm.high
+#print axioms ZilberPink.Fuchsian.SpinSquare.SplitForm.high
+#check ZilberPink.Fuchsian.SpinSquare.SplitForm.top
+#print axioms ZilberPink.Fuchsian.SpinSquare.SplitForm.top
+#check ZilberPink.Fuchsian.SpinSquare.exists_root
+#print axioms ZilberPink.Fuchsian.SpinSquare.exists_root
+#check ZilberPink.Fuchsian.SpinSquare.exists_roots
+#print axioms ZilberPink.Fuchsian.SpinSquare.exists_roots
+#check ZilberPink.Fuchsian.SpinSquare.Roots.atlas
+#print axioms ZilberPink.Fuchsian.SpinSquare.Roots.atlas
+#check ZilberPink.Fuchsian.SpinSquare.Roots.transport
+#print axioms ZilberPink.Fuchsian.SpinSquare.Roots.transport
+#check ZilberPink.Fuchsian.SpinSquare.Roots.trace_square
+#print axioms ZilberPink.Fuchsian.SpinSquare.Roots.trace_square
+#check ZilberPink.Fuchsian.SpinSquare.Roots.character
+#print axioms ZilberPink.Fuchsian.SpinSquare.Roots.character
+#check ZilberPink.Fuchsian.SpinSquare.omits_of_splitForm
+#print axioms ZilberPink.Fuchsian.SpinSquare.omits_of_splitForm
+#check ZilberPink.Fuchsian.SpinSquare.omits_of_lattice
+#print axioms ZilberPink.Fuchsian.SpinSquare.omits_of_lattice
+#check ZilberPink.Fuchsian.SpinSquare.integral_spectra
+#print axioms ZilberPink.Fuchsian.SpinSquare.integral_spectra
+#check ZilberPink.Fuchsian.SpinSquare.realization
+#print axioms ZilberPink.Fuchsian.SpinSquare.realization
+#check ZilberPink.Coordinates.Variation.closure_meridians_except
+#print axioms ZilberPink.Coordinates.Variation.closure_meridians_except
+#check ZilberPink.Fuchsian.SpinSquare.Standard.lift
+#print axioms ZilberPink.Fuchsian.SpinSquare.Standard.lift
+#check ZilberPink.Fuchsian.SpinSquare.Standard.rational_lift
+#print axioms ZilberPink.Fuchsian.SpinSquare.Standard.rational_lift
+#check ZilberPink.Fuchsian.SpinSquare.TraceSquare.lift
+#print axioms ZilberPink.Fuchsian.SpinSquare.TraceSquare.lift
+#check ZilberPink.Fuchsian.SpinSquare.exists_integral_basis
+#print axioms ZilberPink.Fuchsian.SpinSquare.exists_integral_basis
+#check ZilberPink.Fuchsian.SpinSquare.Isotropic.coordinates
+#print axioms ZilberPink.Fuchsian.SpinSquare.Isotropic.coordinates
+#check ZilberPink.Fuchsian.SpinSquare.exists_split_lattice
+#print axioms ZilberPink.Fuchsian.SpinSquare.exists_split_lattice
+#check ZilberPink.Fuchsian.SpinSquare.isotropic_of_unipotent
+#print axioms ZilberPink.Fuchsian.SpinSquare.isotropic_of_unipotent
+#check ZilberPink.Fuchsian.SpinSquare.isotropic_of_monodromy
+#print axioms ZilberPink.Fuchsian.SpinSquare.isotropic_of_monodromy
+#check ZilberPink.Fuchsian.SpinSquare.omits_of_generators
+#print axioms ZilberPink.Fuchsian.SpinSquare.omits_of_generators
+#check ZilberPink.Fuchsian.SpinSquare.omits_of_projective_unipotents
+#print axioms ZilberPink.Fuchsian.SpinSquare.omits_of_projective_unipotents
+#check ZilberPink.Fuchsian.SpinSquare.omits_of_square_meridians
+#print axioms ZilberPink.Fuchsian.SpinSquare.omits_of_square_meridians
+#check ZilberPink.Fuchsian.SpinSquare.omits_of_projective_meridians
+#print axioms ZilberPink.Fuchsian.SpinSquare.omits_of_projective_meridians
+#check ZilberPink.Fuchsian.SpinSquare.omits_of_unipotent_meridians
+#print axioms ZilberPink.Fuchsian.SpinSquare.omits_of_unipotent_meridians
+#check ZilberPink.Fuchsian.SpinSquare.integral_spectra_of_meridians
+#print axioms ZilberPink.Fuchsian.SpinSquare.integral_spectra_of_meridians
+#check ZilberPink.Fuchsian.SpinSquare.realization_of_meridians
+#print axioms ZilberPink.Fuchsian.SpinSquare.realization_of_meridians
+#check ZilberPink.Coordinates.OwnEnvelope.gain_power
+#print axioms ZilberPink.Coordinates.OwnEnvelope.gain_power
+#check ZilberPink.Coordinates.OwnEnvelope.generic_excess
+#print axioms ZilberPink.Coordinates.OwnEnvelope.generic_excess
+#check ZilberPink.Coordinates.OwnEnvelope.rationalPointTest_iff
+#print axioms ZilberPink.Coordinates.OwnEnvelope.rationalPointTest_iff
+#check ZilberPink.Coordinates.OwnEnvelope.excess_le_marking_loss
+#print axioms ZilberPink.Coordinates.OwnEnvelope.excess_le_marking_loss
+#check ZilberPink.Coordinates.OwnEnvelope.of_pointBound
+#print axioms ZilberPink.Coordinates.OwnEnvelope.of_pointBound
+#check ZilberPink.Coordinates.OwnEnvelope.unbounded_with_constants
+#print axioms ZilberPink.Coordinates.OwnEnvelope.unbounded_with_constants
+#check ZilberPink.Coordinates.OwnEnvelope.rationalPointTest_iff_directions
+#print axioms ZilberPink.Coordinates.OwnEnvelope.rationalPointTest_iff_directions
+#check ZilberPink.Coordinates.OwnEnvelope.rationalPointTest_iff_movesOrGerm
+#print axioms ZilberPink.Coordinates.OwnEnvelope.rationalPointTest_iff_movesOrGerm
 #print ZilberPink.Coordinates.JointGrowth.ComplexLists
 #print ZilberPink.Coordinates.JointGrowth.RationalGrowth
 #print ZilberPink.Coordinates.PointExcess.SmallOnRays

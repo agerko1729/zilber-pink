@@ -2,7 +2,13 @@
 
 **The general claim is conditional.** See [arithmetic curves](COVERS.md) for the precise scope of finite-cover realization, [height comparison](HEIGHT.md#exact-scope-of-the-height-comparison) for the remaining arithmetic bound, and [normal crossings](QUOTIENT.md#bounded-classes-at-arbitrary-crossings) for the scope of the bounded-class theorem.
 
-[A single open estimate](POINTS.md#joint-hodge-orbit-dimensions-on-dense-sets) is equivalent to the analytic conjecture. Test specified weight-zero variations on complex affine opens. In any Zariski dense set, one must be able to choose $n$ fibers with joint Hodge orbit dimension at least $n(a-d)$, for every $n$. Here $a$ is the generic orbit dimension and $d$ the base dimension. Lean proves [the equivalence](ZilberPink/JointGrowthLists.lean) and eventual linear growth of the maximum, but gives no general lower bound of this size. [The algebraic version](ZilberPink/ZilberPinkGrowth.lean) also needs the existence of algebraic period images.
+**[An open estimate on two fibers](POINTS.md#two-fibers-suffice-for-the-open-growth-tests)** is equivalent to the analytic conjecture. Take any of the specified moving weight-zero systems on a complex principal open $B$ of dimension $d$. In every Zariski dense subset of $B$, find $x,y$ satisfying
+
+$$
+a(x,y)-a(x)\ \ge\ a(B)-d.
+$$
+
+Here $a$ denotes the Hodge orbit dimension for the joint fiber, the first fiber, or the generic fiber of $B$, respectively. Lean proves [the equivalence](ZilberPink/ZilberPinkPairs.lean). The lower bound remains open. For the [algebraic formulation](ZilberPink/GenericLevelImages.lean) at levels inside the generic group one also needs algebraic period images. [A fixed summand can be handled](POINTS.md#a-single-square-for-eliminating-a-fixed-summand) by proving optimal finiteness on all closed inputs of the moving system’s square.
 
 **[Three open premises](CERTIFICATES.md)** suffice for the [analytic conjecture](ZilberPink/ZilberPinkCertificates.lean). One is a [finite Jacobian rank test](MOTION.md#an-equivalent-first-order-test) for each normalized differential equation on a punctured line. The other two bound a single Hodge tensor at specified points of systems on rational affine opens. Lean proves the trace test [in every rank up to two](SPECTRA.md) for arbitrary complex punctures, and for higher-rank systems obtained as virtual tensor subquotients of systems that pass. It does not prove the two point bounds.
 

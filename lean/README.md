@@ -2,7 +2,13 @@
 
 **Partial. The general Zilber–Pink conjecture is unproved here.** This library uses complex projective coordinates, locally constant changes of integral lattice basis and polarized horizontal Hodge filtrations. OpenAI’s Codex was used to write and check the files.
 
-[A single open estimate](POINTS.md#joint-hodge-orbit-dimensions-on-dense-sets) is equivalent to the analytic conjecture. Test specified weight-zero variations on complex affine opens. In any Zariski dense set, one must be able to choose $n$ fibers with joint Hodge orbit dimension at least $n(a-d)$, for every $n$. Here $a$ is the generic orbit dimension and $d$ the base dimension. Lean proves [the equivalence](ZilberPink/JointGrowthLists.lean) and eventual linear growth of the maximum, but gives no general lower bound of this size. [The algebraic version](ZilberPink/ZilberPinkGrowth.lean) also needs the existence of algebraic period images.
+**[An open estimate on two fibers](POINTS.md#two-fibers-suffice-for-the-open-growth-tests)** is equivalent to the analytic conjecture. Take any of the specified moving weight-zero systems on a complex principal open $B$ of dimension $d$. In every Zariski dense subset of $B$, find $x,y$ satisfying
+
+$$
+a(x,y)-a(x)\ \ge\ a(B)-d.
+$$
+
+Here $a$ denotes the Hodge orbit dimension for the joint fiber, the first fiber, or the generic fiber of $B$, respectively. Lean proves [the equivalence](ZilberPink/ZilberPinkPairs.lean). The lower bound remains open. For the [algebraic formulation](ZilberPink/GenericLevelImages.lean) at levels inside the generic group one also needs algebraic period images. [A fixed summand can be handled](POINTS.md#a-single-square-for-eliminating-a-fixed-summand) by proving optimal finiteness on all closed inputs of the moving system’s square.
 
 **[Unconditional case for elliptic pairs](CM.md#arbitrary-integral-elliptic-variations).** Lean proves [Zilber–Pink for the direct sum](ZilberPink/EllipticModularConclusion.lean) of any two polarized integral variations of elliptic type in the model, including all regular pullbacks and eligible arithmetic levels. The proof uses a correspondence with the [Legendre square](CM.md#finiteness-on-the-legendre-square) with finite fibers over the base, together with the formalized [André theorem](ZilberPink/AndreLegendre.lean) on pairs of CM points. Longer sums are covered when their generic orbit dimension is at most two. At orbit dimension at most three, [finiteness of optima](CM.md#every-nonarithmetic-input-in-the-legendre-cube) holds for every irreducible closed input in a Legendre power that is not defined over the algebraic numbers.
 

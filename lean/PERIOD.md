@@ -2,13 +2,13 @@
 
 For the route closest to §7, start with [ordinary powers of a realization of the moving adjoint](POWERS.md).
 
-An alternative [general implication](ZilberPink/ABARealization.lean) has **three open premises**. The chart analysis on this page concerns the second premise.
+An alternative [general implication](ZilberPink/ABARealization.lean) takes three inputs. **The first two remain open.** The chart analysis on this page concerns the second premise.
 
 1. `FullLieRepresentability` asks for a representation on a cover, using a variation on a stable arithmetic model, for each indicated weight-zero variation with full monodromy Lie algebra. [Proposition 7.1](REALIZATION.md) concerns the moving adjoint alone. It does not supply this stronger premise. A finite center can act nontrivially on the original representation.
 2. `FullLieArithmeticOn (fun _ => True)` asks for finiteness of optimal subvarieties on arithmetic inputs on stable bases, only for the indicated systems. A subvariety is optimal if every strict enlargement inside the input has greater **source** defect $e(Z)=a(Z)-\dim Z$. Here $a$ measures generic domain dimension. Numerical atypicality uses **period** defect $a-p$, where $p$ is period dimension. The [geometric reduction](GEOMETRY.md) relates the two.
-3. `NoncompactGeometry` supplies the [geometric results needed for the special and singular loci](QUOTIENT.md) on noncompact bases.
+3. [The theorem `noncompactGeometry`](ZilberPink/AnalyticZilberPinkReduction.lean) supplies the [geometric results needed for the special and singular loci](QUOTIENT.md) on noncompact bases.
 
-With these three premises, Lean proves [`ArithmeticFiniteness`](ZilberPink/ArithmeticFiniteness.lean) for polarizable integral variations of pure Hodge structure in the coordinate model. The proof includes both numerical atypicality and the additional class whose entire period image lies in the singular locus. No instance discharges the three premises.
+With these three premises, Lean proves [`ArithmeticFiniteness`](ZilberPink/ArithmeticFiniteness.lean) for polarizable integral variations of pure Hodge structure in the coordinate model. The proof includes both numerical atypicality and the additional class whose entire period image lies in the singular locus. For an equivalent formulation with one open bound see [the two-fiber test](POINTS.md#two-fibers-suffice-for-the-open-growth-tests).
 
 [FullLieJetEstimates](ZilberPink/ABJCondition.lean) is a sufficient replacement for the second premise. It requires [interior jet estimates](JETS.md) and, at escaping limits only, the [marked affine comparison](SECTORS.md). The latter follows from suitable sector germs by the polynomial growth theorem. For the arithmetic step alone, algebraicity of tensor orbit loci is unnecessary. Displacement and finiteness among arithmetic competitors already imply finiteness and arithmetic descent among all competitors. The third premise above concerns the eventual period conclusion and is still required there.
 
