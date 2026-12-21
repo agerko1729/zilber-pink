@@ -39,6 +39,8 @@ The [restricted criterion](ZilberPink/BKUBandRoute.lean) allows separate compari
 
 [A test on the arithmetic envelope of one point](FIELD.md) separates a local theorem from two uniform estimates. Given an arithmetic patch, the point Lie projector detects an orbit drop in orders strictly below the fourth power of the rank. [Over rational bases](ZilberPink/BKUFieldExceptions.lean) the point problem is equivalent to the algebraic-point pair estimate together with a uniform denominator bound wherever a first-order test of arithmetic linear relations is unavailable. Neither estimate is proved in general.
 
+[Dominant correspondences](CORRESPONDENCES.md) give an unconditional geometric case. On the product of two punctured affine lines with separately pulled-back variations of equal weight, all atypical members dominant over both lines are finite in number. On any finite product the corresponding statement holds for divisors. The proof uses a single algebraic equation obtained by deforming analytic matches of filtrations on common summands. For the two-line surface [the full conclusion is equivalent to two remaining point estimates](ZilberPink/BKUBranchCriterion.lean).
+
 [Contraction under arithmetic closure](ENVELOPES.md) is unconditional. On a stable base it gives exact descent criteria and a fiber inequality for optima. The [rational point problem](ZilberPink/BKUAnchorOneArity.lean) is equivalent to the algebraic-point estimate together with a bound on joint excess for tuples of optimal singletons. The bound is needed at just one positive arity per embedded weight-one system. A second [equivalent estimate](ZilberPink/BKUAnchorEstimate.lean) isolates the points that remain after accounting for arithmetic defect drops. These bounds are open.
 
 ## Three choices of scope
@@ -73,6 +75,8 @@ lake build ZilberPink.BKUFieldExceptions ZilberPink.BKUFieldOptimumFrozen Zilber
 lake build ZilberPink.BKUAnchorEstimate ZilberPink.BKUAnchorFiberDimension ZilberPink.BKUAnchorFiberUniform ZilberPink.BKUAnchorOneArity
 lake build ZilberPink.BKUAnchorOptimaTest ZilberPink.BKUAnchorPoint ZilberPink.BKUAnchorSimpleGroups ZilberPink.BKUAnchorStrata
 lake build ZilberPink.BKUAnchorTupleOptimal ZilberPink.BKUAnchorCentralizer ZilberPink.BKUAnchorDefect
+lake build ZilberPink.BKUBalanceOptimal ZilberPink.BKUBalancePeriod ZilberPink.BKUBalanceTernary ZilberPink.BKUBranchCriterion
+lake build ZilberPink.BKUBranchProducts ZilberPink.BKUCrossDescent ZilberPink.BKUFiberBranchNecessary ZilberPink.BKUSupportRecenter
 lake env lean -DwarningAsError=true CheckBKU.lean
 ```
 

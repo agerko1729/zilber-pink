@@ -1,5 +1,7 @@
 # Two different point tests
 
+For the external sum on **two punctured lines**, [the two remaining point problems](CORRESPONDENCES.md#hypotheses-and-the-two-outstanding-point-problems) are finiteness on suitable slices and a height bound on atypical singletons outside the atypical curves. This criterion applies to the individual system at a proper domain level.
+
 [Joint excess on one power](ENVELOPES.md#one-power-of-a-fixed-system) gives a further reformulation of the rational test below. It still requires the open algebraic-point estimate.
 
 **[An equivalent estimate at one fiber](PROJECTORS.md)** asks for a single denominator bound per moving system. At every point a rational projector with that bound must certify an upper bound for the Hodge orbit dimension within the dimension of the base. Lean constructs exact projectors at every point. The uniform estimate allowing this error remains open.

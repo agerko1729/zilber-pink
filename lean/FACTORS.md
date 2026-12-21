@@ -1,5 +1,7 @@
 # Testing Zilber–Pink on pairs of irreducible factors
 
+For a sum of pullbacks from punctured affine lines, [Lean proves a uniform denominator bound on a restricted locus](CORRESPONDENCES.md#retaining-individual-images-on-products). Each point must lie in an irreducible subvariety on which some pair loses at least two orbit dimensions and both separate image closures are unchanged. In general a pointwise loss does not supply such a curve or higher-dimensional subvariety.
+
 [A smaller set of exceptional points](ENVELOPES.md#the-remaining-points-on-a-complex-input) suffices for the second estimate over rational bases.
 
 **Open in Lean.** The uniform estimate below is [equivalent](ZilberPink/ZilberPinkFactors.lean) to Zilber–Pink for the analytic period closure. The equivalence includes the singularity clause and period dimension zero. [Existence of algebraic period models](SHEAVES.md#levels-in-the-generic-group) is a separate assertion in the algebraic formulation. The [scope of the translation](README.md#statement-and-hypotheses) and [axiom audit](Audit.lean) are independent of these mathematical hypotheses.

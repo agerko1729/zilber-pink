@@ -17,6 +17,14 @@ import ZilberPink.BKUAnchorStrata
 import ZilberPink.BKUAnchorTupleOptimal
 import ZilberPink.BKUAnchorCentralizer
 import ZilberPink.BKUAnchorDefect
+import ZilberPink.BKUBalanceOptimal
+import ZilberPink.BKUBalancePeriod
+import ZilberPink.BKUBalanceTernary
+import ZilberPink.BKUBranchCriterion
+import ZilberPink.BKUBranchProducts
+import ZilberPink.BKUCrossDescent
+import ZilberPink.BKUFiberBranchNecessary
+import ZilberPink.BKUSupportRecenter
 
 /-!
 # Inspect the conjecture, the remaining premise and proved cases
@@ -133,6 +141,29 @@ open ZilberPink ZilberPink.Coordinates
 #check PairProjector.rational_iff_residual_drops
 #check BKU.iff_residual_drops_of_realizations
 #print axioms BKU.iff_residual_drops_of_realizations
+
+#check Variation.LocalHodgeRepresentation.gain_difference_le
+#check PairProjector.residual_empty_ternary
+#check PairProjector.bound_split_ternary_one
+#check WeightedVariation.defined_of_images
+#print axioms WeightedVariation.defined_of_images
+
+#check ZilberPink.Fuchsian.Realization.le_one_of_supported_symmetry
+#check ZilberPink.CurveMatch.exists_transfer_polynomial
+#check Variation.coupled_finite
+#check Variation.dual_finite
+#check Variation.branch_curve_defect_iff
+#print BKU.bothDominant
+#check BKU.finite_bothDominant
+#print axioms BKU.finite_bothDominant
+#print Variation.FiniteSlices
+#print BKU.outsideCurves
+#check BKU.finite_curves_iff_factors
+#check BKU.product_iff_points
+#print axioms BKU.product_iff_points
+#check LineProduct.doubleDrops_finite
+#check BKU.mixed_product_divisors
+#print axioms BKU.mixed_product_divisors
 
 #print IntegralHodgeLocusConjecture
 #print LocusAtLevel

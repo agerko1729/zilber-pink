@@ -106,6 +106,35 @@ $$
 
 There is no proof that the remaining set is empty. Independently, the algebraic-point estimate is [equivalent to finiteness of maximal complex defect drops containing a strict algebraic point drop](ZilberPink/BKUAnchorOptimaTest.lean) in the indicated tests.
 
+## Orbit dimensions after restriction to a sublist
+
+Let $V$ locally represent $U$, for instance by projection onto a sublist of a joint variation. Write $\kappa(Z)=a_V(Z)-a_U(Z)$. The strictness of the Hodge representation gives $0\le\kappa(Z)\le\kappa(Y)$ for $Z\subseteq Y$. Let $E_Z$ denote the smallest closed subvariety over the algebraic numbers containing $Z$ in a stable model. If the special subvarieties of $U$ are defined over the algebraic numbers, then $a_U(E_Z)=a_U(Z)$. Thus the envelope gain of $V$ is $\kappa(E_Z)-\kappa(Z)$ and grows by at most $\kappa(Y)-\kappa(Z)$ on passing from $Y$ to $Z$. On an arithmetic input $Y$, every complex source-defect optimum descends if $\kappa(Y)\le 1$. This identifies two sets of optima without asserting their finiteness. See [the rank argument](ZilberPink/BKUBalanceRank.lean).
+
+For a [residual point](#the-remaining-points-on-a-complex-input) $x$ on **any** irreducible complex input $Y$, put $c=a_V(Y)-a_V(x)-\dim E_Y>0$. Then $\dim E_x\ge 1$ and
+
+$$
+\max\{\dim E_x,\ \dim E_Y-p_U(E_Y)+p_U(E_x)\}+c
+\ \le\ \kappa(Y)-\kappa(x).
+$$
+
+Indeed one can enlarge $E_x$ maximally in $E_Y$ at unchanged $U$-orbit dimension. The [relative fiber inequality](ZilberPink/CodimensionTestFiber.lean) gives the dimension lower bound. Taking the envelope again preserves this orbit dimension. Apply the residual defect inequality to the enlargement and the rank increment inequality to its inclusion in $E_Y$. In particular the residual test is empty whenever $\kappa(Y)\le\max\{1,\dim E_Y-p_U(E_Y)\}$. See [the dimension estimates](ZilberPink/BKUBalanceFiber.lean) and [the application to a full ternary sublist](ZilberPink/BKUBalanceTernary.lean). Neither finiteness of optima nor an algebraic period factor is needed here.
+
+There is also an estimate for **all** complex source-defect optima $Z$ in $Y$, even without arithmeticity for $U$ or the base. Enlarge $Z$ inside $Y$ at constant $U$-orbit dimension and use strict optimality if the enlargement is proper. This gives
+
+$$
+ \dim Y-p_U(Y)\le\dim Z-p_U(Z)+\max\{0,\kappa(Y)-\kappa(Z)-1\}.
+$$
+
+In particular if $\kappa(Y)\le1$, an optimal singleton forces $p_U(Y)=\dim Y$. See [the optimality bound](ZilberPink/BKUBalanceOptimal.lean).
+
+### When a denominator bound is uniform
+
+Under the arithmetic-special hypothesis on $U$, for $c>0$ outside $0<\dim E_x<\kappa(Y)-\kappa(x)$, the envelope $E_x$ itself has smaller $V$-source defect than $E_Y$. There is one pair denominator bound for all points of $Y\cap E_x$ when $V$ is the joint variation. The bound can depend on $E_x$. Finiteness among arithmetic competitors for $V$ on $E_Y$ gives a uniform bound outside this support. See [the support](ZilberPink/BKUBalanceSupport.lean) and [the denominator bounds](ZilberPink/BKUBalanceBounds.lean).
+
+[An alternative](ZilberPink/BKUBalanceFinite.lean) uses finiteness for $U$. With $\kappa(Y)\le1$, one bound covers every point with $c>0$ except possibly in one case. In that case both $Y$ and $x$ are arithmetic, $p_U(Y)=\dim Y$, $c=1$, $\kappa(Y)=1$, and $\kappa(x)=0$. This bound requires no finiteness assumption when $U$ has full monodromy Lie algebra, rational ternary moving ideals with nonzero rational null vectors, and ambient orbit dimension at most two on an algebraic principal open. The proof combines the arithmetic-special theorem with the [split ternary finiteness theorem](ZilberPink/MatchSpinSmall.lean). [The period gap bound](ZilberPink/BKUBalancePeriod.lean) handles all large losses if $\kappa(Y)\le\dim E_Y-p_U(Y)$ and $U$ has finite optima on $Y$. It does not require arithmetic specials for $U$. In each denominator estimate the pair of summands may vary with the point and may repeat a summand.
+
+For a sum of pullbacks from arbitrary smooth targets there is a further [descent criterion using the separate image closures](CORRESPONDENCES.md#arithmetic-descent-with-unchanged-projections).
+
 ## Relation to earlier work
 
 [Saito and Schnell, Theorem 1 and §2.1](https://arxiv.org/pdf/1408.2488#page=1) prove descent from one $k$-rational point on an irreducible component of the weight-zero Hodge locus in the base, using a spread. They allow algebraically closed fields $k$ of finite transcendence degree. Here the field is $\overline{\mathbb Q}$, and the proof compares orbit gains at arbitrary points. [Klingler, Otwinowska and Urbanik, Definitions 1.9–1.10, Theorem 1.12(a) and Corollary 1.13(a)](https://arxiv.org/pdf/2010.03359#page=4) give the weakly non-factor and simplicity criteria. They use normalizations and in the corollary a simple adjoint generic Mumford–Tate group. Their positivity test is nontrivial connected monodromy. The Lean statements use dense smooth pieces and rational monodromy Lie algebras. [Positive period dimension implies nonzero monodromy Lie algebra](ZilberPink/BKUAnchorSimple.lean) on the piece. The identification with monodromy on a singular normalization is outside these results. No specialness of field conjugates or absoluteness of Hodge classes is asserted.

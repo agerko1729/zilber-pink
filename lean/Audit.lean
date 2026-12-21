@@ -146,6 +146,242 @@ can have the same axiom list as an unconditional theorem.
 #print axioms ZilberPink.DyadicOrbit.MatrixRows.linearBound_of_packets
 #print ZilberPink.FiniteUnion
 #print ZilberPink.Coordinates.AtypicalLocusConjecture
+#print ZilberPink.Coordinates.BKU.bothDominant
+#print ZilberPink.Coordinates.BKU.curvesIn
+#print ZilberPink.Coordinates.BKU.outsideCurves
+#print ZilberPink.Coordinates.BKU.retainingDivisors
+#print ZilberPink.Coordinates.Variation.FullSlices
+#print ZilberPink.Coordinates.Variation.GenericSlices
+#print ZilberPink.Coordinates.Variation.FiniteSlices
+#print ZilberPink.Coordinates.Variation.curveLosses
+#print ZilberPink.Coordinates.Variation.OrbitFromMonodromy
+#print ZilberPink.CurveMatch.Respects
+#print ZilberPink.CurveMatch.Segment
+#print ZilberPink.CurveMatch.MovingSupport
+#print ZilberPink.Fuchsian.CurveSymmetry.supportRank
+#print ZilberPink.Coordinates.LineProduct.Axis
+#print ZilberPink.Coordinates.LineProduct.Retains
+#print ZilberPink.Coordinates.LineProduct.LargeMoving
+#print ZilberPink.Coordinates.LineProduct.divisors
+#print ZilberPink.Coordinates.LineProduct.doubleDrops
+#print ZilberPink.Coordinates.LineProduct.ExceptPair
+#print ZilberPink.Coordinates.CoupledLie.Comparison
+#check ZilberPink.Coordinates.BKU.finite_divisors_of_period_drop
+#print axioms ZilberPink.Coordinates.BKU.finite_divisors_of_period_drop
+#check ZilberPink.Coordinates.BKU.finite_bothDominant_analytic
+#print axioms ZilberPink.Coordinates.BKU.finite_bothDominant_analytic
+#check ZilberPink.Coordinates.BKU.finite_bothDominant
+#print axioms ZilberPink.Coordinates.BKU.finite_bothDominant
+#check ZilberPink.Coordinates.BKU.mixed_product_divisors
+#print axioms ZilberPink.Coordinates.BKU.mixed_product_divisors
+#check ZilberPink.Coordinates.BKU.surface_maximal
+#print axioms ZilberPink.Coordinates.BKU.surface_maximal
+#check ZilberPink.Coordinates.BKU.finite_curves_iff_slices_analytic
+#print axioms ZilberPink.Coordinates.BKU.finite_curves_iff_slices_analytic
+#check ZilberPink.Coordinates.BKU.finite_curves_iff_slices
+#print axioms ZilberPink.Coordinates.BKU.finite_curves_iff_slices
+#check ZilberPink.Coordinates.BKU.finite_curves_iff_factors
+#print axioms ZilberPink.Coordinates.BKU.finite_curves_iff_factors
+#check ZilberPink.Coordinates.BKU.product_iff_points
+#print axioms ZilberPink.Coordinates.BKU.product_iff_points
+#check ZilberPink.Coordinates.Variation.loss_ge_two_of_image_defect_lt
+#print axioms ZilberPink.Coordinates.Variation.loss_ge_two_of_image_defect_lt
+#check ZilberPink.Coordinates.Variation.branch_curve_defect_iff
+#print axioms ZilberPink.Coordinates.Variation.branch_curve_defect_iff
+#check ZilberPink.Coordinates.Variation.branch_periods
+#print axioms ZilberPink.Coordinates.Variation.branch_periods
+#check ZilberPink.CurveMatch.arc
+#print axioms ZilberPink.CurveMatch.arc
+#check ZilberPink.CurveMatch.Segment.speed
+#print axioms ZilberPink.CurveMatch.Segment.speed
+#check ZilberPink.CurveMatch.segment_expr
+#print axioms ZilberPink.CurveMatch.segment_expr
+#check ZilberPink.CurveMatch.transfer
+#print axioms ZilberPink.CurveMatch.transfer
+#check ZilberPink.CurveMatch.respects_iff
+#print axioms ZilberPink.CurveMatch.respects_iff
+#check ZilberPink.CurveMatch.frame_ode
+#print axioms ZilberPink.CurveMatch.frame_ode
+#check ZilberPink.CurveMatch.solve_entry
+#print axioms ZilberPink.CurveMatch.solve_entry
+#check ZilberPink.CurveMatch.deform
+#print axioms ZilberPink.CurveMatch.deform
+#check ZilberPink.CurveMatch.transfer_tangent
+#print axioms ZilberPink.CurveMatch.transfer_tangent
+#check ZilberPink.CurveMatch.supported_infinitesimal
+#print axioms ZilberPink.CurveMatch.supported_infinitesimal
+#check ZilberPink.CurveMatch.transfer_obstruction
+#print axioms ZilberPink.CurveMatch.transfer_obstruction
+#check ZilberPink.CurveMatch.thin_supported
+#print axioms ZilberPink.CurveMatch.thin_supported
+#check ZilberPink.CurveMatch.exists_transfer_polynomial
+#print axioms ZilberPink.CurveMatch.exists_transfer_polynomial
+#check ZilberPink.CurveMatch.exists_polynomial
+#print axioms ZilberPink.CurveMatch.exists_polynomial
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.gain_difference_le
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.gain_difference_le
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.optima_eq_of_relative_one
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.optima_eq_of_relative_one
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.residual_subset_relativeSupport
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.residual_subset_relativeSupport
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.exceptional_empty_of_envelope_one
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.exceptional_empty_of_envelope_one
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.residual_extension_bound
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.residual_extension_bound
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.optimum_extension_bound
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.optimum_extension_bound
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.optimum_period_bound
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.optimum_period_bound
+#check ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.optimum_point_full_period
+#print axioms ZilberPink.Coordinates.Variation.LocalHodgeRepresentation.optimum_point_full_period
+#check ZilberPink.Coordinates.PairProjector.bound_pointEnvelope_off_support
+#print axioms ZilberPink.Coordinates.PairProjector.bound_pointEnvelope_off_support
+#check ZilberPink.Coordinates.PairProjector.bound_off_support
+#print axioms ZilberPink.Coordinates.PairProjector.bound_off_support
+#check ZilberPink.Coordinates.PairProjector.bound_of_relative_loss
+#print axioms ZilberPink.Coordinates.PairProjector.bound_of_relative_loss
+#check ZilberPink.Coordinates.PairProjector.bound_of_represented_one
+#print axioms ZilberPink.Coordinates.PairProjector.bound_of_represented_one
+#check ZilberPink.Coordinates.PairProjector.bound_of_source_gap
+#print axioms ZilberPink.Coordinates.PairProjector.bound_of_source_gap
+#check ZilberPink.Coordinates.PairProjector.bound_of_elliptic_period_gap
+#print axioms ZilberPink.Coordinates.PairProjector.bound_of_elliptic_period_gap
+#check ZilberPink.Coordinates.PairProjector.residual_empty_ternary
+#print axioms ZilberPink.Coordinates.PairProjector.residual_empty_ternary
+#check ZilberPink.Coordinates.PairProjector.residual_bound_ternary
+#print axioms ZilberPink.Coordinates.PairProjector.residual_bound_ternary
+#check ZilberPink.Coordinates.PairProjector.optima_eq_ternary
+#print axioms ZilberPink.Coordinates.PairProjector.optima_eq_ternary
+#check ZilberPink.Coordinates.PairProjector.bound_split_ternary_one
+#print axioms ZilberPink.Coordinates.PairProjector.bound_split_ternary_one
+#check ZilberPink.Coordinates.Variation.dual_properGraph
+#print axioms ZilberPink.Coordinates.Variation.dual_properGraph
+#check ZilberPink.Coordinates.DualLie.ProperGraph.exists_intertwiner
+#print axioms ZilberPink.Coordinates.DualLie.ProperGraph.exists_intertwiner
+#check ZilberPink.Coordinates.Variation.dual_comparison
+#print axioms ZilberPink.Coordinates.Variation.dual_comparison
+#check ZilberPink.Coordinates.Variation.dual_line_mem
+#print axioms ZilberPink.Coordinates.Variation.dual_line_mem
+#check ZilberPink.Coordinates.DualLie.finite_dominating_zeros
+#print axioms ZilberPink.Coordinates.DualLie.finite_dominating_zeros
+#check ZilberPink.Coordinates.Variation.dual_finite
+#print axioms ZilberPink.Coordinates.Variation.dual_finite
+#check ZilberPink.Coordinates.Variation.dual_finite_full
+#print axioms ZilberPink.Coordinates.Variation.dual_finite_full
+#check ZilberPink.Coordinates.CoupledLie.exists_comparison
+#print axioms ZilberPink.Coordinates.CoupledLie.exists_comparison
+#check ZilberPink.Coordinates.Variation.coupled_loss
+#print axioms ZilberPink.Coordinates.Variation.coupled_loss
+#check ZilberPink.Coordinates.CoupledLie.Adjoint.rank_le_projected
+#print axioms ZilberPink.Coordinates.CoupledLie.Adjoint.rank_le_projected
+#check ZilberPink.Coordinates.Variation.coupled_comparison
+#print axioms ZilberPink.Coordinates.Variation.coupled_comparison
+#check ZilberPink.Coordinates.Variation.coupled_line
+#print axioms ZilberPink.Coordinates.Variation.coupled_line
+#check ZilberPink.Coordinates.Variation.coupled_polynomial
+#print axioms ZilberPink.Coordinates.Variation.coupled_polynomial
+#check ZilberPink.Coordinates.Variation.coupled_finite
+#print axioms ZilberPink.Coordinates.Variation.coupled_finite
+#check ZilberPink.Coordinates.Variation.coupled_finite_defect
+#print axioms ZilberPink.Coordinates.Variation.coupled_finite_defect
+#check ZilberPink.Fuchsian.Realization.frequently_regularVelocity
+#print axioms ZilberPink.Fuchsian.Realization.frequently_regularVelocity
+#check ZilberPink.Coordinates.Variation.domain_le_monodromy_sup_point
+#print axioms ZilberPink.Coordinates.Variation.domain_le_monodromy_sup_point
+#check ZilberPink.Coordinates.LineProduct.retained_finite_of_large
+#print axioms ZilberPink.Coordinates.LineProduct.retained_finite_of_large
+#check ZilberPink.Coordinates.LineProduct.retained_power_optima
+#print axioms ZilberPink.Coordinates.LineProduct.retained_power_optima
+#check ZilberPink.Coordinates.LineProduct.retained_mixed_optima
+#print axioms ZilberPink.Coordinates.LineProduct.retained_mixed_optima
+#check ZilberPink.Coordinates.LineProduct.FinitePairs.special_finite
+#print axioms ZilberPink.Coordinates.LineProduct.FinitePairs.special_finite
+#check ZilberPink.Coordinates.LineProduct.loss_eq_pair
+#print axioms ZilberPink.Coordinates.LineProduct.loss_eq_pair
+#check ZilberPink.Coordinates.LineProduct.doubleDrops_finite
+#print axioms ZilberPink.Coordinates.LineProduct.doubleDrops_finite
+#check ZilberPink.Coordinates.LineProduct.divisors_finite
+#print axioms ZilberPink.Coordinates.LineProduct.divisors_finite
+#check ZilberPink.Coordinates.LineProduct.mixed_divisors_finite
+#print axioms ZilberPink.Coordinates.LineProduct.mixed_divisors_finite
+#check ZilberPink.Coordinates.LineProduct.power_divisors_finite
+#print axioms ZilberPink.Coordinates.LineProduct.power_divisors_finite
+#check ZilberPink.Coordinates.LineProduct.represented_period_divisors
+#print axioms ZilberPink.Coordinates.LineProduct.represented_period_divisors
+#check ZilberPink.Coordinates.LineProduct.retained_optima_of_two
+#print axioms ZilberPink.Coordinates.LineProduct.retained_optima_of_two
+#check ZilberPink.Coordinates.LineProduct.ExceptPair.retained_optima
+#print axioms ZilberPink.Coordinates.LineProduct.ExceptPair.retained_optima
+#check ZilberPink.Coordinates.LineProduct.ExceptPair.retained_defects
+#print axioms ZilberPink.Coordinates.LineProduct.ExceptPair.retained_defects
+#check ZilberPink.Coordinates.Variation.pullback_monodromy_lie_of_same_image
+#print axioms ZilberPink.Coordinates.Variation.pullback_monodromy_lie_of_same_image
+#check ZilberPink.Coordinates.Variation.product_ideal_eq
+#print axioms ZilberPink.Coordinates.Variation.product_ideal_eq
+#check ZilberPink.Coordinates.WeightedVariation.domain_envelope_of_images
+#print axioms ZilberPink.Coordinates.WeightedVariation.domain_envelope_of_images
+#check ZilberPink.Coordinates.WeightedVariation.defined_of_images
+#print axioms ZilberPink.Coordinates.WeightedVariation.defined_of_images
+#check ZilberPink.Coordinates.Variation.product_special_defined
+#print axioms ZilberPink.Coordinates.Variation.product_special_defined
+#check ZilberPink.Coordinates.Variation.dual_defined
+#print axioms ZilberPink.Coordinates.Variation.dual_defined
+#check ZilberPink.Coordinates.LineProduct.optimum_defined
+#print axioms ZilberPink.Coordinates.LineProduct.optimum_defined
+#check ZilberPink.Fuchsian.Realization.le_one_of_supported_symmetry
+#print axioms ZilberPink.Fuchsian.Realization.le_one_of_supported_symmetry
+#check ZilberPink.Fuchsian.Realization.eventually_supported_nonstationary
+#print axioms ZilberPink.Fuchsian.Realization.eventually_supported_nonstationary
+#check ZilberPink.Fuchsian.Realization.normalizes_projectedSymmetries
+#print axioms ZilberPink.Fuchsian.Realization.normalizes_projectedSymmetries
+#check ZilberPink.Fuchsian.CurveSymmetry.supportRank_le
+#print axioms ZilberPink.Fuchsian.CurveSymmetry.supportRank_le
+#check ZilberPink.Fuchsian.CurveSymmetry.supportRank_transport
+#print axioms ZilberPink.Fuchsian.CurveSymmetry.supportRank_transport
+#check ZilberPink.Fuchsian.Realization.eventually_le_one_of_supported_symmetry
+#print axioms ZilberPink.Fuchsian.Realization.eventually_le_one_of_supported_symmetry
+#check ZilberPink.Fuchsian.Realization.symmetry_parabolic_of_full
+#print axioms ZilberPink.Fuchsian.Realization.symmetry_parabolic_of_full
+#check ZilberPink.Fuchsian.Realization.finite_parabolic_of_pos
+#print axioms ZilberPink.Fuchsian.Realization.finite_parabolic_of_pos
+#check ZilberPink.Fuchsian.Realization.normalizes_symmetries
+#print axioms ZilberPink.Fuchsian.Realization.normalizes_symmetries
+#check ZilberPink.Fuchsian.Realization.symmetry_of_bracket
+#print axioms ZilberPink.Fuchsian.Realization.symmetry_of_bracket
+#check ZilberPink.Coordinates.filtered_rank_le_of_normalizes_grading
+#print axioms ZilberPink.Coordinates.filtered_rank_le_of_normalizes_grading
+#check ZilberPink.Coordinates.Variation.curveLosses_eq
+#print axioms ZilberPink.Coordinates.Variation.curveLosses_eq
+#check ZilberPink.Coordinates.Variation.countable_points_off_curveLosses
+#print axioms ZilberPink.Coordinates.Variation.countable_points_off_curveLosses
+#check ZilberPink.Coordinates.Variation.exists_genericSlices
+#print axioms ZilberPink.Coordinates.Variation.exists_genericSlices
+#check ZilberPink.Coordinates.Variation.GenericSlices.vertical_eq
+#print axioms ZilberPink.Coordinates.Variation.GenericSlices.vertical_eq
+#check ZilberPink.Coordinates.Variation.GenericSlices.horizontal_eq
+#print axioms ZilberPink.Coordinates.Variation.GenericSlices.horizontal_eq
+#check ZilberPink.Coordinates.Variation.FullSlices.intersections_finite
+#print axioms ZilberPink.Coordinates.Variation.FullSlices.intersections_finite
+#check ZilberPink.Coordinates.Variation.curveLosses_finite_iff
+#print axioms ZilberPink.Coordinates.Variation.curveLosses_finite_iff
+#check ZilberPink.Coordinates.Variation.product_curves_finite_iff
+#print axioms ZilberPink.Coordinates.Variation.product_curves_finite_iff
+#check ZilberPink.Coordinates.Variation.product_curves_finite_iff_generic
+#print axioms ZilberPink.Coordinates.Variation.product_curves_finite_iff_generic
+#check ZilberPink.Coordinates.Variation.MonodromySplit.orbitRank_at
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.orbitRank_at
+#check ZilberPink.Coordinates.Variation.MonodromySplit.orbitFromMonodromy_iff
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.orbitFromMonodromy_iff
+#check ZilberPink.Coordinates.Variation.directSum_additive_of_orbitFromMonodromy
+#print axioms ZilberPink.Coordinates.Variation.directSum_additive_of_orbitFromMonodromy
+#check ZilberPink.Coordinates.Variation.vertical_rank_of_monodromy
+#print axioms ZilberPink.Coordinates.Variation.vertical_rank_of_monodromy
+#check ZilberPink.Coordinates.Variation.horizontal_rank_of_monodromy
+#print axioms ZilberPink.Coordinates.Variation.horizontal_rank_of_monodromy
+#check ZilberPink.Coordinates.Variation.product_curves_finite_iff_factors
+#print axioms ZilberPink.Coordinates.Variation.product_curves_finite_iff_factors
+#check ZilberPink.Coordinates.Variation.product_curves_finite_requires_factors
+#print axioms ZilberPink.Coordinates.Variation.product_curves_finite_requires_factors
 #print ZilberPink.Coordinates.Variation.AnchorGraph
 #print ZilberPink.Coordinates.Variation.envelopeGain
 #print ZilberPink.Coordinates.Variation.envelopeGainSpecials
