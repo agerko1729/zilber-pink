@@ -32,15 +32,34 @@ variable {B : ModelObj} {r : ℕ} (V : Variation B.M r) (x : B.X)
 local notation "G" => V.genericGroup x
 local notation "O" => orbitFrames V.label (realIdentityGroup (V.genericGroup x)) (V.H x x)
 
-/-- A rational translate of the marked flag occurs at a point of full
-differential rank, even if the original point is critical. -/
-theorem exists_regular_translate (h : V.data.a (whole B.X) ≤ V.data.p (whole B.X)) :
+private theorem orbit_dense {C : Mat r} (hC : C ∈ O) :
+    O ⊆ closure {D ∈ O | ∃ e : RationalChange r, e.l ∈ realIdentityGroup G ∧
+      ∀ p, step V.label (e.l * C) p = step V.label D p} := by
+  have hG := V.rational_genericGroup B.smooth x
+  have hQ := V.genericGroup_le_similitudeGroup B.smooth x
+  have hB := V.polarized x x (V.covers x)
+  obtain ⟨_,T,hT,he⟩ := hC
+  have hb := hB.of_real_similitude_group hQ hT
+  have ht := RationalOrbit.torus_translate hG hB.basis (V.torus_subset_genericGroup x)
+    (realIdentityGroup_subset hT)
+  have hd := RationalOrbit.dense_flags hG hb ht hQ
+  have hh : T * V.H x x ∈ O := ⟨hb.basis,T,hT,fun _ => rfl⟩
+  rw [hG.orbitFrames_eq_of_mem_real hB.basis hh] at hd
+  refine hd.trans (closure_mono ?_)
+  rintro D ⟨hD,e,he',hm⟩
+  exact ⟨hD,e,he',fun p => (step_mul_congr e.l (he p)).trans (hm p)⟩
+
+/-- The initial flag need only belong to the marked domain.
+It need not occur as a value of the period map. -/
+theorem exists_submersive_translate {C : Mat r} (hC : C ∈ O)
+    (h : V.data.a (whole B.X) ≤ V.data.p (whole B.X)) :
     ∃ y ∈ V.patch x, V.SubmersivePeriodAt y ∧ B.M.Near y (fun u => V.H x u ∈ O) ∧
-      ∃ e : RationalChange r, e.l ∈ G ∧ ReturnLocus.Match V x e ⟨x,y⟩ := by
+      ∃ e : RationalChange r, e.l ∈ realIdentityGroup G ∧
+        ∀ p, step V.label (e.l * C) p = step V.label (V.H x y) p := by
   have hG := V.rational_genericGroup B.smooth x
   have hT := V.torus_subset_genericGroup x
   have hH := V.polarized x x (V.covers x)
-  have hdense := RationalOrbit.dense_flags hG hH hT (V.genericGroup_le_similitudeGroup B.smooth x)
+  have hdense := V.orbit_dense x hC
   have hh := (V.exists_genericGroup_near B.smooth (V.openPatch x x (V.covers x))).1
   unfold GroupGerm at hh
   have hO : B.M.Near x fun y => V.H x y ∈ O :=
@@ -64,8 +83,18 @@ theorem exists_regular_translate (h : V.data.a (whole B.X) ≤ V.data.p (whole B
   have hf := hlim.eventually ((P.plot.eventually_of_near hnear).and hF.flags)
   obtain ⟨D,⟨hD,e,hE,hm⟩,he',⟨hy,hsub,hglob⟩,_,hflags⟩ :=
     ((mem_closure_iff_frequently.mp (hdense hA.self_of_nhds)).and_eventually (he.and hf)).exists
-  exact ⟨P.g (q D),hy,hsub,hglob,e,realIdentityGroup_subset hE,
+  exact ⟨P.g (q D),hy,hsub,hglob,e,hE,
     fun p => (hm p).trans ((he' hD p).trans (hflags p))⟩
+
+/-- A rational translate of the marked flag occurs at a point of full
+differential rank, even if the original point is critical. -/
+theorem exists_regular_translate (h : V.data.a (whole B.X) ≤ V.data.p (whole B.X)) :
+    ∃ y ∈ V.patch x, V.SubmersivePeriodAt y ∧ B.M.Near y (fun u => V.H x u ∈ O) ∧
+      ∃ e : RationalChange r, e.l ∈ G ∧ ReturnLocus.Match V x e ⟨x,y⟩ := by
+  have hG := V.rational_genericGroup B.smooth x
+  have hx := hG.mem_real_orbit_self (a:=V.label) (V.polarized x x (V.covers x)).basis
+  obtain ⟨y,hy,hs,hg,e,he,hm⟩ := V.exists_submersive_translate x hx h
+  exact ⟨y,hy,hs,hg,e,realIdentityGroup_subset he,hm⟩
 
 end Translate
 variable {B : ModelObj} {r : ℕ} (V : Variation B.M r)

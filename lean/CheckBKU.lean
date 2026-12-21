@@ -2,6 +2,9 @@ import ZilberPink.BKUNonfilling
 import ZilberPink.BKUMain
 import ZilberPink.BKUAlgebraicCases
 import ZilberPink.BKUPowerObstruction
+import ZilberPink.GenericFiberApplications
+import ZilberPink.OrbitComparisonHorizontal
+import ZilberPink.Elliptic.Consequences
 
 /-!
 # The statement, the remaining hypothesis and proved cases
@@ -59,3 +62,16 @@ open ZilberPink ZilberPink.Coordinates
 #print axioms BKU.small_or_full
 #check BKU.rank_le_two
 #check BKU.algebraic_empty
+
+-- Finiteness can transfer at a single generic fiber. Horizontality is necessary.
+#check WeightedVariation.plotMatch_iff_generic
+#check WeightedVariation.OrbitMatch.finiteOptima
+#check WeightedVariation.OrbitMatch.horizontal_domain
+
+-- The elliptic theorem depends on the height of the input, through parameterCost.
+#print Legendre.IsogenyHeight.FieldEstimate
+#check Legendre.IsogenyHeight.fieldEstimate
+#print axioms Legendre.IsogenyHeight.fieldEstimate
+#check Legendre.IsogenyHeight.ellipticSum_comparison
+#check Legendre.IsogenyHeight.ellipticSum_finite_of_patches_boundary
+#check Legendre.IsogenyHeight.exists_matchIndex_three

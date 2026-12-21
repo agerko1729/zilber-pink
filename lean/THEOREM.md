@@ -59,6 +59,12 @@ On a stable base, [every special subvariety is defined over the algebraic number
 
 [Lean proves a sharper criterion over rational principal opens](ZilberPink/BKUNonfilling.lean). Only residual losses that involve a factor without such a source still require a denominator estimate. The separate uniform estimate at algebraic points remains open. Descent of all special subvarieties would not by itself prove finiteness.
 
+## Two results for the arithmetic route
+
+The [elliptic field estimate](docs/ELLIPTIC.md) is unconditional. For algebraic Legendre parameters $x,y$ in a number field $K$, the least positive determinant of a match, when one exists, is polynomially bounded in $[K:\mathbb Q](2+h(x)+h(y))$. This suffices for height comparison on every fixed power of an integral elliptic sum over a stable model. It supplies no bound independent of the point. Even with $x=3$, every positive match index occurs as $y$ ranges over algebraic parameters.
+
+[Comparison at one generic fiber](docs/GENERIC.md) has a different scope. It can transfer finiteness from a full-period system on a complex base, and gives descent bounds over stable bases. A test on the joint Mumford–Tate orbit at a single pair of points replaces comparison along every germ. The [horizontality obstruction](ZilberPink/OrbitComparisonHorizontal.lean) excludes this method if the generic adjoint Hodge structure has a nonzero component of degree below $-1$.
+
 ## Inspect the actual types
 
 [Build only the statement, inspect the main implications or run the full checks](README.md#run-the-checks). [CheckBKU.lean](CheckBKU.lean) prints the essential definitions and hypotheses. The comparison papers contribute no Lean axioms.

@@ -21,7 +21,7 @@ noncomputable section
 
 variable {B : ModelObj} {r d : ℕ}
 
-private theorem plot_in_one {g : Vec d → B.X} (hg : B.M.Plot g)
+theorem plot_in_one {g : Vec d → B.X} (hg : B.M.Plot g)
     {S : Set (Subvariety B.X)} (hs : S.Countable)
     (hc : ∀ᶠ t in 𝓝 0, ∃ Y ∈ S, g t ∈ (Y : Set B.X)) :
     ∃ Y ∈ S, ∀ᶠ t in 𝓝 0, g t ∈ (Y : Set B.X) := by

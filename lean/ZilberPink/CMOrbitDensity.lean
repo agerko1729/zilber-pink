@@ -19,7 +19,7 @@ noncomputable section
 variable {r : ℕ} {G : Set (Mat r)} {w : ℤ} {a : Fin r → ℤ}
     {Q : Matrix (Fin r) (Fin r) ℚ} {B : Mat r}
 
-private theorem real_exp_chart (hG : RationalGroup G) :
+theorem real_exp_chart (hG : RationalGroup G) :
     ∃ L : Mat r → realLieSpace hG, AnalyticAt ℝ L 1 ∧ L 1 = 0 ∧
       ∀ᶠ T in 𝓝 1, T ∈ realIdentityGroup G → exp (L T).val = T := by
   let I := ContinuousLinearEquiv.refl ℂ (Mat r)

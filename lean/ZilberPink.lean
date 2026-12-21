@@ -139,6 +139,7 @@ import ZilberPink.DominantNoCover
 import ZilberPink.DriftLieJacobian
 import ZilberPink.DyadicIndexSpecial
 import ZilberPink.DyadicPullDegree
+import ZilberPink.Elliptic.Consequences
 import ZilberPink.EllipticDyadicAdjoint
 import ZilberPink.Energy
 import ZilberPink.EulerDistinction
@@ -156,6 +157,7 @@ import ZilberPink.FrozenPowerRelative
 import ZilberPink.GateTransportSuffices
 import ZilberPink.GaugePolynomialTarget
 import ZilberPink.GaugeRigidityFactor
+import ZilberPink.GenericFiberApplications
 import ZilberPink.GramFieldGate
 import ZilberPink.GramLeakCriterion
 import ZilberPink.GramLeakStability
@@ -200,6 +202,7 @@ import ZilberPink.LowRealResidue
 import ZilberPink.MLFiniteIndex
 import ZilberPink.MOExtension
 import ZilberPink.MRInclusion
+import ZilberPink.MarkedDomainComparison
 import ZilberPink.MarkedGermConclusion
 import ZilberPink.MatchingTensorElliptic
 import ZilberPink.MeridianOrbitRestriction
@@ -217,6 +220,7 @@ import ZilberPink.OGComparison
 import ZilberPink.OJLinearMap
 import ZilberPink.OPDescent
 import ZilberPink.OptimalPointHeight
+import ZilberPink.OrbitComparisonHorizontal
 import ZilberPink.PairGainAffine
 import ZilberPink.ParallelAmbient
 import ZilberPink.PeriodClassMiss

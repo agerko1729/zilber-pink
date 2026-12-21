@@ -10,6 +10,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## Descent and special subvarieties
 
+- [Comparison at one generic fiber](GENERIC.md), [elliptic isogeny estimate and height comparison](ELLIPTIC.md)
 - [Arithmetic envelopes](ENVELOPES.md), [interactions among summands](JOINT.md), [full period dimension and small domains](TORI.md)
 - [Arithmetic comparisons and counterexamples](ARITHMETIC.md), [detecting an orbit drop by derivatives](FIELD.md)
 - [Period curves](CURVES.md), [dominant correspondences and pullbacks](CORRESPONDENCES.md), [elliptic examples](EXAMPLES.md), [complex multiplication in the Legendre family](CM.md), [modular cases](MODULAR.md)

@@ -15,7 +15,9 @@
 | [Build instructions](lean/README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml) | Axiom audit and fresh kernel replay |
 | [Guide by topic](lean/docs/README.md) | Proofs, examples, obstructions and links to manuscript sections |
 
-Unconditional results include [low-rank and full-period cases](lean/ZilberPink/BKUCases.lean), [arithmetic descent at full period dimension, including critical points](lean/docs/TORI.md#full-period-dimension-in-arbitrary-rank) and [finiteness of the globally maximal atypical members dominant over both punctured lines at a proper period level](lean/ZilberPink/BKUProjected.lean). The [arithmetic counterexamples](lean/docs/ARITHMETIC.md#two-counterexamples) explain why a comparison for all stable systems cannot finish the proof.
+Lean proves a [polynomial bound on the least elliptic match index](lean/docs/ELLIPTIC.md) and height comparison on powers of integral elliptic sums. The bound depends on arithmetic cost. A separate [comparison at one generic fiber](lean/docs/GENERIC.md) gives unconditional finiteness cases on complex bases.
+
+Other proved cases include [low-rank and full-period cases](lean/ZilberPink/BKUCases.lean), [arithmetic descent at full period dimension, including critical points](lean/docs/TORI.md#full-period-dimension-in-arbitrary-rank) and [finiteness of the globally maximal atypical members dominant over both punctured lines at a proper period level](lean/ZilberPink/BKUProjected.lean). The [arithmetic counterexamples](lean/docs/ARITHMETIC.md#two-counterexamples) explain why a comparison for all stable systems cannot finish the proof.
 
 ## What the claim depends on
 
