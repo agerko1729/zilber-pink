@@ -1,11 +1,6 @@
 import ZilberPink.BKUAlgebraicCases
-import ZilberPink.BKURelativeModels
-import ZilberPink.BKUFieldExceptions
-import ZilberPink.BKUFieldOptimumFrozen
-import ZilberPink.BKUFieldPositiveIndex
-import ZilberPink.BKUFieldTraceMatch
-import ZilberPink.BKUMembership
-import ZilberPink.BKUSharp
+import ZilberPink.BKUAnchorCentralizer
+import ZilberPink.BKUAnchorDefect
 import ZilberPink.BKUAnchorEstimate
 import ZilberPink.BKUAnchorFiberDimension
 import ZilberPink.BKUAnchorFiberUniform
@@ -15,15 +10,27 @@ import ZilberPink.BKUAnchorPoint
 import ZilberPink.BKUAnchorSimpleGroups
 import ZilberPink.BKUAnchorStrata
 import ZilberPink.BKUAnchorTupleOptimal
-import ZilberPink.BKUAnchorCentralizer
-import ZilberPink.BKUAnchorDefect
 import ZilberPink.BKUBalanceOptimal
 import ZilberPink.BKUBalancePeriod
 import ZilberPink.BKUBalanceTernary
 import ZilberPink.BKUBranchCriterion
 import ZilberPink.BKUBranchProducts
+import ZilberPink.BKUConstantGainBound
+import ZilberPink.BKUConstantGainExample
+import ZilberPink.BKUConstantGainSites
+import ZilberPink.BKUConstantGainSquare
 import ZilberPink.BKUCrossDescent
 import ZilberPink.BKUFiberBranchNecessary
+import ZilberPink.BKUFieldExceptions
+import ZilberPink.BKUFieldOptimumFrozen
+import ZilberPink.BKUFieldPositiveIndex
+import ZilberPink.BKUFieldTraceMatch
+import ZilberPink.BKUMembership
+import ZilberPink.BKURelativeModels
+import ZilberPink.BKUReturnFull
+import ZilberPink.BKUReturnPointApplication
+import ZilberPink.BKUSharp
+import ZilberPink.BKUSmallRoute
 import ZilberPink.BKUSupportRecenter
 
 /-!
@@ -153,6 +160,68 @@ open ZilberPink ZilberPink.Coordinates
 #check Variation.coupled_finite
 #check Variation.dual_finite
 #check Variation.branch_curve_defect_iff
+#print BKU.SmallPullbacks
+#print RankOneProducts.ShortPointTest
+#print RankOneProducts.ExactPoints
+#print JointCentralizer.remainder
+#print JointCentralizer.RetainsMotion
+#print PairProjector.ResidualLargeEstimate
+#print ConstantGain.FrozenExample
+#check BKU.smallPullbacks_iff
+#print axioms BKU.smallPullbacks_iff
+#check BKU.smallPullbacks_of_arithmetic
+#print axioms BKU.smallPullbacks_of_arithmetic
+#check BKU.Conjecture.large_residual
+#print axioms BKU.Conjecture.large_residual
+#check BKU.iff_large_residual_of_traces
+#print axioms BKU.iff_large_residual_of_traces
+#check BKU.iff_large_residual_of_realizations
+#print axioms BKU.iff_large_residual_of_realizations
+#check Variation.arithmetic_specials_of_domain_le_one
+#print axioms Variation.arithmetic_specials_of_domain_le_one
+#check Variation.arithmetic_specials_of_low_rank
+#print axioms Variation.arithmetic_specials_of_low_rank
+#check Variation.algebraic_of_curve_domain_drop
+#print axioms Variation.algebraic_of_curve_domain_drop
+#check Variation.exists_rational_return
+#print axioms Variation.exists_rational_return
+#check Variation.frequently_matching_of_return
+#print axioms Variation.frequently_matching_of_return
+#check RankOneProducts.origin_powers
+#print axioms RankOneProducts.origin_powers
+#check RankOneProducts.full_descent
+#print axioms RankOneProducts.full_descent
+#check RankOneProducts.jointTest_iff_short_points
+#print axioms RankOneProducts.jointTest_iff_short_points
+#check RankOneProducts.withLegendre_iff_pointPowers
+#print axioms RankOneProducts.withLegendre_iff_pointPowers
+#check Variation.restrictedMonodromyRank_eq
+#print axioms Variation.restrictedMonodromyRank_eq
+#check Variation.directSum_envelope_gain
+#print axioms Variation.directSum_envelope_gain
+#check JointCentralizer.gain_remaining
+#print axioms JointCentralizer.gain_remaining
+#check JointCentralizer.optimum_stationary
+#print axioms JointCentralizer.optimum_stationary
+#check JointCentralizer.defined_special_mixed
+#print axioms JointCentralizer.defined_special_mixed
+#check JointCentralizer.residual_remaining_loss
+#print axioms JointCentralizer.residual_remaining_loss
+#check ConstantGain.joint_gain_le_constant
+#print axioms ConstantGain.joint_gain_le_constant
+#check ConstantGain.legendre_frozenExample
+#print axioms ConstantGain.legendre_frozenExample
+#check ConstantGain.finiteOptima_of_square
+#print axioms ConstantGain.finiteOptima_of_square
+#check RelativeExcess.finiteOptima_of_power_gain
+#print axioms RelativeExcess.finiteOptima_of_power_gain
+#check RelativeExcess.finite_iff_gain_on_sites
+#print axioms RelativeExcess.finite_iff_gain_on_sites
+#check PairProjector.residual_small_loss
+#print axioms PairProjector.residual_small_loss
+#check PairProjector.rational_iff_large_residual
+#print axioms PairProjector.rational_iff_large_residual
+
 #print BKU.bothDominant
 #check BKU.finite_bothDominant
 #print axioms BKU.finite_bothDominant

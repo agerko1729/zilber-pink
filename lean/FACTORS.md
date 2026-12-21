@@ -1,5 +1,7 @@
 # Testing Zilber–Pink on pairs of irreducible factors
 
+[The residual point estimate](JOINT.md#the-loss-that-must-involve-a-larger-factor) can require the first member of the certifying pair to have generic domain dimension greater than one. An independent [arithmetic point test](TORI.md#exact-point-test-for-this-class) remains open even for the class with only small domains and period-zero terms.
+
 For a sum of pullbacks from punctured affine lines, [Lean proves a uniform denominator bound on a restricted locus](CORRESPONDENCES.md#retaining-individual-images-on-products). Each point must lie in an irreducible subvariety on which some pair loses at least two orbit dimensions and both separate image closures are unchanged. In general a pointwise loss does not supply such a curve or higher-dimensional subvariety.
 
 [A smaller set of exceptional points](ENVELOPES.md#the-remaining-points-on-a-complex-input) suffices for the second estimate over rational bases.

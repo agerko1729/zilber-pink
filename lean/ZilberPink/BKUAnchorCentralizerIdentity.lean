@@ -37,7 +37,9 @@ theorem generic_lie_eq_monodromy_sup_centralizer :
     (sup_le hh inf_le_left)
   exact fun T hT => V.monodromy_bracket_mem z (V.normalMonodromy_smooth B.smooth z) hA hT
 
-private theorem rank_monodromy_sup_centralizer (G : Submodule ℂ (Mat r)) :
+/-- Additivity still holds after intersecting the centralizer with
+an arbitrary subspace, including a larger generic Lie algebra. -/
+theorem rank_monodromy_sup_centralizer (G : Submodule ℂ (Mat r)) :
     let F := parabolicSpace V.label (V.H z z)
     let H := lieSpace (V.rational_algebraicMonodromy z)
     let C := G ⊓ V.monodromyCentralizer z

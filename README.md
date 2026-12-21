@@ -10,6 +10,8 @@
 
 [Lean proves an equivalence](lean/ZilberPink/BKUMain.lean) with [one uniform denominator estimate](lean/FACTORS.md) on pairs of irreducible moving systems. That estimate is open. The version also requiring a dominant algebraic period image at every level needs a separate existence theorem.
 
+**[Arithmetic descent for small Hodge domains](lean/TORI.md).** On any smooth stable model, every special subvariety descends to the algebraic numbers when the generic Hodge domain has dimension at most one. This extends to sums of one weight when each summand has period dimension equal to its generic Hodge domain dimension, at most one. For the class allowing additional period-zero terms, Zilber–Pink after all regular pullbacks is [equivalent to an open algebraic point test](lean/ZilberPink/BKUSmallRoute.lean). [Which summands matter for descent](lean/JOINT.md) explains the role of monodromy, a counterexample with a constant term and a sufficient finiteness criterion using one power.
+
 **[Finiteness for dominant correspondences](lean/CORRESPONDENCES.md).** For external sums on two punctured affine lines, Lean proves finiteness of all atypical subvarieties dominant over both factors. On arbitrary finite products it proves finiteness for atypical divisors dominant over every factor. Both results include singular period images. On the surface, two point estimates give an exact criterion for the remaining members.
 
 [Arithmetic closure contracts differences of Hodge orbit dimensions](lean/ENVELOPES.md). This unconditional theorem gives descent criteria and exact identities on powers. Assuming the algebraic-point estimate, a strict inequality on one power per system would settle the rational point problem. That inequality remains open.

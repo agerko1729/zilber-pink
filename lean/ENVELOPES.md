@@ -133,6 +133,8 @@ Under the arithmetic-special hypothesis on $U$, for $c>0$ outside $0<\dim E_x<\k
 
 [An alternative](ZilberPink/BKUBalanceFinite.lean) uses finiteness for $U$. With $\kappa(Y)\le1$, one bound covers every point with $c>0$ except possibly in one case. In that case both $Y$ and $x$ are arithmetic, $p_U(Y)=\dim Y$, $c=1$, $\kappa(Y)=1$, and $\kappa(x)=0$. This bound requires no finiteness assumption when $U$ has full monodromy Lie algebra, rational ternary moving ideals with nonzero rational null vectors, and ambient orbit dimension at most two on an algebraic principal open. The proof combines the arithmetic-special theorem with the [split ternary finiteness theorem](ZilberPink/MatchSpinSmall.lean). [The period gap bound](ZilberPink/BKUBalancePeriod.lean) handles all large losses if $\kappa(Y)\le\dim E_Y-p_U(Y)$ and $U$ has finite optima on $Y$. It does not require arithmetic specials for $U$. In each denominator estimate the pair of summands may vary with the point and may repeat a summand.
 
+[The change in gain on adjoining a summand](JOINT.md) is at most its orbit dimension on the envelope minus its monodromy contribution on the subvariety. The same guide gives a [criterion from one power](JOINT.md#one-power-for-all-complex-inputs) for all complex closed inputs. [Descent for domains of dimension at most one](TORI.md) gives unconditional equality on taking envelopes in that class.
+
 For a sum of pullbacks from arbitrary smooth targets there is a further [descent criterion using the separate image closures](CORRESPONDENCES.md#arithmetic-descent-with-unchanged-projections).
 
 ## Relation to earlier work
