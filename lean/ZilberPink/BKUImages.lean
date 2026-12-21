@@ -1,4 +1,5 @@
 import ZilberPink.BKUStatement
+import ZilberPink.ConnectedEmbeddedBound
 import ZilberPink.ABUDimension
 
 /-!

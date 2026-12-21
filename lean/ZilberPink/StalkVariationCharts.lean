@@ -1,5 +1,5 @@
 import ZilberPink.StalkVariation
-import ZilberPink.ACLFlag
+import ZilberPink.MarkedFlagSteps
 
 /-!
 # Pointwise splittings give compatible Hodge charts
@@ -45,6 +45,15 @@ def charts (h : D.Splits H) : SheafVariation M r where
     filter_upwards [P.plot.eventually_of_near (P.center.symm ▸ hx)] with t ht
     rw [P.center] at ht
     exact funext fun p => ((h x (P.g t) ht).2 p).symm
+
+variable (h : D.Splits H)
+
+abbrev system : Variation M r := (D.charts h).variation
+
+/-- Choose a polarized splitting in each marked fiber. The filtration
+is intrinsic. At every domain level the entire family of atypical
+subvarieties is independent of these choices by `splitting_atypical`. -/
+def atlas : Variation M r := D.system D.exists_splitting.choose_spec
 
 end StalkVariation
 end

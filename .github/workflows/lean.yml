@@ -28,7 +28,7 @@ jobs:
       - name: Show the conjecture and the hypotheses of the reduction
         working-directory: lean
         run: lake env lean -DwarningAsError=true CheckBKU.lean
-      - name: Inspect statements and transitive axioms
+      - name: Audit every project declaration and transitive axiom
         working-directory: lean
         run: lake env lean -DwarningAsError=true Audit.lean
       - name: Replay the import closure from an empty kernel environment

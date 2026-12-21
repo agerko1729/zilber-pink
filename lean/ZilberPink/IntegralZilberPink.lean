@@ -18,11 +18,6 @@ variable {X : Type} [TopologicalSpace X] {n r : ℕ} {M : ProjectiveModel X n} (
 theorem localSystem : LatticeSheaf.LocalSystem D.lattice.presheaf r :=
   D.frames.localSystem
 
-/-- Choose a polarized splitting in each marked fiber. The filtration
-is intrinsic. At every domain level the entire family of atypical
-subvarieties is independent of these choices by `splitting_atypical`. -/
-def atlas : Variation M r := D.system D.exists_splitting.choose_spec
-
 end StalkVariation
 
 /-- Finite union for a polarizable pure integral variation on a smooth

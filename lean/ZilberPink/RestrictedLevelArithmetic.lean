@@ -11,9 +11,6 @@ noncomputable section
 variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ}
   {M : ProjectiveModel X n} (V : Variation M r) (hs : M.Smooth) (z : X)
 
-def integralIdentityGroup : Subgroup (RationalChange r) :=
-  (V.rational_genericGroup hs z).integralIdentityPoints
-
 theorem integralIdentityGroup_index :
     (V.integralIdentityGroup hs z).relIndex (V.integralGenericGroup hs z) ≠ 0 :=
   (V.rational_genericGroup hs z).integralIdentityPoints_index

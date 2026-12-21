@@ -1,5 +1,5 @@
 import ZilberPink.RestrictedLevelReal
-import ZilberPink.IntegralGeneric
+import ZilberPink.ConnectedLevelData
 
 /-! The integral points in the real identity component have finite index. -/
 
@@ -9,15 +9,6 @@ open Function Set
 noncomputable section
 
 variable {r : ℕ} {G : Set (Mat r)} (hG : RationalGroup G)
-
-def integralIdentityPoints : Subgroup (RationalChange r) where
-  carrier := {e | e.integral ∧ e.l ∈ realIdentityGroup G}
-  one_mem' := ⟨hG.integralPoints.one_mem.1,hG.one_mem_realIdentityGroup⟩
-  mul_mem' he hf := ⟨RationalChange.integral_comp he.1 hf.1,hG.mul_mem_realIdentityGroup he.2 hf.2⟩
-  inv_mem' {e} he := by
-    refine ⟨⟨he.1.2,he.1.1⟩,?_⟩
-    rw [RationalChange.inv_l,← Matrix.inv_eq_right_inv e.lv]
-    exact hG.inv_mem_realIdentityGroup he.2
 
 theorem integralIdentityPoints_le : hG.integralIdentityPoints ≤ hG.integralPoints :=
   fun _ he => ⟨he.1,realIdentityGroup_subset he.2⟩

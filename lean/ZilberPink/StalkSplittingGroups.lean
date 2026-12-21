@@ -16,8 +16,6 @@ namespace StalkVariation
 
 variable (D : StalkVariation M r) {H K : X → X → Mat r} (h : D.Splits H) (k : D.Splits K)
 
-abbrev system : Variation M r := (D.charts h).variation
-
 include h k in
 theorem splitting_step (x : X) (p : ℤ) : step D.label (H x x) p = step D.label (K x x) p :=
   ((h x x (D.frames.covers _)).2 p).trans ((k x x (D.frames.covers _)).2 p).symm

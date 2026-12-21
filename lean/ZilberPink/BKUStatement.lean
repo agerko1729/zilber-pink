@@ -1,4 +1,8 @@
-import ZilberPink.ConnectedEmbeddedBound
+import ZilberPink.ConnectedLevelData
+import ZilberPink.HodgeQuotient
+import ZilberPink.SPModelObj
+import ZilberPink.StalkVariationCharts
+import ZilberPink.SubperiodGeneric
 
 /-!
 # The pure integral atypical Hodge locus for a proper period map
