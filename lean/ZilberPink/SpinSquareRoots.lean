@@ -36,12 +36,16 @@ theorem Isometry.of_complex {A : Square 3 ℤ} (h : ∀ v : Vec 3, quad ((cx A).
   simp only [quad,mulVec,dotProduct,Fin.sum_univ_three,cx,Matrix.map_apply,Int.coe_castRingHom] at ht ⊢
   exact_mod_cast ht
 
-theorem exists_roots {Q : Square 3 ℚ} (hq : SplitForm Q) (hQ : ∀ i, V.Q i = Q) :
-    Nonempty (Roots V) := by
+/-- Keep the location of the conic line in the Hodge filtration. -/
+theorem exists_roots_high {Q : Square 3 ℚ} (hq : SplitForm Q) (hQ : ∀ i, V.Q i = Q) :
+    ∃ (L : Roots V) (j : Fin 3), V.weight < 2*V.label j ∧ ∀ i,
+      (model P).Near i fun x => sq (L.g i (coord x)) ∈ step V.label
+        (cx (act (L.J i)) * V.H i x) (V.label j) := by
   obtain ⟨i⟩ := (inferInstance : Nonempty (Space P))
   have hf (i) : SplitForm (V.Q i) := by rw [hQ];exact hq
   obtain ⟨j,hw,hj⟩ := (hf i).high (V.polarized i i (V.covers i))
   obtain ⟨A,C,_,_,hC⟩ := V.exists_regular_realization
+  change FlatForm.Adapted C (fun _ => 1) at hC
   choose J g hJ hg he using fun i => exists_root (analytic_top C j i) (conic_top C j i hC (hf i) hw hj)
   let b := fun x => top C j x (coord x)
   let G := fun i x => x ∈ V.patch i ∧ AnalyticAt ℂ (g i) (coord x) ∧ Upper (g i (coord x)) ∧
@@ -53,14 +57,28 @@ theorem exists_roots {Q : Square 3 ℚ} (hq : SplitForm Q) (hQ : ∀ i, V.Q i = 
     rw [h.2.2.2,h.1.2,mulVec_mulVec]
   have hs (i x) (hx : x ∈ U i) : G i x := ProjectiveModel.Near.self hx
   refine ⟨⟨J,hJ,g,b,U,hu,fun i x hx => ProjectiveModel.Near.near hx,fun i x hx => (hs i x hx).1,
-    fun i x hx => (hs i x hx).2.1,fun i x hx => (hs i x hx).2.2.1,fun i x hx => (hs i x hx).2.2.2,?_⟩⟩
-  intro i j x hi hj
-  apply Isometry.of_complex
-  intro v
-  obtain ⟨c,hc,hq⟩ := hq
-  have ht := V.isometry i j x (hs i x hi).1 (hs j x hj).1 v v
-  simp only [hQ,hq] at ht
-  exact mul_left_cancel₀ hc ht
+    fun i x hx => (hs i x hx).2.1,fun i x hx => (hs i x hx).2.2.1,fun i x hx => (hs i x hx).2.2.2,?_⟩,j,hw,?_⟩
+  · intro i j x hi hj
+    apply Isometry.of_complex
+    intro v
+    obtain ⟨c,hc,hq⟩ := hq
+    have ht := V.isometry i j x (hs i x hi).1 (hs j x hj).1 v v
+    simp only [hQ,hq] at ht
+    exact mul_left_cancel₀ hc ht
+  intro i
+  refine (near_coord ((he i).and (hC.flat_steps i))).mono fun x hx => ?_
+  change sq (g i (coord x)) ∈ step V.label (cx (act (J i)) * V.H i x) (V.label j)
+  have hh := hx.2.2 (V.label j)
+  rw [PlaneVariation.line_coord,FlatForm.flat,mul_one] at hh
+  rw [hx.1.2,show step V.label _ _ = (cx (act (J i))).mulVec '' step V.label (V.H i x) (V.label j)
+    from columnSpace_mul ..,←hh]
+  let F := (C.C i (coord x))⁻¹
+  exact ⟨_,(stepSpace V.label F (V.label j)).smul_mem F.det (column_mem_step _ _ j),rfl⟩
+
+theorem exists_roots {Q : Square 3 ℚ} (hq : SplitForm Q) (hQ : ∀ i, V.Q i = Q) :
+    Nonempty (Roots V) := by
+  obtain ⟨L, _⟩ := exists_roots_high hq hQ
+  exact ⟨L⟩
 
 namespace Roots
 variable (L : Roots V) {i j x : Space P}

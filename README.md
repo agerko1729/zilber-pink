@@ -6,24 +6,23 @@
 
 ## Lean formalization
 
-**The general conjecture is open in this repository.** Lean proves that the [proper-map formulation](lean/ZilberPink/BKUStatement.lean) is [equivalent](lean/ZilberPink/BKUMain.lean) to a uniform bound on the denominators of certain rational projectors. There is no proof of that bound for general complex parameters.
+**The general case remains unproved.** Lean proves that the [proper-map conjecture](lean/ZilberPink/BKUStatement.lean) is [equivalent](lean/ZilberPink/BKUMain.lean) to a uniform bound on rational projector denominators. That bound is open for general complex parameters.
 
-| Start here | What to check |
-| --- | --- |
-| [Mathematical status](lean/THEOREM.md) | Exact statement, open estimate and unconditional cases |
-| [Curve counts](lean/docs/COUNTING.md) · [Heights and finiteness](lean/docs/PROJECTOR-HEIGHT.md) | Global counting estimates and what they leave open |
-| [Theorem types](lean/CheckBKU.lean) | The hypotheses in Lean, including a stronger premise that Lean refutes |
-| [Build instructions](lean/README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml) | Axiom audit and fresh kernel replay |
-| [Guide by topic](lean/docs/README.md) | Proofs, examples, obstructions and links to manuscript sections |
+[Mathematical status and open estimate](lean/THEOREM.md) · [Proofs by topic](lean/docs/README.md) · [Theorem types](lean/CheckBKU.lean) · [Build and audit](lean/README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
 ### What Lean proves
 
-* **[Period curves](lean/docs/COUNTING.md).** On the entire curve, count points where the Hodge orbit dimension drops by at least two and a rational projector of denominator at most $N$ certifies the drop. The count is $O_\varepsilon(N^\varepsilon)$ for every $\varepsilon>0$. With a proper period map and an admissible level, the same estimate counts **all** atypical subvarieties, including the singularity clause, by full projector denominator or intrinsic tensor height.
-* **[Every base dimension](lean/docs/PROJECTOR-HEIGHT.md).** Intrinsic tensor height and the full projector denominator bound one another polynomially. Below each fixed cutoff there are only finitely many special subvarieties.
-* **[Elliptic sums](lean/docs/COUNTING.md#elliptic-sums-on-curves).** On a smooth curve with a model stable over the algebraic numbers, a fixed sum of integral elliptic variations has only finitely many numerically atypical algebraic points with $h(x)\le C d(x)^k$, for any fixed $C,k$. Here $h$ is absolute logarithmic projective height and $d$ is the degree of the point. The degree is unrestricted.
-* **[Polynomial modular invariants](lean/docs/COMMON-POLE.md).** Lean proves the uniform projector bound and finiteness of maximal atypical subvarieties for a class including all monic rational polynomials of positive degree in a common parameter, with arbitrary complex constants. The locus statement applies at admissible arithmetic levels with a proper period map. The guide also treats complex translations and curves with at most two varying invariants.
+For the following variations on a punctured complex line, Lean proves that there are only finitely many maximal atypical subvarieties and that the atypical locus is a proper subset of the base. The result includes the singularity clause and assumes a proper period map at the chosen arithmetic level.
 
-[Further cases and limitations](lean/THEOREM.md) include [counterexamples](lean/docs/ARITHMETIC.md#two-counterexamples) to a stronger arithmetic premise.
+- [Sums of elliptic variations](lean/docs/RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line), with arbitrary punctures and constant summands.
+- [Variations of any rank and pure weight](lean/docs/RATIONAL-CURVES.md#variations-of-arbitrary-rank), at the neat levels of the conjecture, provided each simple complex ideal of the moving Lie algebra is defined over the rationals and has dimension three.
+- [Sums in a single pure weight](lean/docs/RATIONAL-CURVES.md#sums-with-one-dimensional-moving-domains) at neat levels, if each moving summand contributes at most one monodromy orbit dimension. The lattice ranks and the dimension of the joint Hodge domain are unrestricted.
+
+In the last two cases, unipotent generators of monodromy can replace neatness. All three cases extend to [unirational bases of period dimension at most one](lean/docs/RATIONAL-CURVES.md#higher-dimensional-bases). The proof uses a [finiteness theorem for complex rational functions satisfying two modular conditions](lean/docs/RATIONAL-CURVES.md#the-parameter-theorem). For lists of weight zero with split rank-three moving summands on a punctured line, [the uniform projector bound holds](lean/docs/RATIONAL-CURVES.md#weight-zero-and-the-open-estimate), including a [nonempty four-factor example](lean/docs/RATIONAL-CURVES.md#a-nonempty-four-factor-test).
+
+For an arbitrary variation on a punctured line at the levels of the conjecture, [the remaining finiteness tests involve at most three systems](lean/docs/COUNTING.md#what-remains-on-a-punctured-line). These tests are open.
+
+For general variations, Lean gives a [subpower count on curves](lean/docs/COUNTING.md) and [finiteness of special subvarieties below each fixed full projector denominator or intrinsic height cutoff](lean/docs/PROJECTOR-HEIGHT.md). It also [refutes a stronger arithmetic premise](lean/docs/ARITHMETIC.md#two-counterexamples).
 
 ## Dependencies of the manuscript
 
@@ -31,9 +30,7 @@ Theorem 1.1 assumes the comparison results used from three OpenAI preprints at t
 
 ## Reading the manuscript
 
-- §1 states the conjecture and explains the dependencies. Appendix B links each principal input to the cited source.
-- §§2–7 construct an arithmetic system whose restriction contains the Lie algebra of connected monodromy. Proposition 7.1 states exactly which inclusion is needed.
-- Readers interested in the finiteness deduction can start with Proposition 7.1 and the comparison hypothesis of Theorem 8.1, then read §§8–9. The last argument is in §9.3.
+§1 states the conjecture. Appendix B identifies the main sources. §§2–7 propose a construction of an arithmetic system containing the Lie algebra of connected monodromy upon restriction. For the finiteness argument in §§8–9, start with the inclusion in Proposition 7.1 and the comparison hypothesis of Theorem 8.1.
 
 ## Building the manuscript
 

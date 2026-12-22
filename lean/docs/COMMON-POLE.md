@@ -1,6 +1,6 @@
 # Zilber–Pink for polynomial modular invariants
 
-**The general estimate remains open.** This proof gives a point-independent bound in a family where the classical modular invariants $j_i$ depend on one complex parameter. It proves finiteness of the maximal atypical subvarieties for the associated variations, including those of period dimension zero.
+The [result for arbitrary complex rational functions](RATIONAL-CURVES.md) covers all polynomial examples on this page. This earlier, simpler proof gives a point-independent bound in a family where the classical modular invariants $j_i$ depend on one complex parameter. It proves finiteness of the maximal atypical subvarieties for the associated variations, including those of period dimension zero.
 
 [Proper period maps and projector bound](../ZilberPink/CommonPole/Conclusion.lean) · [Parameter finiteness](../ZilberPink/CommonPole/Finiteness.lean) · [Complex translations](../ZilberPink/CommonPole/Complex.lean) · [Fixed factors](../ZilberPink/CommonPole/Fixed.lean)
 

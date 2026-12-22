@@ -3,13 +3,13 @@ import ZilberPink.SchneiderPeriods
 
 /-! Uniform bounds away from the poles and after clearing one nearby pole. -/
 
-namespace ZilberPink.Schneider.Curve
+namespace ZilberPink.Schneider.Scaled
 
 open Filter Set
 open scoped Topology
 noncomputable section
 
-variable (D : Curve)
+variable (D : Scaled)
 
 theorem pole_add (x : ℂ) {a t : ℂ} (ha : a ∈ D.L.lattice) (ht : t ∈ D.L.lattice) :
     D.pole (a+t) (x+t) = D.pole a x := by
@@ -47,6 +47,25 @@ theorem uniform_pole :
     exact hd
   rw [← sub_add_cancel x t,D.pole_add _ ha ht]
   exact he.trans hc
+
+end
+end ZilberPink.Schneider.Scaled
+
+namespace ZilberPink.Schneider.Curve
+
+open Filter Set
+open scoped Topology
+noncomputable section
+
+variable (D : Curve)
+
+theorem pole_add (x : ℂ) {a t : ℂ} (ha : a ∈ D.L.lattice) (ht : t ∈ D.L.lattice) :
+    D.pole (a+t) (x+t) = D.pole a x :=
+  D.scaled.pole_add x ha ht
+
+theorem uniform_pole :
+    ∃ C : ℝ, ∀ x, ‖D.xFn x‖ ≤ C ∨ ∃ a ∈ D.L.lattice, ‖x-a‖ ≤ 1 ∧ ‖D.pole a x‖ ≤ C :=
+  D.scaled.uniform_pole
 
 end
 end ZilberPink.Schneider.Curve

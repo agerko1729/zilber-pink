@@ -8,6 +8,10 @@
 - [`BKUMain.lean`](ZilberPink/BKUMain.lean) proves `BKU.Conjecture ↔ PairProjector.ComplexEstimate`. The [missing estimate](docs/FACTORS.md) asks for one integer bound, uniform in the point, for each fixed list of irreducible moving systems.
 - The [algebraic formulation](docs/SHEAVES.md#algebraic-period-factorizations) also requires existence of dominant period models. The [manuscript route](docs/ARITHMETIC.md) needs separate arithmetic hypotheses. Lean refutes an earlier, stronger hypothesis.
 
+One unconditional case is [sums of elliptic variations on a punctured line](docs/RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line). Build it with `lake build ZilberPink.RationalCurves.Line` from `lean/`. For the [arbitrary-rank result under hypotheses on monodromy](docs/RATIONAL-CURVES.md#variations-of-arbitrary-rank), use `lake build ZilberPink.RationalCurves.Ideals`.
+
+For the [reduction to at most three systems on a punctured line](docs/COUNTING.md#what-remains-on-a-punctured-line), use `lake build ZilberPink.RationalCurves.ShortLists`. The residual finiteness conditions are open.
+
 ## Run the checks
 
 With [elan](https://github.com/leanprover/elan) installed, start at the repository root. Lean [4.30.0](lean-toolchain) and [Mathlib](lakefile.toml) are pinned.

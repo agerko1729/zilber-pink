@@ -1,6 +1,13 @@
+import ZilberPink.ModularCurves.ComplexHeight
+import ZilberPink.PlaneCurves.Parametrization
+import ZilberPink.PlaneCurves.Remaining
+import ZilberPink.PlaneCurves.TwoMatches
+import ZilberPink.RationalCurves.Example
+import ZilberPink.RationalCurves.Ideals
+import ZilberPink.RationalCurves.Parameters
+import ZilberPink.RationalCurves.ShortLists
 import ZilberPink.BoundaryCount.Images
 import ZilberPink.PointBounds.Comparison
-import ZilberPink.PointBounds.Pairs
 import ZilberPink.AAEAnalytic
 import ZilberPink.AAEIntrinsic
 import ZilberPink.AAFDual
@@ -109,7 +116,6 @@ import ZilberPink.BoundaryProductLevel
 import ZilberPink.BraidTwistExample
 import ZilberPink.CFGraph
 import ZilberPink.CFPower
-import ZilberPink.CMIndexPeriods
 import ZilberPink.CauchyJetFixed
 import ZilberPink.CauchyJetNatural
 import ZilberPink.CauchyJetRelabel
@@ -155,7 +161,6 @@ import ZilberPink.FrozenPowerElliptic
 import ZilberPink.FrozenPowerRelative
 import ZilberPink.GateTransportSuffices
 import ZilberPink.GaugePolynomialTarget
-import ZilberPink.GaugeRigidityFactor
 import ZilberPink.GenericFiberApplications
 import ZilberPink.GramFieldGate
 import ZilberPink.GramLeakCriterion
@@ -254,7 +259,6 @@ import ZilberPink.RelativeLineBetti
 import ZilberPink.RelativeRootDistance
 import ZilberPink.RelativeTailGaussian
 import ZilberPink.RestrictedLevelAffine
-import ZilberPink.RestrictedLevelFree
 import ZilberPink.ReturnTraceMoving
 import ZilberPink.RiemannCurveChange
 import ZilberPink.RiemannMonodromyCriterion

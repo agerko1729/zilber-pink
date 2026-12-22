@@ -7,3 +7,10 @@
 /main.fdb_latexmk
 /main.synctex.gz
 /main.xdv
+
+# Local experiments and build logs
+/tmp/
+/lean/tmp/
+/lean/*.log
+.DS_Store
+Thumbs.db

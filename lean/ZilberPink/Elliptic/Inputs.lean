@@ -21,7 +21,7 @@ theorem exp_le_two_pow (n : ℕ) : Real.exp n ≤ (2:ℝ)^(2*n) := by
     (Nat.cast_nonneg (α:=ℝ) n)]
 
 private theorem scaled_of_height {t : K} {n : ℕ} (hd : Module.finrank ℚ K ≤ n)
-    (ht : absoluteHeight t ≤ n) : Scaled t (4*n^2) := by
+    (ht : absoluteHeight t ≤ n) : RatioLog.Scaled t (4*n^2) := by
   have hp : (0:ℝ) < Module.finrank ℚ K := by exact_mod_cast Module.finrank_pos (R:=ℚ) (M:=K)
   have hl : Height.logHeight₁ t ≤ (n^2:ℕ) := by
     rw [Nat.cast_pow,pow_two]
@@ -36,7 +36,7 @@ private theorem scaled_of_height {t : K} {n : ℕ} (hd : Module.finrank ℚ K �
   exact mul_le_mul hc ((HeightBox.norm_embedding_le_mulHeight₁ σ t).trans he) (norm_nonneg _) (by positivity)
 
 omit [NumberField K] in
-private theorem common_denominator {m : ℕ} (L : List K) (h : ∀ x ∈ L, Scaled x m) :
+private theorem common_denominator {m : ℕ} (L : List K) (h : ∀ x ∈ L, RatioLog.Scaled x m) :
     ∃ a : ℕ, 0 < a ∧ a ≤ 2^(L.length*m) ∧ ∀ x ∈ L, Sized ((a:K)*x) (L.length*m) := by
   induction L with
   | nil => exact ⟨1,by decide,by simp,by simp⟩
@@ -61,7 +61,7 @@ theorem RayInput.Cleared.mono {T : RayInput K} {a m n : ℕ} (h : T.Cleared a m)
 
 omit [NumberField K] in
 private theorem clear_inputs (X Y G U V H s : K) (c d : ℤ) {m : ℕ} (hm : 1 ≤ m)
-    (h : ∀ x ∈ [X,Y,G,U,V,H,s], Scaled x m) (hc : |c| ≤ 2^m) (hd : |d| ≤ 2^m) :
+    (h : ∀ x ∈ [X,Y,G,U,V,H,s], RatioLog.Scaled x m) (hc : |c| ≤ 2^m) (hd : |d| ≤ 2^m) :
     let T : RayInput K := ⟨⟨X,Y,-G/2⟩,⟨U,V,-H/2⟩,s*d,s*c⟩
     ∃ a : ℕ, T.Cleared a (16*m) := by
   intro T
@@ -107,7 +107,7 @@ theorem clear_arithmetic_model {D E : Curve} {u v : ℂ} {A : MatZ} {n : ℕ}
   obtain ⟨H,hH,hH'⟩ := h E.G (by simp)
   obtain ⟨s,hs,hs'⟩ := h (D.speed E A) (by simp)
   let T : RayInput K := ⟨⟨X,Y,-G/2⟩,⟨U,V,-H/2⟩,s*A 1 1,s*A 1 0⟩
-  have hh : ∀ x ∈ [X,Y,G,U,V,H,s], Scaled x (4*n^2) := by
+  have hh : ∀ x ∈ [X,Y,G,U,V,H,s], RatioLog.Scaled x (4*n^2) := by
     intro x hx
     apply scaled_of_height hd
     simp only [List.mem_cons,List.not_mem_nil,or_false] at hx

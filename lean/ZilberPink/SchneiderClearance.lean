@@ -4,13 +4,13 @@ import ZilberPink.SchneiderDiskEstimate
 /-! Clearing the poles of the elliptic function on expanding disks.
 The denominator stays quantitatively nonzero on a fixed disk around zero. -/
 
-namespace ZilberPink.Schneider.Curve
+namespace ZilberPink.Schneider.Scaled
 
 open Filter RatioLog CauchyJet
 open scoped Topology
 noncomputable section
 
-variable (D : Curve) {u β : ℂ}
+variable (D : Scaled) {u β : ℂ}
 
 theorem exists_clearance_off (hu : u ∉ D.L.lattice) (β : ℂ) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∀ᶠ S : ℕ in atTop, ∃ f g : ℂ → ℂ,
@@ -91,6 +91,31 @@ theorem exists_clearance (hu : u ∉ D.L.lattice) (hb : β ∈ D.L.lattice) :
   have hk : u+β*(i:ℂ) ∉ D.L.lattice := fun h => hu (by simpa using D.L.lattice.sub_mem h hi)
   have hc : ContinuousAt (fun z : ℂ => u+β*z) i := by fun_prop
   exact (hc.eventually (D.L.isClosed_lattice.isOpen_compl.eventually_mem hk)).mono he
+
+end
+end ZilberPink.Schneider.Scaled
+
+namespace ZilberPink.Schneider.Curve
+
+open Filter RatioLog CauchyJet
+open scoped Topology
+noncomputable section
+
+variable (D : Curve) {u β : ℂ}
+
+theorem exists_clearance_off (hu : u ∉ D.L.lattice) (β : ℂ) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ∀ᶠ S : ℕ in atTop, ∃ f g : ℂ → ℂ,
+      DiskBound f (16*S) (b (S^4)) ∧ DiskBound g (16*S) (b (S^4)) ∧
+      (∀ z : ℂ, u+β*z ∉ D.L.lattice → f z = D.line u β z * g z) ∧
+      ∀ z : ℂ, ‖z‖ ≤ ρ → 1 ≤ b (S^4) * ‖g z‖ :=
+  D.scaled.exists_clearance_off hu β
+
+theorem exists_clearance (hu : u ∉ D.L.lattice) (hb : β ∈ D.L.lattice) :
+    ∃ ρ : ℝ, 0 < ρ ∧ ∀ᶠ S : ℕ in atTop, ∃ f g : ℂ → ℂ,
+      DiskBound f (16*S) (b (S^4)) ∧ DiskBound g (16*S) (b (S^4)) ∧
+      (∀ i : ℕ, i < S → ∀ᶠ z in 𝓝 (i:ℂ), f z = D.line u β z * g z) ∧
+      ∀ z : ℂ, ‖z‖ ≤ ρ → 1 ≤ b (S^4) * ‖g z‖ :=
+  D.scaled.exists_clearance hu hb
 
 end
 end ZilberPink.Schneider.Curve

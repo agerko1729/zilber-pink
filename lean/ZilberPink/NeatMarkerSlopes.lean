@@ -11,7 +11,7 @@ noncomputable section
 
 def slope (s : ℂ) := (Patch.pick (lam s)).value (lam s)
 
-private theorem attainable {w : ℂ} (hw : w ≠ 0) : ∃ s, lam s = w := by
+theorem attainable {w : ℂ} (hw : w ≠ 0) : ∃ s, lam s = w := by
   obtain ⟨x,hx⟩ := IsAlgClosed.exists_pow_nat_eq w (by decide : 0 < 2)
   obtain ⟨y,hy⟩ := IsAlgClosed.exists_pow_nat_eq (1-w) (by decide : 0 < 2)
   have hn : 1 + y ≠ 0 := by

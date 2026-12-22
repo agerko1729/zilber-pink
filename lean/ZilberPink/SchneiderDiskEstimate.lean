@@ -23,9 +23,9 @@ theorem bound_products (B : ℝ) (c : ℕ) : ∀ᶠ n : ℕ in atTop, ∃ k : �
     _ ≤ n*n^3 := Nat.mul_le_mul_right _ hN
     _ = n^4 := by ring
 
-namespace Curve
+namespace Scaled
 
-variable (D : Curve) {s : Finset ℂ} {t : ℂ} {k : ℕ}
+variable (D : Scaled) {s : Finset ℂ} {t : ℂ} {k : ℕ}
 
 theorem numerator_le (hs : ∀ a ∈ s, ‖t-a‖ ≤ b k) (hw : ‖D.w^2‖ ≤ b k)
     (ht : ‖D.xFn t‖ ≤ b k ∨ ∃ a ∈ s, a ∈ D.L.lattice ∧ ‖D.pole a t‖ ≤ b k) :
@@ -60,6 +60,21 @@ theorem exists_center_gap {u : ℂ} (hu : u ∉ D.L.lattice) (β : ℂ) :
   have hf := norm_sub_le (u+β*z-a) (β*z)
   rw [show u+β*z-a-β*z = u-a by ring] at hf
   linarith
+
+end Scaled
+
+namespace Curve
+
+variable (D : Curve) {s : Finset ℂ} {t : ℂ} {k : ℕ}
+
+theorem numerator_le (hs : ∀ a ∈ s, ‖t-a‖ ≤ b k) (hw : ‖D.w^2‖ ≤ b k)
+    (ht : ‖D.xFn t‖ ≤ b k ∨ ∃ a ∈ s, a ∈ D.L.lattice ∧ ‖D.pole a t‖ ≤ b k) :
+    ‖D.numerator s t‖ ≤ b (k*(1+2*s.card)) :=
+  D.scaled.numerator_le hs hw ht
+
+theorem exists_center_gap {u : ℂ} (hu : u ∉ D.L.lattice) (β : ℂ) :
+    ∃ ρ δ : ℝ, 0 < ρ ∧ 0 < δ ∧ ∀ z : ℂ, ‖z‖ ≤ ρ → ∀ a ∈ D.L.lattice, δ ≤ ‖u+β*z-a‖ :=
+  D.scaled.exists_center_gap hu β
 
 end Curve
 end

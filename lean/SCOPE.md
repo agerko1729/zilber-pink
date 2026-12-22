@@ -2,11 +2,17 @@
 
 **The general claim is conditional.** Start with [the formal conjecture and its exact open estimate](THEOREM.md). The [modular guide](docs/MODULAR.md) describes the algebraic models, special subvarieties and boundary cases. See [arithmetic curves](docs/COVERS.md) for the precise scope of finite-cover realization, [height comparison](docs/HEIGHT.md#exact-scope-of-the-height-comparison) for the remaining arithmetic bound, and [normal crossings](docs/QUOTIENT.md#bounded-classes-at-arbitrary-crossings) for the scope of the bounded-class theorem.
 
+## Status and examples
+
 **[An equivalent estimate at one fiber](docs/PROJECTORS.md)** asks for a single denominator bound per moving system. At every point a rational projector with that bound must certify an upper bound for the Hodge orbit dimension within the dimension of the base. Lean constructs exact projectors at every point. The uniform estimate allowing this error remains open.
 
-[Finiteness of optima for curves in all Legendre powers](docs/CM.md#two-disjoint-matches-on-a-surface) now reduces to two tests on algebraic points of curves defined over the algebraic numbers, in the third and fourth powers. Both tests are open in Lean.
+The [rational parameter theorem](docs/RATIONAL-CURVES.md) gives the full proper-map conclusion for sums of elliptic variations on arbitrary punctured complex lines. For curves in Legendre powers, the [remaining two tests](ZilberPink/PlaneCurves/Remaining.lean) concern ordinary Hecke matches at algebraic points of arithmetic curves in the third and fourth powers. They exclude rationally parametrized pair projections and certain further cases. Both tests remain open in Lean.
 
-**Unconditional results** include [arithmeticity of special subvarieties for moving factors of rank at most three on arithmetic affine principal opens](docs/SPECTRA.md#arithmetic-special-subvarieties-in-small-moving-factors) and [ordinary trace integrality for rational three-dimensional monodromy ideals](docs/SPECTRA.md#ordinary-conjugate-spectra-for-permuted-three-dimensional-ideals). With the indicated site or compactness hypotheses, the [denominator of the full Lie projector and Hodge height bound one another polynomially](docs/PROJECTORS.md#comparing-the-denominator-with-hodge-height). A [test on $2(d+1)$ Legendre factors](docs/POINTS.md#how-many-summands-suffice-for-finiteness) is equivalent to finiteness of optima for the pointwise elliptic systems of period rank at most $d$. That test remains open in general.
+For the [weight-zero projector estimate on a line](docs/RATIONAL-CURVES.md#weight-zero-and-the-open-estimate), Lean proves the desired uniform bound for moving rank-three summands with split reference lattices. Either neatness or unipotent generation of monodromy suffices. On a punctured line the [result on monodromy ideals](docs/RATIONAL-CURVES.md#variations-of-arbitrary-rank) applies to a single variation of any rank and weight at the neat levels of the conjecture if each simple complex ideal of moving monodromy is rational and three-dimensional. The [rank-two result](docs/RATIONAL-CURVES.md#higher-dimensional-bases) also covers arbitrary stationary parts on unirational bases of joint period dimension at most one.
+
+**Unconditional results** include [arithmeticity of special subvarieties for moving factors of rank at most three on arithmetic affine principal opens](docs/SPECTRA.md#arithmetic-special-subvarieties-in-small-moving-factors) and [ordinary trace integrality for rational three-dimensional monodromy ideals](docs/SPECTRA.md#ordinary-conjugate-spectra-for-permuted-three-dimensional-ideals). On every smooth base, the [full Lie projector denominator and intrinsic Hodge height](docs/PROJECTOR-HEIGHT.md) bound one another polynomially. A [test on $2(d+1)$ Legendre factors](docs/POINTS.md#how-many-summands-suffice-for-finiteness) is equivalent to finiteness of optima for the pointwise elliptic systems of period rank at most $d$. That test remains open in general.
+
+## Equivalent tests and sufficient conditions
 
 **[An open estimate on two fibers](docs/POINTS.md#two-fibers-suffice-for-the-open-growth-tests)** is equivalent to the analytic conjecture. Take any of the specified moving weight-zero systems on a complex principal open $B$ of dimension $d$. In every Zariski dense subset of $B$, find $x,y$ satisfying
 
@@ -30,6 +36,8 @@ Here $a$ denotes the Hodge orbit dimension for the joint fiber, the first fiber,
 
 Lean proves [finiteness at each fixed intrinsic Hodge height](docs/HEIGHT.md#bounded-height-on-smooth-bases) on every smooth irreducible base in the model. Two [equivalent open estimates](docs/HEIGHT.md#two-equivalent-open-estimates) ask for a height-independent degree bound in the point test or a height bound restricted to optimal singletons with fixed factors allowed. The arithmetic test reduces to [countably many assertions](docs/PROJECTIONS.md#rational-bases-and-finitely-many-variations-per-rank).
 
+## Analytic and integral formulations
+
 The [analytic formulation](ZilberPink/AnalyticZilberPink.lean) uses reduced locally ringed spaces on the period closures as well as an integral local system. It is equivalent to the integral conjecture. [Worked elliptic examples](docs/EXAMPLES.md) include a [rank-four system](ZilberPink/LegendreLiouville.lean) with a nonempty atypical locus satisfying the finite-union assertion. [Algebraicity of quadratic Legendre parameters](ZilberPink/LegendreAlgebraicity.lean) gives the result for every transcendental slope in that family. [Arithmetic examples](docs/CM.md) include the shifted pair $t,t-1$, the pair $t,(2t-1)/(t+1)$ and a family specified by two equations in the modular invariants.
 
 The [integral conjecture](ZilberPink/IntegralZilberPink.lean) uses a [sheaf of free integral lattices](docs/SHEAVES.md) and a filtration on its complexified stalks. It is equivalent to the [coordinate statement](ZilberPink/ZilberPinkConjecture.lean). One [equivalent open problem](docs/NONDENSITY.md) is a codimension bound on a nonempty open of each generically immersive base. The bound tests the case of full monodromy Lie algebra in weight zero and keeps possible interactions with constant Hodge structures.
@@ -43,6 +51,8 @@ In the [jet criterion](ZilberPink/HorizontalJetConclusion.lean), [an order-one t
 The [measured-volume criterion](ZilberPink/MeasuredPowerCriterion.lean) derives the [intrinsic height estimate](docs/HEIGHT.md#height-bounds-from-measured-polynomial-lattices) from controlled growth of the measurement scale. Compact inputs need only the interior estimates. In general one also needs the stated affine and volume estimates near the boundary.
 
 The [short guide](docs/POWERS.md) traces the finite-union conjecture from its Lean statement back to the open hypotheses. A test of arithmetic finiteness on ordinary powers suffices for the optimality step.
+
+## The arithmetic route
 
 A [sharper comparison criterion](ZilberPink/PeriodFactorComparison.lean) only needs the arithmetic realization in period dimension one on [curves with nonconstant period](docs/CURVES.md#finiteness-tested-on-one-curve). Estimates on powers of that same realization are essential.
 
@@ -61,6 +71,8 @@ One can [test numerical finiteness after a regular surjection](docs/POWERS.md#nu
 The [height guide](docs/HEIGHT.md) reduces the intrinsic-height estimate to arithmetic tests in a fixed degree. The [punctured-disk theorem](docs/QUOTIENT.md#period-limits-and-local-monodromy) proves extension for finite monodromy and escape from compact sets for infinite-order monodromy.
 
 See the [jet tests](docs/JETS.md) for the rank equivalence and the dyadic lattice calculation. The [boundary guide](docs/SECTORS.md) covers descent from arithmetic competitors, polynomial growth in a sector marking and the remaining affine comparison hypothesis. [Hodge and period geometry](ZilberPink/AnalyticZilberPinkReduction.lean) holds on all smooth bases in the coordinate model.
+
+## Guide to the manuscript
 
 Section numbers refer to the [manuscript](../integral-zilber-pink.pdf). The [review](../REVIEW.md) and Appendix B give the sources of the mathematical arguments.
 

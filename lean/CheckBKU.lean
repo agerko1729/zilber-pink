@@ -1,15 +1,16 @@
-import ZilberPink.PointBounds.Elliptic
+import ZilberPink.RationalCurves.ShortLists
+import ZilberPink.RationalCurves.Ideals
+import ZilberPink.RationalCurves.Example
+import ZilberPink.RationalCurves.Parameters
+import ZilberPink.PlaneCurves.Remaining
+import ZilberPink.ModularCurves.ComplexHeight
 import ZilberPink.BoundaryCount.Images
 import ZilberPink.PointBounds.Comparison
-import ZilberPink.PointBounds.Pairs
 import ZilberPink.CommonPole
 import ZilberPink.BKUNonfilling
-import ZilberPink.BKUMain
 import ZilberPink.BKUAlgebraicCases
-import ZilberPink.BKUPowerObstruction
 import ZilberPink.GenericFiberApplications
 import ZilberPink.OrbitComparisonHorizontal
-import ZilberPink.Elliptic.Consequences
 
 /-!
 # The statement, the remaining hypothesis and proved cases
@@ -81,17 +82,109 @@ open ZilberPink ZilberPink.Coordinates
 #check Legendre.IsogenyHeight.ellipticSum_finite_of_patches_boundary
 #check Legendre.IsogenyHeight.exists_matchIndex_three
 
--- Polynomial modular invariants allow arbitrary constant coordinates.
-#print ZilberPink.IncidenceCount.weightedCoordinates
-#print ZilberPink.IncidenceCount.rationalDifferences
-#check ZilberPink.Legendre.ModularValuation.ArithmeticSlices.proper
-#check ZilberPink.Legendre.ModularValuation.ArithmeticSlices.projectors
-#check ZilberPink.Coordinates.BKU.polynomial_modular
-#print axioms ZilberPink.Coordinates.BKU.polynomial_modular
-#check ZilberPink.Coordinates.PairProjector.polynomial_modular
-#print axioms ZilberPink.Coordinates.PairProjector.polynomial_modular
-#check ZilberPink.IncidenceCount.finite_loss_parameters
-#check ZilberPink.Legendre.ModularValuation.FixedSlots.translated
+-- At one match, height and least determinant are bounded in terms of degree.
+#print IncidenceCount.ComplexRatio
+#print IncidenceCount.ComplexRatio.separate
+#print IncidenceCount.ComplexRatio.pair
+#print IncidenceCount.relatedJ
+#print Legendre.CM.Correspondence
+#check IncidenceCount.ComplexRatio.first_height
+#print axioms IncidenceCount.ComplexRatio.first_height
+#check IncidenceCount.ComplexRatio.polynomial_level
+#check IncidenceCount.ComplexRatio.finite_degree
+
+section
+open Legendre.ModularValuation
+#print RationalImage.TwoConditions
+#print RationalImage.TwoMatches
+#check RationalImage.finite_two_conditions
+#print axioms RationalImage.finite_two_conditions
+#check RationalImage.rational_curve
+#check RationalImage.rational_system
+#check RationalImage.rational_projectors
+#check RationalImage.rational_proper
+#print axioms RationalImage.rational_proper
+
+-- Neither residual finiteness test is proved here.
+#print HigherProjection
+#print HigherTriples
+#print HigherPairs
+#check curveFiniteness_iff_nonrational
+#print axioms curveFiniteness_iff_nonrational
+end
+
+-- No height, motion or algebraicity assumption on the punctured line.
+#print Variation.IsElliptic
+#check Legendre.ModularDescent.elliptic_line
+#check Legendre.ModularDescent.line_projectors
+#check BKU.elliptic_line
+#print axioms BKU.elliptic_line
+#check BKU.finite_elliptic_line_exceptions
+#print axioms BKU.finite_elliptic_line_exceptions
+
+-- Period dimension can be smaller than the dimension of the base.
+#check Variation.exists_period_line
+#check Variation.finite_of_period_lines
+#check Legendre.ModularDescent.elliptic_unirational
+#check Legendre.ModularDescent.rank_two_line
+#check Legendre.ModularDescent.rank_two_line_projectors
+#check Legendre.ModularDescent.represented_line_projectors
+#check BKU.rank_two_period_curve
+#print axioms BKU.rank_two_period_curve
+
+-- Actual integral variations with rational three-dimensional moving ideals.
+#print Variation.UnipotentGenerators
+#print Fuchsian.SpinSquare.Dimension.TernaryIdeals
+#check Fuchsian.SpinSquare.Dimension.TernaryIdeals.split_with_fixed
+#print NeatLevel
+#check AffineLine.unipotentGenerators_of_neat
+#check BKU.neat_ternary_ideals
+#print axioms BKU.neat_ternary_ideals
+#check BKU.unipotent_ternary_ideals
+#print axioms BKU.unipotent_ternary_ideals
+#check BKU.ternary_period_curve
+#print axioms BKU.ternary_period_curve
+
+-- The orbit bound is on monodromy of each moving summand. There is
+-- no lattice rank bound and no rationality test on individual ideals.
+#print Variation.monodromyOrbitRank
+#check Variation.MonodromySplit.rank_three_of_monodromy_one
+#check BKU.small_domains_line
+#print axioms BKU.small_domains_line
+#check BKU.small_domains_period_curve
+#print axioms BKU.small_domains_period_curve
+
+-- At the levels of the conjecture, the unresolved losses on a
+-- punctured line have witnesses on one, two or three selected systems.
+#check BKU.maximal_iff_finiteOptima_curve
+#print IrreducibleFactors.SimpleMoving
+#print PairProjector.large
+#print PairProjector.shortLoss
+#check PairProjector.line_iff_short
+#check BKU.neat_line_iff_short
+#print axioms BKU.neat_line_iff_short
+
+-- A weight-zero case of ComplexEstimate in dimension one.
+#print Fuchsian.SpinSquare.SplitTernary
+#check Fuchsian.SpinSquare.charts_of_split_lattice
+#check Fuchsian.SpinSquare.split_lattice_of_unipotents
+#check Fuchsian.SpinSquare.split_ternary_line
+#check PairProjector.split_ternary_principal
+#print axioms PairProjector.split_ternary_principal
+#check PairProjector.neat_ternary_principal
+#print axioms PairProjector.neat_ternary_principal
+#check PairProjector.unipotent_ternary_principal
+#print axioms PairProjector.unipotent_ternary_principal
+
+-- An eligible four-factor list realizes the perfect matching.
+#check Fuchsian.SpinSquare.elliptic_split
+#check PairProjector.realize_split_factors
+#check PairProjector.exists_split_matching
+#print axioms PairProjector.exists_split_matching
+
+#check Schneider.ExpPeriod.algebraic_discriminant_bound
+#check Schneider.Tate.finite_discriminant_bound
+#check Legendre.CM.singular_height_subpower
 #check ZilberPink.Legendre.ModularValuation.FixedSlots.two_moving
 #print axioms ZilberPink.Legendre.ModularValuation.FixedSlots.two_moving
 #check ZilberPink.Legendre.ModularValuation.FixedSlots.moving_iff
@@ -151,3 +244,5 @@ open ZilberPink ZilberPink.Coordinates
 #check ZilberPink.ConjugateCount.finite_elliptic_polynomial_height
 #print axioms ZilberPink.ConjugateCount.finite_elliptic_polynomial_height
 #check ZilberPink.ConjugateCount.finite_represented_polynomial_height
+#check ZilberPink.ConjugateCount.finite_elliptic_polynomial_height_complex
+#print axioms ZilberPink.ConjugateCount.finite_elliptic_polynomial_height_complex

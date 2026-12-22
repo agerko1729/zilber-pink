@@ -2,8 +2,18 @@
 
 Start with the [statement and open estimate](../THEOREM.md). The [scope review](../SCOPE.md) compares the Lean library with the [manuscript](../../main.tex). Each note links to the declarations it discusses. A conditional reduction is useful only if its hypotheses can be proved.
 
+## Elliptic variations and modular curves
+
+- [Two modular conditions for complex rational functions and the remaining tests for curves](RATIONAL-CURVES.md)
+- [Elliptic variations](RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line), [period curves on unirational bases](RATIONAL-CURVES.md#higher-dimensional-bases), [rank-three factors of weight zero](RATIONAL-CURVES.md#weight-zero-and-the-open-estimate)
+- [Variations of arbitrary rank with rational three-dimensional monodromy ideals at neat levels](RATIONAL-CURVES.md#variations-of-arbitrary-rank)
+- [Sums with one-dimensional moving domains and unrestricted rank](RATIONAL-CURVES.md#sums-with-one-dimensional-moving-domains)
+- [Discriminant estimates at finite places](FINITE-DISCRIMINANT.md)
+- [A simpler proof for polynomial invariants and the result with two moving factors](COMMON-POLE.md)
+
 ## Bounds for arbitrary variations
 
+- [Remaining finiteness tests on punctured lines at neat levels](COUNTING.md#what-remains-on-a-punctured-line)
 - [Global curve counts, arithmetic applications and a sharper test on pairs](COUNTING.md)
 - [Projector denominators, tensor height and finiteness below a cutoff](PROJECTOR-HEIGHT.md)
 
@@ -19,7 +29,6 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 - [Arithmetic envelopes](ENVELOPES.md), [interactions among summands](JOINT.md), [full period dimension and small domains](TORI.md)
 - [Arithmetic comparisons and counterexamples](ARITHMETIC.md), [detecting an orbit drop by derivatives](FIELD.md)
 - [Period curves](CURVES.md), [dominant correspondences and pullbacks](CORRESPONDENCES.md), [elliptic examples](EXAMPLES.md), [complex multiplication in the Legendre family](CM.md), [modular cases](MODULAR.md)
-- [Polynomial modular invariants, uniform denominators and fixed factors](COMMON-POLE.md)
 
 ## The arithmetic construction in §§2–7
 

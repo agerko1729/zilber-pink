@@ -13,17 +13,12 @@ noncomputable section
 
 open AffineLine Filter
 open scoped Topology Matrix.Norms.Frobenius
-variable {P : Finset ℂ} {V : Variation (model P) 3}
 
-open PathCover Infinitesimal.Equations.Filtered
-variable {z : Space P} {S : Set (RationalChange 3)}
+section Generators
 
-theorem omits_of_generators (hq : Isotropic (V.Q z)) (hg : Subgroup.closure S = V.monodromyGroup z)
-    (ht : ∀ g ∈ S, TraceSquare g.l) (w : punctured P) : OmitsDisks V w := by
-  obtain ⟨D,hD⟩ := exists_split_lattice V hq hg ht
-  exact omits_of_lattice D hD w
+variable {B : ModelObj} {V : Variation B.M 3} {z : B.X} {S : Set (RationalChange 3)}
 
-theorem isotropic_of_monodromy {g : RationalChange 3} (hg : g ∈ V.monodromyGroup z)
+theorem isotropic_of_generator {g : RationalChange 3} (hg : g ∈ V.monodromyGroup z)
     (h : ProjectiveUnipotent g.l) (hn : twist g.l ≠ 1) : Isotropic (V.Q z) := by
   apply isotropic_of_unipotent (A:=twistChange g) _ h hn
   intro v u
@@ -36,12 +31,18 @@ theorem isotropic_of_monodromy {g : RationalChange 3} (hg : g ∈ V.monodromyGro
   obtain ⟨γ,rfl⟩ := hg
   exact V.transportChange_isometry γ v u
 
-theorem omits_of_projective_unipotents (hg : Subgroup.closure S = V.monodromyGroup z)
-    (ht : ∀ g ∈ S, ProjectiveUnipotent g.l) (w : punctured P) : OmitsDisks V w := by
+/-- Positive period rules out scalar monodromy. A nontrivial projective
+unipotent supplies a rational isotropic vector, and the trace condition
+on every generator supplies an invariant integral lattice. -/
+theorem split_lattice_of_unipotents (hp : 0 < V.data.p (whole B.X))
+    (hg : Subgroup.closure S = V.monodromyGroup z)
+    (ht : ∀ g ∈ S, ProjectiveUnipotent g.l) :
+    ∃ D : V.ReferenceLattice z, SplitForm (D.e.pushPairing D.Q) := by
   by_cases h : ∃ g ∈ S, twist g.l ≠ 1
   · obtain ⟨g,hs,hn⟩ := h
     have hi : g ∈ V.monodromyGroup z := hg ▸ Subgroup.subset_closure hs
-    exact omits_of_generators (isotropic_of_monodromy hi (ht g hs) hn) hg (fun b hb => (ht b hb).traceSquare) w
+    exact exists_split_lattice V (isotropic_of_generator (B:=B) hi (ht g hs) hn) hg
+      (fun b hb => (ht b hb).traceSquare)
   push Not at h
   have hk : V.monodromyGroup z ≤ twistChange.ker := by
     rw [←hg]
@@ -59,7 +60,30 @@ theorem omits_of_projective_unipotents (hg : Subgroup.closure S = V.monodromyGro
     · left;simpa [twist,he] using hm
     right
     simpa [twist,he] using congrArg Neg.neg hm
-  exact EllipticMotion.of_period_zero (V.period_eq_zero_of_finite_monodromy_smooth (smooth P) hf)
+  exact (hp.ne' (V.period_eq_zero_of_finite_monodromy_smooth B.smooth hf)).elim
+
+end Generators
+
+variable {P : Finset ℂ} {V : Variation (model P) 3}
+
+open PathCover Infinitesimal.Equations.Filtered
+variable {z : Space P} {S : Set (RationalChange 3)}
+
+theorem omits_of_generators (hq : Isotropic (V.Q z)) (hg : Subgroup.closure S = V.monodromyGroup z)
+    (ht : ∀ g ∈ S, TraceSquare g.l) (w : punctured P) : OmitsDisks V w := by
+  obtain ⟨D,hD⟩ := exists_split_lattice V hq hg ht
+  exact omits_of_lattice D hD w
+
+theorem isotropic_of_monodromy {g : RationalChange 3} (hg : g ∈ V.monodromyGroup z)
+    (h : ProjectiveUnipotent g.l) (hn : twist g.l ≠ 1) : Isotropic (V.Q z) :=
+  isotropic_of_generator (B:=ClosedFamily.plane P) hg h hn
+
+theorem omits_of_projective_unipotents (hg : Subgroup.closure S = V.monodromyGroup z)
+    (ht : ∀ g ∈ S, ProjectiveUnipotent g.l) (w : punctured P) : OmitsDisks V w := by
+  by_cases hp : 0 < V.data.p (whole (Space P))
+  · obtain ⟨D,hD⟩ := split_lattice_of_unipotents (B:=ClosedFamily.plane P) hp hg ht
+    exact omits_of_lattice D hD w
+  exact EllipticMotion.of_period_zero (le_antisymm (le_of_not_gt hp) (Int.natCast_nonneg _))
 
 end
 end ZilberPink.Fuchsian.SpinSquare
