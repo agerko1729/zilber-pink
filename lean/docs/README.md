@@ -2,6 +2,11 @@
 
 Start with the [statement and open estimate](../THEOREM.md). The [scope review](../SCOPE.md) compares the Lean library with the [manuscript](../../main.tex). Each note links to the declarations it discusses. A conditional reduction is useful only if its hypotheses can be proved.
 
+## Bounds for arbitrary variations
+
+- [Global curve counts, arithmetic applications and a sharper test on pairs](COUNTING.md)
+- [Projector denominators, tensor height and finiteness below a cutoff](PROJECTOR-HEIGHT.md)
+
 ## The atypical locus
 
 - [Integral lattices and filtrations](SHEAVES.md), [period images and levels](QUOTIENT.md), [local dimension in §9](GEOMETRY.md), [algebraicity of closed sets](ALGEBRAICITY.md)
@@ -14,6 +19,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 - [Arithmetic envelopes](ENVELOPES.md), [interactions among summands](JOINT.md), [full period dimension and small domains](TORI.md)
 - [Arithmetic comparisons and counterexamples](ARITHMETIC.md), [detecting an orbit drop by derivatives](FIELD.md)
 - [Period curves](CURVES.md), [dominant correspondences and pullbacks](CORRESPONDENCES.md), [elliptic examples](EXAMPLES.md), [complex multiplication in the Legendre family](CM.md), [modular cases](MODULAR.md)
+- [Polynomial modular invariants, uniform denominators and fixed factors](COMMON-POLE.md)
 
 ## The arithmetic construction in §§2–7
 
@@ -25,6 +31,6 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 ## Finiteness in §8
 
 - [Graph comparisons and their limitations](COMPARISON.md), [period comparison](PERIOD.md), [affine equations](AFFINE.md)
-- [Heights](HEIGHT.md), [invariant tensors](TENSORS.md), [jets](JETS.md), [samples at the boundary](SECTORS.md)
+- [Arithmetic height comparisons](HEIGHT.md), [invariant tensors](TENSORS.md), [jets](JETS.md), [samples at the boundary](SECTORS.md)
 
 [Check the types and replay the library](../README.md#run-the-checks).

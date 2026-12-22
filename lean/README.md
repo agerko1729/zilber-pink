@@ -18,11 +18,10 @@ lake exe cache get
 lake build ZilberPink.BKUStatement
 ```
 
-That target builds only the statement and its dependencies. To inspect the main implications, run the following from `lean/`.
+To build just the main equivalence and its dependencies, run `lake build ZilberPink.BKUMain` from `lean/`. To print the definitions, proved implications and selected special cases, run the following command there. It builds the imports of the inspection script first.
 
 ```sh
-lake build ZilberPink.BKUMain ZilberPink.BKUAlgebraicCases ZilberPink.BKUPowerObstruction ZilberPink.BKUNonfilling
-lake env lean -DwarningAsError=true CheckBKU.lean
+lake lean CheckBKU.lean -- -DwarningAsError=true
 ```
 
 To verify everything, allow several hours for a clean build.

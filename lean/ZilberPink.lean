@@ -1,3 +1,6 @@
+import ZilberPink.BoundaryCount.Images
+import ZilberPink.PointBounds.Comparison
+import ZilberPink.PointBounds.Pairs
 import ZilberPink.AAEAnalytic
 import ZilberPink.AAEIntrinsic
 import ZilberPink.AAFDual
@@ -46,7 +49,6 @@ import ZilberPink.AffineObstruction
 import ZilberPink.AlgebraicLocalRatios
 import ZilberPink.AnalyticFiberField
 import ZilberPink.AndreDilation
-import ZilberPink.AndreModular
 import ZilberPink.AndrePeriodPullback
 import ZilberPink.ArbitraryCoordinates
 import ZilberPink.ArithmeticLineRectangles
@@ -69,11 +71,9 @@ import ZilberPink.BKUAnchorSimpleGroups
 import ZilberPink.BKUAnchorStrata
 import ZilberPink.BKUAnchorTupleOptimal
 import ZilberPink.BKUBalanceOptimal
-import ZilberPink.BKUBalancePeriod
 import ZilberPink.BKUBalanceTernary
 import ZilberPink.BKUBranchCriterion
 import ZilberPink.BKUBranchProducts
-import ZilberPink.BKUConstantGainBound
 import ZilberPink.BKUConstantGainExample
 import ZilberPink.BKUConstantGainSites
 import ZilberPink.BKUConstantGainSquare
@@ -109,7 +109,6 @@ import ZilberPink.BoundaryProductLevel
 import ZilberPink.BraidTwistExample
 import ZilberPink.CFGraph
 import ZilberPink.CFPower
-import ZilberPink.CMIndexClasses
 import ZilberPink.CMIndexPeriods
 import ZilberPink.CauchyJetFixed
 import ZilberPink.CauchyJetNatural
@@ -120,6 +119,7 @@ import ZilberPink.ClosedFamilyContinuityProjection
 import ZilberPink.CommonGeometryConclusion
 import ZilberPink.ComparisonMovingWitnesses
 import ZilberPink.ComparisonPullbackTests
+import ZilberPink.CommonPole
 import ZilberPink.ConstantPacketReturns
 import ZilberPink.CountableFlagOrbits
 import ZilberPink.CoverReturnProbes
@@ -139,7 +139,6 @@ import ZilberPink.DominantNoCover
 import ZilberPink.DriftLieJacobian
 import ZilberPink.DyadicIndexSpecial
 import ZilberPink.DyadicPullDegree
-import ZilberPink.Elliptic.Consequences
 import ZilberPink.EllipticDyadicAdjoint
 import ZilberPink.Energy
 import ZilberPink.EulerDistinction
@@ -184,7 +183,6 @@ import ZilberPink.InertProbes
 import ZilberPink.InfinitesimalChartKernel
 import ZilberPink.InfinitesimalMonodromy
 import ZilberPink.InfinitesimalVariation
-import ZilberPink.IsogenyHeightField
 import ZilberPink.JointDominanceTargets
 import ZilberPink.KillingJetCenter
 import ZilberPink.KummerProbes
@@ -246,7 +244,6 @@ import ZilberPink.RHConnection
 import ZilberPink.RTGraded
 import ZilberPink.RationalAdvanceCompact
 import ZilberPink.RationalAdvanceFixed
-import ZilberPink.RationalAdvanceMax
 import ZilberPink.RationalAdvancePoints
 import ZilberPink.RationalPointDescent
 import ZilberPink.ReachableReturns

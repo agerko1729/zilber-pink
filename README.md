@@ -11,25 +11,31 @@
 | Start here | What to check |
 | --- | --- |
 | [Mathematical status](lean/THEOREM.md) | Exact statement, open estimate and unconditional cases |
+| [Curve counts](lean/docs/COUNTING.md) · [Heights and finiteness](lean/docs/PROJECTOR-HEIGHT.md) | Global counting estimates and what they leave open |
 | [Theorem types](lean/CheckBKU.lean) | The hypotheses in Lean, including a stronger premise that Lean refutes |
 | [Build instructions](lean/README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml) | Axiom audit and fresh kernel replay |
 | [Guide by topic](lean/docs/README.md) | Proofs, examples, obstructions and links to manuscript sections |
 
-Lean proves a [polynomial bound on the least elliptic match index](lean/docs/ELLIPTIC.md) and height comparison on powers of integral elliptic sums. The bound depends on arithmetic cost. A separate [comparison at one generic fiber](lean/docs/GENERIC.md) gives unconditional finiteness cases on complex bases.
+### What Lean proves
 
-Other proved cases include [low-rank and full-period cases](lean/ZilberPink/BKUCases.lean), [arithmetic descent at full period dimension, including critical points](lean/docs/TORI.md#full-period-dimension-in-arbitrary-rank) and [finiteness of the globally maximal atypical members dominant over both punctured lines at a proper period level](lean/ZilberPink/BKUProjected.lean). The [arithmetic counterexamples](lean/docs/ARITHMETIC.md#two-counterexamples) explain why a comparison for all stable systems cannot finish the proof.
+* **[Period curves](lean/docs/COUNTING.md).** On the entire curve, count points where the Hodge orbit dimension drops by at least two and a rational projector of denominator at most $N$ certifies the drop. The count is $O_\varepsilon(N^\varepsilon)$ for every $\varepsilon>0$. With a proper period map and an admissible level, the same estimate counts **all** atypical subvarieties, including the singularity clause, by full projector denominator or intrinsic tensor height.
+* **[Every base dimension](lean/docs/PROJECTOR-HEIGHT.md).** Intrinsic tensor height and the full projector denominator bound one another polynomially. Below each fixed cutoff there are only finitely many special subvarieties.
+* **[Elliptic sums](lean/docs/COUNTING.md#elliptic-sums-on-curves).** On a smooth curve with a model stable over the algebraic numbers, a fixed sum of integral elliptic variations has only finitely many numerically atypical algebraic points with $h(x)\le C d(x)^k$, for any fixed $C,k$. Here $h$ is absolute logarithmic projective height and $d$ is the degree of the point. The degree is unrestricted.
+* **[Polynomial modular invariants](lean/docs/COMMON-POLE.md).** Lean proves the uniform projector bound and finiteness of maximal atypical subvarieties for a class including all monic rational polynomials of positive degree in a common parameter, with arbitrary complex constants. The locus statement applies at admissible arithmetic levels with a proper period map. The guide also treats complex translations and curves with at most two varying invariants.
 
-## What the claim depends on
+[Further cases and limitations](lean/THEOREM.md) include [counterexamples](lean/docs/ARITHMETIC.md#two-counterexamples) to a stronger arithmetic premise.
+
+## Dependencies of the manuscript
 
 Theorem 1.1 assumes the comparison results used from three OpenAI preprints at the [pinned revision](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676). The manuscript does not establish those results independently. In particular, the trace comparison in Lemma 2.2 and the filtered descent test in Lemma 5.4 are proposed extensions that also need independent checking. There is no claim of an unconditional or formally verified solution, effectivity, or priority.
 
-## Where to start
+## Reading the manuscript
 
 - §1 states the conjecture and explains the dependencies. Appendix B links each principal input to the cited source.
 - §§2–7 construct an arithmetic system whose restriction contains the Lie algebra of connected monodromy. Proposition 7.1 states exactly which inclusion is needed.
 - Readers interested in the finiteness deduction can start with Proposition 7.1 and the comparison hypothesis of Theorem 8.1, then read §§8–9. The last argument is in §9.3.
 
-## Build
+## Building the manuscript
 
 The ZIP contains the same standalone `main.tex` as this repository. The bibliography is inline. No other project files or shell escape are required. A TeX Live build command is
 
