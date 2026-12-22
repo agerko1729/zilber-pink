@@ -1,8 +1,6 @@
 # Integral lattices and analytic period spaces
 
-**[Two singleton criteria](POINTS.md).** On complex affine opens the library’s analytic conjecture is equivalent to finiteness of maximal atypical singletons for embedded weight-one systems. On rational affine opens finiteness of optimal singletons suffices for all complex closed inputs on arithmetic bases. A separate [pointwise matching hypothesis](../ZilberPink/PointRealizationTest.lean) would extend the rational result to general complex bases. The singleton estimates and the matching hypothesis remain open.
-
-**An open point test equivalent to the library’s analytic conjecture.** [Closed period embeddings in weight one](EMBEDDED.md) suffice for universal analytic finiteness. The test asks for one nonzero polynomial per system, independent of any height cutoff. The proof allows arbitrary integer Hodge indices. Lean also proves that universal finiteness for all supplied algebraic period factorizations is equivalent to analytic finiteness, without assuming existence of such a factorization for each system.
+Related formulations use [closed period embeddings](EMBEDDED.md) or [singletons](POINTS.md). The proposed extension from rational to complex bases by [pointwise matching](../ZilberPink/PointRealizationTest.lean) remains open.
 
 Start with [IntegralZilberPink](../ZilberPink/IntegralZilberPink.lean). The conjecture is a proposition. The proofs establish [equivalent statements and unconditional special cases](NONDENSITY.md). **The unrestricted proposition has no proof here.**
 

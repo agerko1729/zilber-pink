@@ -18,6 +18,17 @@ There is no positivity condition on $q$. A special $Z$ also qualifies if **all**
 
 [Lean proves](ZilberPink/BKUImages.lean) that on a proper map the actual images are closed, the indicated dimensions exist and are unique, and the family agrees with the one computed from regular germs of the reduced period spaces. For any such family the [maximal members](ZilberPink/ClosedAtypicalComponents.lean) are exactly the maximal irreducible closed subvarieties of its union. The union [cannot equal the base](ZilberPink/ClosedAtypicalAnalytic.lean). The missing assertion is that the union is Zariski closed.
 
+## Two geometric assertions
+
+```lean
+BKU.conjecture_iff_levels :
+  BKU.Conjecture ↔ BKU.LowConjecture ∧ BKU.HighAlgebraicity
+```
+
+[This equivalence](ZilberPink/OrbitLoss/Conjecture.lean) treats the universal conjecture, including variations with factors of different levels. **Both assertions are open here.** The first restricts the conjecture to generic Mumford–Tate Lie algebras with all adjoint indices of absolute value at most two. The second asks for Zariski closedness of the full strict Hodge locus when each nonzero rationally simple ideal of connected monodromy has level at least three. The latter has no properness or neatness assumption. The two level conditions need not exhaust the possibilities for an individual variation.
+
+The [guide to the proof](docs/LEVELS.md) explains the source-codimension inequality, the role of fixed factors and excessive fiber dimension, and smaller equivalent tests on single systems, pairs and short lists.
+
 ## The open estimate
 
 In the namespace `ZilberPink.Coordinates` the proved equivalence reads

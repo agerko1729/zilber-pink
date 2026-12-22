@@ -53,6 +53,12 @@ private theorem Presents.score {S : Finset W} {V : W} (h : Presents S V) (hl : Z
     score Z Y S = loss V Z Y :=
   le_antisymm (loss_le _ _ hl ((presents_set S).rep h (fun _ hx => hx))) (loss_le _ _ hl (h.rep (presents_set S) (fun _ hx => hx)))
 
+theorem score_singleton (h : Z ≤ Y) (U : W) : score Z Y {U} = loss U Z Y :=
+  (presents_one U).score h
+
+theorem score_pair (h : Z ≤ Y) (U V : W) : score Z Y {U,V} = loss (U.plus V) Z Y :=
+  ((presents_one V).insert U).score h
+
 theorem score_list (h : Z ≤ Y) (L : List W) : score Z Y L.toFinset = loss (sum L) Z Y :=
   (presents_list L).score h
 

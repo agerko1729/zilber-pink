@@ -1,6 +1,6 @@
 # What the two graph comparisons prove
 
-**[Two singleton criteria](POINTS.md).** On complex affine opens the library’s analytic conjecture is equivalent to finiteness of maximal atypical singletons for embedded weight-one systems. On rational affine opens finiteness of optimal singletons suffices for all complex closed inputs on arithmetic bases. A separate [pointwise matching hypothesis](../ZilberPink/PointRealizationTest.lean) would extend the rational result to general complex bases. The singleton estimates and the matching hypothesis remain open.
+The [singleton criteria](POINTS.md) offer another route to finiteness. The rational criterion would extend to general complex bases under an open [matching hypothesis](../ZilberPink/PointRealizationTest.lean).
 
 The [period guide](PERIOD.md) gives the smaller weight-zero tests with full monodromy Lie algebra and the compact theorem in terms of height, sections and mean jet order. The [general reduction](../ZilberPink/ABARealization.lean) separates representability on a cover from arithmetic finiteness on stable bases.
 

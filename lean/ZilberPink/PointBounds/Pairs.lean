@@ -20,11 +20,11 @@ variable {B : ModelObj} {w : ℤ} {z x : B.X}
 local notation "W" => WeightedVariation B.M w
 local notation "Y" => whole B.X
 
-private theorem simple_increment (U V : W) (hf : U.V.FullMonodromyLie B.smooth z)
+/-- The independent part of the first point algebra is zero or the whole algebra. -/
+theorem simple_axisLeft (U V : W) (hf : U.V.FullMonodromyLie B.smooth z)
     (hs : NoProperRationalIdeal (lieSpace (U.V.rational_algebraicMonodromy z)))
     (hx : U.V.pointOrbitRank x = U.V.data.a Y) :
-    (U.plus V).V.pointOrbitRank x - V.V.pointOrbitRank x = 0 ∨
-      (U.plus V).V.pointOrbitRank x - V.V.pointOrbitRank x = U.V.data.a Y := by
+    axisLeft U V x = ⊥ ∨ axisLeft U V x = U.V.pointLieSpace x := by
   have hr : RationalSpace (axisLeft U V x) := by
     intro σ A hA
     apply (mem_left U V x _).mpr
@@ -36,9 +36,15 @@ private theorem simple_increment (U V : W) (hf : U.V.FullMonodromyLie B.smooth z
     exact (iff_of_eq (congrArg (fun T : Mat (U.r+V.r) => T ∈ (U.plus V).V.pointLieSpace x) he)).mp hh
   have hs' := U.V.noProperRationalIdeal_at (B:=B) hs x
   rw [←hf.pointLieSpace_of_max hx] at hs'
+  exact hs' _ hr (fun A hA => project_first U V x ((mem_left U V x A).mp hA)) (ideal_left U V x)
+
+theorem simple_increment (U V : W) (hf : U.V.FullMonodromyLie B.smooth z)
+    (hs : NoProperRationalIdeal (lieSpace (U.V.rational_algebraicMonodromy z)))
+    (hx : U.V.pointOrbitRank x = U.V.data.a Y) :
+    (U.plus V).V.pointOrbitRank x - V.V.pointOrbitRank x = 0 ∨
+      (U.plus V).V.pointOrbitRank x - V.V.pointOrbitRank x = U.V.data.a Y := by
   rw [rank_axisLeft]
-  rcases hs' _ hr (fun A hA => project_first U V x ((mem_left U V x A).mp hA))
-    (ideal_left U V x) with he|he
+  rcases simple_axisLeft U V hf hs hx with he|he
   · left
     rw [he,Filtered.rank,bot_inf_eq,sub_self]
   right
@@ -129,7 +135,7 @@ def matchingDrops (d : ℕ) (L : List W) : Set B.X :=
 
 variable {d : ℕ} {z x : B.X}
 
-private theorem drops_iff (L : List W) (hd : sdim Y = d) :
+theorem drops_iff_score (L : List W) (hd : sdim Y = d) :
     x ∈ PointExcess.drops False (sum L).V Y 1 ↔
       (d:ℤ)+1 ≤ score (point x) Y L.toFinset := by
   rw [score_list (le_whole (point x)),loss,Variation.domain_point]
@@ -142,15 +148,20 @@ private theorem drops_iff (L : List W) (hd : sdim Y = d) :
   rw [Variation.source_defect_sdim,hd]
   omega
 
-theorem select_matching (hd : 0 < d) (he : sdim Y = d) (L : List W)
+/-- The whole list has excess loss. Every proper subset fails the
+excess test at the same point. -/
+def minimalDrops (d : ℕ) (H : Finset W) : Set B.X :=
+  {x ∈ matchingDrops (B:=B) d H.toList | ∀ T ⊂ H, score (point x) Y T ≤ d}
+
+theorem select_minimal_matching (hd : 0 < d) (he : sdim Y = d) (L : List W)
     (hf : ∀ U ∈ L, U.V.FullMonodromyLie B.smooth z)
     (hx : x ∈ PointExcess.drops False (sum L).V Y 1) :
-    ∃ H ⊆ L.toFinset, sizeTest (B:=B) z d H ∧ x ∈ matchingDrops (B:=B) d H.toList := by
+    ∃ H ⊆ L.toFinset, sizeTest (B:=B) z d H ∧ x ∈ minimalDrops (B:=B) d H := by
   let f := score (w:=0) (point x) Y
   have h₀ : 0 ≤ f ∅ := sub_nonneg.mpr ((sum _).V.domain_mono (le_whole (point x)))
   let F := L.toFinset.powerset.filter (fun H => (d:ℤ)+1 ≤ f H)
   have hF : F.Nonempty := ⟨L.toFinset,Finset.mem_filter.mpr ⟨Finset.mem_powerset.mpr
-    (fun _ h => h),(drops_iff L he).mp hx⟩⟩
+    (fun _ h => h),(drops_iff_score L he).mp hx⟩⟩
   obtain ⟨H,hH,hmin⟩ := F.exists_min_image Finset.card hF
   obtain ⟨hH,hh⟩ := Finset.mem_filter.mp hH
   have hs := Finset.mem_powerset.mp hH
@@ -160,7 +171,8 @@ theorem select_matching (hd : 0 < d) (he : sdim Y = d) (L : List W)
     have := Finset.card_lt_card hS
     omega
   have h := le_whole (point x)
-  refine ⟨H,hs,?_,(drops_iff _ he).mpr (by rwa [Finset.toList_toFinset]),?_⟩
+  have hmin' (T) (ht : T ⊂ H) : f T ≤ d := by have := hm T ht; omega
+  refine ⟨H,hs,?_,⟨(drops_iff_score _ he).mpr (by rwa [Finset.toList_toFinset]),?_⟩,hmin'⟩
   · apply minimal_size (score_mono h) (score_subadditive h) h₀ hh hm
     intro i hi hp j _ S _ he' ht
     have := simple_jump i j S (hf i (List.mem_toFinset.mp (hs hi))) hp.1 he' ht
@@ -170,6 +182,13 @@ theorem select_matching (hd : 0 < d) (he : sdim Y = d) (L : List W)
   simp only [Finset.length_toList] at hc
   simp only [Finset.toList_toFinset]
   exact maximal_matching (n:=d+1) (score_mono h) (score_subadditive h) (by omega) h₀ hc hh hm
+
+theorem select_matching (hd : 0 < d) (he : sdim Y = d) (L : List W)
+    (hf : ∀ U ∈ L, U.V.FullMonodromyLie B.smooth z)
+    (hx : x ∈ PointExcess.drops False (sum L).V Y 1) :
+    ∃ H ⊆ L.toFinset, sizeTest (B:=B) z d H ∧ x ∈ matchingDrops (B:=B) d H.toList := by
+  obtain ⟨H,hH,hs,hm,_⟩ := select_minimal_matching hd he L hf hx
+  exact ⟨H,hH,hs,hm⟩
 
 /-- On a curve this gives at most two slots, still with loss at least two. -/
 theorem select_simple (hd : 0 < d) (he : sdim Y = d) (L : List W)

@@ -123,53 +123,27 @@ theorem simple_decompose (U : WeightedVariation B.M 0)
     (hr : U.V.monodromyDimension z = U.r) (hp : 0 < U.r) :
     ∃ L : List (WeightedVariation B.M 0), (∀ T ∈ L, SimpleMoving (B:=B) z T) ∧
       (sum L).r = U.r ∧ Preserves U (sum L) := by
-  generalize he : U.r = n
-  induction n using Nat.strong_induction_on generalizing U with
-  | h n ih =>
-    by_cases hu : U.V.NoProperAdjointSubspace (A:=B) z
-    · have hpos : 0 < U.V.data.p (whole B.X) := by
-        by_contra! hn
-        have h := U.V.monodromyDimension_zero_of_period_zero (A:=B) z (hn.antisymm (Int.natCast_nonneg _))
-        omega
-      refine ⟨[U], ?_, ?_⟩
-      · simp only [List.mem_singleton, forall_eq]
-        exact ⟨hf, hg, hu.ideal_of_unipotents hg, hr, hpos⟩
-      rw [sum_singleton]
-      exact ⟨he, .refl _, fun _ => rfl⟩
-    obtain ⟨D⟩ := Variation.exists_partition hu
-    have ha := (D.ranks.trans hr).trans he
-    have hs : D.s < n := by have := D.tpos; omega
-    have ht : D.t < n := by have := D.spos; omega
-    have hb : (U.V.based B.smooth z).UnipotentGenerators z := by
-      simpa only [Variation.UnipotentGenerators, Variation.based_monodromyGroup] using hg
-    obtain ⟨K,hK,hk,h₁⟩ := ih D.s hs D.first.weighted (hb.endomorphisms.subsystem D.first)
-      (D.first.fullLie_of_monodromy_le (A:=B) (le_sup_left.trans D.full.le))
-      (D.first.monodromyDimension_of_split (A:=B) D.second D.full D.disjoint) D.spos rfl
-    obtain ⟨L,hL,hl,h₂⟩ := ih D.t ht D.second.weighted (hb.endomorphisms.subsystem D.second)
-      (D.second.fullLie_of_monodromy_le (A:=B) (le_sup_right.trans D.full.le))
-      (D.second.monodromyDimension_of_split (A:=B) D.first ((sup_comm _ _).trans D.full) D.disjoint.symm) D.tpos rfl
-    refine ⟨K++L, fun _ h => (List.mem_append.mp h).elim (hK _) (hL _), ?_⟩
-    rw [sum_append]
-    exact ⟨(congrArg₂ (· + ·) hk hl).trans ha, (partition hf D).trans (h₁.plus h₂)⟩
+  refine decompose_with (fun T => T.V.UnipotentGenerators z) (SimpleMoving (B:=B) z) ?_ ?_ U hg hf hr hp
+  · intro T ht D
+    have hb : (T.V.based B.smooth z).UnipotentGenerators z := by
+      simpa only [Variation.UnipotentGenerators, Variation.based_monodromyGroup] using ht
+    exact ⟨hb.endomorphisms.subsystem D.first,hb.endomorphisms.subsystem D.second⟩
+  intro T ht hT hdim hpos hu
+  have h : 0 < T.V.data.p (whole B.X) := by
+    by_contra! hn
+    have := T.V.monodromyDimension_zero_of_period_zero (A:=B) z (hn.antisymm (Int.natCast_nonneg _))
+    omega
+  exact ⟨T, ⟨hT, ht, hu.ideal_of_unipotents ht, hdim, h⟩, rfl, .refl _, fun _ => rfl⟩
 
 /-- The comparison preserves orbit dimension on every irreducible closed input. -/
 theorem simple_list (hg : V.UnipotentGenerators z) :
     ∃ (L : List (WeightedVariation B.M 0)) (C : WeightedVariation B.M 0),
       (∀ T ∈ L, SimpleMoving (B:=B) z T) ∧ C.V.data.p (whole B.X) = 0 ∧
         Preserves (B:=B) V.asWeighted (sum (L ++ [C])) := by
-  obtain ⟨D⟩ := V.exists_monodromySplit_smooth B.smooth z
-  have h := Preserves.joint (B:=B) (U:=V.asWeighted) D
-  by_cases hp : 0 < V.data.p (whole B.X)
-  · have hs : 0 < D.s := by
-      rw [D.rank_eq]
-      exact lt_of_lt_of_le (by decide) (V.monodromyDimension_ge_three B.smooth hp z)
-    obtain ⟨L,hL,_,he⟩ := simple_decompose (B:=B) D.moving.weighted (hg.moving D) D.fullLie (D.moving_rank_at z) hs
-    refine ⟨L, D.fixed.weighted, hL, D.zero, ?_⟩
-    rw [sum_append, sum_singleton]
-    exact h.trans (he.plus ⟨.refl _, fun _ => rfl⟩)
-  refine ⟨[], D.joint, by simp, ?_, ?_⟩
-  · exact le_antisymm ((h.represents.period_le B.smooth _).trans (le_of_not_gt hp)) (Int.natCast_nonneg _)
-  simpa only [List.nil_append, sum_singleton] using h
+  refine list_with (z:=z) (SimpleMoving (B:=B) z) ?_
+  intro D hs
+  obtain ⟨L,hL,_,he⟩ := simple_decompose (B:=B) D.moving.weighted (hg.moving D) D.fullLie (D.moving_rank_at z) hs
+  exact ⟨L,hL,he⟩
 
 end
 end ZilberPink.Coordinates.IrreducibleFactors

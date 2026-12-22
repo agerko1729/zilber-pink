@@ -13,6 +13,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## Bounds for arbitrary variations
 
+- [The two open level assertions, horizontal codimension and the role of period fibers](LEVELS.md)
 - [Remaining finiteness tests on punctured lines at neat levels](COUNTING.md#what-remains-on-a-punctured-line)
 - [Global curve counts, arithmetic applications and a sharper test on pairs](COUNTING.md)
 - [Projector denominators, tensor height and finiteness below a cutoff](PROJECTOR-HEIGHT.md)

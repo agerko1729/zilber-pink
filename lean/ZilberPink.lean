@@ -1,3 +1,6 @@
+import ZilberPink.OrbitLoss.Conjecture
+import ZilberPink.OrbitLoss.Curves
+import ZilberPink.OrbitLoss.Surfaces
 import ZilberPink.ModularCurves.ComplexHeight
 import ZilberPink.PlaneCurves.Parametrization
 import ZilberPink.PlaneCurves.Remaining
@@ -5,7 +8,6 @@ import ZilberPink.PlaneCurves.TwoMatches
 import ZilberPink.RationalCurves.Example
 import ZilberPink.RationalCurves.Ideals
 import ZilberPink.RationalCurves.Parameters
-import ZilberPink.RationalCurves.ShortLists
 import ZilberPink.BoundaryCount.Images
 import ZilberPink.PointBounds.Comparison
 import ZilberPink.AAEAnalytic

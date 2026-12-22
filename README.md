@@ -6,7 +6,7 @@
 
 ## Lean formalization
 
-**The general case remains unproved.** Lean proves that the [proper-map conjecture](lean/ZilberPink/BKUStatement.lean) is [equivalent](lean/ZilberPink/BKUMain.lean) to a uniform bound on rational projector denominators. That bound is open for general complex parameters.
+**The general case remains unproved.** Lean proves that the [proper-map conjecture](lean/ZilberPink/BKUStatement.lean) is [equivalent to two geometric assertions](lean/docs/LEVELS.md). The first is Zilber–Pink when every generic adjoint Hodge degree lies between −2 and 2. The second is algebraicity of the entire strict Hodge locus when each nonzero rationally simple monodromy ideal has level at least three. Both remain open here, as does the [equivalent uniform denominator bound](lean/ZilberPink/BKUMain.lean).
 
 [Mathematical status and open estimate](lean/THEOREM.md) · [Proofs by topic](lean/docs/README.md) · [Theorem types](lean/CheckBKU.lean) · [Build and audit](lean/README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
@@ -21,6 +21,8 @@ For the following variations on a punctured complex line, Lean proves that there
 In the last two cases, unipotent generators of monodromy can replace neatness. All three cases extend to [unirational bases of period dimension at most one](lean/docs/RATIONAL-CURVES.md#higher-dimensional-bases). The proof uses a [finiteness theorem for complex rational functions satisfying two modular conditions](lean/docs/RATIONAL-CURVES.md#the-parameter-theorem). For lists of weight zero with split rank-three moving summands on a punctured line, [the uniform projector bound holds](lean/docs/RATIONAL-CURVES.md#weight-zero-and-the-open-estimate), including a [nonempty four-factor example](lean/docs/RATIONAL-CURVES.md#a-nonempty-four-factor-test).
 
 For an arbitrary variation on a punctured line at the levels of the conjecture, [the remaining finiteness tests involve at most three systems](lean/docs/COUNTING.md#what-remains-on-a-punctured-line). These tests are open.
+
+In any dimension, Lean proves that [horizontal rank loss bounds the codimension of a special subvariety in the base](lean/docs/LEVELS.md#consequences-for-a-fixed-variation). The same guide explains the additional conditions for passing to period dimensions and a finiteness result for certain period surfaces.
 
 For general variations, Lean gives a [subpower count on curves](lean/docs/COUNTING.md) and [finiteness of special subvarieties below each fixed full projector denominator or intrinsic height cutoff](lean/docs/PROJECTOR-HEIGHT.md). It also [refutes a stronger arithmetic premise](lean/docs/ARITHMETIC.md#two-counterexamples).
 

@@ -1,6 +1,6 @@
 # Realization of the moving variation
 
-**[Two singleton criteria](POINTS.md).** On complex affine opens the library’s analytic conjecture is equivalent to finiteness of maximal atypical singletons for embedded weight-one systems. On rational affine opens finiteness of optimal singletons suffices for all complex closed inputs on arithmetic bases. A separate [pointwise matching hypothesis](../ZilberPink/PointRealizationTest.lean) would extend the rational result to general complex bases. The singleton estimates and the matching hypothesis remain open.
+An open [matching hypothesis for individual points](../ZilberPink/PointRealizationTest.lean) would extend the [rational singleton criterion](POINTS.md#how-the-rational-test-handles-complex-coefficients) to general complex bases.
 
 For a fixed arithmetic punctured line and a pointed covering curve, see the [construction of the Galois action](COVERS.md#the-pointed-galois-action) and [the resulting trace, direct image and adjoint criteria](COVERS.md#which-arithmetic-traces-are-controlled). The conditions concerning more general bases and families are described below.
 

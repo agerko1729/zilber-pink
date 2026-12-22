@@ -1,6 +1,6 @@
 # Polynomial height from comparisons on tensor lines
 
-**[Two singleton criteria](POINTS.md).** On complex affine opens the library’s analytic conjecture is equivalent to finiteness of maximal atypical singletons for embedded weight-one systems. On rational affine opens finiteness of optimal singletons suffices for all complex closed inputs on arithmetic bases. A separate [pointwise matching hypothesis](../ZilberPink/PointRealizationTest.lean) would extend the rational result to general complex bases. The singleton estimates and the matching hypothesis remain open.
+The [singleton criteria](POINTS.md) ask for finiteness without a height cutoff. [Matching individual points](../ZilberPink/PointRealizationTest.lean) is an open step in extending the rational criterion to general complex bases.
 
 [AtypicalLocusComparison](../ZilberPink/AtypicalLocusComparison.lean) gives an alternative to assuming the height estimate on the [ordinary powers](POWERS.md). **The general conjecture remains open.** For the chosen moving-adjoint realizations this implication asks for tensor-line tests, an arithmetic estimate for finite bands, and the remaining [local measurements](JETS.md) and [boundary germs](SECTORS.md). These arithmetic hypotheses remain open. [Hodge and period geometry](../ZilberPink/AnalyticZilberPinkReduction.lean) holds on all smooth bases in the coordinate model.
 

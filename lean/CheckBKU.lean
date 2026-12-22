@@ -1,4 +1,6 @@
-import ZilberPink.RationalCurves.ShortLists
+import ZilberPink.OrbitLoss.Conjecture
+import ZilberPink.OrbitLoss.Curves
+import ZilberPink.OrbitLoss.Surfaces
 import ZilberPink.RationalCurves.Ideals
 import ZilberPink.RationalCurves.Example
 import ZilberPink.RationalCurves.Parameters
@@ -38,6 +40,41 @@ open ZilberPink ZilberPink.Coordinates
 #print PointExcess.drops
 #print PairProjector.Witness
 #print GradingProjector.Cert
+
+-- The two universal level assertions are open. Their conjunction is exact.
+#check BKU.conjecture_iff_levels
+#print axioms BKU.conjecture_iff_levels
+#print BKU.LowConjecture
+#print OrbitLoss.LevelAtMost
+#print BKU.HighAlgebraicity
+#print OrbitLoss.properSpecial
+#print OrbitLoss.MonodromyLevelAbove
+#check OrbitLoss.monodromyLevelAbove_iff_simple
+
+-- Smaller tests on moving factors, with two different thresholds.
+#check OrbitLoss.conjecture_iff_estimate
+#print OrbitLoss.SeparatedEstimate
+#check OrbitLoss.conjecture_iff_nondensity
+#print IrreducibleFactors.NeatFactor
+#print OrbitLoss.Additive
+#print OrbitLoss.HighCase
+#print OrbitLoss.SameProfile
+#print OrbitLoss.firstDrops
+#print OrbitLoss.LowCase
+#print PairProjector.minimalDrops
+
+-- A source inequality alone need not imply period atypicality.
+#check OrbitLoss.codimension_of_special
+#check OrbitLoss.strict_of_level
+#check OrbitLoss.ne_one_of_level
+#check OrbitLoss.neat_special
+#check OrbitLoss.finite_source_exceptions
+#check OrbitLoss.closed_iff_maximal_surface
+#check OrbitLoss.finite_atypical_iff_closed
+#check BKU.neat_curve_iff_levels
+#check OrbitLoss.count_strict
+#check PairProjector.split_ternary_sublist
+#check BKU.rank_two_sublist_surface
 
 -- The direct arithmetic route and a stronger premise that fails.
 #check BKU.of_arithmetic
