@@ -1,69 +1,76 @@
-# Which complex parameters remain?
+# Reducing the conjecture to isolated points
 
-The [total-space construction](TUBES.md) uses local persistence of a Betti marking as the punctures move. Lean gives three sufficient tests for treating the remaining complex parameters. **All three tests are open.** The [rational point estimate](POINTS.md) is a separate open problem in every route.
+**The point estimate is open.** Lean proves that it is equivalent to the [proper-map conjecture](../ZilberPink/BKUStatement.lean). For a fixed variation it also constructs finitely many sections that detect special and optimal subvarieties. These reductions do not give an upper bound independent of the exceptional point.
 
-| Hypotheses giving `AnalyticZilberPink ↔ RationalPointTest` | Lean theorem |
-|---|---|
-| Algebraic isolated punctures and persistence at separated configurations | [IntegralCentersConclusion](../ZilberPink/IntegralCentersConclusion.lean) |
-| Algebraic isolated punctures and relatively algebraic marking germs | [MarkedGermConclusion](../ZilberPink/MarkedGermConclusion.lean) |
-| Omission of ordinary trace values at exceptional configurations | [MotionReturnConclusion](../ZilberPink/MotionReturnConclusion.lean) |
+## The isolated point estimate
 
-The deleted set $P$ is finite in $\mathbb C$. Infinity is omitted too. A marked ordinary point $x$ is algebraic and lies outside $P$. A tuple specializes to another if every polynomial relation of the first tuple over $\overline{\mathbb Q}$ holds at the second.
+Take a smooth complex base $B$, a finite set $H$ of [neat irreducible moving factors](../ZilberPink/OrbitLoss/Factors.lean) of weight zero, and its sum $V$. Use the same fiber marking for the factor conditions. Let $a(Y)$ denote the generic Hodge orbit dimension on an irreducible closed input $Y$, $p(Y)$ its period dimension, and $e(Y)=a(Y)-\dim Y$ its source defect. Require that the generic orbit dimensions on $B$ add for every subset of $H$. Test only $Y$ with
 
-The [trace criterion and its equivalent forms](MOTION.md) give a shorter sufficient hypothesis. For every normalized equation coming from a variation on a punctured line, all ordinary loop traces of all its conjugates over $\overline{\mathbb Q}$ should be integers. This is equivalent to the absence of universally exceptional finite configurations. It implies algebraicity of the isolated coefficients.
-
-## A countable set of isolated configurations
-
-[IsolatedData](../ZilberPink/IntegralCentersRecover.lean) concerns a presentation $(b,L)$. The coordinates of $b$ specify a rational differential equation, the punctures and auxiliary data. The matrix $L$ is the initial frame at $x$. Returns are integral. Among sufficiently close integral competitors $(b',L')$ where $b$ specializes to $b'$, the tuple $b'$ must equal $b$. The frame is allowed to change. No arithmetic relation on the frame or Hodge filtration on the competitors is required.
-
-For [isolatedConfigurations](../ZilberPink/IntegralCentersPoles.lean) the center also has a normalized split logarithmic equation with the stated denominator and a polarized integral realization in frame $L$. Collect the finite puncture sets so obtained over all ranks, splitting types, list lengths, polynomial budgets, auxiliary dimensions and algebraic marks. This gives a **countable set of finite subsets** of the plane. The open proposition `AlgebraicIsolatedPoles` says that every member of every one of those subsets is algebraic.
-
-[Approximation on a fixed marking](../ZilberPink/IntegralCentersMarked.lean) uses a local chart of a level of the loop and polarization equations. Choose a coordinate patch on the projection of that level onto **all** unmarked coordinates. At nearby parameters where its independent coordinates are algebraic, specializations fix those coordinates. A nearby integral competitor [lifts through the free frame](../ZilberPink/IntegralCentersLift.lean). Discreteness and the form correction return it to the same level. [Recovery on the patch](../ZilberPink/IntegralCentersApproach.lean) forces the remaining coordinates to agree. These isolated presentations retain the original marking on the selected loops.
-
-* At transcendence degree at most one, [arithmetic loop realization](../ZilberPink/IntegralCentersCurve.lean) holds unless $P$ belongs to this countable set and contains a transcendental number. Such a configuration requires [infinite monodromy and period dimension one](../ZilberPink/MovingPuncturesNonconstant.lean).
-* Under the algebraicity hypothesis, [three-point connection descent follows](../ZilberPink/RigidDataPoles.lean). The [reason](RIGIDITY.md#isolated-coefficients-and-deleted-points) is that a coefficient can be recorded as a deleted ordinary point.
-* In higher transcendence degree, [SeparatedMarks](../ZilberPink/IntegralCentersStable.lean) asks for local persistence only at ordered pole tuples satisfying quantitative polynomial separation on their own arithmetic relation locus. The approximation argument reaches such parameters on the same marking. Closedness of the interior of the realizable locus then gives persistence at the original parameter.
-* Alternatively, [PolynomialMarks](../ZilberPink/MarkedGermEquations.lean) asks for polynomial equations with **complex** coefficients defining the marking germ relative to the relation locus. Algebraic realizable tuples approach the center. Their complex Zariski closure is defined over the algebraic numbers and hence contains the entire relation locus of the center. A polynomial vanishing on the germ must vanish there. Holomorphic defining equations alone would not justify this step.
-
-For related questions see [Esnault–Kerz, Theorems 1.1 and 5.11](https://arxiv.org/pdf/2408.13910v5), [Engel–Tayou, Theorem 1.2](https://math.dartmouth.edu/~stayou/Simpson_conjecture.pdf#page=2) and [Litt, Proposition 5.1.10](https://arxiv.org/pdf/2409.02234#page=38). No appeal to these references in the Lean terms supplies either general hypothesis. In particular, the compact-type restriction matters to using the Engel–Tayou algebraicity theorem.
-
-## Finitely many ordinary traces
-
-Here the omitted values are complex. The [test](../ZilberPink/MotionReturnTest.lean) uses coefficient conjugation by automorphisms of $\mathbb C/\overline{\mathbb Q}$. It concerns ordinary analytic continuation of the transformed differential equation. A conjugation can move the punctures. The loops are transported by allowed topological slides taking each puncture to its conjugate.
-
-For each tested loop, [collect all its traces](../ZilberPink/MotionReturnDisk.lean) across these conjugations and slides. In **every** neighborhood of the original trace the set must miss uncountably many numbers. A meagre set of values, or a set with countably many imaginary parts, [suffices](../ZilberPink/MotionReturnOmissions.lean). One finite character-detecting list of loops suffices for each normalized presentation. The proof of [existence of such lists](../ZilberPink/ScottMotionCharacter.lean) uses words of length at most twice the square of the rank in a finite generating alphabet.
-
-1. On any small complex line through the center of a chart for the arithmetic relations of the full presentation, all but countably many parameters lie on the arithmetic orbit. Extra relations can occur only at zeros of a countable list of analytic functions nonzero at the center. The [open mapping theorem on the line](../ZilberPink/ArithmeticOrbitDisk.lean) gives local constancy of each tested scalar trace unless its orbit values contain all but countably many values in some disk.
-2. Constancy on the detecting list gives equality of whole characters. [Moving conjugates preserve algebraic monodromy constraints](../ZilberPink/MovingPuncturesReturn.lean), by a rational tensor detector. Semisimplicity and the span constraint give simultaneous conjugacy. By [continuity of the intertwiner space on the conjugacy orbit](../ZilberPink/ScottMotionIntertwiner.lean) and compactness, one intertwiner can be taken near the identity on the whole chart. This gives [adjusted integral frames](../ZilberPink/PunctureAlignCriterion.lean).
-3. [Local sections of coordinate projections](../ZilberPink/ArithmeticProjectionPrefix.lean) lift nearby specializations of the punctures alone to the full tuple. [Relative closedness of realizability](../ZilberPink/PunctureMarksClosure.lean) and the marking correction give persistence. Applied to the moving adjoint, this yields a [moving loop realization on an arithmetic total space](../ZilberPink/PunctureAlignPersistent.lean).
-
-[ExceptionalTraceTest](../ZilberPink/MotionReturnConclusion.lean) asks for the omission property on the moving adjoint at one algebraic mark per full weight-zero system. It only tests configurations exceptional on every envelope and containing a transcendental puncture. At transcendence degree one, only the isolated configurations remain. This approach uses neither of the first two rows of the table. It gives no comparison between dyadic Galois traces and ordinary conjugated traces.
-
-## Unconditional monodromy criteria
-
-### Rigid meridians on moving punctured planes
-
-Take any parameter of a pointed family of punctured planes and any integral polarized variation on that fiber. For each finite puncture and for infinity, choose a meridian in a [generating circuit](../ZilberPink/ScottGenerators.lean). Let $T_i$ be its ordinary return matrix and let $\mathfrak h$ be the complex Lie algebra of algebraic monodromy in this marking. The following condition suffices for a finite braid orbit of the **entire** trace character.
 $$
-\sum_i\big(\dim\mathfrak h-\dim\{X\in\mathfrak h:T_iX=XT_i\}\big)\le 2\dim\mathfrak h.
+d=\dim Y=p(Y)>0,\qquad a(Y)=a(B).
 $$
-[MeridianOrbitFamily](../ZilberPink/MeridianOrbitFamily.lean) proves both the scalar lifting test and the existence of a moving integral extension over a subgroup of finite index. A sum of [residue ranks](../ZilberPink/MeridianOrbitResidue.lean) for the moving adjoint in a normalized split realization can certify the inequality. No algebraicity, separation or persistence condition on the parameter is used. The ordinary mark may move, and the punctures may be permuted.
 
-Each parameter loop [acts by a homeomorphism of the plane](../ZilberPink/MeridianOrbitAction.lean) which is a translation near each puncture and the identity near infinity. [Two meridians for the same point](../ZilberPink/MeridianOrbitLocal.lean) are conjugate. Thus the action permutes their conjugacy classes. The same holds in the [completed split sequence](../ZilberPink/MeridianOrbitCompleted.lean) because each profinite conjugacy class is compact. Under the rank bound, [Scott's argument for the moving Lie algebra](../ZilberPink/MeridianOrbitRigidity.lean) gives algebraic trace values after any field embedding of the dyadic numbers into the complex numbers. Here quasi-unipotence follows from the punctured-line variation. Countability and the continuous compact group action give finiteness for the moving character and hence for the original one.
+These conditions are on the sum. The period dimension on $B$ may exceed $d$. Monodromy can shrink on restriction to $Y$.
 
-For any finite geometric orbit, the original integral representation [embeds in the restriction of a representation of the tube group](../ZilberPink/MeridianOrbitBetti.lean). The embedding has a left inverse over the integers, which need not intertwine the representations. [Adding the mark as another coordinate](../ZilberPink/MeridianOrbitEnvelope.lean) puts every pointed plane on a stable model. Consequently the centralizer inequality implies [stable Betti inclusion](../ZilberPink/MeridianOrbitStable.lean) for any complex punctures and mark. More generally, [one such test on a direct image](../ZilberPink/MeridianOrbitRestriction.lean) suffices for primitive inclusion on any given faithful spread of the original smooth base. This uses a curve surjecting on ordinary fundamental groups. The test is on the monodromy Lie algebra of the direct image.
+An [isolated excessive loss](../ZilberPink/RelativeMaximalPoints.lean) is a point $x\in Y$ with $a(x)<a(Y)-d$ such that $e(Z)\ge e(Y)$ for every positive-dimensional irreducible $Z\subseteq Y$ through $x$. Isolation here means maximality among algebraic subvarieties with a defect drop. There is no assumption that a neighborhood of $x$ contains no other such points. The presence of even one such point forces $p(Y)=\dim Y$.
 
-These results concern ordinary representations and the braid orbit problem in [§§3–5](../../main.tex). The resulting integral inclusion carries no assertion that the total representation admits a compatible Hodge filtration. The centralizer inequality is a restriction on the system.
+The [theorem](../ZilberPink/Isolation/Theorem.lean) uses **one positive bound per base, list and input**. At each of the isolated points specified below, choose two members of $H$, possibly equal. A [rational Lie subalgebra](FACTORS.md#a-uniform-bound-on-one-pair) in the endomorphisms of their sum must contain the point grading after complexification and have filtered rank strictly below the generic rank of that pair on $Y$. A single nonzero integer of absolute value at most the bound must clear all entries of its orthogonal projector. The integer, the pair and the algebra can vary with $x$. The algebra can be larger than the point Lie algebra.
 
-### Obtaining a variation on the total space
+### Which lists and points to test
 
-At an algebraic ordinary mark the same centralizer bound [gives a moving loop realization](../ZilberPink/PunctureAlignLie.lean). This includes a polarized integral variation on an arithmetic base and an inclusion of the moving adjoint on ordinary loop representations over $\mathbb C$. It allows arbitrary complex punctures. No de Rham or étale comparison for that total variation follows from this statement.
+Write $n=|H|$. Use the adjoint levels on the ambient base.
 
-The argument is different from simply extending an integral representation. For coefficient conjugates, the normalized residues control the conjugacy classes of [local ordinary monodromy](../ZilberPink/ScottMotionMeridian.lean). Constraints on the algebraic monodromy group, the absence of fixed vectors on the moving Lie algebra and the rank bound imply [algebraicity of the moved traces](../ZilberPink/ScottMotionArithmetic.lean). Therefore the disk omission test holds. Persistence supplies Hodge filtrations for the [total-space result](TUBES.md).
+- **Above level two.** Take one factor, or two of the same generic orbit dimension and adjoint level. Every proper subset must retain its full orbit dimension at $x$. Require also that no positive-dimensional subvariety of $Y$ through $x$ lose even one orbit dimension.
+- **At levels one and two.** Every proper subset must lose at most $d$ orbit dimensions at $x$. Require $a(B)>d$. Write $c$ for the number of factors with ambient orbit dimension at least two. The [earlier size test](LEVELS.md#equivalent-point-tests) requires $n\le 2\lfloor(d+2)/2\rfloor$ or $n+c\le 2(d+1)$. If $b$ factors have level two, impose the additional [restriction](../ZilberPink/Isolation/Selection.lean)
 
-For the original variation, the [scalar rigidity criterion](../ZilberPink/PunctureAlignScott.lean) requires irreducibility and the strict inequality
 $$
-\sum_i\operatorname{codim}_{\mathrm{Mat}_r(\mathbb C)}
-  \{X:T_iX=XT_i\}<2r^2.
+\begin{aligned}
+b<n &\quad\Longrightarrow\quad n+3b\le 2d+2,\\
+b=n &\quad\Longrightarrow\quad n=2\ \text{or}\ 2n\le d+2.
+\end{aligned}
 $$
-This also gives algebraicity of the moved traces and persistence. In the [finite monodromy case](../ZilberPink/MovingPuncturesArithmetic.lean), the algebraic monodromy closure already consists of integral matrices, so the conjugated frame itself suffices. The [rigidity guide](RIGIDITY.md) explains the role of Scott's inequality and the related work on rigid local systems.
+
+For example, when $d=2$, a four-factor test can use only level-one factors. If every factor has level two, only one or two factors need testing. At the largest possible size $2(d+1)$, the loss on every subset is the number of intact pairs from one perfect matching.
+
+The three universal tests using a pair bound, Zariski non-density, or finiteness of these point sets are [each equivalent](../ZilberPink/Isolation/Theorem.lean) to **BKU.Conjecture**. No properness or arithmetic hypothesis is imposed on the auxiliary point tests. The implication from the conjecture, which assumes properness, uses the earlier [reduction to proper embeddings](EMBEDDED.md).
+
+### How isolation and the counts enter
+
+Suppose the union of subvarieties with smaller defect is dense in an input. If the positive-dimensional members already have dense union, a [smaller slice](../ZilberPink/Isolation/Slices.lean) retains the generic orbit dimension and meets a dense set of members, losing at most one dimension in each intersection. Their relative defect still drops. [Induction](../ZilberPink/Isolation/Excess.lean) therefore leaves a dense set of isolated points on an input of unchanged orbit dimension. The same reasoning works for an absolute orbit-rank threshold.
+
+Choose a minimal sublist retaining the required loss at each point. Some sublist works densely. In the low-level test, on a smooth piece either the sublist consists of two level-two factors or each level-two factor separately loses at least two dimensions. An unchanged level-two factor would need a pair contributing a strict extra loss. On a proper sublist, [horizontality](../ZilberPink/Isolation/Level.lean) precludes that contribution. Starting from the individual losses, at most two further factors are needed per additional unit of loss. This gives the displayed restrictions. Density supplies a smooth piece for this argument. The bound for a qualifying list still covers points on the singular part of $Y$.
+
+## Finitely many sections for a fixed variation
+
+Here the variation $V$ is arbitrary. Call $W\subseteq Y$ relatively special if every strictly larger subvariety inside $Y$ has larger orbit dimension. On the whole smooth base this is ordinary specialness. For fixed $V,Y$, [**sections_exist**](../ZilberPink/Isolation/Sections.lean) gives a finite family of closed irreducible sections $T\subseteq Y$, each with $a(T)=a(Y)$ and $p(T)=\dim T$. It assigns distinct points $x_W\in W\cap T$ to **all** relatively special $W$. For the section used by $W$,
+
+$$
+\dim T=\dim Y-\dim W,\qquad
+a(x_W)=a(W),\qquad e(x_W)-e(T)=e(W)-e(Y).
+$$
+
+The point has the same [intrinsic height](PROJECTOR-HEIGHT.md) as $W$. If $W$ is optimal for source defect in $Y$, the singleton is optimal in $T$. If $W$ is maximal with $e(W)<e(Y)$, the point is an isolated excessive loss there. For any orbit dimension threshold, the locus below it in $Y$ is Zariski closed if and only if each section has only finitely many singletons maximal among subvarieties below that threshold. The same family works for every threshold.
+
+The construction uses countability of the relatively special subvarieties and simultaneous cuts avoiding smaller competitors. Every relatively special subvariety containing $x_W$ contains $W$. A section may be singular or defined over a transcendental field. For a singleton $W$, the section is $Y$ itself.
+
+For a sum, [**bound_iff_marked**](../ZilberPink/Isolation/Denominators.lean) transfers the existence of a pair bound on the marked points back to the entire union of the associated subvarieties. Every component of the Zariski closure of the marks loses orbit dimension. Enlarge each component to a relatively special subvariety of equal orbit dimension. These finitely many enlargements cover every member marked there and furnish a new bound. Neither the original integer nor the original pair has to work on the union.
+
+Consequently, closedness of the locus $a(x)<a(Y)$ in $Y$ is equivalent to a pair bound on isolated **strict** losses on each section. A point is isolated for this test if no positive-dimensional subvariety through it in the section has a strict loss. Section bounds on isolated **excessive** points imply a pair bound on the union of all $W\subseteq Y$ with $e(W)<e(Y)$. In the [high-level problem](LEVELS.md) algebraicity on all smooth bases in that class is [equivalent](../ZilberPink/Isolation/Level.lean) to finiteness of maximal strict special singletons on all such bases of full period dimension.
+
+## Including the singularity test
+
+Take a [level $\Gamma$](../ZilberPink/IntegralPresentation.lean) containing monodromy and preserving the domain. Assume that its intersection with the integral generic group has finite index in $\Gamma$ and that the period map $\Phi$ is proper. Use $B$ and the components of $\Phi^{-1}(\operatorname{Sing}\Phi(B))$ as inputs. The singular locus is that of the **whole** image. The [section theorem for maximal atypical members](../ZilberPink/Isolation/Atypical.lean) assigns them distinct optimal singletons. Each section retains the orbit dimension of its supplying input, possibly smaller than $a(B)$. Its dimension is at most $p(B)-p(W)$, with strict inequality for members qualifying only by the singularity test.
+
+Suppose the optimal singletons on each selected section with $0<\dim T<p(B)$ are finite in number. Then **finite_iff_height** says that finiteness of the maximal atypical members is equivalent to bounded intrinsic height on just the numerical maximal atypical members with
+
+$$
+p(W)=0,\qquad \dim B-\dim W=p(B).
+$$
+
+This covers period fibers of excess dimension by the smaller sections. Both the smaller-section finiteness premise and the residual height bound remain unproved in general.
+
+## Relation to earlier results
+
+The [earlier point criterion](../ZilberPink/RelativePointFiniteness.lean) already tests maximal singleton drops. The [level separation](LEVELS.md) and the [divisor argument](SECTIONS.md) are other ingredients. The results here combine isolation with unchanged ambient orbit dimension, sharpen the factor counts and use finitely many sections in all codimensions.
+
+The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://arxiv.org/pdf/2107.08838#page=5). Their [Theorem 3.1](https://arxiv.org/pdf/2107.08838#page=6) gives a structure theorem for positive-period atypical subvarieties that allows families in product situations. For level see their [Theorem 3.3](https://arxiv.org/pdf/2107.08838#page=6) and [Conjecture 3.5](https://arxiv.org/pdf/2107.08838#page=7). The [statement guide](../THEOREM.md) gives the precise hypotheses used in Lean.

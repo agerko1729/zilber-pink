@@ -1,8 +1,93 @@
-import ZilberPink.ArithmeticTowerMove
+import ZilberPink.ArithmeticLevelKernel
+import ZilberPink.ArithmeticTowerUniform
+import ZilberPink.RiemannTowerConjugate
 
 /-!
 # One set of marked covering equations works at every embedding over the initial field
 -/
+
+/-!
+## How a change of packet transforms the reduced geometric kernel
+-/
+
+namespace ZilberPink.Trace.Markings
+
+open Function Set Filter
+open scoped Topology
+noncomputable section
+
+variable {W F H D T Γ : Type} [Group W] [Group F] [TopologicalSpace F] [Group Γ]
+    [Fintype D] [DecidableEq D] [Fintype T] (M : Markings W F H D T Γ) (x : M.State) (m : ℕ)
+
+theorem moved_matrices (g : M.kernel) (a : F) :
+    M.finiteMatrices (g • x) m a = (reduceUnit (red m) (M.change g x))⁻¹ *
+      M.finiteMatrices x m ((M.α g.val).symm a) * reduceUnit (red m) (M.change g x) := by
+  apply Units.ext
+  change (M.level m (g • x)).P a = _
+  rw [M.level_smul]
+  have he : M.subst g a = (M.α g.val).symm a := by
+    change M.α g.val⁻¹ a = _
+    rw [map_inv]
+    rfl
+  change _ * (M.level m x).P (M.subst g a) * _ = _
+  rw [he]
+  rfl
+
+theorem moved_kernel (g : M.kernel) (a : F) :
+    M.finiteMatrices (g • x) m a = 1 ↔ M.finiteMatrices x m ((M.α g.val).symm a) = 1 := by
+  rw [M.moved_matrices]
+  let C := reduceUnit (red m) (M.change g x)
+  change C⁻¹ * _ * C = 1 ↔ _
+  rw [← eq_mul_inv_iff_mul_eq,one_mul,inv_mul_eq_iff_eq_mul,mul_inv_cancel]
+
+end
+end ZilberPink.Trace.Markings
+
+/-!
+## Conjugate packet covers realize the Galois translates of the marking
+-/
+
+namespace ZilberPink.Coordinates
+
+open Function Set Filter
+open scoped Topology
+noncomputable section
+
+namespace ProjectiveModel.CurveProjection.Arithmetic
+
+open RiemannCover ZilberPink.Arithmetic Trace
+
+variable {X : Type} [TopologicalSpace X] [IrreducibleSpace X] {n r : ℕ} {M : ProjectiveModel X n}
+    {P : Finset ℂ} {G : M.CurveProjection P} (hG : G.Arithmetic) {x : X} (hx : M.AlgebraicPoint x)
+
+variable {W H D T : Type} [Group W] [Fintype D] [DecidableEq D] [Fintype T]
+    (N : Markings W (M.LoopCompletion x) H D T (hG.galoisGroup hx))
+    (hα : N.α = hG.galoisAction hx) {v : N.State} {m : ℕ}
+    (L : G.planeModel.Tower (M.point x)) (hL : L.Realizes (N.finiteMatrices v m))
+
+include hα hL in
+omit [IrreducibleSpace X] in
+theorem move_kernel_cover (g : N.kernel) (σ : baseAut (G.planePoint x))
+    (hσ : Extends σ.val (hG.inclusion hx g.val)) (h : Model.PointedFixed (G.planeMark x) σ)
+    {Q : Model P L.d} (e : L.N.Conjugate σ.val Q) :
+    (L.move h e).Realizes (N.finiteMatrices (g • v) m) := by
+  let β := hG.galoisAction hx g.val
+  have he (a : M.LoopCompletion x) :
+      G.planeCompletion x (β a) = profiniteAction _ σ (G.planeCompletion x a) := by
+    rw [← galoisAction_eq hG.punctures (hG.planePoint_algebraic hx) g.val.val σ hσ]
+    exact hG.galoisAction_val hx g.val a
+  have ht := L.move_realizes h e hL β he
+  intro a
+  have hh := N.moved_kernel v m g a
+  rw [hα] at hh
+  exact (ht a).trans hh.symm
+
+end ProjectiveModel.CurveProjection.Arithmetic
+
+end
+end ZilberPink.Coordinates
+
+/-! ## Compatibility across embeddings -/
 
 namespace ZilberPink.Coordinates
 

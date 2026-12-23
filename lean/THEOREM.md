@@ -2,6 +2,10 @@
 
 **The project has no unconditional proof of the general conjecture.** It has an [exact statement](ZilberPink/BKUStatement.lean), a [proved equivalence](ZilberPink/BKUMain.lean) with one open estimate and [unconditional special cases](ZilberPink/BKUCases.lean). An unconditional proof would give a Lean term of type `ZilberPink.Coordinates.BKU.Conjecture` with no extra mathematical premises.
 
+The [sharpest point criterion here](docs/ISOLATION.md) tests isolated losses on inputs retaining the ambient orbit dimension. It includes restrictions on the number and level of the moving factors. A separate theorem proves [finiteness for a moving orbit of dimension at most two](docs/DENOMINATORS.md#moving-orbit-dimension-at-most-two) with an elliptic comparison and arbitrary fixed part.
+
+The [denominator estimate for split ternary fibers](docs/DENOMINATORS.md) depends on the complexity of the arithmetic input. For [reciprocal projections of modular triples](docs/DENOMINATORS.md#reciprocal-projections-in-three-coordinates), Lean proves finiteness on a complex curve without a height cutoff.
+
 ## The statement
 
 The source is [Baldi, Klingler and Ullmo, Definition 2.2 and Conjecture 2.5](https://arxiv.org/pdf/2107.08838#page=4), with their [proper period map convention](https://arxiv.org/pdf/2107.08838#page=3). The formal statement uses a single pure weight, a [sheaf of integral lattices](docs/SHEAVES.md), a polarization and a holomorphic horizontal filtration on a smooth irreducible complex quasi-projective [coordinate model](ZilberPink/SPModelObj.lean).

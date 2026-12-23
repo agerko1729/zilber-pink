@@ -33,8 +33,9 @@ theorem diagonal_finite (F : MvPolynomial (Fin 2) Coeff)
     exact hx rfl
   simpa only [Polynomial.IsRoot,hp] using Polynomial.finite_setOf_isRoot hn
 
-theorem plane_curves (F : MvPolynomial (Fin 2) Coeff) (h : ∃ v : ℂ, aeval ![v,v] F ≠ 0) :
-    ∃ T : Finset (Subvariety (target 2).X), (∀ Y ∈ T, sdim Y ≤ 1) ∧
+/-- A single point off the locus suffices for a cover by proper subvarieties. -/
+theorem proper_plane_cover (F : MvPolynomial (Fin 2) Coeff) (h : ∃ x y : ℂ, aeval ![x,y] F ≠ 0) :
+    ∃ T : Finset (Subvariety (target 2).X), (∀ Y ∈ T, Y < whole (target 2).X) ∧
       ∀ x y : ℂ, aeval ![x,y] F = 0 → ∃ Y ∈ T, into ![x+768,y+768] ∈ (Y : Set _) := by
   classical
   let G : MvPolynomial (Fin 2) ℂ := eval₂ (C.comp (algebraMap Coeff ℂ)) (fun i => X i-C 768) F
@@ -50,20 +51,29 @@ theorem plane_curves (F : MvPolynomial (Fin 2) Coeff) (h : ∃ v : ℂ, aeval ![
   have hS : IsClosed S := AffinePrincipal.closed_zero _ _ _
   have hv (x y : ℂ) : into ![x+768,y+768] ∈ S ↔ aeval ![x,y] F = 0 := by
     simp only [S,mem_setOf_eq,into,AffinePrincipal.back_into,he]
-  have hc (Y : Subvariety (target 2).X) (hy : Y ∈ maximalMembers (inside S)) : sdim Y ≤ 1 := by
+  have hc (Y : Subvariety (target 2).X) (hy : Y ∈ maximalMembers (inside S)) : Y < whole (target 2).X := by
     have hn : Y ≠ whole (target 2).X := by
-      obtain ⟨x,hx⟩ := h
+      obtain ⟨x,y,hx⟩ := h
       intro hh
       rw [hh] at hy
-      exact hx ((hv x x).mp (hy.1 (mem_univ _)))
-    have ht := sdim_strictMono (target 2).smooth.1 (lt_of_le_of_ne (show Y ≤ whole _ from subset_univ _) hn)
-    rw [show sdim (whole (target 2).X) = 2 from AffinePrincipal.dimension _ _] at ht
-    omega
+      exact hx ((hv x y).mp (hy.1 (mem_univ _)))
+    exact lt_of_le_of_ne (show Y ≤ whole _ from subset_univ _) hn
   letI := (target 2).M.noetherian
   have hf := finite_maximalMembers_inside hS
   refine ⟨hf.toFinset,fun Y hy => hc Y (hf.mem_toFinset.mp hy),fun x y hxy => ?_⟩
   obtain ⟨Y,hy,hY⟩ := exists_maximal_inside hS (show point _ ∈ inside S from singleton_subset_iff.mpr ((hv x y).mpr hxy))
   exact ⟨Y,hf.mem_toFinset.mpr hy,hY rfl⟩
+
+theorem plane_curves (F : MvPolynomial (Fin 2) Coeff) (h : ∃ v : ℂ, aeval ![v,v] F ≠ 0) :
+    ∃ T : Finset (Subvariety (target 2).X), (∀ Y ∈ T, sdim Y ≤ 1) ∧
+      ∀ x y : ℂ, aeval ![x,y] F = 0 → ∃ Y ∈ T, into ![x+768,y+768] ∈ (Y : Set _) := by
+  obtain ⟨v, hv⟩ := h
+  obtain ⟨T, hT, hF⟩ := proper_plane_cover F ⟨v, v, hv⟩
+  refine ⟨T, ?_, hF⟩
+  intro Y hy
+  have ht := sdim_strictMono (target 2).smooth.1 (hT Y hy)
+  rw [show sdim (whole (target 2).X) = 2 from AffinePrincipal.dimension _ _] at ht
+  omega
 
 theorem plane_countable (F : MvPolynomial (Fin 2) Coeff)
     (h : ∃ v : ℂ, aeval ![v,v] F ≠ 0) (c : ℂ) :

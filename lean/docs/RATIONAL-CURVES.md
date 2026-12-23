@@ -121,6 +121,8 @@ In the same file, `polynomial_level` gives a match of determinant at most $C'd_x
 
 ## What remains
 
+The [reciprocal projection theorem](DENOMINATORS.md#reciprocal-projections-in-three-coordinates) settles some additional cases of the tests below.
+
 The [reduction](../ZilberPink/PlaneCurves/Remaining.lean) is an equivalence, `CurveFiniteness ↔ HigherTriples ∧ HigherPairs`. Both tests concern irreducible model curves over the algebraic numbers with all selected coordinates moving and full generic orbit rank. They ask for finiteness at ordinary matches. The triple has two matches with a shared coordinate. In four coordinates the matches are disjoint.
 
 Every pair in the triple, and both indicated pairs in the quadruple, must satisfy all of the following restrictions.

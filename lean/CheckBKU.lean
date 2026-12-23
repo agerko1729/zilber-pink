@@ -1,15 +1,17 @@
+import ZilberPink.Isolation.Theorem
+import ZilberPink.TernaryHeight.MovingTwo
+import ZilberPink.Isolation.Atypical
+import ZilberPink.Isolation.Denominators
+import ZilberPink.TernaryHeight.Curves
+import ZilberPink.Reciprocal.Example
 import ZilberPink.Recenter.Samples
 import ZilberPink.Recenter.Curves
-import ZilberPink.Recenter.LegendreSquare
 import ZilberPink.Slicing.Applications
 import ZilberPink.FlagJets.Pointed
-import ZilberPink.OrbitLoss.Conjecture
 import ZilberPink.OrbitLoss.Curves
 import ZilberPink.OrbitLoss.Surfaces
 import ZilberPink.RationalCurves.Example
 import ZilberPink.RationalCurves.Parameters
-import ZilberPink.PlaneCurves.Remaining
-import ZilberPink.ModularCurves.ComplexHeight
 import ZilberPink.BoundaryCount.Images
 import ZilberPink.PointBounds.Comparison
 import ZilberPink.BKUNonfilling
@@ -132,6 +134,60 @@ open ZilberPink ZilberPink.Coordinates
 #check FlagJets.Recenter.LegendreSquare.diagonal_rank
 #check FlagJets.Recenter.LegendreSquare.exists_diagonal
 #check FlagJets.Recenter.LegendreSquare.regular_projector
+
+-- Projector denominators for split ternary systems
+#check ZilberPink.Coordinates.TernaryHeight.legendre_correspondence
+#check ZilberPink.Coordinates.TernaryHeight.split_denominator
+#check ZilberPink.Coordinates.TernaryHeight.split_height_powers
+#check ZilberPink.Coordinates.TernaryHeight.moving_split_height_powers
+#check ZilberPink.Coordinates.TernaryHeight.full_split_height_powers
+#check ZilberPink.Coordinates.TernaryHeight.moving_denominator
+#check ZilberPink.Coordinates.TernaryHeight.finite_projective_of_ternary
+#check ZilberPink.Coordinates.TernaryHeight.finite_scalar_of_ternary
+
+-- Reciprocal projections of complex modular curves
+#check ZilberPink.Legendre.CM.Node.HeckeTarget.reciprocal_poly_height
+#check ZilberPink.Legendre.CM.Node.HeckeTarget.quartic_ordinary_match
+#check ZilberPink.Legendre.ModularValuation.reciprocal_triple
+#check ZilberPink.Legendre.ModularValuation.quartic_triple
+#check ZilberPink.Legendre.ModularValuation.reciprocal_pairs
+#check ZilberPink.Legendre.ModularValuation.reciprocal_optima
+#check ZilberPink.Legendre.ModularValuation.quartic_example
+#print axioms ZilberPink.Coordinates.TernaryHeight.moving_split_height_powers
+#print axioms ZilberPink.Legendre.ModularValuation.quartic_example
+
+-- Equivalent estimates at isolated points and finite sections of a fixed VHS
+#check ZilberPink.Coordinates.OrbitLoss.conjecture_iff_isolated_estimate
+#check ZilberPink.Coordinates.OrbitLoss.conjecture_iff_isolated_finiteness
+#check ZilberPink.Coordinates.OrbitLoss.conjecture_iff_isolated_nondensity
+#check ZilberPink.Coordinates.OrbitLoss.isolated_low_count
+#check ZilberPink.Coordinates.OrbitLoss.pair_or_individual
+#check ZilberPink.Coordinates.BKU.high_iff_maximal_points
+#check ZilberPink.Coordinates.RankSections.sections_exist
+#check ZilberPink.Coordinates.RankSections.Sections.closed_iff
+#check ZilberPink.Coordinates.RankSections.Sections.finite_optima
+#check ZilberPink.Coordinates.RankSections.bku_sections
+#check ZilberPink.Coordinates.RankSections.AtypicalSections.finite_positive
+#check ZilberPink.Coordinates.MovingTwo.elliptic
+#check ZilberPink.Coordinates.BKU.ternary_moving_two
+#check ZilberPink.Coordinates.TernaryHeight.generic_split_height_powers
+#check ZilberPink.Coordinates.TernaryHeight.generic_split_correspondence
+#check ZilberPink.Coordinates.TernaryHeight.generic_correspondence
+#check ZilberPink.Coordinates.TernaryHeight.split_power_specials
+#check ZilberPink.Coordinates.TernaryHeight.full_split_power_envelope_bound
+#check ZilberPink.Coordinates.TernaryHeight.moving_list_power_specials
+#check ZilberPink.Coordinates.PairProjector.bound_iff_arithmetic_witnesses
+#check ZilberPink.Coordinates.PairProjector.split_polynomial_witness
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.small_domains
+#print axioms ZilberPink.Coordinates.OrbitLoss.conjecture_iff_isolated_estimate
+#print axioms ZilberPink.Coordinates.RankSections.bku_sections
+#print axioms ZilberPink.Coordinates.BKU.ternary_moving_two
+#print axioms ZilberPink.Coordinates.TernaryHeight.full_split_power_envelope_bound
+#check ZilberPink.Coordinates.RankSections.AtypicalSections.finite_iff_height
+#check ZilberPink.Coordinates.RankSections.bound_iff_marked
+#check ZilberPink.Coordinates.RankSections.Sections.closed_iff_bound
+#check ZilberPink.Coordinates.RankSections.Sections.bound_excessive
+#print axioms ZilberPink.Coordinates.RankSections.Sections.closed_iff_bound
 
 -- The direct arithmetic route and a stronger premise that fails.
 #check BKU.of_arithmetic

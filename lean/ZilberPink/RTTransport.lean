@@ -1,4 +1,8 @@
-import ZilberPink.RTCircle
+import Mathlib.RepresentationTheory.Irreducible
+import Mathlib.LinearAlgebra.Determinant
+import Mathlib.Analysis.Complex.Polynomial.Basic
+import Mathlib.Analysis.SpecialFunctions.Complex.Circle
+import Mathlib.Topology.Separation.Connected
 import Mathlib.AlgebraicTopology.FundamentalGroupoid.FundamentalGroup
 
 /-!
@@ -11,6 +15,136 @@ The extension preserves a real structure when both transports
 and the initial intertwiner do. Equality of determinant
 transports propagates the initial determinant.
 -/
+
+/-!
+## Comparing extensions of an irreducible representation
+
+Conjugate the second extension back to the coordinates of
+the first. Their ratio centralizes the restricted action,
+so it is scalar. When the determinants agree, the scalar
+is a root of unity.
+-/
+
+namespace ZilberPink.Arithmetic
+
+variable {K G V : Type*} [Field K] [Group G] [AddCommGroup V] [Module K V]
+    (ρ σ : Representation K G V) (B : V ≃ₗ[K] V) (g : G)
+
+/-- The ratio in the coordinates of the untwisted system. -/
+def twistRatio : Module.End K V :=
+  B.symm.toLinearMap * σ g * B.toLinearMap * ρ g⁻¹
+
+theorem twistRatio_eq_one_iff :
+    twistRatio ρ σ B g = 1 ↔ ∀ v, B (ρ g v) = σ g (B v) := by
+  constructor
+  · intro h v
+    have he := LinearMap.congr_fun h (ρ g v)
+    change B.symm (σ g (B (ρ g⁻¹ (ρ g v)))) = ρ g v at he
+    rw [← Module.End.mul_apply (ρ g⁻¹), ← map_mul, inv_mul_cancel, map_one, Module.End.one_apply] at he
+    exact (B.symm_apply_eq.mp he).symm
+  · intro h
+    refine LinearMap.ext fun v => ?_
+    change B.symm (σ g (B (ρ g⁻¹ v))) = v
+    rw [← h, LinearEquiv.symm_apply_apply, ← Module.End.mul_apply, ← map_mul,
+      mul_inv_cancel, map_one, Module.End.one_apply]
+
+theorem twistRatio_det (h : (σ g).det = (ρ g).det) :
+    (twistRatio ρ σ B g).det = 1 := by
+  have he : (B.symm.toLinearMap * σ g * B.toLinearMap).det = (σ g).det :=
+    LinearMap.det_conj (σ g) B.symm
+  rw [twistRatio, map_mul, he, h, ← map_mul, ← map_mul, mul_inv_cancel, map_one, map_one]
+
+variable (N : Subgroup G) [hN : N.Normal]
+
+theorem twistRatio_commute (h : ∀ u ∈ N, ∀ v, B (ρ u v) = σ u (B v))
+    {u : G} (hu : u ∈ N) : Commute (twistRatio ρ σ B g) (ρ u) := by
+  let w := g⁻¹ * u * g
+  have hw : w ∈ N := hN.conj_mem' u hu g
+  have hl : ρ g⁻¹ * ρ u = ρ w * ρ g⁻¹ := by
+    rw [← map_mul, ← map_mul, show w * g⁻¹ = g⁻¹ * u from mul_inv_cancel_right _ _]
+  have hr : σ g * σ w = σ u * σ g := by
+    rw [← map_mul, ← map_mul, show g * w = u * g by simp [w, mul_assoc]]
+  have hm : B.toLinearMap * ρ w = σ w * B.toLinearMap := LinearMap.ext (h w hw)
+  have hb : B.symm.toLinearMap * σ u = ρ u * B.symm.toLinearMap := by
+    refine LinearMap.ext fun v => B.injective ?_
+    change B (B.symm (σ u v)) = B (ρ u (B.symm v))
+    rw [h u hu, LinearEquiv.apply_symm_apply, LinearEquiv.apply_symm_apply]
+  change twistRatio ρ σ B g * ρ u = ρ u * twistRatio ρ σ B g
+  simp only [twistRatio, mul_assoc]
+  rw [hl, ← mul_assoc B.toLinearMap, hm, mul_assoc, ← mul_assoc (σ g), hr, mul_assoc,
+    ← mul_assoc B.symm.toLinearMap, hb, mul_assoc]
+
+variable [IsAlgClosed K] [FiniteDimensional K V] [Representation.IsIrreducible (ρ.comp N.subtype)]
+
+theorem twistRatio_scalar (h : ∀ u ∈ N, ∀ v, B (ρ u v) = σ u (B v))
+    (hd : (σ g).det = (ρ g).det) :
+    ∃ c : K, c ^ Module.finrank K V = 1 ∧ twistRatio ρ σ B g = c • 1 := by
+  let R := ρ.comp N.subtype
+  let f : Representation.IntertwiningMap R R :=
+    ⟨twistRatio ρ σ B g, fun u => (twistRatio_commute ρ σ B g N h u.property).eq⟩
+  obtain ⟨c, hc⟩ := Representation.IsIrreducible.algebraMap_intertwiningMap_bijective_of_isAlgClosed.2 f
+  have he : twistRatio ρ σ B g = c • 1 := congrArg Representation.IntertwiningMap.toLinearMap hc.symm
+  have ht := twistRatio_det ρ σ B g hd
+  rw [he, LinearMap.det_smul, map_one, mul_one] at ht
+  exact ⟨c, ht, he⟩
+
+end ZilberPink.Arithmetic
+
+/-!
+## Extension of an intertwiner for rotated monodromy
+
+The finite scalar ambiguity over an irreducible normal
+subgroup disappears on a connected parameter space when
+the ratios vary continuously and agree at one parameter.
+-/
+
+namespace ZilberPink.Arithmetic
+
+open Set
+
+variable {G V : Type*} [Group G] [NormedAddCommGroup V] [NormedSpace ℂ V] [FiniteDimensional ℂ V]
+    (ρ : Representation ℂ G V) (N : Subgroup G) [N.Normal]
+    [Representation.IsIrreducible (ρ.comp N.subtype)]
+
+theorem intertwines_of_normal_twist {A : Type*} [TopologicalSpace A] [PreconnectedSpace A]
+    (σ : A → Representation ℂ G V) (B : A → V ≃ₗ[ℂ] V) (a₀ : A)
+    (hN : ∀ a u, u ∈ N → ∀ v, B a (ρ u v) = σ a u (B a v))
+    (hd : ∀ a g, (σ a g).det = (ρ g).det)
+    (hc : ∀ g v, Continuous (fun a => twistRatio ρ (σ a) (B a) g v))
+    (h₀ : ∀ g v, B a₀ (ρ g v) = σ a₀ g (B a₀ v)) :
+    ∀ a g v, B a (ρ g v) = σ a g (B a v) := by
+  classical
+  nontriviality V
+  have hn : 0 < Module.finrank ℂ V := Module.finrank_pos
+  intro a g
+  apply (twistRatio_eq_one_iff ρ (σ a) (B a) g).mp
+  have he := (twistRatio_eq_one_iff ρ (σ a₀) (B a₀) g).mpr (h₀ g)
+  rw [← he]
+  refine LinearMap.ext fun v => ?_
+  let f := fun t => twistRatio ρ (σ t) (B t) g v
+  have hf : (range f).Finite := by
+    let L := Polynomial.nthRootsFinset (Module.finrank ℂ V) (1 : ℂ)
+    refine (L.finite_toSet.image (fun c => c • v)).subset ?_
+    rintro _ ⟨t, rfl⟩
+    obtain ⟨c, hu, hr⟩ := twistRatio_scalar ρ (σ t) (B t) g N (hN t) (hd t g)
+    exact ⟨c, (Polynomial.mem_nthRootsFinset hn 1).mpr hu, (LinearMap.congr_fun hr v).symm⟩
+  by_contra h
+  exact (isPreconnected_range (hc g v)).infinite_of_nontrivial
+    ⟨_, mem_range_self a, _, mem_range_self a₀, h⟩ hf
+
+/-- The circle family starts at the original connection with
+the identity as intertwiner. -/
+theorem intertwines_of_circle_twist (σ : Circle → Representation ℂ G V) (B : Circle → V ≃ₗ[ℂ] V)
+    (hN : ∀ a u, u ∈ N → ∀ v, B a (ρ u v) = σ a u (B a v))
+    (hd : ∀ a g, (σ a g).det = (ρ g).det)
+    (hc : ∀ g v, Continuous (fun a => twistRatio ρ (σ a) (B a) g v))
+    (hσ : σ 1 = ρ) (hB : B 1 = LinearEquiv.refl ℂ V) :
+    ∀ a g v, B a (ρ g v) = σ a g (B a v) :=
+  intertwines_of_normal_twist ρ N σ B 1 hN hd hc (by simp only [hB, hσ, LinearEquiv.refl_apply, implies_true])
+
+end ZilberPink.Arithmetic
+
+/-! ## Transport along paths -/
 
 namespace ZilberPink.Arithmetic
 

@@ -1,5 +1,7 @@
 # Separating Zilber–Pink by adjoint Hodge level
 
+The [isolated point criterion](ISOLATION.md) further restricts the lists and the points that need to be tested.
+
 [`BKU.conjecture_iff_levels`](../ZilberPink/OrbitLoss/Conjecture.lean) proves that the [proper-map conjecture](../ZilberPink/BKUStatement.lean) is equivalent to the conjunction of two universal assertions. **Both remain open in Lean.**
 
 - `BKU.LowConjecture` asks for finiteness of the maximal atypical special subvarieties when every Hodge type $(j,-j)$ of the generic Mumford–Tate Lie algebra has $|j|\le 2$. It retains the proper map, finite-index neat integral level inside the real identity component and singular-image clause of the original conjecture.

@@ -6,26 +6,21 @@
 
 ## Lean formalization
 
-**The general case remains unproved.** Lean proves that the [proper-map conjecture](lean/ZilberPink/BKUStatement.lean) is [equivalent to two geometric assertions](lean/docs/LEVELS.md). The first is Zilber–Pink when every generic adjoint Hodge degree lies between −2 and 2. The second is algebraicity of the entire strict Hodge locus when each nonzero rationally simple monodromy ideal has level at least three. Both remain open here, as does the [equivalent uniform denominator bound](lean/ZilberPink/BKUMain.lean).
+**The general conjecture is open in this repository.** Lean proves an [equivalence](lean/ZilberPink/Isolation/Theorem.lean) between the [proper-map conjecture](lean/ZilberPink/BKUStatement.lean) and a uniform bound at isolated exceptional points. For each fixed list of moving factors and each eligible input, one integer bound must work at every such point. We have no proof of that estimate in general.
 
-[Mathematical status and open estimate](lean/THEOREM.md) · [Proofs by topic](lean/docs/README.md) · [Theorem types](lean/CheckBKU.lean) · [Build and audit](lean/README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
+[Status of the theorem](lean/THEOREM.md) · [Proofs by topic](lean/docs/README.md) · [Inspect the Lean statements](lean/CheckBKU.lean) · [Build and audit](lean/README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
 ### What Lean proves
 
-| Scope | Result |
+| Result | Scope |
 | --- | --- |
-| [Punctured complex lines and unirational bases with period dimension at most one](lean/docs/RATIONAL-CURVES.md) | For three classes including elliptic sums with fixed parts, the maximal atypical subvarieties are finite in number and their union is a proper subset. This assumes a proper period map at the chosen arithmetic level. |
-| [Divisors on unirational bases](lean/docs/SECTIONS.md#finiteness-without-a-cutoff) | For these classes, there are finitely many atypical divisors if the period map is proper at a domain level containing monodromy. When the period image has dimension two, all positive-period atypical members are finite in number. |
-| [Arbitrary smooth bases](lean/docs/SECTIONS.md#counting-divisors) | A bound of $O(H^\varepsilon)$ for divisors losing at least two Hodge orbit dimensions, under a denominator or intrinsic height cutoff $H$. With a proper period map at a domain level it covers all atypical divisors. |
-| [A curve through any given point](lean/docs/SECTIONS.md#curves-through-a-prescribed-point) | One curve preserves the marked generic Mumford–Tate group and the algebraic monodromy Lie algebra of every variation up to a chosen rank. On a principal open there is a uniform polynomial arc and a [finite test on derivatives](lean/docs/SECTIONS.md#principal-opens). |
-| [Lie projectors at arbitrary complex points](lean/docs/FIELD.md#projectors-at-arbitrary-centers) | On principal affine opens over the algebraic numbers, the transported point projector has regular coordinates over the algebraic numbers in one local frame on the germ of the point’s arithmetic envelope. This covers sums of moving weight-zero rank-three systems and moving adjoints with rational three-dimensional simple ideals each preserved by monodromy. The [Legendre square](lean/docs/FIELD.md#an-orbit-drop-on-the-legendre-square) illustrates a drop in orbit dimension. |
-| [Descent on one curve](lean/docs/SECTIONS.md#comparing-the-jets-at-different-points) | For a moving adjoint on a principal affine open, an arithmetic connection on one selected curve gives comparison of the flag derivatives and Lie bracket across the base. If the flat ideal vanishes, the converse holds. The center and punctures on the curve must be algebraic. |
+| [Reduction to isolated points](lean/docs/ISOLATION.md) | Smaller lists suffice at each Hodge level. For a fixed variation, finitely many sections represent all special subvarieties by distinct points of the same orbit dimension and intrinsic height. |
+| [Finiteness in moving orbit dimension at most two](lean/docs/DENOMINATORS.md#moving-orbit-dimension-at-most-two) | The proper-map conclusion holds for rational ternary moving ideals with rational null vectors and total Lie dimension at most six. The fixed contribution is unrestricted. |
+| [Finiteness on curves](lean/docs/RATIONAL-CURVES.md) | Several classes on punctured lines and unirational bases of period dimension at most one. A separate [result on modular triples](lean/docs/DENOMINATORS.md#reciprocal-projections-in-three-coordinates) includes a [quartic example](lean/docs/DENOMINATORS.md#a-nonempty-finite-set-of-exceptional-points) with a nonempty finite set of exceptional points. |
+| [Arithmetic bound](lean/docs/DENOMINATORS.md) | For split ternary systems the generic Lie projector denominator grows at most polynomially in the cost of defining an arithmetic input. Under stronger monodromy hypotheses one may use the arithmetic envelope of a complex input. |
+| [Divisors, pointed curves and descent](lean/docs/SECTIONS.md) | Counts of exceptional divisors with a height cutoff, finiteness for certain unirational bases and curves preserving the generic Hodge group and monodromy Lie algebra. |
 
-The other two classes in the first row are [variations with rational three-dimensional moving simple ideals](lean/docs/RATIONAL-CURVES.md#variations-of-arbitrary-rank) and [sums with one-dimensional moving domains](lean/docs/RATIONAL-CURVES.md#sums-with-one-dimensional-moving-domains). The [monodromy hypotheses](lean/docs/SECTIONS.md#finiteness-without-a-cutoff) apply to the moving system and the joint sum, respectively.
-
-**The missing height bound matters even on surfaces.** For these unirational cases with period dimension two, the remaining maximal members have period dimension zero and source codimension two. On a surface they are points. The [general estimate](lean/docs/PROJECTOR-HEIGHT.md) gives finiteness below each fixed cutoff. It supplies no bound valid at all those points.
-
-[Horizontal codimension and period fibers](lean/docs/LEVELS.md#consequences-for-a-fixed-variation) · [Remaining curve tests](lean/docs/COUNTING.md#what-remains-on-a-punctured-line) · [Counterexamples to a stronger arithmetic premise](lean/docs/ARITHMETIC.md#two-counterexamples)
+Even on a surface of period dimension two, the maximal atypical points may require a height bound beyond these results. [Finiteness below each cutoff](lean/docs/PROJECTOR-HEIGHT.md) leaves that question open.
 
 ## Dependencies of the manuscript
 

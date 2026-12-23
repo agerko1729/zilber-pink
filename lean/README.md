@@ -6,6 +6,7 @@
 
 - [`BKUStatement.lean`](ZilberPink/BKUStatement.lean) defines the proper-map conjecture of Baldi, Klingler and Ullmo in complex projective coordinates. It quantifies over integral lattice systems of pure weight and permits period dimension zero. The singularity test concerns the entire period image of each special subvariety.
 - [`BKUMain.lean`](ZilberPink/BKUMain.lean) proves `BKU.Conjecture ↔ PairProjector.ComplexEstimate`. The [missing estimate](docs/FACTORS.md) asks for one integer bound, uniform in the point, for each fixed list of irreducible moving systems.
+- [`Isolation/Theorem.lean`](ZilberPink/Isolation/Theorem.lean) proves the equivalence for [isolated points on smaller lists](docs/ISOLATION.md).
 - The [algebraic formulation](docs/SHEAVES.md#algebraic-period-factorizations) also requires existence of dominant period models. The [manuscript route](docs/ARITHMETIC.md) needs separate arithmetic hypotheses. Lean refutes an earlier, stronger hypothesis.
 
 ## Build one result
@@ -14,15 +15,23 @@ From `lean/`, use `lake build` with a module name from this table. The umbrella 
 
 | Result | Module |
 | --- | --- |
-| [Elliptic sums on punctured lines](docs/RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line) | `ZilberPink.RationalCurves.Line` |
-| [Rational three-dimensional moving ideals](docs/RATIONAL-CURVES.md#variations-of-arbitrary-rank) | `ZilberPink.RationalCurves.Ideals` |
-| [Remaining tests on a punctured line](docs/COUNTING.md#what-remains-on-a-punctured-line) | `ZilberPink.RationalCurves.ShortLists` |
-| [Counts and finiteness for divisors](docs/SECTIONS.md) | `ZilberPink.Slicing.Applications` |
-| [One curve preserving the generic group and monodromy Lie algebra](docs/SECTIONS.md#curves-through-a-prescribed-point) | `ZilberPink.FlagJets.Pointed` |
-| [Lie projector at arbitrary centers in ternary systems](docs/FIELD.md#projectors-at-arbitrary-centers) | `ZilberPink.Recenter.Projectors` |
-| [Descent of the moving adjoint on a single curve](docs/SECTIONS.md#comparing-the-jets-at-different-points) | `ZilberPink.Recenter.Curves` |
-| [Simultaneous comparison of flag jets and structure constants](docs/SECTIONS.md#comparing-the-jets-at-different-points) | `ZilberPink.Recenter.Samples` |
-| [Arithmeticity of normalized flag jets](docs/SECTIONS.md#what-the-jets-say-about-descent) | `ZilberPink.FlagJets.Arithmetic` |
+| [Isolated point estimate](docs/ISOLATION.md) | [`ZilberPink.Isolation.Theorem`](ZilberPink/Isolation/Theorem.lean) |
+| [Sections for maximal atypical subvarieties](docs/ISOLATION.md#including-the-singularity-test) | [`ZilberPink.Isolation.Atypical`](ZilberPink/Isolation/Atypical.lean) |
+| [Finiteness with an elliptic comparison in moving orbit dimension at most two](docs/DENOMINATORS.md#moving-orbit-dimension-at-most-two) | [`ZilberPink.TernaryHeight.MovingTwo`](ZilberPink/TernaryHeight/MovingTwo.lean) |
+| [Arithmetic envelopes and bounds on complex inputs](docs/DENOMINATORS.md#complex-inputs-and-arithmetic-witnesses) | [`ZilberPink.TernaryHeight.Envelopes`](ZilberPink/TernaryHeight/Envelopes.lean) |
+| [Polynomial denominator bounds for split ternary systems](docs/DENOMINATORS.md#a-denominator-bound-on-arithmetic-subvarieties) | [`ZilberPink.TernaryHeight.Bounds`](ZilberPink/TernaryHeight/Bounds.lean) |
+| [Finiteness with a height restriction on a complex curve](docs/DENOMINATORS.md#height-restrictions-on-a-complex-curve) | [`ZilberPink.TernaryHeight.Curves`](ZilberPink/TernaryHeight/Curves.lean) |
+| [Finiteness without a cutoff for reciprocal modular projections](docs/DENOMINATORS.md#reciprocal-projections-in-three-coordinates) | [`ZilberPink.Reciprocal.Curves`](ZilberPink/Reciprocal/Curves.lean) |
+| [Quartic curve with an exceptional ordinary point](docs/DENOMINATORS.md#a-nonempty-finite-set-of-exceptional-points) | [`ZilberPink.Reciprocal.Example`](ZilberPink/Reciprocal/Example.lean) |
+| [Elliptic sums on punctured lines](docs/RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line) | [`ZilberPink.RationalCurves.Line`](ZilberPink/RationalCurves/Line.lean) |
+| [Rational three-dimensional moving ideals](docs/RATIONAL-CURVES.md#variations-of-arbitrary-rank) | [`ZilberPink.RationalCurves.Ideals`](ZilberPink/RationalCurves/Ideals.lean) |
+| [Remaining tests on a punctured line](docs/COUNTING.md#what-remains-on-a-punctured-line) | [`ZilberPink.RationalCurves.ShortLists`](ZilberPink/RationalCurves/ShortLists.lean) |
+| [Counts and finiteness for divisors](docs/SECTIONS.md) | [`ZilberPink.Slicing.Applications`](ZilberPink/Slicing/Applications.lean) |
+| [One curve preserving the generic group and monodromy Lie algebra](docs/SECTIONS.md#curves-through-a-prescribed-point) | [`ZilberPink.FlagJets.Pointed`](ZilberPink/FlagJets/Pointed.lean) |
+| [Lie projector at arbitrary centers in ternary systems](docs/FIELD.md#projectors-at-arbitrary-centers) | [`ZilberPink.Recenter.Projectors`](ZilberPink/Recenter/Projectors.lean) |
+| [Descent of the moving adjoint on a single curve](docs/SECTIONS.md#comparing-the-jets-at-different-points) | [`ZilberPink.Recenter.Curves`](ZilberPink/Recenter/Curves.lean) |
+| [Simultaneous comparison of flag jets and structure constants](docs/SECTIONS.md#comparing-the-jets-at-different-points) | [`ZilberPink.Recenter.Samples`](ZilberPink/Recenter/Samples.lean) |
+| [Arithmeticity of normalized flag jets](docs/SECTIONS.md#what-the-jets-say-about-descent) | [`ZilberPink.FlagJets.Arithmetic`](ZilberPink/FlagJets/Arithmetic.lean) |
 
 ## Run the checks
 

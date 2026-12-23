@@ -4,6 +4,8 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## Elliptic variations and modular curves
 
+- [Finiteness in moving orbit dimension at most two with an elliptic comparison](DENOMINATORS.md#moving-orbit-dimension-at-most-two)
+- [Generic projector denominators, finiteness on complex curves with a height restriction, and reciprocal projections without a cutoff](DENOMINATORS.md)
 - [Two modular conditions for complex rational functions and the remaining tests for curves](RATIONAL-CURVES.md)
 - [Elliptic variations](RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line), [period curves on unirational bases](RATIONAL-CURVES.md#higher-dimensional-bases), [rank-three factors of weight zero](RATIONAL-CURVES.md#weight-zero-and-the-open-estimate)
 - [Variations of arbitrary rank with rational three-dimensional monodromy ideals at neat levels](RATIONAL-CURVES.md#variations-of-arbitrary-rank)
@@ -13,6 +15,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## Bounds for arbitrary variations
 
+- [The isolated point estimate, finite sections and the singular locus of the period image](ISOLATION.md)
 - [Counts and finiteness for divisors, including the residual period-zero problem in period dimension two](SECTIONS.md)
 - [A pointed curve preserving the generic Hodge group and monodromy Lie algebra, and a test for arithmeticity of flag derivatives](SECTIONS.md#curves-through-a-prescribed-point)
 
