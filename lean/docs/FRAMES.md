@@ -26,6 +26,8 @@ The [residue construction](../ZilberPink/HodgeResidueExtension.lean) undoes the 
 
 See the [remaining point tests](POINTS.md) and [scope of arithmetic descent](DESCENT.md).
 
+See also the [criterion on a single curve](SECTIONS.md#comparing-the-jets-at-different-points) and [local arithmetic frames and projector regularity](FIELD.md#projectors-at-arbitrary-centers) on principal opens of arbitrary dimension.
+
 ## Degree estimates for variations on punctured lines
 
 For a variation pulled back along a curve holomorphic off $m$ finite points, put $r$ equal to its rank and $b=r(3m+2)$. In the normalized logarithmic extension [each splitting degree](../ZilberPink/LogDegreeVariation.lean) has absolute value at most $b$. In a split frame the connection times $\prod_{p\in P}(z-p)$ has polynomial entries of degree at most $m+2b$. A gap of size at least $m$ between distinct degrees forces the corresponding entries of the connection and all residues to vanish. The sum of the degrees above such a gap is the sum of the residue traces on that invariant coordinate space. The trace estimate only requires that the real parts of the eigenvalues have absolute value at most one. The actual logarithmic residues satisfy this condition. [Flat maps](../ZilberPink/LogDegreeMaps.lean) have polynomial entries in split frames. A nonzero entry has degree at most the output splitting degree minus the input degree.

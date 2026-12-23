@@ -1,10 +1,11 @@
+import ZilberPink.Recenter.Samples
+import ZilberPink.Recenter.Curves
+import ZilberPink.Recenter.LegendreSquare
 import ZilberPink.Slicing.Applications
-import ZilberPink.FlagJets.Arithmetic
 import ZilberPink.FlagJets.Pointed
 import ZilberPink.OrbitLoss.Conjecture
 import ZilberPink.OrbitLoss.Curves
 import ZilberPink.OrbitLoss.Surfaces
-import ZilberPink.RationalCurves.Ideals
 import ZilberPink.RationalCurves.Example
 import ZilberPink.RationalCurves.Parameters
 import ZilberPink.PlaneCurves.Remaining
@@ -113,6 +114,24 @@ open ZilberPink ZilberPink.Coordinates
 #print axioms FlagJets.algebraic_jets_of_rank_le_three
 #check FlagJets.algebraic_jets_of_full
 #print axioms FlagJets.algebraic_jets_of_full
+
+-- Flag comparison, arithmetic frames and the projector on an envelope.
+#check FlagJets.Recenter.move_of_arc
+#check FlagJets.Recenter.comparesWith_iff_sample
+#check FlagJets.Recenter.connection_of_comparison
+#check FlagJets.Recenter.moving_arc_criterion
+#print axioms FlagJets.Recenter.moving_arc_criterion
+#check FlagJets.Recenter.exists_patch_sum
+#check FlagJets.Recenter.returns_similarity
+#check FlagJets.Recenter.regular_projector_sum
+#check FlagJets.Recenter.regular_projector_of_invariant_ideals
+#check FlagJets.Recenter.regular_projector_adjoint
+#check FlagJets.Recenter.NearNormalizing.algebraic_projector
+#print axioms FlagJets.Recenter.regular_projector_adjoint
+#check FlagJets.Recenter.LegendreSquare.generic_rank
+#check FlagJets.Recenter.LegendreSquare.diagonal_rank
+#check FlagJets.Recenter.LegendreSquare.exists_diagonal
+#check FlagJets.Recenter.LegendreSquare.regular_projector
 
 -- The direct arithmetic route and a stronger premise that fails.
 #check BKU.of_arithmetic

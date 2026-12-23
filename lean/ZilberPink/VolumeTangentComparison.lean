@@ -1,8 +1,150 @@
-import ZilberPink.VolumeTangent
+import ZilberPink.VolumeSandwich
+import ZilberPink.VolumeApproximate
+import ZilberPink.MidpointChoice
+import ZilberPink.MidpointDyadic
+import ZilberPink.TangentAgreement
 
 /-!
 # Actual endpoint distance dominates the ideal tangent distance
 -/
+
+/-!
+## Arbitrarily small midpoint defects inside a band of half the width
+-/
+
+namespace ZilberPink.Transport
+
+open Function Set Filter
+open scoped Topology
+noncomputable section
+
+namespace Volume
+
+variable {X : Type*} [Lattice X] (V : Volume X)
+
+open Trace.Rectangle
+variable {Y : Type*} [PseudoMetricSpace Y] {f : X → Y}
+  (hf : ∀ x y, dist (f x) (f y)^2 = V.E x y)
+
+include hf in
+theorem band_approx (a b : X) {R : ℝ} (hR : 0 ≤ R) (hB : b ∈ V.band a (2*R))
+    {ε : ℝ} (hε : 0 < ε) : ∃ c ∈ V.band a R, penalty (f a) (f b) (f c) < ε := by
+  let h (n : ℕ) := R/n
+  have ht : Tendsto h atTop (𝓝 0) := tendsto_const_nhds.div_atTop tendsto_natCast_atTop_atTop
+  have he : Tendsto (fun n => 4*(h n*(V.v b-V.v a+2*R)+(h n)^2)) atTop (𝓝 0) := by
+    simpa using (((ht.mul_const (V.v b-V.v a+2*R)).add (ht.pow 2)).const_mul 4)
+  obtain ⟨n,hn,hv⟩ := ((eventually_gt_atTop 0).and (he.eventually (gt_mem_nhds hε))).exists
+  have hh : 0 ≤ h n := by unfold h; positivity
+  have hn' : ((2*n:ℕ):ℝ)*h n = 2*R := by
+    rw [Nat.cast_mul,Nat.cast_ofNat,mul_assoc,show (n:ℝ)*h n = R from mul_div_cancel₀ _ (Nat.cast_ne_zero.mpr hn.ne')]
+  obtain ⟨ha,hb⟩ := (V.mem_band a b).mp hB
+  let m := V.grid a b (-R-h n) (h n)
+  refine ⟨m (2*n+1),V.grid_band a b hB hh n hn',?_⟩
+  have h₁ := V.grid_estimate a b a ha hb hh (2*n) hn'
+  have h₂ := V.grid_estimate a b b ha hb hh (2*n) hn'
+  have hp := penalty_nonneg (f a) (f b) (f (m (2*n)))
+  rw [V.E_self,V.E_symm b a] at h₁
+  rw [V.E_self] at h₂
+  simp only [penalty,hf,m] at hp ⊢
+  rw [V.E_symm a,V.E_symm b] at hp ⊢
+  linarith only [h₁,h₂,hp,hv]
+
+end Volume
+
+end
+end ZilberPink.Transport
+
+/-!
+## Shrinking a closed shift band by the radial midpoint map
+-/
+
+namespace ZilberPink.Transport
+
+open Function Set Filter
+open scoped Topology
+noncomputable section
+
+namespace Volume
+
+variable {X : Type*} [Lattice X] (V : Volume X)
+
+open Trace.Rectangle
+variable {Y : Type*} [PseudoMetricSpace Y] {f : X → Y}
+  (hf : ∀ x y, dist (f x) (f y)^2 = V.E x y)
+    (H : HasMidpoints Y) (a : X)
+include hf
+
+theorem half_band {r : ℝ} (hr : 0 ≤ r) {x : Y} (hx : x ∈ closure (f '' V.band a r)) :
+    H.half (f a) x ∈ closure (f '' V.band a (r/2)) := by
+  refine closure_minimal ?_ (isClosed_closure.preimage (H.continuous_half (f a))) hx
+  rintro _ ⟨b,hb,rfl⟩
+  apply Metric.mem_closure_iff.mpr
+  intro ε hε
+  obtain ⟨c,hc,hpen⟩ := V.band_approx hf a b (R := r/2) (by positivity)
+    (by rwa [show 2*(r/2) = r by ring]) (sq_pos_of_pos hε)
+  refine ⟨f c,mem_image_of_mem _ hc,?_⟩
+  have hmid := H.mid (f a) (f b) (f c)
+  unfold penalty at hpen
+  nlinarith only [hpen,hmid,hε]
+
+theorem point_band {r : ℝ} (hr : 0 ≤ r) {x : Y} (hx : x ∈ closure (f '' V.band a r)) (n : ℕ) :
+    H.point (f a) n x ∈ closure (f '' V.band a (r*(1/2:ℝ)^n)) := by
+  induction n with
+  | zero => simpa [HasMidpoints.point] using hx
+  | succ n ih =>
+    rw [HasMidpoints.point,pow_succ,show r*((1/2:ℝ)^n*(1/2))=r*(1/2:ℝ)^n/2 by ring]
+    exact V.half_band hf H a (by positivity) ih
+
+theorem eventually_point_band {r : ℝ} (hr : 0 < r) (b : X) :
+    ∀ᶠ n in atTop, H.point (f a) n (f b) ∈ closure (f '' V.band a r) := by
+  obtain ⟨t,ht,hb⟩ := V.exists_band a b
+  have he : Tendsto (fun n : ℕ => t*(1/2:ℝ)^n) atTop (𝓝 0) := by
+    simpa using (tendsto_pow_atTop_nhds_zero_of_lt_one
+      (by norm_num : (0:ℝ) ≤ 1/2) (by norm_num : (1/2:ℝ) < 1)).const_mul t
+  filter_upwards [he.eventually (gt_mem_nhds hr)] with n hn
+  exact closure_mono (image_mono (V.band_mono a hn.le))
+    (V.point_band hf H a ht.le (subset_closure (mem_image_of_mem _ hb)) n)
+
+end Volume
+
+end
+end ZilberPink.Transport
+
+/-!
+## Isometries agreeing on a shift band have the same action on radial tangent vectors
+-/
+
+namespace ZilberPink.Transport
+
+open Function Set Filter
+open scoped Topology
+noncomputable section
+
+namespace Volume
+
+variable {X : Type*} [Lattice X] (V : Volume X)
+
+open Trace.Rectangle
+variable {Y : Type} [MetricSpace Y] {u : X → Y} (hd : DenseRange u)
+  (hu : ∀ a b, dist (u a) (u b)^2 = V.E a b)
+  (H : HasMidpoints Y) (a : X) {f g : Y → Y} (hf : Isometry f) (hg : Isometry g)
+  (ha : f (u a) = u a) (hb : g (u a) = u a)
+include hd hu hf hg ha hb
+
+theorem tangent_agree {r : ℝ} (hr : 0 < r) (he : ∀ x ∈ V.band a r, f (u x) = g (u x)) (y : Y) :
+    dist (H.logPoint (u a) (f y)) (H.logPoint (u a) (g y)) = 0 := by
+  refine H.log_equal_of_dense (u a) hf hg ha hb hd ?_ y
+  intro x
+  filter_upwards [V.eventually_point_band hu H a hr x] with n hn
+  exact closure_minimal (by rintro _ ⟨z,hz,rfl⟩; exact he z hz)
+    (isClosed_eq hf.continuous hg.continuous) hn
+
+end Volume
+
+end
+end ZilberPink.Transport
+
+/-! ## Comparison with endpoint distance -/
 
 namespace ZilberPink.Transport
 

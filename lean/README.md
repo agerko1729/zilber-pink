@@ -19,6 +19,9 @@ From `lean/`, use `lake build` with a module name from this table. The umbrella 
 | [Remaining tests on a punctured line](docs/COUNTING.md#what-remains-on-a-punctured-line) | `ZilberPink.RationalCurves.ShortLists` |
 | [Counts and finiteness for divisors](docs/SECTIONS.md) | `ZilberPink.Slicing.Applications` |
 | [One curve preserving the generic group and monodromy Lie algebra](docs/SECTIONS.md#curves-through-a-prescribed-point) | `ZilberPink.FlagJets.Pointed` |
+| [Lie projector at arbitrary centers in ternary systems](docs/FIELD.md#projectors-at-arbitrary-centers) | `ZilberPink.Recenter.Projectors` |
+| [Descent of the moving adjoint on a single curve](docs/SECTIONS.md#comparing-the-jets-at-different-points) | `ZilberPink.Recenter.Curves` |
+| [Simultaneous comparison of flag jets and structure constants](docs/SECTIONS.md#comparing-the-jets-at-different-points) | `ZilberPink.Recenter.Samples` |
 | [Arithmeticity of normalized flag jets](docs/SECTIONS.md#what-the-jets-say-about-descent) | `ZilberPink.FlagJets.Arithmetic` |
 
 ## Run the checks

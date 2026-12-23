@@ -1,10 +1,161 @@
-import ZilberPink.SliceWitnessClosed
-import ZilberPink.SliceWitnessDisk
+import ZilberPink.SliceWitnessBranch
+import ZilberPink.SliceWitnessPersist
+import ZilberPink.ParallelPaths
+import ZilberPink.SliceWitnessBudget
+import ZilberPink.SliceWitnessWeaken
 import ZilberPink.ParallelChart
 
 /-!
 # Arithmetic return disks in prescribed closed subsets of the base
 -/
+
+/-!
+## Prescribing a closed subset of the projective base
+-/
+
+namespace ZilberPink.Coordinates.ProjectiveModel.CoverProjection
+
+open Set Filter PrimeChart PathCover Function Topology
+open scoped Topology
+noncomputable section
+
+variable {X : Type} [TopologicalSpace X] {n d : ℕ} {M : ProjectiveModel X n}
+    {F : M.CoverProjection (d+1)} {A : ParallelSlices F.p} (D : F.ParallelField A)
+open MvPolynomial PrimeChart.ArithmeticProjection Separation
+open RiemannCover GaloisPacket LevelReturn Module
+namespace ParallelField
+
+open Precision Locus RealSampling Metric
+variable {I : Ultrafilter ℕ} {u : ℕ → ℕ}
+namespace Constrained
+
+variable {t : ℕ → Vec ((n+1)+d)} {Q : ℕ → Finset (JetRing ((n+1)+(n+1)))} {T : ℕ → Finset (JetRing (n+1))}
+
+variable (F : M.CoverProjection (d+1)) (A : ParallelSlices F.p) {Y : Set X}
+
+def liftTests (T : Finset (Pol n)) : Finset (Pol (n+1)) := T.image (MvPolynomial.rename Fin.succ)
+
+theorem liftTests_iff (T : Finset (Pol n)) (v : Vec (n+1)) :
+    v ∈ zeros (liftTests T) ↔ ∀ p ∈ T, eval (Fin.tail v) p = 0 := by
+  simp only [zeros,mem_setOf_eq,liftTests,Finset.forall_mem_image,eval_rename]
+  rfl
+
+theorem closed_tests (hY : IsClosed Y) :
+    ∃ B : Finset (Pol (n+1)), ∀ v ∈ range (F.position A), v ∈ zeros B ↔ M.value (F.ambient A v) ∈ Y := by
+  obtain ⟨K,hK,rfl⟩ := (M.closed_iff Y).mp hY
+  obtain ⟨E,hE⟩ := hK.1
+  obtain ⟨T,hT,he⟩ := (Submodule.fg_span_iff_fg_span_finset_subset E).mp
+    (IsNoetherian.noetherian (Ideal.span E))
+  refine ⟨liftTests T,fun v hv => ?_⟩
+  obtain ⟨h,hv⟩ := F.ambient_mem A v hv
+  rw [liftTests_iff,mem_preimage,M.cone_chart h hK,hv,hE]
+  refine ⟨fun ht => ?_,fun h p hp => h p (hT hp)⟩
+  have hh : E ⊆ RingHom.ker (MvPolynomial.eval (Fin.tail v)) := by
+    rw [← Submodule.span_le,he,Submodule.span_le]
+    exact ht
+  exact hh
+
+theorem cutsOut_of_near (T : Finset (Pol n)) {B : Finset (Pol (n+1))}
+    (hB : ∀ v ∈ range (F.position A), v ∈ zeros B ↔ M.value (F.ambient A v) ∈ Y)
+    {v : Vec (n+1)} (hv : v ∈ range (F.position A))
+    (hh : M.Near (M.value (F.ambient A v)) (fun x => (∀ p ∈ T, eval (M.chart F.j x) p = 0) → x ∈ Y)) :
+    CutsOut F A (liftTests T) B v := by
+  have ht : ∀ᶠ y in 𝓝 (F.ambient A v), (∀ p ∈ T, eval (M.chart F.j (M.value y)) p = 0) → M.value y ∈ Y :=
+    (M.eventually_point_iff _ _).mpr hh
+  filter_upwards [eventually_nhdsWithin_iff.mp ((F.ambient_continuous A v hv).eventually ht)] with w h hw hz
+  apply (hB w hw).mpr
+  apply h hw
+  rw [(F.ambient_mem A w hw).2]
+  exact (liftTests_iff T w).mp hz
+
+theorem plate_of_local_equations [IrreducibleSpace X] (T : Finset (Pol n)) (a : A.offsets) {v : Vec (n+1)}
+    (hv : v ∈ F.plate A a)
+    (hz : ∃ᶠ y in 𝓝 v, y ∈ F.plate A a ∧ y ≠ v ∧ ∀ p ∈ T, eval (Fin.tail y) p = 0) :
+    F.plate A a ⊆ zeros (liftTests T) := by
+  let G := (F.curve (A.line a)).planeModel
+  have he : G.F.affine = F.plate A a := F.affine_eq_plate A a
+  rw [← he] at hv hz ⊢
+  intro z h p hp
+  have hh := hz.mono fun y hy => (liftTests_iff T y).mpr hy.2.2 p hp
+  have hc : eval v p = 0 := (isClosed_eq (continuous_eval p) continuous_const).closure_subset
+    (mem_closure_iff_frequently.mpr hh)
+  exact G.polynomial_zero_of_accumulation p hv hc
+    (hz.mono fun y hy => ⟨hy.1,hy.2.1,(liftTests_iff T y).mpr hy.2.2 p hp⟩) z h
+
+end Constrained
+end ParallelField
+end
+end ZilberPink.Coordinates.ProjectiveModel.CoverProjection
+
+/-!
+## Full arithmetic returns on a varying locus containing an admissible slice
+-/
+
+namespace ZilberPink.Coordinates.ProjectiveModel.CoverProjection
+
+open Set Filter PrimeChart PathCover Function Topology
+open scoped Topology
+noncomputable section
+
+variable {X : Type} [TopologicalSpace X] {n d : ℕ} {M : ProjectiveModel X n}
+    {F : M.CoverProjection (d+1)} {A : ParallelSlices F.p} (D : F.ParallelField A)
+open MvPolynomial PrimeChart.ArithmeticProjection Separation
+open RiemannCover GaloisPacket LevelReturn Module
+namespace ParallelField
+
+open Precision Locus RealSampling Metric
+variable [IrreducibleSpace X] {hM : M.StableOverAlgebraics} (hF : F.Arithmetic hM)
+    {I : Ultrafilter ℕ} {u : ℕ → ℕ}
+local instance sliceWitnessDiskSpace (w : A.offsets) : IrreducibleSpace (F.slice (A.line w)) := F.irreducible_slice _
+
+open Constrained
+
+/-- The witness offset can be arbitrary complex. The new slice and its entire disk
+stay in the equations, and the new mark is reached without leaving the strict tests. -/
+theorem uniform_componentDisk (hs : M.Smooth) {τ : ℝ} (hτ : 0 < τ) :
+    ∃ (ε : ℝ) (k₀ : ℕ), 0 < ε ∧ 1 ≤ k₀ ∧ ∀ k ≥ k₀, ∀ b : ℕ, (b:ℝ) ≤ (k:ℝ)^ε →
+      ∀ Q : Finset (JetRing ((n+1)+(n+1))), (∀ f ∈ Q, f ∈ tests (Fin ((n+1)+(n+1))) b) →
+      ∀ T : Finset (JetRing (n+1)), (∀ f ∈ T, f ∈ tests (Fin (n+1)) b) →
+      ∀ (B : Finset (JetRing (n+1))) (z : Vec (n+1)) (a : A.offsets), F.plate A a ⊆ zeros T →
+      (∃ w ∈ F.plate A a, CutsOut F A T B w ∧ JoinedIn (Constrained.region F A Q B) z w) →
+      ∃ (c : A.offsets) (s : ℕ) (v : Vec (n+1)), ArithmeticCost c.val s s ∧ (s:ℝ) ≤ (k:ℝ)^τ ∧
+        F.plate A c ⊆ zeros B ∧ JoinedIn (Constrained.region F A Q B) z v ∧ D.SliceDisk hF hs c k ε τ Q v := by
+  obtain ⟨η,k₁,hη,h₁,hd⟩ := D.uniform_sliceDisk hF hs hτ
+  obtain ⟨δ,k₂,hδ,_,hr⟩ := uniform_replacement D (lt_min hη hτ)
+  refine ⟨min η δ,max k₁ k₂,lt_min hη hδ,h₁.trans (le_max_left ..),?_⟩
+  rintro k hk b hb Q hQ T hT B z a ht ⟨w,hw,hB,hj⟩
+  have hk' := (le_max_left k₁ k₂).trans hk
+  have hk₀ := h₁.trans hk'
+  have hm {x y : ℝ} (h : x ≤ y) : (k:ℝ)^x ≤ (k:ℝ)^y :=
+    Real.rpow_le_rpow_of_exponent_le (Nat.one_le_cast.mpr hk₀) h
+  obtain ⟨s,hs',c,v,hc,hpath,hv,hsub⟩ := hr k ((le_max_right ..).trans hk) b
+    (hb.trans (hm (min_le_right ..))) Q hQ T hT a ht w ⟨hw,hj.target_mem.1.2⟩ B hB
+  have he : (max b s : ℕ) ≤ (k:ℝ)^η := by
+    rw [Nat.cast_max]
+    exact max_le (hb.trans (hm (min_le_left ..))) (hs'.trans (hm (min_le_left ..)))
+  have h := hd k hk' (max b s) he c (hc.mono (le_max_right ..) (le_max_right ..)) Q
+    (fun p hp => tests_mono _ (le_max_left ..) (hQ p hp)) v ⟨hv,hpath.target_mem.1.2⟩
+  exact ⟨c,s,v,hc,hs'.trans (hm (min_le_right ..)),hsub,hj.trans hpath,
+    D.sliceDisk_weaken hF hs h hk₀ (lt_min hη hδ) (min_le_left ..)⟩
+
+theorem uniform_constrainedDisk (hs : M.Smooth) {τ : ℝ} (hτ : 0 < τ) :
+    ∃ (ε : ℝ) (k₀ : ℕ), 0 < ε ∧ 1 ≤ k₀ ∧ ∀ k ≥ k₀, ∀ b : ℕ, (b:ℝ) ≤ (k:ℝ)^ε →
+      ∀ Q : Finset (JetRing ((n+1)+(n+1))), (∀ f ∈ Q, f ∈ tests (Fin ((n+1)+(n+1))) b) →
+      ∀ T : Finset (JetRing (n+1)), (∀ f ∈ T, f ∈ tests (Fin (n+1)) b) →
+      ∀ (z : Vec (n+1)) (a : A.offsets), F.plate A a ⊆ zeros T →
+      (∃ w ∈ F.plate A a, JoinedIn (Constrained.region F A Q T) z w) →
+      ∃ (c : A.offsets) (s : ℕ) (v : Vec (n+1)), ArithmeticCost c.val s s ∧ (s:ℝ) ≤ (k:ℝ)^τ ∧
+        F.plate A c ⊆ zeros T ∧ JoinedIn (Constrained.region F A Q T) z v ∧ D.SliceDisk hF hs c k ε τ Q v := by
+  obtain ⟨ε,k₀,he,hk,h⟩ := D.uniform_componentDisk hF hs hτ
+  refine ⟨ε,k₀,he,hk,?_⟩
+  rintro k hk b hb Q hQ T hT z a ht ⟨w,hw,hj⟩
+  exact h k hk b hb Q hQ T hT T z a ht ⟨w,hw,.of_forall fun _ _ hv => hv,hj⟩
+
+end ParallelField
+end
+end ZilberPink.Coordinates.ProjectiveModel.CoverProjection
+
+/-! ## Return disks on the base -/
 
 namespace ZilberPink.Coordinates.ProjectiveModel.CoverProjection
 

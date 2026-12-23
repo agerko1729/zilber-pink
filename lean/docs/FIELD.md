@@ -86,6 +86,32 @@ An [optimal subvariety on an arithmetic closed input](../ZilberPink/BKUFieldOpti
 
 On a line with algebraic punctures [patches exist for finite sums of the same weight with summand ranks at most three](../ZilberPink/BKUFieldLineSum.lean). At a transcendental parameter of a rank-two variation with positive period dimension [the projector is constant in every patch](../ZilberPink/BKUFieldPositiveLine.lean). At a transcendental parameter, [one patch gives exact matching for all projections](../ZilberPink/BKUFieldPositiveMoving.lean) in weight-zero rank three of positive period dimension or for moving adjoints with rational three-dimensional simple ideals. The patch may depend on the point and ambient plot. See also [commensurable monodromy](../ZilberPink/BKUFieldPositiveIndex.lean). In general, on this line with full Lie monodromy and an arithmetic connection, existence of such a patch at a transcendental parameter is **equivalent to maximal orbit rank**.
 
+## Projectors at arbitrary centers
+
+Let $A=\{p\ne0\}\subset\mathbb C^d$ with $p$ a nonzero polynomial over $\overline{\mathbb Q}$. Take **any complex point** $x$ of $A$. The [projector theorems](../ZilberPink/Recenter/Projectors.lean) have these two scopes.
+
+| Theorem | System whose projector is transported |
+| --- | --- |
+| `regular_projector_sum` | A finite direct sum of weight-zero integral variations of rank three, each with positive period dimension on $A$. There is no independence assumption. |
+| `regular_projector_of_invariant_ideals` | The moving adjoint of an integral variation. Each complex simple ideal of the monodromy Lie algebra must be three-dimensional, defined over the rationals and preserved individually by loops. In `regular_projector_adjoint`, neatness or generation by unipotents of the moving monodromy suffices for loop invariance. |
+
+For every ambient immersed plot centered at $x$, there is one centered arithmetic patch that works for **every** field projection of $E_x$. Pull back the fixed flat projector $T_x$ to that germ and write it in the patch. Each entry is locally a quotient of polynomials over $\overline{\mathbb Q}$ in the chart coordinates, with denominator nonzero at the center. In particular, the entries there lie in $\overline{\mathbb Q}(x)$. At algebraic points they are algebraic. The statement applies even when $a(x)<a(A)$ or the period differential vanishes.
+
+This is regularity on $E_x$. It gives no bound on degrees or heights and no claim that the projector of each nearby fiber equals the transported $T_x$. For the adjoint in `regular_projector_adjoint` at maximal orbit dimension, [a stronger assertion](../ZilberPink/Recenter/Frames.lean) gives a patch in which this transported projector is constant on the ambient plot.
+
+### An orbit drop on the Legendre square
+
+Pull back the moving adjoint of the Legendre family along the two projections from $(\mathbb C\setminus\{0,1\})^2$ and take their direct sum. The [example](../ZilberPink/Recenter/LegendreSquare.lean) gives generic orbit dimension two and orbit dimension at most one on the diagonal. `exists_diagonal` gives a diagonal point with orbit dimension one and positive-dimensional arithmetic envelope. At this point, `regular_projector` controls the transported projector along a germ of positive dimension. No atypicality claim is needed for this example.
+
+### How the rational comparison is recovered
+
+1. Choose a ray on which the period varies. Let $k$ be the degree of the first nonconstant Taylor term of the local parameter. The [Padé frame of order $k$](../ZilberPink/Recenter/Pade.lean) gives a [projective connection](../ZilberPink/Recenter/Connection.lean). Its arithmeticity uses [comparison of jets](SECTIONS.md#comparing-the-jets-at-different-points). The conic in rank three admits a local symmetric-square frame. [Local patches](../ZilberPink/Recenter/Frames.lean) exist in ranks up to three in any pure weight, and for sums of one pure weight whose moving summands have rank at most three. Stationary summands can have arbitrary rank. Projector regularity above has stronger hypotheses.
+2. Compare two moving ternary summands using independent arcs. [Ramification](../ZilberPink/Recenter/Ramification.lean) matches their highest lines even at critical points. In the patch the [derivatives match at nearby conjugate centers](../ZilberPink/Recenter/Adjacent.lean). [Arithmeticity of the special subvarieties of $A\times A$](../ZilberPink/Recenter/Correspondences.lean) forces a rational match on the conjugated germ. A moving line spans the plane of the conic, so the [projective comparison](../ZilberPink/Recenter/Comparisons.lean) is unique along that germ.
+3. On the conjugacy orbit, the marked point groups are locally constant. At point orbit dimension one, [uniqueness up to scalar](../ZilberPink/Recenter/Points.lean) identifies the returned rational match. At dimension zero a rational rotation and its algebraic eigenvalues force the comparison to act trivially on the point Lie algebra. The [joint argument](../ZilberPink/Recenter/Joint.lean) therefore preserves arbitrary relations between the dimension-zero components.
+4. Normalization of the point Lie algebra gives [exact matching](../ZilberPink/BKUFieldPositiveNormalizer.lean) of the trace-orthogonal projector. The [regularity criterion](../ZilberPink/BKUFieldPositiveRegular.lean) gives the local rational expressions.
+
+The proof uses the library's earlier arithmeticity of special subvarieties for [moving sums](../ZilberPink/SpinSweepPrincipal.lean) and the separate [product result](../ZilberPink/BKUReturnProduct.lean). [Arithmeticity for moving adjoints](../ZilberPink/SpinArithPrincipal.lean) even allows permutations of the ideals. Projector regularity here uses the individual invariance stated in the table.
+
 ## Return to Zilber–Pink
 
 [The exact reduction on rational bases](../ZilberPink/BKUFieldExceptions.lean) reads

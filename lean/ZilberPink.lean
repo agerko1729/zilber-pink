@@ -1,5 +1,7 @@
+import ZilberPink.Recenter.Samples
+import ZilberPink.Recenter.Curves
+import ZilberPink.Recenter.LegendreSquare
 import ZilberPink.Slicing.Applications
-import ZilberPink.FlagJets.Arithmetic
 import ZilberPink.FlagJets.Pointed
 import ZilberPink.OrbitLoss.Conjecture
 import ZilberPink.OrbitLoss.Curves
@@ -9,7 +11,6 @@ import ZilberPink.PlaneCurves.Parametrization
 import ZilberPink.PlaneCurves.Remaining
 import ZilberPink.PlaneCurves.TwoMatches
 import ZilberPink.RationalCurves.Example
-import ZilberPink.RationalCurves.Ideals
 import ZilberPink.RationalCurves.Parameters
 import ZilberPink.BoundaryCount.Images
 import ZilberPink.PointBounds.Comparison
@@ -93,7 +94,6 @@ import ZilberPink.BKUCrossDescent
 import ZilberPink.BKUFiberBranchNecessary
 import ZilberPink.BKUFieldExact
 import ZilberPink.BKUFieldExceptions
-import ZilberPink.BKUFieldLineSum
 import ZilberPink.BKUFieldOptimumFrozen
 import ZilberPink.BKUFieldPositiveIndex
 import ZilberPink.BKUFieldSingleton
