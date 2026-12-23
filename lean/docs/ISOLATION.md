@@ -69,6 +69,24 @@ $$
 
 This covers period fibers of excess dimension by the smaller sections. Both the smaller-section finiteness premise and the residual height bound remain unproved in general.
 
+## Projections of maximal drops
+
+Write $\delta=a-p$ for period defect. At a minimal isolated loss at levels one or two, every proper sublist with sum $U$ satisfies
+
+$$
+a_U(Y)-a_U(x)\le p_U(Y),\qquad \delta_U(Y)<\delta_V(Y).
+$$
+
+In particular the loss is bounded by the period dimension of **that projection**. This sharpens the test using $d$ alone. [**maximal_projection**](../ZilberPink/Isolation/Projections.lean) explains the improvement. If $V$ locally represents $U$, let $W$ be maximal in $Y$ with $e_V(W)<e_V(Y)$. Either $W$ remains maximal for $U$ and its codimension is at most $p_U(Y)-p_U(W)$, or neither defect for $U$ is smaller than at $Y$ anywhere in the interval $W\subseteq Z\subseteq Y$.
+
+### Period dimension two
+
+Suppose at every irreducible input the generic orbit dimension of $V$ agrees with that of a sum of systems of one weight. Split the sum into high and low adjoint levels at a threshold $k\ge 1$, and a summand of period dimension zero. Write $U$ for the sum of the low and stationary parts. Require full rationally simple infinitesimal monodromy for each high summand. Bound its period dimension by one, and impose the same bound on the **joint** period dimension of each pair of distinct high summands of equal level and ambient orbit dimension.
+
+Suppose $p_V(B)=2$ and either $p_U(B)\le 1$ or $U$ has finitely many optima in every closed input. At a domain level containing monodromy with proper period map, [**ProfileBound.finite_flat_two**](../ZilberPink/Isolation/Projections.lean) proves finiteness of all maximal atypical members of period dimension zero, including those selected only by singularity. No height cutoff is used.
+
+For members of source codimension two, maximality transfers to an optimality test on $U$. If $p_U(B)\le 1$, even their existence is ruled out. The members of lower codimension are contracted divisors, already finite. The argument gives no such general finiteness for positive-period members.
+
 ## Relation to earlier results
 
 The [earlier point criterion](../ZilberPink/RelativePointFiniteness.lean) already tests maximal singleton drops. The [level separation](LEVELS.md) and the [divisor argument](SECTIONS.md) are other ingredients. The results here combine isolation with unchanged ambient orbit dimension, sharpen the factor counts and use finitely many sections in all codimensions.

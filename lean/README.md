@@ -9,12 +9,23 @@
 - [`Isolation/Theorem.lean`](ZilberPink/Isolation/Theorem.lean) proves the equivalence for [isolated points on smaller lists](docs/ISOLATION.md).
 - The [algebraic formulation](docs/SHEAVES.md#algebraic-period-factorizations) also requires existence of dominant period models. The [manuscript route](docs/ARITHMETIC.md) needs separate arithmetic hypotheses. Lean refutes an earlier, stronger hypothesis.
 
+Most files in `ZilberPink/` carry proofs used by other modules. To find a declaration or list the files in a family, run these commands from the repository root.
+
+```sh
+git grep -n -F 'theorem conjecture_iff_isolated_estimate' -- lean/ZilberPink
+git ls-files 'lean/ZilberPink/*Schneider*.lean'
+```
+
 ## Build one result
 
 From `lean/`, use `lake build` with a module name from this table. The umbrella import `ZilberPink` exports the whole library. When a short helper has moved, use the [topic index](docs/README.md) or search for its declaration name with `git grep`.
 
 | Result | Module |
 | --- | --- |
+| [Descent on a finite Zariski cover](docs/SECTIONS.md#from-one-germ-to-a-finite-zariski-cover) | [`ZilberPink.FilteredLie.Gluing`](ZilberPink/FilteredLie/Gluing.lean) · [Comparison on fibers](ZilberPink/FilteredLie/Presentation.lean) · [Regularity on arcs](ZilberPink/FilteredLie/Boundary.lean) · [Betti rationality test](docs/SECTIONS.md#what-is-needed-in-the-betti-marking) |
+| [Local filtered Lie connection and arithmetic transitions](docs/SECTIONS.md#local-filtered-lie-connections) | [`ZilberPink.Recenter.Descent`](ZilberPink/Recenter/Descent.lean) |
+| [Monodromy bounds and the neat obstruction](docs/MONODROMY.md#consecutive-hodge-indices) | [`ZilberPink.Monodromy.Width`](ZilberPink/Monodromy/Width.lean) · [Quadratic criterion](ZilberPink/Monodromy/Quadratic.lean) |
+| [Finiteness from one boundary point](docs/DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product) | [`ZilberPink.BoundaryMatch.Finiteness`](ZilberPink/BoundaryMatch/Finiteness.lean) · [Variations](ZilberPink/BoundaryMatch/Variations.lean) · [Example](ZilberPink/BoundaryMatch/Example.lean) |
 | [Isolated point estimate](docs/ISOLATION.md) | [`ZilberPink.Isolation.Theorem`](ZilberPink/Isolation/Theorem.lean) |
 | [Sections for maximal atypical subvarieties](docs/ISOLATION.md#including-the-singularity-test) | [`ZilberPink.Isolation.Atypical`](ZilberPink/Isolation/Atypical.lean) |
 | [Finiteness with an elliptic comparison in moving orbit dimension at most two](docs/DENOMINATORS.md#moving-orbit-dimension-at-most-two) | [`ZilberPink.TernaryHeight.MovingTwo`](ZilberPink/TernaryHeight/MovingTwo.lean) |

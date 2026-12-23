@@ -2,6 +2,8 @@
 
 [Section 5.3 of the manuscript](../../main.tex) uses a scalar test to descend configurations in a fiber. The Lean theorems in `ZilberPink.OrbitDescent` characterize exactly when the configurations admit algebraic coordinates. **Applying this criterion to generated Hodge flags still requires an arithmetic proof of the scalar test.**
 
+For the moving Lie algebra on a principal affine open, see the separate [local criterion](SECTIONS.md#local-filtered-lie-connections) and the [finite Zariski presentation](SECTIONS.md#from-one-germ-to-a-finite-zariski-cover) when the flat ideal is zero. This argument tests one filtered Lie germ or ordinary conjugate traces on one curve. The scalar test for general diagrams in the manuscript remains open.
+
 ## A common change of basis
 
 Take a finite-dimensional complex space $U=\mathbb C^\iota$ and any family of subspaces $W_j\subseteq U^{\oplus\nu_j}$, each with finitely many copies. Let $K=\overline{\mathbb Q}\subset\mathbb C$. Write $A^{\oplus\nu_j}$ for the action of the same matrix $A$ on every copy. Lean proves the equivalence of the following statements.

@@ -81,3 +81,69 @@ $$
 $$
 
 The first equation gives $u^4+v^{-4}=257/16$. In the displayed polynomial in $u,v$, the only term of highest degree is a multiple of $u^4v^4$. It lacks the two pure powers required by the [earlier test on the original coordinates](../ZilberPink/HeckeRatio/Matches.lean). The second gives an example where all three coordinates move. The generic orbit dimension is three. It drops to one at a point where all three classical invariants equal $1537/2$. This point belongs to the finite set where the orbit dimension is less than two. The theorem also gives finiteness of optimal subvarieties relative to this curve. It does not enumerate the exceptional points or assert properness of a period map on this component.
+
+## One boundary point of a curve in a Legendre product
+
+Let $Y$ be an irreducible curve in a product of three Legendre parameter lines over $\mathbb C$. Write $j_i$ for the classical invariant in position $i$. Suppose along a sequence in $Y$ that
+
+- $|j_i| \to \infty$ and $j_p \to a$, where $a$ is an algebraic integer.
+- $j_u \to b$ and $j_v \to c$ for distinct positions $u,v$. At least one of $b,c$ has complex multiplication (CM), or they are related by an isogeny. There is also a [test using complex conjugation](#two-nonisogenous-ordinary-limits).
+
+The positions can repeat between the two tests. For triples, $p$ is one of $u,v$. [**BoundaryPoint.finite_triple**](../ZilberPink/BoundaryMatch/Finiteness.lean) gives finiteness of **all optimal subvarieties relative to $Y$**. There is no height cutoff or field-of-definition assumption on $Y$. The statement allows any proper filter eventually in $Y$, so it also works without choosing a sequence. There is no restriction on any other way of approaching infinity.
+
+For four positions the conclusion is different. Suppose the generic orbit dimension on $Y$ is four. Pair the positions as $(0,1)$ and $(2,3)$. The pole may occur at any position. Test its partner for integrality and the other pair for the conditions on $b,c$. **PairBoundary.finite** gives finitely many points satisfying both isogenies for **this pairing**. Other pairings and triples need their own tests.
+
+### Variations on higher-dimensional bases
+
+Let $W$ be a weight-one variation with a [pointwise elliptic presentation](../ZilberPink/EllipticFactorParameters.lean) by finitely many regular Legendre parameters. [**select_dimension_le_period**](../ZilberPink/BoundaryMatch/Variations.lean) bounds the dimension of the algebraic image closure of any selection of parameters on an irreducible input by the period dimension of $W$ on that input. This inequality holds in every dimension.
+
+Now require period dimension at most one on the whole base. One option is to check the boundary conditions above for each triple and paired quadruple whose image closure is a curve over $\overline{\mathbb Q}$, has full generic orbit dimension and has no constant position. Different projections may use different poles. **finiteOptima_of_curve_tests** gives finiteness of the optimal subvarieties in every closed input. The base dimension need not be one.
+
+On each such projection one can also use the [height test](../ZilberPink/PlaneCurves/Criterion.lean) on two positions. Choose any two distinct positions of a triple or one of the two specified pairs of a quadruple. The test bounds the height of at least one coordinate on non-CM algebraic matches, up to a finite exceptional set. Different projections may use different tests.
+
+For example, let $x,y$ be the classical $j$-invariants. Suppose on the projected curve
+
+$$
+P(x-768)\,Q(y-768)=c
+$$
+
+for monic $P,Q\in\mathbb Z[X]$ of the same positive degree and $c\in\mathbb Z\setminus\{0\}$. [**BalancedProduct.matched**](../ZilberPink/PlaneCurves/Products.lean) supplies the height test with no finite exceptional set. For isogenous elliptic curves without CM and algebraic $x$, the absolute logarithmic height of $x$ is bounded by a polynomial in $[\mathbb Q(x):\mathbb Q]$. The constants may depend on the equation. The proof uses integrality at finite places and an archimedean estimate with a root of $1/P(x-768)$ of order the common degree. It gives no height bound for arbitrary isogeny matches.
+
+Two extensions in the [variation theorem](../ZilberPink/BoundaryMatch/Variations.lean) account for fixed parts.
+
+- **CurveTests.with_fixed** permits adjoining a weight-one summand of period dimension zero. No elliptic presentation or orbit-dimension bound for this summand is needed.
+- **CurveTests.bku** applies to an integral variation $V$ of arbitrary rank and pure weight if $W$ locally represents the moving adjoint of a monodromy splitting of $V$. At a domain level containing monodromy with proper period map, the atypical locus is a proper Zariski-closed subset equal to the union of finitely many maximal atypical members. This includes the singularity test on the whole period image. Arithmetic levels are allowed. **bku_of_curve_tests** gives the conclusion for $W$ itself.
+
+Adjoining a constant copy of one fiber creates no new moving projections. The proof uses the existing [finite sampling argument](../ZilberPink/FrozenOneOptima.lean) to handle interactions with the fixed part. It does not assert that an arbitrary variation admits the required elliptic presentation.
+
+### An exceptional point on a curve with simultaneous poles
+
+[**endpoint_example**](../ZilberPink/BoundaryMatch/Example.lean) gives a component over $\overline{\mathbb Q}$ satisfying
+
+$$
+8xy^2=8x^2-1,\qquad 4(1-x)z^2=(3-4x)x,
+$$
+
+where $x,y,z$ are the three invariants minus $1728$. As $x$ approaches zero, $|y|$ tends to infinity and $z$ tends to zero. The two finite invariants both approach the CM value $1728$. As $x$ tends to infinity all three invariants become unbounded. On this component none of the six ordered pairs passes the earlier global test with a finite set of limiting values or the tests using pure powers of the coordinates or their reciprocals.
+
+At $x=y=z=1/2$, the three invariants are ordinary. The orbit dimension drops from three to one. The locus of losses of at least two is thus nonempty, and the theorem proves it finite. Lean does not compute its cardinality.
+
+### Two nonisogenous ordinary limits
+
+A second test works even when both centers are ordinary and nonisogenous. For **every** embedding of the pair, represented in Lean by a field automorphism $\sigma$ of $\mathbb C$, require Hecke correspondences of positive determinants $R,S$ from $\sigma b$ and $\sigma c$ to their respective complex conjugates with $RS$ nonsquare. The determinants may vary with $\sigma$.
+
+[**independent_centers**](../ZilberPink/BoundaryMatch/Centers.lean) checks this test with
+
+$$
+b=3456,\qquad c=(37568+158464\mathrm i)/25.
+$$
+
+Both are ordinary. They are unrelated by isogeny, $b$ is integral, and the determinants are $1,2$. This example checks the condition on the limiting values alone.
+
+### Why one boundary point suffices
+
+1. On an arithmetic curve, plane equations give finitely many possible finite limits at a zero of $1/j_i$. The limits are algebraic. Choose linear projections that distinguish the specified tuple. On a monic plane equation, [polynomial interpolation](../ZilberPink/PoleCurve/Interpolation.lean) gives a rational function with a pole at the chosen point, bounded outside each neighborhood of it. Several branches can meet there. [Pulling it back](../ZilberPink/PoleCurve/Parameter.lean) gives a parameter $t$ with finite fibers. Large $|t|$ forces all four limits simultaneously. The finitely many omitted points may be assigned $t=0$.
+2. Integrality of $a$ at finite places and the first isogeny imply that one integer clears the denominators of $t$ on the relevant points. At archimedean places use the second isogeny. For [two CM centers](../ZilberPink/BoundaryMatch/Contact.lean), the first nonzero term of a plane equation in disk coordinates controls the possible rotations. For an [ordinary center](../ZilberPink/BoundaryMatch/Ordinary.lean), the proof uses the library's [quantitative Schneider estimate](../ZilberPink/SchneiderConclusion.lean). In the [conjugation test](../ZilberPink/BoundaryMatch/Conjugate.lean), two nearby fractional linear maps have determinants in different square classes. Cross multiplication gives a nonzero integer quadratic at the ordinary period.
+3. Remove the finitely many points on correspondences of bounded index where generic independence is needed. [Separation at every embedding](../ZilberPink/BoundaryMatch/Height.lean) bounds the logarithmic height of $t$ by a polynomial in the logarithm of the second determinant. A [plane equation transfers this to the moving invariant](../ZilberPink/BoundaryMatch/Matches.lean). The [index estimate](../ZilberPink/PlaneCurves/Transport.lean) and [finiteness at controlled height](../ZilberPink/ModularCurves/ComplexHeight.lean) finish the argument. Existing reductions handle nonarithmetic projections, constant slots and smaller orbit dimensions.
+
+These criteria leave open projections for which neither a qualifying boundary point nor the required height bound is known. They do not give the [isolated-point estimate](ISOLATION.md) for general integral variations.

@@ -4,7 +4,9 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## Elliptic variations and modular curves
 
+- [One boundary point for modular triples or disjoint pairs](DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product)
 - [Finiteness in moving orbit dimension at most two with an elliptic comparison](DENOMINATORS.md#moving-orbit-dimension-at-most-two)
+- [Height tests on projections, including integral polynomial products](DENOMINATORS.md#variations-on-higher-dimensional-bases)
 - [Generic projector denominators, finiteness on complex curves with a height restriction, and reciprocal projections without a cutoff](DENOMINATORS.md)
 - [Two modular conditions for complex rational functions and the remaining tests for curves](RATIONAL-CURVES.md)
 - [Elliptic variations](RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line), [period curves on unirational bases](RATIONAL-CURVES.md#higher-dimensional-bases), [rank-three factors of weight zero](RATIONAL-CURVES.md#weight-zero-and-the-open-estimate)
@@ -16,9 +18,10 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 ## Bounds for arbitrary variations
 
 - [The isolated point estimate, finite sections and the singular locus of the period image](ISOLATION.md)
+- [Bounds on projections of maximal drops and finiteness for period-zero members](ISOLATION.md#projections-of-maximal-drops)
 - [Counts and finiteness for divisors, including the residual period-zero problem in period dimension two](SECTIONS.md)
 - [A pointed curve preserving the generic Hodge group and monodromy Lie algebra, and a test for arithmeticity of flag derivatives](SECTIONS.md#curves-through-a-prescribed-point)
-
+- [Local monodromy, arithmetic rigidity and the quadratic test at neat levels](MONODROMY.md#consecutive-hodge-indices)
 - [The two open level assertions, horizontal codimension and the role of period fibers](LEVELS.md)
 - [Remaining finiteness tests on punctured lines at neat levels](COUNTING.md#what-remains-on-a-punctured-line)
 - [Global curve counts, arithmetic applications and a sharper test on pairs](COUNTING.md)
@@ -32,6 +35,8 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## Descent and special subvarieties
 
+- [Local filtered Lie connections](SECTIONS.md#local-filtered-lie-connections), [finite Zariski covers](SECTIONS.md#from-one-germ-to-a-finite-zariski-cover) and [semilinear comparison on fibers](SECTIONS.md#comparison-on-fibers)
+- [Regular singularity along meromorphic arcs](SECTIONS.md#regular-singularity-along-meromorphic-arcs) and the [Betti rationality and denominator tests](SECTIONS.md#what-is-needed-in-the-betti-marking)
 - [Comparison at one generic fiber](GENERIC.md), [elliptic isogeny estimate and height comparison](ELLIPTIC.md)
 - [Arithmetic envelopes](ENVELOPES.md), [interactions among summands](JOINT.md), [full period dimension and small domains](TORI.md)
 - [Projector regularity at arbitrary centers for ternary systems](FIELD.md#projectors-at-arbitrary-centers) and [comparison of jets and the bracket in arbitrary rank](SECTIONS.md#comparing-the-jets-at-different-points)

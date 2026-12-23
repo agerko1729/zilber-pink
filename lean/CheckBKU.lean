@@ -1,11 +1,17 @@
+import ZilberPink.FilteredLie.Boundary
+import ZilberPink.FilteredLie.Arithmetic
+import ZilberPink.FilteredLie.Gluing
+import ZilberPink.Isolation.Projections
+import ZilberPink.PlaneCurves.Products
+import ZilberPink.Monodromy.Rigidity
+import ZilberPink.Monodromy.Quadratic
+import ZilberPink.BoundaryMatch.Example
+import ZilberPink.BoundaryMatch.Centers
+import ZilberPink.BoundaryMatch.Variations
 import ZilberPink.Isolation.Theorem
 import ZilberPink.TernaryHeight.MovingTwo
-import ZilberPink.Isolation.Atypical
 import ZilberPink.Isolation.Denominators
 import ZilberPink.TernaryHeight.Curves
-import ZilberPink.Reciprocal.Example
-import ZilberPink.Recenter.Samples
-import ZilberPink.Recenter.Curves
 import ZilberPink.Slicing.Applications
 import ZilberPink.FlagJets.Pointed
 import ZilberPink.OrbitLoss.Curves
@@ -188,6 +194,103 @@ open ZilberPink ZilberPink.Coordinates
 #check ZilberPink.Coordinates.RankSections.Sections.closed_iff_bound
 #check ZilberPink.Coordinates.RankSections.Sections.bound_excessive
 #print axioms ZilberPink.Coordinates.RankSections.Sections.closed_iff_bound
+
+-- One boundary point for modular triples and the disjoint-pair test
+#print ZilberPink.Legendre.CM.Disk.LimitPair
+#print ZilberPink.Legendre.CM.Ordinary.incompatible
+#print ZilberPink.Legendre.ModularValuation.BoundaryPoint
+#check ZilberPink.Legendre.ModularValuation.BoundaryPoint.finite_triple
+#check ZilberPink.Legendre.ModularValuation.PairBoundary.finite
+#check ZilberPink.Legendre.ModularValuation.finite_curve_of_criteria
+#check ZilberPink.Legendre.CM.PoleLimits.exists_isolated_pole
+#check ZilberPink.Legendre.ModularValuation.endpoint_example
+#check ZilberPink.Legendre.CM.Ordinary.independent_centers
+#print ZilberPink.Legendre.ModularValuation.CurveTests
+#check ZilberPink.Legendre.ModularValuation.select_dimension_le_period
+#check ZilberPink.Legendre.ModularValuation.bku_of_curve_tests
+#check ZilberPink.Legendre.ModularValuation.CurveTests.with_fixed
+#check ZilberPink.Legendre.ModularValuation.CurveTests.bku
+#print axioms ZilberPink.Legendre.ModularValuation.CurveTests.bku
+
+-- Hodge indices bound the Jordan blocks of peripheral monodromy.
+#check Width.noRun_longest
+#check Variation.holomorphicDisk_unipotent_gaps
+#print axioms Variation.holomorphicDisk_unipotent_gaps
+#check Variation.meridian_unipotent_runs
+#check GroupRigidity.moving_cusp_bound
+#check GroupRigidity.rigidity_of_two_indices
+
+-- Small monodromy from three quadratic returns, including infinity.
+#print Variation.ScalarExceptThree
+#check Variation.monodromyDimension_of_quadratic_meridians
+#check Variation.quadratic_meridians_of_gaps
+#check Variation.quadratic_meridians_proper_bku
+#check Variation.quadratic_meridians_neat
+#check Variation.quadratic_meridians_not_proper
+#print axioms Variation.quadratic_meridians_not_proper
+#check Variation.quadratic_meridians_pullback_fixed
+#print axioms Variation.quadratic_meridians_pullback_fixed
+
+-- Local analytic covers with arithmetic changes of filtered Lie frame.
+#check FlagJets.Recenter.moving_comparison_iff_patch
+#print FlagJets.Recenter.ArithmeticLieAtlas
+#check FlagJets.Recenter.moving_comparison_iff_atlas
+#check FlagJets.Recenter.moving_atlas_iff_sample
+#check FlagJets.Recenter.moving_atlas_of_small_ideals
+#print axioms FlagJets.Recenter.moving_atlas_of_small_ideals
+#print axioms FlagJets.Recenter.moving_comparison_iff_patch
+#check FlagJets.Recenter.moving_atlas_of_arc
+#check FlagJets.Recenter.moving_atlas_of_meridians
+
+-- Projecting a maximal orbit drop and bounding the period-zero locus.
+#check Variation.LocalHodgeRepresentation.maximal_projection
+#check OrbitLoss.isolated_projection
+#print OrbitLoss.ProfileBound
+#check OrbitLoss.ProfileBound.finite_flat_two
+#print axioms OrbitLoss.ProfileBound.finite_flat_two
+
+-- Integral polynomial products bound the heights of matched pairs.
+#check IncidenceCount.Plane.BalancedProduct.matched
+#print axioms IncidenceCount.Plane.BalancedProduct.matched
+
+-- Global coordinate gluing for the moving adjoint. The general trace test stays open.
+#print Descent.ZariskiPresentation
+#check Descent.zariski_iff_patch
+#check Descent.zariski_iff_arc
+#check Descent.zariski_arc_traces
+#check Descent.zariski_of_small_ideals
+#print axioms Descent.zariski_of_small_ideals
+#print axioms Descent.zariski_arc_traces
+#check Descent.ZariskiPresentation.curvature_eq_zero
+#check Descent.ZariskiPresentation.transport_cocycle
+#check Descent.ZariskiPresentation.transport_intertwines
+#check Descent.ZariskiPresentation.transport_matches
+#print axioms Descent.ZariskiPresentation.transport_matches
+#check Descent.ZariskiPresentation.exists_field
+#check Descent.ZariskiPresentation.exists_field_base
+#check Descent.ZariskiPresentation.transport_jets
+#check Descent.ternary_sum
+#check Descent.zariski_of_rank_two_sum
+#check Descent.exists_six_dimensional_presentation
+#print axioms Descent.zariski_of_rank_two_sum
+
+-- Regularity on all meromorphic arcs is an actual consequence of visible descent.
+#print Fuchsian.LogFrameAt
+#check Descent.ZariskiPresentation.log_boundary
+#print axioms Descent.ZariskiPresentation.log_boundary
+#check Fuchsian.Saturation.perturbation
+#check Descent.ZariskiPresentation.regular_logGauge
+#check GradingProjector.carried_rational_iff
+#check GradingProjector.certified_conjugate
+#check Variation.special_defined_iff_rank_test
+#print Descent.ZariskiPresentation.RationalAtDrops
+#check Descent.ZariskiPresentation.special_defined
+#check Descent.ZariskiPresentation.optimum_defined
+#print Variation.RationalLossWitnesses
+#check Descent.ZariskiPresentation.witnesses
+#check Variation.RationalLossWitnesses.finiteOptima_iff
+#check BKU.curve_of_rational_comparison
+#print axioms BKU.curve_of_rational_comparison
 
 -- The direct arithmetic route and a stronger premise that fails.
 #check BKU.of_arithmetic

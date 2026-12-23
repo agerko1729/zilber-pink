@@ -16,7 +16,7 @@ open Filter Set Coordinates.UpperCharts
 open scoped Topology
 noncomputable section
 
-private theorem j_lift {z : ℂ} (hz : 0 < z.im) :
+theorem j_lift {z : ℂ} (hz : 0 < z.im) :
     ∃ (n : ℕ) (C : ℝ), 0 < C ∧ ∀ U ∈ 𝓝 z, ∀ᶠ x in 𝓝 (Andre.j z),
       ∃ p ∈ U, 0 < p.im ∧ Andre.j p = x ∧ ‖p-z‖ ≤ 1 ∧ ‖p-z‖^n ≤ C*‖x-Andre.j z‖ := by
   have hf : AnalyticAt ℂ Andre.j z := (Delta.modular_J.analytic z hz).add analyticAt_const
@@ -221,25 +221,31 @@ private theorem power_bound {s t a b U V Q : ℝ} {n m : ℕ}
   rw [mul_pow,mul_assoc]
   exact mul_le_mul_of_nonneg_left hl (by positivity)
 
-/-- The distance from a Hecke correspondence to a fixed pair of
-CM values outside that correspondence is bounded below by an
-inverse polynomial in its determinant. -/
-theorem separated_cm_index {a b : ℂ} (ha : a ∈ Andre.singular) (hb : b ∈ Andre.singular) :
+/-- A bound for the matrices carrying one CM center to the other
+suffices. Matrices missing the centers already have polynomial
+separation without any constraint on nearby invariant values. -/
+theorem separated_cm_of_center {z w : ℂ} (hz : 0 < z.im) (hw : 0 < w.im)
+    (hz' : QuadraticSlope z) (hw' : QuadraticSlope w) (P : ℕ → ℂ → ℂ → Prop)
+    (hb : ∃ (B : ℝ) (k : ℕ), 0 < B ∧ ∀ᶠ p in 𝓝 z, ∀ (A : MatZ) (N : ℕ),
+      0 < N → A.det = N → frac A z = w → P N (Andre.j p) (Andre.j (frac A p)) →
+        1 ≤ B * (N:ℝ)^k * ‖p-z‖) :
     ∃ (C : ℝ) (k : ℕ), 0 < C ∧ ∀ {x y : ℂ} {N : ℕ}, 0 < N → Correspondence N x y →
-      ¬Correspondence N a b → 1 ≤ C*(N:ℝ)^k*max ‖x-a‖ ‖y-b‖ := by
-  obtain ⟨z,⟨hz,hz'⟩,rfl⟩ := ha
-  obtain ⟨w,⟨hw,hw'⟩,rfl⟩ := hb
-  obtain ⟨T,L,hzT,hwT,hL,h⟩ := period_bound hz hw hz' hw'
+      P N x y → 1 ≤ C * (N:ℝ)^k * max ‖x-Andre.j z‖ ‖y-Andre.j w‖ := by
+  obtain ⟨D,d',hD,hb⟩ := hb
+  obtain ⟨T,L₀,hzT,hwT,hL₀,h⟩ := period_bound hz hw hz' hw'
+  let L := max L₀ D
+  let b := max 2 d'
+  have hL : 0 < L := hL₀.trans_le (le_max_left ..)
   obtain ⟨n,U,hU,hu⟩ := j_lift hz
   obtain ⟨m,V,hV,hv⟩ := j_lift hw
-  obtain ⟨r,hr,hp⟩ := Metric.eventually_nhds_iff.mp (hu _ ((region_open T).mem_nhds hzT))
+  obtain ⟨r,hr,hp⟩ := Metric.eventually_nhds_iff.mp (hu _ (inter_mem ((region_open T).mem_nhds hzT) hb))
   obtain ⟨s,hs,hq⟩ := Metric.eventually_nhds_iff.mp (hv _ ((region_open T).mem_nhds hwT))
   let R := min r s
   have hR : 0 < R := lt_min hr hs
   let B := L^(n+m)*max U V
   let C := max B R⁻¹
   have hC : 0 < C := (inv_pos.mpr hR).trans_le (le_max_right ..)
-  let k := 2*(n+m)
+  let k := b*(n+m)
   refine ⟨C,k,hC,fun {x y N} hN he hn => ?_⟩
   let d := max ‖x-Andre.j z‖ ‖y-Andre.j w‖
   have hd : 0 ≤ d := (norm_nonneg _).trans (le_max_left ..)
@@ -260,7 +266,16 @@ theorem separated_cm_index {a b : ℂ} (ha : a ∈ Andre.singular) (hb : b ∈ A
   obtain ⟨q,hq',hq₀,hyq,hq₁,hq₂⟩ := hq hy
   rw [←hxp,←hyq] at he
   obtain ⟨A,hA,he⟩ := (correspondence_iff_frac hN hp₀ hq₀).mp he
-  have hl := h hp' hq' hN hA he (fun ht => hn ((correspondence_iff_frac hN hz hw).mpr ⟨A,hA,ht⟩))
+  have hl : 1 ≤ L * (N:ℝ)^b * max ‖p-z‖ ‖q-w‖ := by
+    have hN' : 1 ≤ (N:ℝ) := Nat.one_le_cast.mpr hN
+    by_cases ht : frac A z = w
+    · rw [←hxp,←hyq,←he] at hn
+      refine (hp'.2 A N hN hA ht hn).trans ?_
+      exact mul_le_mul (mul_le_mul (le_max_right ..) (pow_le_pow_right₀ hN' (le_max_right ..))
+        (by positivity) hL.le) (le_max_left ..) (norm_nonneg _) (by positivity)
+    refine (h hp'.1 hq' hN hA he ht).trans ?_
+    exact mul_le_mul_of_nonneg_right (mul_le_mul (le_max_left ..)
+      (pow_le_pow_right₀ hN' (le_max_left ..)) (by positivity) hL.le) (by positivity)
   have hg := power_bound (norm_nonneg _) (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
     hU.le (by positivity) hp₁ hq₁ hp₂ hq₂ hl
   calc
@@ -269,6 +284,18 @@ theorem separated_cm_index {a b : ℂ} (ha : a ∈ Andre.singular) (hb : b ∈ A
       rw [pow_mul,mul_right_comm (L^_),←mul_pow]
       exact hg
     _ ≤ _ := mul_le_mul_of_nonneg_right (mul_le_mul_of_nonneg_right (le_max_left ..) (by positivity)) hd
+
+/-- The distance from a Hecke correspondence to a fixed pair of
+CM values outside that correspondence is bounded below by an
+inverse polynomial in its determinant. -/
+theorem separated_cm_index {a b : ℂ} (ha : a ∈ Andre.singular) (hb : b ∈ Andre.singular) :
+    ∃ (C : ℝ) (k : ℕ), 0 < C ∧ ∀ {x y : ℂ} {N : ℕ}, 0 < N → Correspondence N x y →
+      ¬Correspondence N a b → 1 ≤ C*(N:ℝ)^k*max ‖x-a‖ ‖y-b‖ := by
+  obtain ⟨z,⟨hz,hz'⟩,rfl⟩ := ha
+  obtain ⟨w,⟨hw,hw'⟩,rfl⟩ := hb
+  apply separated_cm_of_center hz hw hz' hw' (fun N _ _ => ¬ Correspondence N (Andre.j z) (Andre.j w))
+  exact ⟨1, 0, zero_lt_one, Eventually.of_forall fun _ A N hN hA he hn =>
+    (hn ((correspondence_iff_frac hN hz hw).mpr ⟨A,hA,he⟩)).elim⟩
 
 /-- Uniform for all determinants if the targets lie in different
 Hecke classes. No arithmetic condition is imposed on the pair. -/

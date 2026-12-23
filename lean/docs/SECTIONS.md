@@ -91,4 +91,99 @@ The order $N$ in the moving criterion depends only on bounds for the original ra
 
 The argument uses the [uniform curve](../ZilberPink/FlagJets/Generic.lean), [filtered descent on the line](../ZilberPink/HiggsScalarFiltered.lean) and [a rigidity criterion there](../ZilberPink/DiskGaugeArithmetic.lean). It transports Taylor data using filtered differential equations on lines. It never applies $\sigma$ to an analytic limit. The comparing matrices can vary with the automorphism and the pair of centers. There is no lattice or cocycle assertion. In any pure weight through rank three, [`compares_small`](../ZilberPink/Recenter/Transfer.lean) proves flag comparison for $p$ over the algebraic numbers. See the [projector application](FIELD.md#projectors-at-arbitrary-centers) for a class where more can be proved.
 
+## Local filtered Lie connections
+
+Fix an integral variation on $A=\{p\ne 0\}\subset\mathbb C^d$. Take the moving adjoint of a monodromy splitting and its Lie bracket. The polynomial $p$ can have complex coefficients. The [local descent theorem](../ZilberPink/Recenter/Descent.lean) proves equivalence of the following conditions.
+
+1. At one chosen point, in local coordinates for the **whole base**, the moving adjoint admits an analytic frame in which the connection, the Hodge filtration and the Lie bracket have coefficients regular over $\overline{\mathbb Q}$ as germs. The center can be transcendental.
+2. For each $\sigma\in\operatorname{Aut}(\mathbb C/\overline{\mathbb Q})$ and $x,\sigma x\in A$, one semilinear comparison identifies the normalized filtration jets and the bracket.
+3. At any one algebraic center, in a single adapted basis, the structure constants and a finite sample of the normalized filtration jets are algebraic. The sample order must satisfy the determination theorem above.
+4. There is a **classical open cover** with one such frame at each center. Every change of frame is regular over $\overline{\mathbb Q}$ as a germ at each point of the overlap. The changes satisfy the identity and cocycle laws.
+
+Here regularity of a scalar germ means equality nearby to a ratio of polynomials over $\overline{\mathbb Q}$ in affine coordinates, with denominator nonzero at the point. The frames in the flat lattice coordinates can be transcendental. The cocycle in condition 4 concerns changes of frame. Condition 2 does not impose a Galois cocycle on the comparing matrices.
+
+### Why the changes of frame are arithmetic
+
+The [determinant lines](../ZilberPink/Recenter/Determinants.lean) of the Hodge steps span monodromy-invariant spaces as the point varies. On those spans, [normalized projective frames](../ZilberPink/Recenter/JetFrames.lean) give linear measurements of the infinitesimal action, independent of the scalar used to represent a line. Their common kernel is contained in the ideal that preserves the flag germ, of type $(0,0)$. [Projection along its Killing complement](../ZilberPink/Recenter/Invisible.lean) supplies the missing coordinates. This projector is fixed by arithmetic automorphisms and commutes with path transport.
+
+Choose one comparison per point and automorphism fixing that point. On the invisible ideal replace the linear part by the identity. A nonsingular minor of the measurements gives a [local frame](../ZilberPink/Recenter/Adapted.lean). On overlaps the two corrected comparisons represent the same matrix in different flat markings. They cancel in the change of frame, which is therefore fixed at every nearby point by every automorphism fixing that point's coordinates. Analyticity then gives regularity over $\overline{\mathbb Q}$. For the reverse implication, work near an algebraic point of the original patch and use its differential equations for the comparison of Taylor coefficients.
+
+### When the atlas exists
+
+**moving_atlas_of_arc** suffices if the unfiltered moving connection on the selected arc has an arithmetic logarithmic realization and the center and punctures are algebraic. See the separate [rank test on that arc](MONODROMY.md#rank-bounds-and-arithmetic-rigidity).
+
+If $p$ has algebraic coefficients, **moving_atlas_of_small_ideals** requires neither a connection hypothesis nor a comparison hypothesis in either of two cases. The monodromy Lie algebra has dimension at most five, or each complex simple ideal is rational and has dimension three. Monodromy may permute those ideals.
+
+## From one germ to a finite Zariski cover
+
+Keep $A$, the moving adjoint $U$ and the Lie bracket as above. Require that **no nonzero complex ideal of the moving Lie algebra preserve the whole filtration germ**. Equivalently, no simple complex ideal at the reference point lies entirely in the Hodge summand of type $(0,0)$ (in Lean, `D.flatIdeal = ⊥`). Individual vectors of that type are allowed. It holds if each simple complex ideal is rational, and in particular in both monodromy cases above.
+
+[**Descent.zariski_iff_patch**](../ZilberPink/FilteredLie/Gluing.lean) then identifies a fifth equivalent condition. Finitely many principal affine opens, cut out by nonvanishing of polynomials over $\overline{\mathbb Q}$, cover $A$. On each use a flag frame, Lie structure constants and connection matrices $K_i$ given by rational functions over $\overline{\mathbb Q}$ regular on that open. The transition from chart $C$ to chart $B$ is one invertible matrix $X$ of rational functions regular on the whole overlap. It intertwines the flags and brackets, and
+$$
+\partial_i X=X K_{C,i}-K_{B,i}X.
+$$
+The transitions satisfy the identity and cocycle laws. An analytic change of basis in each flat marking realizes these data in $U$ with equation $\partial_i F=F K_i$. For complex $p$, the arithmetic charts can extend beyond $A$. The realization is asserted only on $A$.
+
+**zariski_of_small_ideals** proves this condition outright in both cases above when $p$ has algebraic coefficients. By **ternary_sum** and **zariski_of_rank_two_sum**, this includes arbitrary finite sums of variations of the same weight if each summand has monodromy Lie dimension at most five, in particular if each has rank at most two. There is no independence assumption. In **exists_six_dimensional_presentation** the two Legendre systems at $t$ and $t+1$ give a rank-four example with joint monodromy Lie dimension six on $\mathbb C\setminus\{-1,0,1\}$.
+
+**zariski_iff_arc** is the general test with zero flat ideal. If the center and punctures are algebraic, the condition is equivalent to requiring that the moving adjoint on the selected arc admit an arithmetic unfiltered logarithmic connection. **zariski_arc_traces** replaces that test by the following condition on any one complex logarithmic realization of the arc. For each equation conjugated by $\sigma\in\operatorname{Aut}(\mathbb C/\overline{\mathbb Q})$, the trace of parallel transport along every ordinary loop at every base point belongs to $\mathbb Z$. Such a complex realization always exists. No general proof of trace integrality, or identification of these ordinary loops with étale Galois substitutions, is given.
+
+### Proof of compatibility
+
+1. Express the flag, bracket and connection of a local frame in [absolute affine coordinates](../ZilberPink/FilteredLie/Charts.lean). A germ of an overlap gives a rational change satisfying the horizontal equations, flag and bracket identities away from a proper arithmetic hypersurface. The changes compose and invert there. Connectedness gives a change between every two charts.
+2. [Remove poles](../ZilberPink/FilteredLie/Transitions.lean) for a change and its inverse. Write all entries as $c_i/q$, with no common nonunit divisor of $q$ and every $c_i$. If $h$ clears the connection denominators, then $q\mid h c_i\,\partial_j q$ for every $i,j$. In characteristic zero each irreducible divisor of $q$ divides $h$. Thus specialization is invertible everywhere the two charts are defined.
+3. In the flat marking of one chart, a [horizontal automorphism](../ZilberPink/FilteredLie/Gauges.lean) is constant locally. For this constant automorphism $T$, preservation of the bracket and filtration gives $v-Tv$ in the flat ideal for every vector $v$. Hence $T$ is the identity (**moving_gauge_identity**). This proves uniqueness over the function field, hence the cocycle law for all triples. The original analytic frames give the realization, and Zariski quasi-compactness gives a finite cover.
+
+### Comparison on fibers
+
+In [**ZariskiPresentation**](../ZilberPink/FilteredLie/Presentation.lean), Lean verifies zero curvature on the base. All chart and transition formulas have coefficients in a single number field $K$ (**exists_field**). If $p$ has algebraic coefficients, enlarge $K$ to include them so that $\operatorname{Aut}(\mathbb C/K)$ preserves $A$ (**exists_field_base**). For arbitrary $p$, take $\sigma\in\operatorname{Aut}(\mathbb C/K)$ and require $x,\sigma x\in A$. Any chart $i$ containing $x$ also contains $\sigma x$. Its change-of-basis matrices in the native flat markings give
+$$
+E_{\sigma,x}=F_i(\sigma x)\,\sigma(F_i(x))^{-1}.
+$$
+This matrix is independent of the chart. It compares the brackets, the flags and all normalized directional jets in every adapted basis (**transport_jets**). In particular this allows comparison at distinct algebraic conjugates over $K$. For three points in the base,
+$$
+E_{\tau\sigma,x}=E_{\tau,\sigma x}\,\tau(E_{\sigma,x}).
+$$
+The proof compares the recurrences for Taylor coefficients. No automorphism is applied to an analytic limit. The matrices depend on the chosen presentation. There is no assertion of rationality or integrality in the Betti markings. The proof supplies no bound on a rational projector denominator.
+
+### Regular singularity along meromorphic arcs
+
+[**ZariskiPresentation.log_boundary**](../ZilberPink/FilteredLie/Boundary.lean) applies to **every** presentation of the moving adjoint with zero flat ideal. Let $g(t)$ have coordinates meromorphic at zero and take values in $A$ for all sufficiently small $t\ne0$. Some chart contains this punctured germ. In every such chart the pulled-back horizontal equation has coefficient
+$$
+B(t)=-\sum_i g_i'(t)K_i(g(t)).
+$$
+There is a matrix $C$ meromorphic at zero, invertible away from zero near the origin, with meromorphic inverse and
+$$
+C'=TC-CB,\qquad |t|\,\|T(t)\|\le M.
+$$
+This is [**LogFrameAt**](../ZilberPink/ACXLogFrame.lean). The arc may tend to a deleted point or have poles. Neither algebraicity of the arc nor any hypothesis on its monodromy is required.
+
+1. On a rational parameter line where the filtered Lie automorphism germ is trivial at one mark, compare a chart to an adapted [logarithmic frame](../ZilberPink/FilteredLie/LogFrames.lean). At each ordinary point, automorphisms fixing the point and one countable field of coefficients fix the Taylor recurrences in both normalized frames. Rigidity forces them to fix the actual comparison. Analyticity gives rational functions over $\mathbb C$ for this change of basis and its inverse.
+2. Approximate the given arc at zero by such a rational curve. At $t=1$ interpolate a finite jet determining the filtration germ on the base, so the zero flat ideal gives the required rigidity. At zero, match the original Laurent expansion to arbitrarily high order. This ensures arbitrarily high contact of the two pulled-back coefficients after multiplication by $t$.
+3. Write $A_0(t)$ for the coefficient of the approximating equation and $r$ for the **rank of the moving adjoint**. Choose the precision so that $tA_0$ and $tB$ have pole order at most $m$ and $t(B-A_0)$ vanishes to order at least $rm$. [**Saturation.perturbation**](../ZilberPink/FilteredLie/Saturation.lean) transfers regular singularity from $A_0$ to $B$.
+
+The third step uses the classical saturation argument of [Gérard and Levelt (1973), Theorem 4.2](https://www.numdam.org/article/AIF_1973__23_1_157_0.pdf). Lean chooses a frame of minimal determinant order among columns obtained by iterating $t(\partial_t-A_0)$ on the standard basis. A logarithmic frame ensures a common lower bound on their orders. Cramer's rule makes the coordinates of all iterates holomorphic in the selected frame. At zero they satisfy a matrix recurrence. Cayley–Hamilton shows that the first $r+1$ iterates, including the initial columns, already span there. Thus the frame has pole order at most $rm$ and its inverse is holomorphic. The same frame makes the perturbation logarithmic. The cutoffs in this proof need not be optimal.
+
+This result does not construct compatible boundary lattices on a compactification or extend the filtration there. The changes of frame in the theorem need not have algebraic coefficients.
+
+### What is needed in the Betti marking
+
+Let $R_x$ be the complexified Lie algebra of the point Mumford–Tate group of $U$. Write $E=E_{\sigma,x}$ and $y=\sigma x$. Since $R_x$ is rational, its semilinear image is $S=ER_xE^{-1}$. Let $P_x$ be the rational orthogonal projector onto $R_x$ in the endomorphism space. The transported projector is
+$$
+P'=\operatorname{Ad}(E)\,P_x\,\operatorname{Ad}(E)^{-1}.
+$$
+
+[**GradingProjector.carried_rational_iff**](../ZilberPink/FilteredLie/Projectors.lean) proves that **$S$ is rational if and only if some nonzero integer clears $P'$**. In that case $S$ contains the actual grading at $y$, its filtered rank equals that of $R_x$, and $P'$ is the orthogonal projector onto $S$ for the target polarization. The orbit dimension at $y$ is at most that at $x$. A clearing integer supplies a [certificate](../ZilberPink/GradingProjectorCert.lean) with this rank bound. The theorem does not identify $S$ with $R_y$.
+
+There are two issues in this comparison. First, $\sigma$ need not commute with complex conjugation. The transported grading agrees with the target grading on the associated graded of the filtration. Their difference raises the filtration. The dimensions of the filtration steps on $S$ equal those on $R_x$. If $S$ is stable under complex conjugation, this symmetry forces the positive-weight projection to preserve $S$. Subtracting the positive part recovers the actual grading. Second, the argument does not assume that $E$ preserves the polarization. Point Lie projectors are self-adjoint for the trace form, and the transported algebra acts by inner derivations skew for the target polarization. These two facts give self-adjointness of $P'$ for that polarization.
+
+[**Arithmetic consequences**](../ZilberPink/FilteredLie/Arithmetic.lean) distinguish two automorphism groups.
+
+* For an algebraic principal open, suppose $S$ is rational whenever the source orbit dimension drops and $\sigma$ fixes all algebraic numbers. Orbit dimension is then invariant everywhere. All special subvarieties of the presented variation and all relative optima on arithmetic closed inputs are defined over $\overline{\mathbb Q}$. On a smooth model stable over $\overline{\mathbb Q}$, descent of all special subvarieties is equivalent to the one-sided orbit-dimension test at strict drops. Rationality of the transported Lie spaces is a sufficient condition.
+* For a smooth base of dimension at most one, fix a number field $K$ and a tuple of complex functions $f$. Test only points $x$ where orbit dimension drops by at least two. Require that for each $\sigma\in\operatorname{Aut}(\mathbb C/K)$ there be a point $y$ with $f(y)=\sigma f(x)$ and a semilinear filtration comparison carrying $R_x$ to a rational space. **RationalLossWitnesses** is this hypothesis. For a regular pullback of the presented variation one can take $f$ to give the affine coordinates of its image, provided the required conjugates occur there, $K$ contains the coefficients and the Lie spaces pass the rationality test.
+
+In the second case all coordinates of $f(x)$ are algebraic, by countability of strict drops on a curve. Put $d_x=[\mathbb Q(f(x)):\mathbb Q]$. There are at least $d_x/[K:\mathbb Q]$ distinct conjugate tuples of the same degree. Applying the [subpower count](COUNTING.md#many-conjugates-with-small-certificates) to one point per tuple proves that finiteness of relative optima on every closed input is **equivalent** to a bound $a d_x^k$ for the least certificate denominator at every tested point, with $a,k$ fixed. The certificate can be chosen independently at each point. The bound gives both atypicality conclusions at any domain level containing monodromy where the period map is proper. The rationality test and polynomial bound are open in general.
+
+**Limits.** This is a coordinate presentation of the complex moving adjoint. With zero flat ideal, general existence of the initial arithmetic frame remains open. With a nonzero flat ideal, even passage from the analytic atlas to a finite Zariski presentation remains open. Regularity on arcs does not supply a dyadic realization. In particular the presentation alone does not supply the [arithmetic system used by the manuscript](../../REVIEW.md).
+
 The uniform height and denominator estimates remain open. In the [manuscript](../../main.tex) the [scalar test of Lemma 5.4](DESCENT.md) applies to generated flags. The present comparisons do not establish it, the general descent of an unfiltered connection, simultaneous comparison for arbitrary diagrams in Lemma 5.5, or the passage to complex parameters in §6.
