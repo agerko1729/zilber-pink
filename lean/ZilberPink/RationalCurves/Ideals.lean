@@ -197,10 +197,9 @@ theorem TernaryIdeals.pullback_of_line (h : TernaryIdeals (A:=S) D)
 variable {d : ℕ} {p : PrimeChart.Pol d} {hp : p ≠ 0} {φ : (AffinePrincipal.obj p hp).X → S.X}
 
 /-- In the neat case, unipotent generators are only used on a line. -/
-theorem TernaryIdeals.period_curve (h : TernaryIdeals (A:=S) D)
-    (hg : D.moving.variation.UnipotentGenerators z ∨ NeatLevel (D.moving.variation.monodromyGroup z))
-    (hφ : (AffinePrincipal.obj p hp).M.RegularInCharts S.M φ) (hs : DenseRange φ)
-    (hd : V.data.p (whole S.X) ≤ 1) : Variation.PullbackZilberPink (A:=S) V := by
+theorem TernaryIdeals.on_lines (h : TernaryIdeals (A:=S) D)
+    (hg : D.moving.variation.UnipotentGenerators z ∨ NeatLevel (D.moving.variation.monodromyGroup z)) :
+    Variation.FiniteOnLines (S := S) V := by
   have hex : ∃ L : List (WeightedVariation S.M 0),
       (∀ T ∈ L, 0 < T.V.data.p (whole S.X) → SplitTernary (S:=S) T ∨
         (T.r = 3 ∧ NeatLevel (T.V.monodromyGroup z))) ∧ Preserves (B:=S) V.asWeighted (sum L) := by
@@ -213,10 +212,14 @@ theorem TernaryIdeals.period_curve (h : TernaryIdeals (A:=S) D)
     obtain ⟨E,A,rfl⟩ := hL T hT hp'
     exact .inr ⟨rfl,hn.subsystem A⟩
   obtain ⟨L,hL,he⟩ := hex
-  have hl := (he.represents.period_le S.smooth (whole S.X)).trans hd
-  have hi := ternary_period_curve hφ hs L z hL hl
-  apply V.pullbackZilberPink_iff.mpr
-  exact ((sum L).V.pullbackZilberPink_iff.mp hi).shift 0 (fun Y => (he.orbit Y).trans (add_zero _).symm)
+  exact Variation.FiniteOnLines.of_orbit V
+    (fun _ _ hf => ternary_on_line hf L z hL) he.orbit
+
+theorem TernaryIdeals.period_curve (h : TernaryIdeals (A:=S) D)
+    (hg : D.moving.variation.UnipotentGenerators z ∨ NeatLevel (D.moving.variation.monodromyGroup z))
+    (hφ : (AffinePrincipal.obj p hp).M.RegularInCharts S.M φ) (hs : DenseRange φ)
+    (hd : V.data.p (whole S.X) ≤ 1) : Variation.PullbackZilberPink (A:=S) V :=
+  V.finite_of_period_lines hφ hs hd (fun P f hf _ => h.on_lines hg P f hf)
 
 end
 end ZilberPink.Fuchsian.SpinSquare.Dimension

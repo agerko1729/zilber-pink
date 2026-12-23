@@ -8,9 +8,18 @@
 - [`BKUMain.lean`](ZilberPink/BKUMain.lean) proves `BKU.Conjecture ↔ PairProjector.ComplexEstimate`. The [missing estimate](docs/FACTORS.md) asks for one integer bound, uniform in the point, for each fixed list of irreducible moving systems.
 - The [algebraic formulation](docs/SHEAVES.md#algebraic-period-factorizations) also requires existence of dominant period models. The [manuscript route](docs/ARITHMETIC.md) needs separate arithmetic hypotheses. Lean refutes an earlier, stronger hypothesis.
 
-One unconditional case is [sums of elliptic variations on a punctured line](docs/RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line). Build it with `lake build ZilberPink.RationalCurves.Line` from `lean/`. For the [arbitrary-rank result under hypotheses on monodromy](docs/RATIONAL-CURVES.md#variations-of-arbitrary-rank), use `lake build ZilberPink.RationalCurves.Ideals`.
+## Build one result
 
-For the [reduction to at most three systems on a punctured line](docs/COUNTING.md#what-remains-on-a-punctured-line), use `lake build ZilberPink.RationalCurves.ShortLists`. The residual finiteness conditions are open.
+From `lean/`, use `lake build` with a module name from this table. The umbrella import `ZilberPink` exports the whole library. When a short helper has moved, use the [topic index](docs/README.md) or search for its declaration name with `git grep`.
+
+| Result | Module |
+| --- | --- |
+| [Elliptic sums on punctured lines](docs/RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line) | `ZilberPink.RationalCurves.Line` |
+| [Rational three-dimensional moving ideals](docs/RATIONAL-CURVES.md#variations-of-arbitrary-rank) | `ZilberPink.RationalCurves.Ideals` |
+| [Remaining tests on a punctured line](docs/COUNTING.md#what-remains-on-a-punctured-line) | `ZilberPink.RationalCurves.ShortLists` |
+| [Counts and finiteness for divisors](docs/SECTIONS.md) | `ZilberPink.Slicing.Applications` |
+| [One curve preserving the generic group and monodromy Lie algebra](docs/SECTIONS.md#curves-through-a-prescribed-point) | `ZilberPink.FlagJets.Pointed` |
+| [Arithmeticity of normalized flag jets](docs/SECTIONS.md#what-the-jets-say-about-descent) | `ZilberPink.FlagJets.Arithmetic` |
 
 ## Run the checks
 

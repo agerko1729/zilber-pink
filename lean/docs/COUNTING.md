@@ -14,6 +14,8 @@ The [numerical count](../ZilberPink/BoundaryCount/Conclusion.lean) has three for
 
 The first theorem takes a positive integer cutoff. Different points can use different projectors. A point with several certificates is counted once. None of the three heights is a Weil height of the base point. These estimates require no arithmetic model, period level, properness, simplicity of the adjoint group or absence of fixed factors.
 
+[Finitely many transverse curves extend the count to divisors](SECTIONS.md#counting-divisors) by full projector denominator or tensor height on bases of arbitrary dimension.
+
 ## The singularity clause
 
 At a domain level containing monodromy, suppose the period map is proper. [`BKU.count_atypical_denominator` and `BKU.count_atypical_intrinsic`](../ZilberPink/BoundaryCount/Images.lean) count **all** atypical special subvarieties at that level by the second and third heights. The constant may also depend on the level. Arithmetic levels need not be neat.

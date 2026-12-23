@@ -6,6 +6,8 @@
 
 [PlaneVariationComparison](../ZilberPink/PlaneVariationComparison.lean) compares two global frames constructed on the logarithmic extensions. Given a rational filtered flat identification, the gauge and its inverse on the punctured line are represented by polynomial matrices. This relies on using compatible residues on **both** sides.
 
+On a principal open of arbitrary dimension, [one polynomial arc](SECTIONS.md#principal-opens) suffices to test equality of normalized flag germs and [transfer arithmeticity of their Taylor coefficients](SECTIONS.md#what-the-jets-say-about-descent).
+
 ## Local frames and the filtration
 
 The [residue construction](../ZilberPink/HodgeResidueExtension.lean) undoes the local monodromy and extends the filtration across the puncture in that frame. An [intertwining identity](../ZilberPink/HodgeResidueNaturality.lean) makes this choice compatible with flat maps. See [Deligne on regular singular connections](https://publications.ias.edu/deligne/paper/355), [Schmid, Theorem 4.9](https://webhomes.maths.ed.ac.uk/~v1ranick/papers/schmid.pdf#page=22) and the [local analysis](QUOTIENT.md). The [global connection](../ZilberPink/PlaneVariationFuchsian.lean) and [filtration](../ZilberPink/PlaneVariationAdapted.lean) use these frames. For the latter, a [polynomial basis correction](../ZilberPink/PlaneFlagCorrect.lean) removes zeros of the determinant while respecting every filtration step.

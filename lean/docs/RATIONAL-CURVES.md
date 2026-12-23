@@ -40,6 +40,8 @@ To see why the parameter condition is automatic, use the [elliptic presentation]
 
 ## Higher-dimensional bases
 
+[The divisor theorem](SECTIONS.md#finiteness-without-a-cutoff) for these families imposes no bound on the joint period dimension. The full conclusion below uses period dimension at most one.
+
 For a sum of systems of **one pure weight**, impose the rank bound of two only on summands with positive period dimension. Summands of period dimension zero may have arbitrary rank. [`rank_two_line`](../ZilberPink/RationalCurves/RankTwo.lean) gives finiteness of optima after any regular pullback from a punctured line. No elliptic presentation needs to be supplied.
 
 More generally let a smooth complex base $S$ admit a regular map with dense image from a principal open of an affine space. Suppose the period dimension of the **joint** variation is at most one. Under the same individual rank bound, [`BKU.rank_two_period_curve`](../ZilberPink/RationalCurves/RankTwo.lean) gives the full atypical-locus conclusion at a proper arithmetic level. Here there can be positive-dimensional fibers, so finiteness of the maximal subvarieties need not mean finiteness of individual points.

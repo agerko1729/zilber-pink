@@ -1,8 +1,93 @@
-import ZilberPink.DominantOmissions
+import ZilberPink.DominantArithmetic
+import ZilberPink.SliceDominanceDense
+import ZilberPink.DominantLegendre
 
 /-!
 # Some complex bases cannot be dominated by any smooth arithmetic base
 -/
+
+/-!
+## Arithmetic equivariance and the existence of an open set of attained values
+-/
+
+namespace ZilberPink.Coordinates
+
+open Function Set Filter
+open scoped Topology
+noncomputable section
+
+namespace DominantMap
+
+variable {A B : ModelObj} (F : DominantMap A B)
+
+theorem act (hA : A.M.StableOverAlgebraics) (hB : B.M.StableOverAlgebraics) (h : DiagonalBound B)
+    (σ : ArithmeticAut) (x : A.X) : F.f (hA.act σ x) = hB.act σ (F.f x) := by
+  have ht := F.defined_graph hA hB h
+  have hu := ((A.M.stableOverAlgebraics_segre B.M hA hB).definedOverAlgebraics_iff_invariant F.graph.isClosed).mp ht σ
+  have he := hu.subset (mem_image_of_mem _ (show F.pair x ∈ (F.graph : Set (A.product B).X) from
+    (F.mem_graph _).mpr rfl))
+  rw [A.M.act_segre B.M hA hB] at he
+  exact (F.mem_graph _).mp he
+
+theorem omitted_not_dense : closure ((range F.f)ᶜ) ≠ univ := by
+  let S := (range F.f)ᶜ
+  have he := F.regular.imageClosure_whole F.dense
+  intro h
+  have hk := F.regular.subset_closed_of_dense_image (whole A.X) (H:=S) (by rw [he]; exact subset_univ _)
+    (by rw [h]; exact subset_univ _) isClosed_empty (fun x hx => (hx.2 (mem_range_self x)).elim)
+  exact hk (mem_univ (Classical.arbitrary A.X))
+
+end DominantMap
+end
+end ZilberPink.Coordinates
+
+/-!
+## A dominant regular map to the Legendre line from an arithmetic base omits only algebraic values
+-/
+
+namespace ZilberPink.Legendre
+
+open Function Set Filter
+open scoped Topology
+noncomputable section
+
+open Coordinates AffineLine Factors
+
+variable {A : ModelObj} (F : DominantMap A line)
+
+theorem finite_omitted : ((range F.f)ᶜ).Finite := by
+  have hc : IsClosed (closure ((range F.f)ᶜ) : Set (Space twice)) := isClosed_closure
+  exact ((CofiniteTopology.isClosed_iff.mp hc).resolve_left F.omitted_not_dense).subset subset_closure
+
+theorem algebraic_omitted (hA : A.M.StableOverAlgebraics) (y : line.X) (hy : y ∉ range F.f) :
+    IsAlgebraic ℚ (coord y) := by
+  have ht (σ : ArithmeticAut) : stable_line.act σ y ∉ range F.f := by
+    rintro ⟨x,hx⟩
+    obtain ⟨z,rfl⟩ := (hA.act σ).surjective x
+    rw [F.act hA stable_line PeriodSquare.diagonal_bound σ] at hx
+    exact hy ⟨z,(stable_line.act σ).injective hx⟩
+  apply algebraic_of_finite_orbit
+  apply ((finite_omitted F).image coord).subset
+  rintro _ ⟨σ,rfl⟩
+  exact ⟨_,ht σ,congrFun (values_axis_act σ y) 0⟩
+
+theorem transcendental_attained (hA : A.M.StableOverAlgebraics) {t : ℂ} (ht : Transcendental ℚ t) :
+    ∃ x, coord (F.f x) = t := by
+  have hn : t ∉ twice := by
+    simp only [twice,Finset.mem_insert,Finset.mem_singleton]
+    rintro (rfl|rfl)
+    · exact ht isAlgebraic_zero
+    exact ht isAlgebraic_one
+  let y := of t hn
+  have he : y ∈ range F.f := by
+    by_contra h
+    exact ht (algebraic_omitted F hA y h)
+  obtain ⟨x,hx⟩ := he
+  exact ⟨x,congrArg coord hx⟩
+end
+end ZilberPink.Legendre
+
+/-! ## Deleting a transcendental parameter -/
 
 namespace ZilberPink.Legendre
 

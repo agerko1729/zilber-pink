@@ -13,6 +13,9 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## Bounds for arbitrary variations
 
+- [Counts and finiteness for divisors, including the residual period-zero problem in period dimension two](SECTIONS.md)
+- [A pointed curve preserving the generic Hodge group and monodromy Lie algebra, and a test for arithmeticity of flag derivatives](SECTIONS.md#curves-through-a-prescribed-point)
+
 - [The two open level assertions, horizontal codimension and the role of period fibers](LEVELS.md)
 - [Remaining finiteness tests on punctured lines at neat levels](COUNTING.md#what-remains-on-a-punctured-line)
 - [Global curve counts, arithmetic applications and a sharper test on pairs](COUNTING.md)

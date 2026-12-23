@@ -1,9 +1,97 @@
-import ZilberPink.RationalPointLine
+import ZilberPink.RationalPointSystem
+import ZilberPink.RecordPolynomial
+import Mathlib.RingTheory.AlgebraicIndependent.Transcendental
 import ZilberPink.RationalPointReduction
 
 /-!
 # Transcendental exceptional points on rational affine lines with closed period embeddings
 -/
+
+/-!
+## Arithmetic polynomials cannot vanish at a transcendental coordinate
+-/
+
+namespace ZilberPink.Coordinates
+
+open Function Set Filter
+open scoped Topology
+noncomputable section
+
+namespace AffinePrincipal.Incidence
+
+open PrimeChart MvPolynomial
+variable {d n : ℕ}
+
+theorem value_injective {u : Vec d} (h : AlgebraicIndependent ℚ u) : Injective (value u) := by
+  have he : value u = (aeval u : RatPol d →ₐ[ℚ] ℂ).toRingHom := by
+    ext i <;> simp [value,rationalMap]
+  rw [he]
+  exact algebraicIndependent_iff_injective_aeval.mp h
+
+def arithmeticGeneric (u : Vec d) : Prop :=
+  ∀ p : Pol d, p ≠ 0 → ArithmeticProjection.Algebraic p → eval u p ≠ 0
+
+theorem arithmeticGeneric_of_independent {u : Vec d} (h : AlgebraicIndependent ℚ u) :
+    arithmeticGeneric u := by
+  intro p hp ha he
+  obtain ⟨q,hq,g,hg⟩ := rational_multiple p hp ha
+  have hn : value u q = 0 := by
+    change eval u (rationalMap d q) = 0
+    rw [hg,map_mul,he,zero_mul]
+  exact hq (value_injective h (hn.trans (map_zero _).symm))
+
+theorem arithmeticGeneric_line {w : ℂ} (hw : Transcendental ℚ w) :
+    arithmeticGeneric (fun _ : Fin 1 => w) :=
+  arithmeticGeneric_of_independent ((algebraicIndependent_singleton_iff (0 : Fin 1)).mpr hw)
+
+end AffinePrincipal.Incidence
+end
+end ZilberPink.Coordinates
+
+/-!
+## Every strict point drop on an embedded line gives a maximal atypical singleton
+-/
+
+namespace ZilberPink.Coordinates
+
+open Function Set Filter
+open scoped Topology
+noncomputable section
+
+open AffinePrincipal AffinePrincipal.Incidence
+
+namespace EmbeddedSystem
+
+variable (E : EmbeddedSystem)
+
+theorem maximal_optimal : E.maximalPoints ⊆ E.optimalPoints := by
+  rw [E.maximalPoints_eq]
+  rintro x ⟨hd,h⟩
+  refine ⟨mem_univ _,fun Z _ hlt => lt_of_not_ge fun he => ?_⟩
+  exact hlt.ne' (h Z (hlt.le rfl) (he.trans_lt hd))
+
+theorem maximal_of_one (hd : E.d = 1) {x : E.B.X}
+    (h : 2 ≤ E.V.data.a (whole E.B.X) - E.V.pointOrbitRank x) : x ∈ E.maximalPoints := by
+  have he : sdim (whole E.B.X) = 1 := (dimension E.p E.hp).trans (by rw [hd]; rfl)
+  rw [E.maximalPoints_eq]
+  refine ⟨?_,fun Y hx ha => ?_⟩
+  · rw [E.V.source_defect_point,Variation.source_defect_sdim,he]
+    change E.V.pointOrbitRank x < E.V.data.a (whole E.B.X) - 1
+    omega
+  have hp : point x ≤ Y := singleton_subset_iff.mpr hx
+  by_contra hn
+  have hy := sdim_strictMono E.B.smooth.1 (lt_of_le_of_ne hp (Ne.symm hn))
+  have hn' : Y ≠ whole E.B.X := fun hh => by rw [hh] at ha; exact lt_irrefl _ ha
+  have ht := sdim_strictMono E.B.smooth.1 (lt_of_le_of_ne (le_whole Y) hn')
+  rw [E.B.point_dim] at hy
+  rw [he] at ht
+  omega
+
+end EmbeddedSystem
+end
+end ZilberPink.Coordinates
+
+/-! ## An embedded example -/
 
 namespace ZilberPink.Coordinates
 

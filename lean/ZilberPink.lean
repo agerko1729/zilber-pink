@@ -1,3 +1,6 @@
+import ZilberPink.Slicing.Applications
+import ZilberPink.FlagJets.Arithmetic
+import ZilberPink.FlagJets.Pointed
 import ZilberPink.OrbitLoss.Conjecture
 import ZilberPink.OrbitLoss.Curves
 import ZilberPink.OrbitLoss.Surfaces

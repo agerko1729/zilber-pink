@@ -1,10 +1,87 @@
-import ZilberPink.BKUFrozenTwo
+import ZilberPink.HeckeSurfaceGeneric
+import ZilberPink.FrozenOneSquare
+import ZilberPink.BKUFrozenTriple
+import ZilberPink.PeriodFactorRealization
 import ZilberPink.LegendreReciprocalTests
 import ZilberPink.MRMoving
 
 /-!
 # Finitely many complex optima for the frozen reciprocal system
 -/
+
+/-!
+## Parameters after adjoining a constant copy of one fiber
+-/
+
+namespace ZilberPink.Legendre.Factors
+
+open Function Set Filter
+open scoped Topology
+noncomputable section
+
+open Coordinates AffineLine
+
+variable {I : Type} {B : ModelObj} {W : WeightedVariation B.M 1} {f : I → B.X → Space twice}
+
+/-- The slots on the left come from the frozen fiber. -/
+def freezeSlots (f : I → B.X → Space twice) (u : B.X) : I ⊕ I → B.X → Space twice :=
+  Sum.elim (fun i _ => f i u) f
+
+theorem freezeSlots_regular (hf : ∀ i, B.M.RegularInCharts line.M (f i)) (u : B.X) :
+    ∀ j, B.M.RegularInCharts line.M (freezeSlots f u j) := by
+  rintro (i | i)
+  · exact B.M.regular_const _ (f i u)
+  exact hf i
+
+def Parameters.frozenPair (P : Parameters W (values f)) (u : B.X) :
+    Parameters (FrozenOne.pair W u) (values (freezeSlots f u)) where
+  avoids x j := by
+    rcases j with i | i
+    · exact P.avoids u i
+    exact P.avoids x i
+  factors x := by
+    have he : periods (values (freezeSlots f u) x) =
+        Sum.elim (periods (values f u)) (periods (values f x)) := by
+      funext j
+      cases j <;> rfl
+    rw [he]
+    exact (P.factors u).plus (P.factors x)
+
+end
+end ZilberPink.Legendre.Factors
+
+/-!
+## Finiteness after freezing two transcendental Legendre parameters
+-/
+
+namespace ZilberPink.Legendre.Factors
+
+open Function Set Filter
+open scoped Topology
+noncomputable section
+
+open Coordinates AffineLine
+
+variable {B : ModelObj} {W : WeightedVariation B.M 1} {f : Fin 2 → B.X → Space twice}
+
+theorem Parameters.finiteOptima_frozen_two (P : Parameters W (values f))
+    (hf : ∀ i, B.M.RegularInCharts line.M (f i)) (hd : sdim (whole B.X) ≤ 1)
+    (u : B.X) (hu : ∀ i, ¬ IsAlgebraic ℚ (coord (f i u))) :
+    (W.V.frozenPair u).FiniteOptima := by
+  classical
+  apply (W.V.frozenPair u).finiteOptima_of_whole_curve B.smooth hd
+  let J : Finset (Fin 2 ⊕ Fin 2) := Finset.univ.image Sum.inr
+  have hJ : J.card ≤ 2 := Finset.card_image_le.trans (by simp)
+  apply DisjointCusp.finite_curve_of_two_moving (S:=B) (Y:=whole B.X)
+    (P.frozenPair u) (freezeSlots_regular hf u) hd J hJ
+  rintro (i | i) hi
+  · exact ⟨coord (f i u),hu i,fun _ _ => rfl⟩
+  exact (hi (Finset.mem_image.mpr ⟨i,Finset.mem_univ i,rfl⟩)).elim
+
+end
+end ZilberPink.Legendre.Factors
+
+/-! ## The frozen reciprocal system -/
 
 namespace ZilberPink.Legendre.Reciprocal
 

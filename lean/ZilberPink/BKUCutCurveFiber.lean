@@ -84,6 +84,26 @@ private theorem leaves {a : Vec d} (hx : x ∈ (Z : Set B.X)) (hd : 0 < sdim Z)
   unfold sdim at hd
   omega
 
+/-- A coordinate fiber transverse to `Y` has a curve component
+through `x` that leaves `Y`. The coordinates may be complex. -/
+theorem exists_transverse_component (hd : (d : ℤ) < sdim (whole B.X))
+    (hq : x ∈ B.M.coordinateTest Y j q)
+    (hi : x ∈ B.M.coordinateTest univ j (Fin.cons i q)) :
+    ∃ Z ∈ maximalMembers (inside (fiber B j q (B.M.chart j x ∘ q))),
+      sdim Z = 1 ∧ x ∈ B.M.goodCoordinates Z (Order.height Z).toNat ∧
+      x ∈ (Z : Set B.X) ∧ ¬ Z ≤ Y := by
+  letI := B.M.noetherian
+  let a := B.M.chart j x ∘ q
+  have hc := closed_fiber B j q a
+  obtain ⟨Z,hZ,hxZ⟩ := exists_maximal_inside hc (Z:=ZilberPink.point x)
+    (singleton_subset_iff.mpr (show x ∈ fiber B j q a from fun _ => rfl))
+  have hx' : x ∈ (Z : Set B.X) := hxZ rfl
+  have hp := dimension_pos hx' hi.1 (q:=q) hd hZ
+  have hm := fiber_good hZ.1 hi
+  have hh := B.M.height_le_of_goodCoordinates hx' hm
+  have hd' : (Order.height Z).toNat = 1 := by unfold sdim at hp; omega
+  exact ⟨Z,hZ,by simp only [sdim,hd',Nat.cast_one],hd'.symm ▸ hm,hx',leaves hx' hp hZ.1 hq⟩
+
 theorem exists_component (hb : B.M.StableOverAlgebraics) (hd : sdim Y + 1 = sdim (whole B.X))
     {D : Set B.X} (hD : IsClosed D) (hn : ¬ (Y : Set B.X) ⊆ D) :
     ∃ (Z : Subvariety B.X) (x : B.X),
@@ -92,17 +112,10 @@ theorem exists_component (hb : B.M.StableOverAlgebraics) (hd : sdim Y + 1 = sdim
       x ∈ (Y : Set B.X) ∧ x ∉ D ∧ ¬ Z ≤ Y := by
   letI := B.M.noetherian
   obtain ⟨j,q,i,x,hx,hxD,hq,hi,ha⟩ := exists_algebraic_projection hd hD hn
-  let a := B.M.chart j x ∘ q
-  have hc := closed_fiber B j q a
-  obtain ⟨Z,hZ,hxZ⟩ := exists_maximal_inside hc (Z:=ZilberPink.point x)
-    (singleton_subset_iff.mpr (show x ∈ fiber B j q a from fun _ => rfl))
-  have hx' : x ∈ (Z : Set B.X) := hxZ rfl
-  have hp := dimension_pos hx' hi.1 (q:=q) (by change sdim Y < _; omega) hZ
-  have hm := fiber_good hZ.1 hi
-  have hh := B.M.height_le_of_goodCoordinates hx' hm
-  have hd' : (Order.height Z).toNat = 1 := by unfold sdim at hp; omega
-  exact ⟨Z,x,hb.component_defined hc (defined_fiber hb ha) hZ,
-    by simp only [sdim,hd',Nat.cast_one],hd'.symm ▸ hm,hx',hx,hxD,leaves hx' hp hZ.1 hq⟩
+  obtain ⟨Z,hZ,hd',hg,hxZ,hl⟩ := exists_transverse_component
+    (by change sdim Y < _; omega) hq hi
+  exact ⟨Z,x,hb.component_defined (closed_fiber B j q _) (defined_fiber hb ha) hZ,
+    hd',hg,hxZ,hx,hxD,hl⟩
 
 end
 end ZilberPink.Coordinates.CutCurve

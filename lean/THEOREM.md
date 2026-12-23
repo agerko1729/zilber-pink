@@ -71,6 +71,8 @@ The translation uses projective charts and analytic filtrations. It does not giv
 * **Every dimension.** The least full projector denominator $D(Y)$ satisfies [a polynomial bound](docs/PROJECTOR-HEIGHT.md) $D(Y)\le C(V)H(Y)^{9r^2}$, with $r$ the lattice rank and $H(Y)$ the intrinsic tensor height. Conversely, $H(Y)\le C^{\prime}(V)D(Y)^{6n^2}$ for $n$ the dimension of the largest prescribed tensor format. For each fixed $N$ there are only finitely many special subvarieties with $D(Y)\le N$. The same holds for relative optima in any fixed closed subset.
 * **Curves.** Fix $\varepsilon>0$. Over an entire smooth model curve, the number of [points with a certificate of orbit loss at least two](docs/COUNTING.md) of denominator at most $N$ is $O_{V,\varepsilon}(N^\varepsilon)$. With a proper period map at a fixed domain level containing monodromy, [all atypical subvarieties](ZilberPink/BoundaryCount/Images.lean) obey this estimate by full projector denominator or intrinsic tensor height. The constant may also depend on the level. These counts allow arbitrary complex parameters and fixed factors. They do not bound the heights of all atypical points.
 
+[These subpower bounds extend to divisors](docs/SECTIONS.md#counting-divisors) in every base dimension, at loss at least two or, for a proper period map at a domain level containing monodromy, under either atypicality test. They count distinct divisors. The [proof](ZilberPink/Slicing/Sections.lean) uses finitely many fixed curves and one distinct point for each divisor.
+
 ## Unconditional instances
 
 For **any finite sum of elliptic variations on a punctured complex line**, [`BKU.elliptic_line`](ZilberPink/RationalCurves/Line.lean) proves finiteness of its maximal atypical subvarieties and that they do not cover the base, using both tests in [the statement above](#the-statement). The level must be arithmetic and the period map proper. The numerical exceptional set is finite even without those two premises. The punctures may be transcendental and the sum may have fixed parts. [Proof and parameter theorem](docs/RATIONAL-CURVES.md).
@@ -95,7 +97,11 @@ For [modular invariants rational in a common parameter](docs/RATIONAL-CURVES.md)
 
 For general modular curves, [the remaining equivalent tests](ZilberPink/PlaneCurves/Remaining.lean) involve ordinary matches in a triple or two disjoint pairs. The relevant projections admit no rational parametrization even after taking image closure. Each satisfies an irreducible equation of equal separate degrees $d\ge2$ and total degree greater than $d$. Both tests remain open here.
 
+[On unirational bases](docs/SECTIONS.md#finiteness-without-a-cutoff), the rank-two, ternary and small-domain cases above give finiteness of all atypical divisors with no period dimension bound. In period dimension two, this proves finiteness for **every** positive-period atypical member. It leaves precisely a height bound for the maximal period-zero members of source codimension two.
+
 ## Results for the arithmetic route
+
+[A single pointed curve](docs/SECTIONS.md#curves-through-a-prescribed-point) preserves the marked generic Mumford–Tate group and the monodromy Lie algebra for all integral variations up to a prescribed rank. On affine principal opens the curve can be a polynomial arc, with its exponents chosen from degree, dimension and rank bounds. At an algebraic center of an algebraic principal open, [algebraicity of the normalized flag jets](docs/SECTIONS.md#what-the-jets-say-about-descent) holds in rank at most three. The initial change of basis can be transcendental.
 
 The [elliptic field estimate](docs/ELLIPTIC.md) is unconditional. For algebraic Legendre parameters $x,y$ in a number field $K$, the least positive determinant of a match, when one exists, is polynomially bounded in $[K:\mathbb Q](2+h(x)+h(y))$. This suffices for height comparison on every fixed power of an integral elliptic sum over a stable model. It supplies no bound independent of the point. Even with $x=3$, every positive match index occurs as $y$ ranges over algebraic parameters.
 

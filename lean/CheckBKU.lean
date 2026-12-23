@@ -1,3 +1,6 @@
+import ZilberPink.Slicing.Applications
+import ZilberPink.FlagJets.Arithmetic
+import ZilberPink.FlagJets.Pointed
 import ZilberPink.OrbitLoss.Conjecture
 import ZilberPink.OrbitLoss.Curves
 import ZilberPink.OrbitLoss.Surfaces
@@ -8,10 +11,8 @@ import ZilberPink.PlaneCurves.Remaining
 import ZilberPink.ModularCurves.ComplexHeight
 import ZilberPink.BoundaryCount.Images
 import ZilberPink.PointBounds.Comparison
-import ZilberPink.CommonPole
 import ZilberPink.BKUNonfilling
 import ZilberPink.BKUAlgebraicCases
-import ZilberPink.GenericFiberApplications
 import ZilberPink.OrbitComparisonHorizontal
 
 /-!
@@ -75,6 +76,43 @@ open ZilberPink ZilberPink.Coordinates
 #check OrbitLoss.count_strict
 #check PairProjector.split_ternary_sublist
 #check BKU.rank_two_sublist_surface
+
+-- Counts of source divisors. The period-zero height estimate is open.
+#print Slicing.lossTwo
+#print Variation.FiniteOnLines
+#print BKU.atypicalDivisors
+#check Slicing.count_denominator
+#print axioms Slicing.count_denominator
+#check Slicing.count_intrinsic
+#check Slicing.lossTwo_eq_divisors
+#check BKU.count_divisor_denominator
+#check BKU.count_divisor_intrinsic
+#check Variation.FiniteOnLines.unirational_divisors
+#check BKU.unirational_divisors
+#check BKU.finite_positive_period_two
+#check BKU.period_two_iff_height
+#print axioms BKU.period_two_iff_height
+#check Legendre.ModularDescent.rank_two_on_lines
+#check Fuchsian.SpinSquare.Dimension.TernaryIdeals.on_lines
+#check Fuchsian.SpinSquare.small_domains_on_lines
+
+-- A curve can preserve the Hodge group and monodromy Lie algebra and still lose period dimension.
+#print FlagJets.arc
+#print FlagJets.exponent
+#print FlagJets.Normalized
+#check FlagJets.exists_curve
+#print axioms FlagJets.exists_curve
+#check FlagJets.uniform_arc
+#print axioms FlagJets.uniform_arc
+#check Variation.monodromy_eq_frozen_brackets
+#check FlagJets.Determines.germ_iff
+#check FlagJets.Determines.field_of_arc
+#check FlagJets.taylor_of_rays
+#check FlagJets.algebraic_ray_jets
+#check FlagJets.algebraic_jets_of_rank_le_three
+#print axioms FlagJets.algebraic_jets_of_rank_le_three
+#check FlagJets.algebraic_jets_of_full
+#print axioms FlagJets.algebraic_jets_of_full
 
 -- The direct arithmetic route and a stronger premise that fails.
 #check BKU.of_arithmetic

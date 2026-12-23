@@ -30,6 +30,19 @@ private theorem join_open (x y : (AffinePrincipal.obj p hp).X) :
 
 variable (V : Variation S.M r)
 
+/-- Finiteness of source optima after restriction to any punctured
+complex line by a regular map. The lines need no common height bound. -/
+def FiniteOnLines : Prop :=
+  ∀ (P : Finset ℂ) (f : Space P → S.X) (hf : (model P).RegularInCharts S.M f),
+    (V.pullback hf).FiniteOptima
+
+theorem FiniteOnLines.of_orbit {s : ℕ} {W : Variation S.M s}
+    (h : FiniteOnLines (S := S) W) (he : ∀ Y, V.data.a Y = W.data.a Y) :
+    FiniteOnLines (S := S) V := by
+  intro P f hf
+  refine (h P f hf).shift 0 fun Y => ?_
+  rw [(V.pullback_ranks hf S.smooth Y).2, (W.pullback_ranks hf S.smooth Y).2, he, add_zero]
+
 /-- The source of the parametrization is a principal open. Only density
 of the parametrization and positive period dimension are used. -/
 theorem exists_period_line (hφ : (AffinePrincipal.obj p hp).M.RegularInCharts S.M φ)

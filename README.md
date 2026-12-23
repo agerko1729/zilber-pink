@@ -12,19 +12,18 @@
 
 ### What Lean proves
 
-For the following variations on a punctured complex line, Lean proves that there are only finitely many maximal atypical subvarieties and that the atypical locus is a proper subset of the base. The result includes the singularity clause and assumes a proper period map at the chosen arithmetic level.
+| Scope | Result |
+| --- | --- |
+| [Punctured complex lines and unirational bases with period dimension at most one](lean/docs/RATIONAL-CURVES.md) | For three classes including elliptic sums with fixed parts, the maximal atypical subvarieties are finite in number and their union is a proper subset. This assumes a proper period map at the chosen arithmetic level. |
+| [Divisors on unirational bases](lean/docs/SECTIONS.md#finiteness-without-a-cutoff) | For these classes, there are finitely many atypical divisors if the period map is proper at a domain level containing monodromy. When the period image has dimension two, all positive-period atypical members are finite in number. |
+| [Arbitrary smooth bases](lean/docs/SECTIONS.md#counting-divisors) | A bound of $O(H^\varepsilon)$ for divisors losing at least two Hodge orbit dimensions, under a denominator or intrinsic height cutoff $H$. With a proper period map at a domain level it covers all atypical divisors. |
+| [A curve through any given point](lean/docs/SECTIONS.md#curves-through-a-prescribed-point) | One curve preserves the marked generic Mumford–Tate group and the algebraic monodromy Lie algebra of every variation up to a chosen rank. On a principal open there is a uniform polynomial arc and a [finite test on derivatives](lean/docs/SECTIONS.md#principal-opens). |
 
-- [Sums of elliptic variations](lean/docs/RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line), with arbitrary punctures and constant summands.
-- [Variations of any rank and pure weight](lean/docs/RATIONAL-CURVES.md#variations-of-arbitrary-rank), at the neat levels of the conjecture, provided each simple complex ideal of the moving Lie algebra is defined over the rationals and has dimension three.
-- [Sums in a single pure weight](lean/docs/RATIONAL-CURVES.md#sums-with-one-dimensional-moving-domains) at neat levels, if each moving summand contributes at most one monodromy orbit dimension. The lattice ranks and the dimension of the joint Hodge domain are unrestricted.
+The other two classes in the first row are [variations with rational three-dimensional moving simple ideals](lean/docs/RATIONAL-CURVES.md#variations-of-arbitrary-rank) and [sums with one-dimensional moving domains](lean/docs/RATIONAL-CURVES.md#sums-with-one-dimensional-moving-domains). The [monodromy hypotheses](lean/docs/SECTIONS.md#finiteness-without-a-cutoff) apply to the moving system and the joint sum, respectively.
 
-In the last two cases, unipotent generators of monodromy can replace neatness. All three cases extend to [unirational bases of period dimension at most one](lean/docs/RATIONAL-CURVES.md#higher-dimensional-bases). The proof uses a [finiteness theorem for complex rational functions satisfying two modular conditions](lean/docs/RATIONAL-CURVES.md#the-parameter-theorem). For lists of weight zero with split rank-three moving summands on a punctured line, [the uniform projector bound holds](lean/docs/RATIONAL-CURVES.md#weight-zero-and-the-open-estimate), including a [nonempty four-factor example](lean/docs/RATIONAL-CURVES.md#a-nonempty-four-factor-test).
+**The missing height bound matters even on surfaces.** For these unirational cases with period dimension two, the remaining maximal members have period dimension zero and source codimension two. On a surface they are points. The [general estimate](lean/docs/PROJECTOR-HEIGHT.md) gives finiteness below each fixed cutoff. It supplies no bound valid at all those points.
 
-For an arbitrary variation on a punctured line at the levels of the conjecture, [the remaining finiteness tests involve at most three systems](lean/docs/COUNTING.md#what-remains-on-a-punctured-line). These tests are open.
-
-In any dimension, Lean proves that [horizontal rank loss bounds the codimension of a special subvariety in the base](lean/docs/LEVELS.md#consequences-for-a-fixed-variation). The same guide explains the additional conditions for passing to period dimensions and a finiteness result for certain period surfaces.
-
-For general variations, Lean gives a [subpower count on curves](lean/docs/COUNTING.md) and [finiteness of special subvarieties below each fixed full projector denominator or intrinsic height cutoff](lean/docs/PROJECTOR-HEIGHT.md). It also [refutes a stronger arithmetic premise](lean/docs/ARITHMETIC.md#two-counterexamples).
+[Horizontal codimension and period fibers](lean/docs/LEVELS.md#consequences-for-a-fixed-variation) · [Remaining curve tests](lean/docs/COUNTING.md#what-remains-on-a-punctured-line) · [Counterexamples to a stronger arithmetic premise](lean/docs/ARITHMETIC.md#two-counterexamples)
 
 ## Dependencies of the manuscript
 

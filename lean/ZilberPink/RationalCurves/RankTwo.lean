@@ -179,18 +179,11 @@ theorem represented_line_projectors (L : List (WeightedVariation (model P) w))
   exact PairProjector.of_finite ((representation_sum K hk).finiteOptima S.smooth
     (hv.regular_pullback hf (smooth P))) Y
 
-/-- The base admits a dominant regular map from an affine principal
-open. Its dimension is unrestricted. The joint period dimension
-is at most one. -/
-theorem rank_two_unirational {S : ModelObj} {n : ℕ} {p : PrimeChart.Pol n} {hp : p ≠ 0}
-    {φ : (AffinePrincipal.obj p hp).X → S.X}
-    (hφ : (AffinePrincipal.obj p hp).M.RegularInCharts S.M φ) (hs : DenseRange φ)
-    (L : List (WeightedVariation S.M w))
-    (h : ∀ T ∈ L, 0 < T.V.data.p (whole S.X) → T.r ≤ 2)
-    (hd : (sum L).V.data.p (whole S.X) ≤ 1) :
-    Variation.PullbackZilberPink (A:=S) (sum L).V := by
-  apply (sum L).V.finite_of_period_lines hφ hs hd
-  intro P f hf _
+/-- Fixed summands are unrestricted. -/
+theorem rank_two_on_lines {S : ModelObj} (L : List (WeightedVariation S.M w))
+    (h : ∀ T ∈ L, 0 < T.V.data.p (whole S.X) → T.r ≤ 2) :
+    Variation.FiniteOnLines (S := S) (sum L).V := by
+  intro P f hf
   change (WeightedVariation.pullback hf (sum L)).V.FiniteOptima
   rw [pullback_sum]
   apply (Variation.pullbackZilberPink_iff (A:=LineProduct.base P) _).mp
@@ -200,6 +193,18 @@ theorem rank_two_unirational {S : ModelObj} {n : ℕ} {p : PrimeChart.Pol n} {hp
   change 0 < (W.V.pullback hf).data.p (whole (Space P)) at hpos
   rw [W.V.pullback_period hf S.smooth] at hpos
   exact h W hW (hpos.trans_le (W.V.period_mono (le_whole _)))
+
+/-- The base admits a dominant regular map from an affine principal
+open. Its dimension is unrestricted. The joint period dimension
+is at most one. -/
+theorem rank_two_unirational {S : ModelObj} {n : ℕ} {p : PrimeChart.Pol n} {hp : p ≠ 0}
+    {φ : (AffinePrincipal.obj p hp).X → S.X}
+    (hφ : (AffinePrincipal.obj p hp).M.RegularInCharts S.M φ) (hs : DenseRange φ)
+    (L : List (WeightedVariation S.M w))
+    (h : ∀ T ∈ L, 0 < T.V.data.p (whole S.X) → T.r ≤ 2)
+    (hd : (sum L).V.data.p (whole S.X) ≤ 1) :
+    Variation.PullbackZilberPink (A:=S) (sum L).V :=
+  (sum L).V.finite_of_period_lines hφ hs hd (fun P f hf _ => rank_two_on_lines L h P f hf)
 
 variable {S : ModelObj} {k : ℕ} {p : PrimeChart.Pol d} {hp : p ≠ 0}
   {φ : (AffinePrincipal.obj p hp).X → S.X}

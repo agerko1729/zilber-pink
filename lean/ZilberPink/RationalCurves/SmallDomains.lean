@@ -247,22 +247,16 @@ theorem small_domains_line (L : List (WeightedVariation (model P) w)) (x : Space
 
 /-- For unipotent generators construct the split systems on the
 base. In the neat case the construction can be made on a line. -/
-theorem small_domains_unirational {d : ℕ} {p : PrimeChart.Pol d} {hp : p ≠ 0}
-    {φ : (AffinePrincipal.obj p hp).X → S.X}
-    (hφ : (AffinePrincipal.obj p hp).M.RegularInCharts S.M φ) (hs : DenseRange φ)
+theorem small_domains_on_lines
     (L : List (WeightedVariation S.M w))
     (h : ∀ U ∈ L, 0 < U.V.data.p (whole S.X) → U.V.monodromyOrbitRank z ≤ 1)
-    (hm : (sum L).V.UnipotentGenerators z ∨ NeatLevel ((sum L).V.monodromyGroup z))
-    (hd : (sum L).V.data.p (whole S.X) ≤ 1) :
-    Variation.PullbackZilberPink (A:=S) (sum L).V := by
+    (hm : (sum L).V.UnipotentGenerators z ∨ NeatLevel ((sum L).V.monodromyGroup z)) :
+    Variation.FiniteOnLines (S := S) (sum L).V := by
   rcases hm with hu | hn
   · obtain ⟨K,hK,he⟩ := small_orbit_list L (fun U hU hp' => ⟨h U hU hp',hu.summand hU⟩)
-    have hl := (he.represents.period_le S.smooth (whole S.X)).trans hd
-    have hk := ternary_period_curve hφ hs K z (fun T ht hp' => .inl (hK T ht hp')) hl
-    apply (Variation.pullbackZilberPink_iff (A:=S) _).mpr
-    exact ((sum K).V.pullbackZilberPink_iff.mp hk).shift 0 (fun Y => (he.orbit Y).trans (add_zero _).symm)
-  apply (sum L).V.finite_of_period_lines hφ hs hd
-  intro P f hf _
+    exact Variation.FiniteOnLines.of_orbit (sum L).V
+      (fun _ _ hf => ternary_on_line hf K z (fun T ht hp' => .inl (hK T ht hp'))) he.orbit
+  intro P f hf
   let B := LineProduct.base P
   let x := Classical.arbitrary (Space P)
   change (WeightedVariation.pullback hf (sum L)).V.FiniteOptima
@@ -276,6 +270,16 @@ theorem small_domains_unirational {d : ℕ} {p : PrimeChart.Pol d} {hp : p ≠ 0
   refine ⟨(U.V.pullback_monodromyOrbitRank_le (A:=B) (S:=S) hf x z).trans
     (h U hU (hp'.trans_le (U.V.period_mono (le_whole _)))),?_⟩
   exact unipotentGenerators_of_neat _ _ ((hn.summand hU).pullback hf x)
+
+theorem small_domains_unirational {d : ℕ} {p : PrimeChart.Pol d} {hp : p ≠ 0}
+    {φ : (AffinePrincipal.obj p hp).X → S.X}
+    (hφ : (AffinePrincipal.obj p hp).M.RegularInCharts S.M φ) (hs : DenseRange φ)
+    (L : List (WeightedVariation S.M w))
+    (h : ∀ U ∈ L, 0 < U.V.data.p (whole S.X) → U.V.monodromyOrbitRank z ≤ 1)
+    (hm : (sum L).V.UnipotentGenerators z ∨ NeatLevel ((sum L).V.monodromyGroup z))
+    (hd : (sum L).V.data.p (whole S.X) ≤ 1) :
+    Variation.PullbackZilberPink (A:=S) (sum L).V :=
+  (sum L).V.finite_of_period_lines hφ hs hd (fun P f hf _ => small_domains_on_lines L h hm P f hf)
 
 end
 end ZilberPink.Fuchsian.SpinSquare
