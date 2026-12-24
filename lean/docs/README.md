@@ -5,6 +5,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 ## Elliptic variations and modular curves
 
 - [Fields of definition, nonarithmetic atypical members and the estimate on the three-punctured sphere](TERNARY.md)
+- [Two divergent modular invariants and a family of cubic curves](DENOMINATORS.md#two-divergent-invariants-on-a-modular-triple)
 - [One boundary point for modular triples or disjoint pairs](DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product)
 - [Finiteness in moving orbit dimension at most two with an elliptic comparison](DENOMINATORS.md#moving-orbit-dimension-at-most-two)
 - [Height tests on projections, including integral polynomial products](DENOMINATORS.md#variations-on-higher-dimensional-bases)
@@ -26,6 +27,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 - [The two open level assertions, horizontal codimension and the role of period fibers](LEVELS.md)
 - [Remaining finiteness tests on punctured lines at neat levels](COUNTING.md#what-remains-on-a-punctured-line)
 - [Global curve counts, arithmetic applications and a sharper test on pairs](COUNTING.md)
+- [Hodge endomorphism orders, trace discriminants, uniform finiteness and arithmetic descent](ORDERS.md)
 - [Projector denominators, tensor height and finiteness below a cutoff](PROJECTOR-HEIGHT.md)
 
 ## The atypical locus

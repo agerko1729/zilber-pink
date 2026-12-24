@@ -74,6 +74,10 @@ The first equivalence uses [closed embeddings at connected neat levels](ZilberPi
 
 The translation uses projective charts and analytic filtrations. It does not give a general equivalence with arbitrary scheme presentations, construct a regular algebraic filtered connection on every input, or treat mixed variations or arbitrary sums across weights. The [scope of the comparison](docs/SHEAVES.md#scope-of-the-level-comparison) and the [input definitions](README.md#statement-and-hypotheses) are part of the mathematical audit.
 
+## An equivalent test using an integral order
+
+For a fiber of a pair $U\oplus W$, form the integral lattice $E=\operatorname{End}_{\mathbb Z}((U\oplus W)_{x,\mathbb Z})$. On its full ring of Hodge endomorphisms use the discriminant of ordinary trace on $E$. The [equivalent open estimate](docs/ORDERS.md#the-missing-arithmetic-bound) asks for a uniform bound on this positive integer for one losing pair at each indicated isolated point. Unconditionally, [bounded discriminant gives finiteness](docs/ORDERS.md#uniformity-when-monodromy-is-full-on-endv), even across all variations of fixed rank on a fixed base with full Lie monodromy on their endomorphism systems. Full monodromy is unnecessary for a fixed variation.
+
 ## Two unconditional bounds
 
 * **Every dimension.** The least full projector denominator $D(Y)$ satisfies [a polynomial bound](docs/PROJECTOR-HEIGHT.md) $D(Y)\le C(V)H(Y)^{9r^2}$, with $r$ the lattice rank and $H(Y)$ the intrinsic tensor height. Conversely, $H(Y)\le C^{\prime}(V)D(Y)^{6n^2}$ for $n$ the dimension of the largest prescribed tensor format. For each fixed $N$ there are only finitely many special subvarieties with $D(Y)\le N$. The same holds for relative optima in any fixed closed subset.

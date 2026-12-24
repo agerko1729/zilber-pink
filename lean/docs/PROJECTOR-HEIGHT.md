@@ -1,5 +1,7 @@
 # The full Lie projector and intrinsic height
 
+The [trace discriminant of the full Hodge endomorphism order on $\operatorname{End}(V_x)$](ORDERS.md) is polynomially comparable to both quantities here. The constants are uniform for a fixed variation. The comparison also works with auxiliary projectors giving the exact filtered rank for the bound on intrinsic height. A projector certifying only some strict loss need not give the exact rank.
+
 For arithmetic estimates involving the base point see [comparisons on tensor lines](HEIGHT.md). This page compares two measures of the Hodge structure itself.
 
 Let $V$ be an integral polarized pure variation of rank $r$ on a smooth irreducible coordinate model. For each irreducible closed subvariety $Y$, measure its generic Hodge tensors by the least simultaneous integer bound (at least two) $H(Y)$ on the lengths of integral spanning vectors in the prescribed tensor formats. The lengths are measured by the polarization at a point of maximal group dimension in $Y$. Let $D(Y)$ be the least positive integer clearing the orthogonal projector onto the full point Lie space at such a point.

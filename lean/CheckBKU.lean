@@ -1,3 +1,7 @@
+import ZilberPink.HodgeHeight.Frozen
+import ZilberPink.HodgeHeight.Descent
+import ZilberPink.HodgeHeight.Volume
+import ZilberPink.BoundaryMatch.Cubic
 import ZilberPink.FilteredLie.Boundary
 import ZilberPink.TernaryDescent.PeriodOne
 import ZilberPink.TernaryDescent.Isotropic
@@ -607,3 +611,83 @@ end
 #check ZilberPink.Coordinates.BKU.thrice_isotropic
 #print axioms ZilberPink.Coordinates.SpinProduct.threePointBound_isotropic
 #print axioms ZilberPink.Coordinates.BKU.thrice_isotropic
+
+-- The integral order on End(V) and the remaining uniform bound.
+#print HodgeCommutant.integralCommutant
+#print HodgeCommutant.discriminant
+#print Variation.endDiscriminant
+#print OrbitLoss.PairDiscriminant
+#print OrbitLoss.IsolatedDiscriminant
+#print Variation.QuadraticVolumeAt
+#print Jets.VolumeTest
+#print OrbitLoss.PairVolume
+#print OrbitLoss.IsolatedVolume
+#print Variation.orderQuotients
+
+#check HodgeCommutant.mem_commutant_iff_hodge
+#print axioms HodgeCommutant.mem_commutant_iff_hodge
+#check HodgeCommutant.discriminant_eq
+#print axioms HodgeCommutant.discriminant_eq
+#check HodgeCommutant.discriminant_transport
+#print axioms HodgeCommutant.discriminant_transport
+#check Variation.endDiscriminant_eq
+#print axioms Variation.endDiscriminant_eq
+#check RationalAdvance.intrinsicHeight_of_exact_cert
+#print axioms RationalAdvance.intrinsicHeight_of_exact_cert
+#check Variation.intrinsicHeight_le_discriminant
+#print axioms Variation.intrinsicHeight_le_discriminant
+#check Variation.discriminant_le_intrinsicHeight
+#print axioms Variation.discriminant_le_intrinsicHeight
+#check Variation.finite_special_orderQuotients
+#print axioms Variation.finite_special_orderQuotients
+#check Variation.finite_optima_orderQuotients
+#print axioms Variation.finite_optima_orderQuotients
+#check Variation.finiteOptima_iff_discriminant
+#print axioms Variation.finiteOptima_iff_discriminant
+#check OrbitLoss.conjecture_iff_isolated_discriminant
+#print axioms OrbitLoss.conjecture_iff_isolated_discriminant
+#check Variation.quadratic_lieDenominator
+#print axioms Variation.quadratic_lieDenominator
+#check Variation.ArithmeticPatch.Representative.height_of_quadratic
+#print axioms Variation.ArithmeticPatch.Representative.height_of_quadratic
+#check OrbitLoss.conjecture_iff_quadratic_volume
+#print axioms OrbitLoss.conjecture_iff_quadratic_volume
+#print Legendre.Reciprocal.frozenDivisors
+#print Variation.fullMonodromyDivisors
+#print Variation.endOrder
+#print Variation.boundedDiscriminant
+#print Variation.FullMonodromyLie
+#print Legendre.ModularValuation.SharedPole
+#print Legendre.ModularValuation.CenteredCubic.locus
+#check Variation.arithmeticSpecials_iff_orderRank
+#print axioms Variation.arithmeticSpecials_iff_orderRank
+#check Variation.conjugate_endOrder
+#print axioms Variation.conjugate_endOrder
+#check Variation.endOrder_rank_lt_of_drop
+#print axioms Variation.endOrder_rank_lt_of_drop
+#check HodgeCommutant.discriminant_dvd
+#print axioms HodgeCommutant.discriminant_dvd
+#check HodgeCommutant.projector_mem_span
+#print axioms HodgeCommutant.projector_mem_span
+#check Variation.uniform_discriminant_of_loops
+#print axioms Variation.uniform_discriminant_of_loops
+#check Variation.uniform_endDiscriminant_transfer
+#print axioms Variation.uniform_endDiscriminant_transfer
+#check Variation.finite_full_monodromy_discriminant
+#print axioms Variation.finite_full_monodromy_discriminant
+#check Variation.finite_full_monodromy_orderQuotients
+#print axioms Variation.finite_full_monodromy_orderQuotients
+#check Variation.count_full_monodromy_divisors
+#print axioms Variation.count_full_monodromy_divisors
+#check Legendre.Reciprocal.uncountable_frozenDivisors
+#print axioms Legendre.Reciprocal.uncountable_frozenDivisors
+#check Legendre.CM.TwoPoles.separation
+#print axioms Legendre.CM.TwoPoles.separation
+#check Legendre.ModularValuation.SharedPole.finite_triple
+#print axioms Legendre.ModularValuation.SharedPole.finite_triple
+#check Legendre.ModularValuation.CenteredCubic.exists_curve
+#print axioms Legendre.ModularValuation.CenteredCubic.exists_curve
+#check Legendre.ModularValuation.CenteredCubic.full_rank
+#print axioms Legendre.ModularValuation.CenteredCubic.full_rank
+#check Legendre.ModularValuation.CenteredCubic.finite_optima
+#print axioms Legendre.ModularValuation.CenteredCubic.finite_optima

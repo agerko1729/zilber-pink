@@ -146,4 +146,40 @@ Both are ordinary. They are unrelated by isogeny, $b$ is integral, and the deter
 2. Integrality of $a$ at finite places and the first isogeny imply that one integer clears the denominators of $t$ on the relevant points. At archimedean places use the second isogeny. For [two CM centers](../ZilberPink/BoundaryMatch/Contact.lean), the first nonzero term of a plane equation in disk coordinates controls the possible rotations. For an [ordinary center](../ZilberPink/BoundaryMatch/Ordinary.lean), the proof uses the library's [quantitative Schneider estimate](../ZilberPink/SchneiderConclusion.lean). In the [conjugation test](../ZilberPink/BoundaryMatch/Conjugate.lean), two nearby fractional linear maps have determinants in different square classes. Cross multiplication gives a nonzero integer quadratic at the ordinary period.
 3. Remove the finitely many points on correspondences of bounded index where generic independence is needed. [Separation at every embedding](../ZilberPink/BoundaryMatch/Height.lean) bounds the logarithmic height of $t$ by a polynomial in the logarithm of the second determinant. A [plane equation transfers this to the moving invariant](../ZilberPink/BoundaryMatch/Matches.lean). The [index estimate](../ZilberPink/PlaneCurves/Transport.lean) and [finiteness at controlled height](../ZilberPink/ModularCurves/ComplexHeight.lean) finish the argument. Existing reductions handle nonarithmetic projections, constant slots and smaller orbit dimensions.
 
+## Two divergent invariants on a modular triple
+
+Let $Y$ be an irreducible closed curve in a product of three Legendre lines. Use distinct slots with $j$-invariants $x,y,z$. It suffices to find a sequence on $Y$ and positive integers $m,n$ such that along the sequence
+
+$$
+|x|,|y|\longrightarrow\infty,\qquad
+z\longrightarrow b,\qquad y^n/x^m\longrightarrow 1,
+$$
+
+where $b$ is an algebraic integer that is **not** a singular modulus. A root of unity as the last limit works by increasing both exponents. [SharedPole.finite_triple](../ZilberPink/BoundaryMatch/SharedPole.lean) gives finiteness of **all source-defect optima** in $Y$. Its hypothesis allows any nontrivial filter witnessing these limits. It imposes no condition on the field of definition of $Y$ or on the other branches. The [preceding example](#an-exceptional-point-on-a-curve-with-simultaneous-poles) used a different branch with only one pole.
+
+### A family with no single pole
+
+Take any such $b$, for instance [3456](../ZilberPink/BoundaryMatch/Centers.lean), and any $D\in\mathbb C^\times$. Put $X=x-b$, $Y'=y-b$, $Z=z-b$. Impose
+
+$$
+X+Y'+Z=0,\qquad XY'Z=D.
+$$
+
+[CenteredCubic](../ZilberPink/BoundaryMatch/Cubic.lean) proves that the locus contains a curve on which all three invariants vary and the generic Hodge orbit has dimension three. Every closed subset of the locus has only finitely many optima. On a moving component, approach $z=b$. Then $|XY'|\to\infty$ and $X+Y'\to0$. Both diverge and $y^2/x^2\to1$. Permuting the slots gives the other branches. The sum equation rules out divergence of just one invariant while the other two stay bounded.
+
+### The two isogeny degrees
+
+When all three slots vary and $a(Y)=3$, take matches from $z$ to $x$ and $y$ of positive determinants $M$ and $N$. The [correspondence](../ZilberPink/CMHeckeValues.lean) uses integral Möbius matrices and requires no primitivity. Exclude the fixed determinant $mn$ between $x$ and $y$, which costs finitely many points.
+
+1. A [logarithm near the cusp](../ZilberPink/BoundaryMatch/CuspLog.lean) shows that $m\tau_x-n\tau_y$ is close to an integer for suitable period lifts. Express both periods as fractional linear functions of a period lifting $z$. Clearing denominators gives an integer quadratic. If it vanishes identically, there is a match of determinant $mn$ between the two divergent invariants.
+2. At a fixed lift of $b$, the ordinary-period estimate for a nonzero integer quadratic gives the [lower bound](../ZilberPink/BoundaryMatch/CuspGap.lean)
+   $$
+   \max\{1/|x|,1/|y|,|z-b|,|y^n/x^m-1|\}
+   \ \ge\ \exp\!\big[-C(1+\log\max(M,N))^{72}\big].
+   $$
+   The constant is uniform over the finitely many conjugates of $b$. The estimate applies away from the fixed correspondence and with both $x,y$ nonzero.
+3. For an arithmetic curve a single auxiliary parameter with finite fibers enforces the four limits. The finite-place bound uses the match with $z$ and integrality of $b$. At each complex embedding the fiber equation of whichever error is largest bounds the parameter there. This bounds its **logarithmic** height by a polynomial in $\log\max(M,N)$. Partition the points according to which pair has the larger *minimum* determinant. On each part the bound now works for every determinant of the chosen pair, so the one-pair height argument applies.
+
+The reduction handles nonarithmetic curves, constant slots, smaller generic ranks and CM exceptions separately. [Papas](https://arxiv.org/abs/2611.39180) treats the classical unlikely-intersection problem for all curves in $Y(1)^3$ in a preliminary preprint. The Lean result here uses a specific boundary hypothesis and does not import that preprint.
+
 These criteria leave open projections for which neither a qualifying boundary point nor the required height bound is known. They do not give the [isolated-point estimate](ISOLATION.md) for general integral variations.

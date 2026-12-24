@@ -16,6 +16,8 @@ An [isolated excessive loss](../ZilberPink/RelativeMaximalPoints.lean) is a poin
 
 The [theorem](../ZilberPink/Isolation/Theorem.lean) uses **one positive bound per base, list and input**. At each of the isolated points specified below, choose two members of $H$, possibly equal. A [rational Lie subalgebra](FACTORS.md#a-uniform-bound-on-one-pair) in the endomorphisms of their sum must contain the point grading after complexification and have filtered rank strictly below the generic rank of that pair on $Y$. A single nonzero integer of absolute value at most the bound must clear all entries of its orthogonal projector. The integer, the pair and the algebra can vary with $x$. The algebra can be larger than the point Lie algebra.
 
+In a second [equivalent test](ORDERS.md#the-missing-arithmetic-bound) one bounds the trace discriminant of the full Hodge endomorphism ring on the endomorphism lattice of one pair losing orbit dimension. This is an equivalence of **universal assertions**. It does not convert an arbitrary certificate of strict loss at one point into an upper bound for its discriminant.
+
 ### Which lists and points to test
 
 Write $n=|H|$. Use the adjoint levels on the ambient base.
