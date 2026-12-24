@@ -1,3 +1,6 @@
+import ZilberPink.ModularOrbits
+import ZilberPink.AndreOort
+import ZilberPink.CompactCounts
 import ZilberPink.PeriodBounds
 import ZilberPink.HodgeHeight.Frozen
 import ZilberPink.HodgeHeight.Descent
@@ -725,4 +728,86 @@ open HorizontalDimension
 #print axioms compact_surface_projectors
 #check Variation.StripChart.projector_cover
 #print axioms Variation.StripChart.projector_cover
+end
+
+section
+open ZilberPink.Coordinates.HorizontalDimension
+open ZilberPink.ConjugateCount
+
+#check JointGraph.marked_incidence_germ
+#print FiberRank
+#check FiberRank.count
+#print Cuts.Relations
+#check uniform_curve_count
+#check compact_optimal_count
+#print axioms compact_optimal_count
+#print SubpowerCount
+#print contained
+#check compact_optima
+#check compact_maximal_atypical
+#print axioms compact_maximal_atypical
+#check SubpowerCount.intrinsic
+#check SubpowerCount.discriminant
+#print ProjectiveHeightAtMost
+#check compact_packet_complex
+#check finite_chart_optimal
+#check finite_elliptic_optimal_bounded_height
+#print axioms finite_elliptic_optimal_bounded_height
+#check finite_ternary_optimal_bounded_height
+#check finite_optimal_bounded_invariants
+#check finite_maximal_atypical_bounded_invariants
+end
+
+section
+open ZilberPink.Legendre.HeckeExcess
+
+#print ZilberPink.Legendre.CM.Correspondence
+#check special_iff_hecke_component
+#check ZilberPink.Legendre.CM.cm_packet
+#print CMCount
+#print BoxCount
+#check CuspBox.box_count
+#check finite_optimal_cm
+#check andre_oort
+#print axioms andre_oort
+#check finite_maximal_special
+#check finite_optima_defect_one
+#check finite_optima_zero
+#check finite_optima_moving_zero
+#check finite_maximal_atypical_moving_zero
+#print axioms finite_maximal_atypical_moving_zero
+#check period_optima_pullback
+#check numerical_pullback
+#check bku_pullback
+#check bku_finite_singular
+#print axioms bku_pullback
+end
+
+/-! ## Isogeny classes in powers of the Legendre line -/
+
+section
+open ZilberPink.Legendre.HeckeExcess
+#check class_monodromy
+#check RelationBox.index_bound
+#check finite_optimal_growth
+#print axioms finite_optimal_growth
+#check finite_complex_orbits
+#check Orbit.allowed
+#check Orbit.movingDefect
+#check Orbit.Special
+#check Orbit.modular_mordell_lang
+#print axioms Orbit.modular_mordell_lang
+#check Orbit.finite_maximal
+#check Orbit.dense_iff_meets
+#check Orbit.finite_optima_moving_one
+#check Orbit.period_optima_pullback
+#check Orbit.numerical_pullback
+#check Orbit.bku_pullback
+#check Orbit.bku_finite_singular
+#print axioms Orbit.bku_pullback
+#check finite_optimal_isolated_orbits_defined
+#check finite_optimal_moving_orbits
+#check residualLoss
+#check finite_optimal_residual_one
+#print axioms finite_optimal_residual_one
 end

@@ -1,5 +1,9 @@
 # A polynomial bound for the least elliptic match index
 
+See also [prescribed Hecke classes, constant elliptic factors and modular Mordell–Lang](MODULAR-ORBITS.md).
+
+[Finiteness at bounded Weil height on complex bases](COMPACT-COUNTS.md#bounded-weil-height-on-complex-bases) · [André–Oort and applications](ANDRE-OORT.md)
+
 The [Lean theorem](../ZilberPink/Elliptic/Estimate.lean) proves the [elliptic field estimate](../ZilberPink/IsogenyHeightField.lean). The uniform estimate for general variations in [the main conjecture](../THEOREM.md#the-open-estimate) remains open.
 
 ## Statement and consequences

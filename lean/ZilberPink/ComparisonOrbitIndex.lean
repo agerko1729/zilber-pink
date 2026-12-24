@@ -16,9 +16,9 @@ noncomputable section
 
 variable {X : Type} [TopologicalSpace X] {n : ℕ} {M : ProjectiveModel X n} {f g : X → ℂ}
 
-theorem transcendental_index_of_closed_graphs (hM : M.StableOverAlgebraics)
+theorem transcendental_index_at_algebraic
     (hf : IsClosed (M.scalarGraph f)) (hg : IsClosed (M.scalarGraph g)) :
-    ∃ N : ℕ, ∀ x, Chow.DefinedOverAlgebraics M.chow {x} → ∀ {u v : ℂ},
+    ∃ N : ℕ, ∀ x, M.AlgebraicPoint x → ∀ {u v : ℂ},
       jInvariant u = f x → jInvariant v = g x → (¬ IsAlgebraic ℚ u ∨ ¬ IsAlgebraic ℚ v) →
         matchIndex u v ≤ N := by
   let F := fun x => ![f x,g x]
@@ -26,7 +26,7 @@ theorem transcendental_index_of_closed_graphs (hM : M.StableOverAlgebraics)
     fin_cases i
     · exact hf
     exact hg
-  obtain ⟨N,hN⟩ := degree_of_closed_graphs hM hF
+  obtain ⟨N,hN⟩ := degree_at_algebraic hF
   refine ⟨N,fun x hx {u v} hu hv ht => ?_⟩
   by_cases hn : 0 < matchIndex u v
   swap
@@ -41,6 +41,14 @@ theorem transcendental_index_of_closed_graphs (hM : M.StableOverAlgebraics)
   obtain ⟨q,hq,ho,hy⟩ := hb p y hp hy
   exact (index_le_orbit_degree ht (fun e => hy (by rw [e,map_zero])) ho).trans hq
 
+theorem transcendental_index_of_closed_graphs (hM : M.StableOverAlgebraics)
+    (hf : IsClosed (M.scalarGraph f)) (hg : IsClosed (M.scalarGraph g)) :
+    ∃ N : ℕ, ∀ x, Chow.DefinedOverAlgebraics M.chow {x} → ∀ {u v : ℂ},
+      jInvariant u = f x → jInvariant v = g x → (¬ IsAlgebraic ℚ u ∨ ¬ IsAlgebraic ℚ v) →
+        matchIndex u v ≤ N := by
+  obtain ⟨N,hN⟩ := transcendental_index_at_algebraic hf hg
+  exact ⟨N,fun x hx => @hN x (point_algebraic hM hx)⟩
+
 theorem invariant_algebraic {u : ℂ} (hu : IsAlgebraic ℚ u) : IsAlgebraic ℚ (jInvariant u) := by
   apply algebraic_of_finite_orbit
   apply (Set.finite_singleton (jInvariant u)).subset
@@ -49,13 +57,13 @@ theorem invariant_algebraic {u : ℂ} (hu : IsAlgebraic ℚ u) : IsAlgebraic ℚ
   rw [map_jInvariant]
   exact congrArg _ (ArithmeticAut.fix σ hu)
 
-theorem trans_match (hM : M.StableOverAlgebraics)
+theorem trans_match_at_algebraic
     (hf : IsClosed (M.scalarGraph f)) (hg : IsClosed (M.scalarGraph g)) :
-    ∃ N : ℕ, ∀ x, Chow.DefinedOverAlgebraics M.chow {x} →
+    ∃ N : ℕ, ∀ x, M.AlgebraicPoint x →
       (¬ IsAlgebraic ℚ (f x) ∨ ¬ IsAlgebraic ℚ (g x)) →
       ∀ {z w : ℂ}, 0 < z.im → 0 < w.im → Delta.J z + 768 = f x → Delta.J w + 768 = g x →
         Factors.Related z w → BoundedMatch z w N := by
-  obtain ⟨N,hN⟩ := transcendental_index_of_closed_graphs hM hf hg
+  obtain ⟨N,hN⟩ := transcendental_index_at_algebraic hf hg
   refine ⟨N,fun x hx ht {z w} hz hw he he' hr => ?_⟩
   obtain ⟨u,hu,hu',hu''⟩ := exists_jInvariant (f x)
   obtain ⟨v,hv,hv',hv''⟩ := exists_jInvariant (g x)
@@ -70,6 +78,15 @@ theorem trans_match (hM : M.StableOverAlgebraics)
   refine ⟨_,hm,hN x hx hu'' hv'' ?_,(correspondence_iff_matches hm hz hw).mp hh⟩
   rw [← hu'',← hv''] at ht
   exact ht.imp (fun h => mt invariant_algebraic h) (fun h => mt invariant_algebraic h)
+
+theorem trans_match (hM : M.StableOverAlgebraics)
+    (hf : IsClosed (M.scalarGraph f)) (hg : IsClosed (M.scalarGraph g)) :
+    ∃ N : ℕ, ∀ x, Chow.DefinedOverAlgebraics M.chow {x} →
+      (¬ IsAlgebraic ℚ (f x) ∨ ¬ IsAlgebraic ℚ (g x)) →
+      ∀ {z w : ℂ}, 0 < z.im → 0 < w.im → Delta.J z + 768 = f x → Delta.J w + 768 = g x →
+        Factors.Related z w → BoundedMatch z w N := by
+  obtain ⟨N,hN⟩ := trans_match_at_algebraic hf hg
+  exact ⟨N,fun x hx => hN x (point_algebraic hM hx)⟩
 
 end
 end ZilberPink.Legendre.IsogenyHeight

@@ -1,5 +1,7 @@
 # Complex multiplication in the Legendre family
 
+[André–Oort in every finite power](ANDRE-OORT.md) · [Bounded Weil height](COMPACT-COUNTS.md#bounded-weil-height-on-complex-bases)
+
 [Proofs by topic](README.md) · [Exact statement and open problems](../THEOREM.md)
 
 [Further finiteness theorems](MODULAR.md) treat special members with up to two constant coordinates in any codimension and simultaneous CM tuples under explicit boundary conditions.

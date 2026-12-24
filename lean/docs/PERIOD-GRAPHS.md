@@ -51,4 +51,4 @@ For a general theorem giving covers by definable blocks, see [Habegger and Pila,
 
 ## What remains open
 
-There is no bound here on $H$, no uniform count as the algebraic family varies, and no proof that finitely many such families cover the required points. The strips can overlap and are noncompact. An orbit drop on one pair does not by itself give the rank comparison for the whole input. The [isolated discriminant estimate](ORDERS.md#the-missing-arithmetic-bound) and the general Zilber–Pink conjecture remain open in the library.
+For **full Lie projectors**, the [compact count](COMPACT-COUNTS.md) works without a fixed algebraic family. The height-free count for curves is uniform at a fixed bound on the degrees of the pairwise relations. The estimates for arbitrary auxiliary idempotents above still use fixed families. On noncompact bases the strips need not be compact or disjoint. An orbit drop on one pair does not by itself give the rank comparison for the whole input. The [isolated discriminant estimate](ORDERS.md#the-missing-arithmetic-bound) remains open in the library.

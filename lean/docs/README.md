@@ -4,6 +4,10 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## Elliptic variations and modular curves
 
+- [Modular Mordell–Lang, fixed elliptic factors and Zilber–Pink at moving defect at most one](MODULAR-ORBITS.md)
+- [André–Oort in all Legendre powers and Zilber–Pink at period defect at most one](ANDRE-OORT.md)
+- [Optimal points at bounded logarithmic Weil height on arbitrary complex bases](COMPACT-COUNTS.md#bounded-weil-height-on-complex-bases)
+
 - [Fields of definition, nonarithmetic atypical members and the estimate on the three-punctured sphere](TERNARY.md)
 - [Two divergent modular invariants and a family of cubic curves](DENOMINATORS.md#two-divergent-invariants-on-a-modular-triple)
 - [One boundary point for modular triples or disjoint pairs](DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product)
@@ -27,6 +31,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 - [The two open level assertions, horizontal codimension and the role of period fibers](LEVELS.md)
 - [Remaining finiteness tests on punctured lines at neat levels](COUNTING.md#what-remains-on-a-punctured-line)
 - [Global curve counts, arithmetic applications and a sharper test on pairs](COUNTING.md)
+- [Subpower counts on compact sets for arbitrary variations](COMPACT-COUNTS.md)
 - [The period-graph dimension inequality, compact counts in fixed families and projector heights](PERIOD-GRAPHS.md)
 - [Hodge endomorphism orders, trace discriminants, uniform finiteness and arithmetic descent](ORDERS.md)
 - [Projector denominators, tensor height and finiteness below a cutoff](PROJECTOR-HEIGHT.md)

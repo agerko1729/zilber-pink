@@ -1,6 +1,6 @@
 # Counting points on a period curve
 
-[Proofs by topic](README.md) · [Exact statement and open problems](../THEOREM.md) · [Compact counts in higher-dimensional bases](PERIOD-GRAPHS.md#a-fixed-family-of-dimension-two)
+[Proofs by topic](README.md) · [Exact statement and open problems](../THEOREM.md) · [Compact counts in higher-dimensional bases](COMPACT-COUNTS.md)
 
 Fix a polarizable integral pure variation $V$ on a smooth irreducible complex quasi-projective model curve $S$. Write $a(Y)$ for the generic Hodge orbit dimension on $Y$. The loss at $x$ is $a(S)-a(\{x\})$.
 

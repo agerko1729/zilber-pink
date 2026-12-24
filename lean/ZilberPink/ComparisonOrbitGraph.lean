@@ -42,12 +42,27 @@ theorem degree_of_ratios (A B : Fin m → MvPolynomial (Fin n) ℂ) :
 
 variable {X : Type} [TopologicalSpace X] {M : ProjectiveModel X n} {F : X → Vec m}
 
-theorem degree_of_closed_graphs (hM : M.StableOverAlgebraics) (hF : ∀ i, IsClosed (M.scalarGraph (fun x => F x i))) :
-    ∃ N : ℕ, ∀ x : X, Chow.DefinedOverAlgebraics M.chow {x} → DegreeBound (F x) N := by
+theorem point_algebraic (hM : M.StableOverAlgebraics) {x : X}
+    (hx : Chow.DefinedOverAlgebraics M.chow {x}) : M.AlgebraicPoint x := by
+  obtain ⟨j,hj⟩ : ∃ j, M.rep x j ≠ 0 := by
+    by_contra! h
+    exact M.nonzero x (funext h)
+  apply M.algebraicPoint_of_chart hj
+  intro i
+  apply algebraic_of_finite_orbit
+  apply (finite_singleton (M.chart j x i)).subset
+  rintro _ ⟨σ,rfl⟩
+  have he : hM.act σ x = x := by simpa using hM.image_eq_of_definedOverAlgebraics hx σ
+  have ht := (hM.chart_act σ hj).2
+  rw [he] at ht
+  exact congrFun ht.symm i
+
+theorem degree_at_algebraic (hF : ∀ i, IsClosed (M.scalarGraph (fun x => F x i))) :
+    ∃ N : ℕ, ∀ x : X, M.AlgebraicPoint x → DegreeBound (F x) N := by
   classical
   letI := M.noetherian
   have wf : WellFounded ((· < ·) : Closeds X → Closeds X → Prop) := wellFounded_lt
-  suffices ∀ Z : Closeds X, ∃ N, ∀ x ∈ (Z : Set X), Chow.DefinedOverAlgebraics M.chow {x} → DegreeBound (F x) N by
+  suffices ∀ Z : Closeds X, ∃ N, ∀ x ∈ (Z : Set X), M.AlgebraicPoint x → DegreeBound (F x) N by
     obtain ⟨N,hN⟩ := this ⟨univ,isClosed_univ⟩
     exact ⟨N,fun x => hN x (mem_univ _)⟩
   intro Z
@@ -82,16 +97,17 @@ theorem degree_of_closed_graphs (hM : M.StableOverAlgebraics) (hF : ∀ i, IsClo
     · exact (ha x ⟨hx,hu⟩ hh).mono (le_max_left ..)
     obtain ⟨hjx,hv⟩ := he x ⟨hx,hu⟩
     have hq (i) : IsAlgebraic ℚ (M.chart j x i) := by
-      apply algebraic_of_finite_orbit
-      apply (finite_singleton (M.chart j x i)).subset
-      rintro _ ⟨σ,rfl⟩
-      have h₀ : hM.act σ x = x := by simpa using hM.image_eq_of_definedOverAlgebraics hh σ
-      have h₁ := (hM.chart_act σ hjx).2
-      rw [h₀] at h₁
-      exact congrFun h₁.symm i
+      obtain ⟨c, hc, h⟩ := hh
+      have ht := (h i).mul (h j).inv
+      rwa [← div_eq_mul_inv, mul_div_mul_left _ _ hc] at ht
     have h₀ : F x = fun i => eval (M.chart j x) (A i) / eval (M.chart j x) (B i) := funext fun i => (hv i).2
     rw [h₀]
     exact (hb _ hq (fun i => (hv i).1)).mono (le_max_right ..)
+
+theorem degree_of_closed_graphs (hM : M.StableOverAlgebraics) (hF : ∀ i, IsClosed (M.scalarGraph (fun x => F x i))) :
+    ∃ N : ℕ, ∀ x : X, Chow.DefinedOverAlgebraics M.chow {x} → DegreeBound (F x) N := by
+  obtain ⟨N,hN⟩ := degree_at_algebraic hF
+  exact ⟨N,fun x hx => hN x (point_algebraic hM hx)⟩
 
 end
 end ZilberPink.ArithmeticOrbit

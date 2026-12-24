@@ -1,5 +1,9 @@
 # Algebraic period models and finiteness in modular examples
 
+See also [prescribed Hecke classes, constant elliptic factors and modular Mordell–Lang](MODULAR-ORBITS.md).
+
+[André–Oort in every finite power](ANDRE-OORT.md) includes the simultaneous CM cases below and gives a criterion for Hodge specialness by Hecke and CM equations.
+
 The results below are unconditional within the indicated classes. The [universal theorem](../THEOREM.md) still requires the projector estimate. The two kinds of finiteness here are different. A finite covering of special subvarieties can contain infinitely many individual points. Finiteness of *all* simultaneous complex multiplication (CM) tuples is only claimed under the indicated boundary conditions.
 
 ## Every prescribed level in rank at most two

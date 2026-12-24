@@ -60,7 +60,9 @@ The strict inequality matters. [Lean gives a counterexample](ZilberPink/BKUSharp
 
 The [arithmetic route](docs/ARITHMETIC.md) separates estimates at algebraic points from the [residual comparison](docs/JOINT.md) and the passage to complex parameters. The route closest to the manuscript takes moving realizations and finiteness on powers. These premises are unproved in general. Lean [refutes an older unrestricted hypothesis](ZilberPink/BKUPowerObstruction.lean). The [guide by topic](docs/README.md) traces the separate comparisons to the [manuscript review](../REVIEW.md).
 
-For arbitrary inputs, the [period-graph inequality](docs/PERIOD-GRAPHS.md) gives compact finiteness for optimal points represented by one fixed algebraic curve of matrices in a marking. For a fixed surface family, the compact count for full Lie projectors of denominator at most $H$ is $O(H^\varepsilon)$ for every $\varepsilon>0$. A quadratic numerator estimate on finitely many strips still depends on the unbounded denominator. These results leave the uniform estimate above open.
+For any fixed variation and input, the [compact count](docs/COMPACT-COUNTS.md) of source-optimal subvarieties up to full Lie denominator $H$ is $O(H^\varepsilon)$ for every $\varepsilon>0$. Each counted member must lie entirely in the compact set. A distinct estimate gives global finiteness of elliptic optimal points under a logarithmic Weil height cutoff.
+
+[André–Oort in Legendre powers](docs/ANDRE-OORT.md) removes all cutoffs for optimal simultaneous CM points and proves finiteness of all optima on inputs of defect at most one. For regular pullbacks with period defect at most one, the numerical conclusion holds. For the full conclusion at a level with proper period map it suffices that the components over the singular locus have period dimension zero. [Modular Mordell–Lang](docs/MODULAR-ORBITS.md) strengthens the pullback result by imposing the defect bound only after deleting constant coordinates of the image closure. The same properness and singularity hypotheses apply. The general discriminant bound is still open.
 
 ## Three choices of scope
 

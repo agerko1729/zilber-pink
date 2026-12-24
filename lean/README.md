@@ -22,6 +22,9 @@ From `lean/`, use `lake build` with a module name from this table. The umbrella 
 
 | Result | Module |
 | --- | --- |
+| [Modular Mordell–Lang and Zilber–Pink with constant elliptic factors](docs/MODULAR-ORBITS.md) | [Density and finiteness](ZilberPink/ModularOrbits/Theorem.lean) · [Regular pullbacks](ZilberPink/ModularOrbits/Pullbacks.lean) · [Arithmetic fibers](ZilberPink/ModularOrbits/Fibers.lean) |
+| [André–Oort and Zilber–Pink for regular pullbacks](docs/ANDRE-OORT.md) | [`ZilberPink.AndreOort.Theorem`](ZilberPink/AndreOort/Theorem.lean) · [Hecke equations](ZilberPink/AndreOort/Hecke.lean) · [Pullbacks](ZilberPink/AndreOort/Pullbacks.lean) |
+| [Compact counts and bounded Weil height](docs/COMPACT-COUNTS.md) | [`ZilberPink.CompactCounts.Counting`](ZilberPink/CompactCounts/Counting.lean) · [Base height](ZilberPink/CompactCounts/WeilHeight.lean) · [Modular invariants](ZilberPink/CompactCounts/Invariants.lean) |
 | [Fields of definition and nonarithmetic atypical members](docs/TERNARY.md) | [`ZilberPink.TernaryDescent.PeriodOne`](ZilberPink/TernaryDescent/PeriodOne.lean) · [Open estimate](ZilberPink/TernaryDescent/ThreePoints.lean) · [Proved case](ZilberPink/TernaryDescent/Isotropic.lean) |
 | [Dominant correspondences of smooth curves](docs/CORRESPONDENCES.md) | [`ZilberPink.Correspondences.Curves`](ZilberPink/Correspondences/Curves.lean) |
 | [Descent on a finite Zariski cover](docs/SECTIONS.md#from-one-germ-to-a-finite-zariski-cover) | [`ZilberPink.FilteredLie.Gluing`](ZilberPink/FilteredLie/Gluing.lean) · [Comparison on fibers](ZilberPink/FilteredLie/Presentation.lean) · [Regularity on arcs](ZilberPink/FilteredLie/Boundary.lean) · [Betti rationality test](docs/SECTIONS.md#what-is-needed-in-the-betti-marking) |
