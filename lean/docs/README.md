@@ -2,26 +2,9 @@
 
 Start with the [statement and open estimate](../THEOREM.md). The [scope review](../SCOPE.md) compares the Lean library with the [manuscript](../../main.tex). Each note links to the declarations it discusses. A conditional reduction is useful only if its hypotheses can be proved.
 
-## Elliptic variations and modular curves
-
-- [Modular Mordell–Lang, fixed elliptic factors and Zilber–Pink at moving defect at most one](MODULAR-ORBITS.md)
-- [André–Oort in all Legendre powers and Zilber–Pink at period defect at most one](ANDRE-OORT.md)
-- [Optimal points at bounded logarithmic Weil height on arbitrary complex bases](COMPACT-COUNTS.md#bounded-weil-height-on-complex-bases)
-
-- [Fields of definition, nonarithmetic atypical members and the estimate on the three-punctured sphere](TERNARY.md)
-- [Two divergent modular invariants and a family of cubic curves](DENOMINATORS.md#two-divergent-invariants-on-a-modular-triple)
-- [One boundary point for modular triples or disjoint pairs](DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product)
-- [Finiteness in moving orbit dimension at most two with an elliptic comparison](DENOMINATORS.md#moving-orbit-dimension-at-most-two)
-- [Height tests on projections, including integral polynomial products](DENOMINATORS.md#variations-on-higher-dimensional-bases)
-- [Generic projector denominators, finiteness on complex curves with a height restriction, and reciprocal projections without a cutoff](DENOMINATORS.md)
-- [Two modular conditions for complex rational functions and the remaining tests for curves](RATIONAL-CURVES.md)
-- [Elliptic variations](RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line), [period curves on unirational bases](RATIONAL-CURVES.md#higher-dimensional-bases), [rank-three factors of weight zero](RATIONAL-CURVES.md#weight-zero-and-the-open-estimate)
-- [Variations of arbitrary rank with rational three-dimensional monodromy ideals at neat levels](RATIONAL-CURVES.md#variations-of-arbitrary-rank)
-- [Sums with one-dimensional moving domains and unrestricted rank](RATIONAL-CURVES.md#sums-with-one-dimensional-moving-domains)
-- [Discriminant estimates at finite places](FINITE-DISCRIMINANT.md)
-- [A simpler proof for polynomial invariants and the result with two moving factors](COMMON-POLE.md)
-
 ## Bounds for arbitrary variations
+
+- [Period-zero tests, positive period dimension, finite families of period fibers and the centralizer condition for finiteness](GEOMETRIC.md)
 
 - [The isolated point estimate, finite sections and the singular locus of the period image](ISOLATION.md)
 - [Bounds on projections of maximal drops and finiteness for period-zero members](ISOLATION.md#projections-of-maximal-drops)
@@ -63,5 +46,24 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 - [Graph comparisons and their limitations](COMPARISON.md), [period comparison](PERIOD.md), [affine equations](AFFINE.md)
 - [Arithmetic height comparisons](HEIGHT.md), [invariant tensors](TENSORS.md), [jets](JETS.md), [samples at the boundary](SECTORS.md)
+
+## Elliptic variations and modular curves
+
+- [The remaining isogeny index bound on arithmetic inputs, and unconditional cases on complex inputs](MODULAR-INDICES.md)
+- [Modular Mordell–Lang, fixed elliptic factors and Zilber–Pink at moving defect at most one](MODULAR-ORBITS.md)
+- [André–Oort in all Legendre powers and Zilber–Pink at period defect at most one](ANDRE-OORT.md)
+- [Optimal points at bounded logarithmic Weil height on arbitrary complex bases](COMPACT-COUNTS.md#bounded-weil-height-on-complex-bases)
+- [Fields of definition, nonarithmetic atypical members and the estimate on the three-punctured sphere](TERNARY.md)
+- [Two divergent modular invariants and a family of cubic curves](DENOMINATORS.md#two-divergent-invariants-on-a-modular-triple)
+- [One boundary point for modular triples or disjoint pairs](DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product)
+- [Finiteness in moving orbit dimension at most two with an elliptic comparison](DENOMINATORS.md#moving-orbit-dimension-at-most-two)
+- [Height tests on projections, including integral polynomial products](DENOMINATORS.md#variations-on-higher-dimensional-bases)
+- [Generic projector denominators, finiteness on complex curves with a height restriction, and reciprocal projections without a cutoff](DENOMINATORS.md)
+- [Two modular conditions for complex rational functions and the remaining tests for curves](RATIONAL-CURVES.md)
+- [Elliptic variations](RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line), [period curves on unirational bases](RATIONAL-CURVES.md#higher-dimensional-bases), [rank-three factors of weight zero](RATIONAL-CURVES.md#weight-zero-and-the-open-estimate)
+- [Variations of arbitrary rank with rational three-dimensional monodromy ideals at neat levels](RATIONAL-CURVES.md#variations-of-arbitrary-rank)
+- [Sums with one-dimensional moving domains and unrestricted rank](RATIONAL-CURVES.md#sums-with-one-dimensional-moving-domains)
+- [Discriminant estimates at finite places](FINITE-DISCRIMINANT.md)
+- [A simpler proof for polynomial invariants and the result with two moving factors](COMMON-POLE.md)
 
 [Check the types and replay the library](../README.md#run-the-checks).

@@ -2,13 +2,11 @@
 
 **The project has no unconditional proof of the general conjecture.** It has an [exact statement](ZilberPink/BKUStatement.lean), a [proved equivalence](ZilberPink/BKUMain.lean) with one open estimate and [unconditional special cases](ZilberPink/BKUCases.lean). An unconditional proof would give a Lean term of type `ZilberPink.Coordinates.BKU.Conjecture` with no extra mathematical premises.
 
-The [sharpest point criterion here](docs/ISOLATION.md) tests isolated losses on inputs retaining the ambient orbit dimension. It includes restrictions on the number and level of the moving factors. A separate theorem proves [finiteness for a moving orbit of dimension at most two](docs/DENOMINATORS.md#moving-orbit-dimension-at-most-two) with an elliptic comparison and arbitrary fixed part.
+Any one of the following would suffice. Lean proves each equivalent to the formal conjecture.
 
-The [denominator estimate for split ternary fibers](docs/DENOMINATORS.md) depends on the complexity of the arithmetic input. For [reciprocal projections of modular triples](docs/DENOMINATORS.md#reciprocal-projections-in-three-coordinates), Lean proves finiteness on a complex curve without a height cutoff.
-
-The [one boundary point theorem](docs/DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product) proves finiteness for complex modular triples with a suitable limit. The two finite invariants may approach the same CM value. [The corresponding variation theorem](docs/DENOMINATORS.md#variations-on-higher-dimensional-bases) allows an arbitrary fixed part when the moving adjoint has an elliptic comparison of period dimension at most one passing a boundary or height test on each required projection.
-
-For [rational three-dimensional monodromy ideals](docs/TERNARY.md) Lean proves descent up to finitely many atypical members on arithmetic bases of period dimension at most one. Finiteness of all relative optima in this setting is equivalent to a polynomial bound for algebraic points of the three-punctured sphere. On that sphere the bound [holds for loop-invariant ideals with rational null vectors](docs/TERNARY.md#a-proved-case-on-the-three-punctured-sphere). The universal bound remains open. On products of two smooth curves an [independent theorem](docs/CORRESPONDENCES.md) counts all atypical correspondences dominant over both curves for external sums, with no restrictions on the monodromy ideals.
+- [Non-density in period dimension zero](docs/GEOMETRIC.md#period-dimension-zero) for all weight-zero systems. It is enough to consider maximal numerical special subvarieties of the generic fiber dimension.
+- [A uniform bound on projector denominators](#the-open-estimate) for one pair of moving factors with a drop in orbit dimension. The [isolated-point version](docs/ISOLATION.md) restricts the inputs, number of factors and Hodge levels.
+- [A uniform bound on trace discriminants](#an-equivalent-test-using-an-integral-order) for such a pair at isolated points.
 
 ## The statement
 
@@ -60,7 +58,15 @@ The strict inequality matters. [Lean gives a counterexample](ZilberPink/BKUSharp
 
 The [arithmetic route](docs/ARITHMETIC.md) separates estimates at algebraic points from the [residual comparison](docs/JOINT.md) and the passage to complex parameters. The route closest to the manuscript takes moving realizations and finiteness on powers. These premises are unproved in general. Lean [refutes an older unrestricted hypothesis](ZilberPink/BKUPowerObstruction.lean). The [guide by topic](docs/README.md) traces the separate comparisons to the [manuscript review](../REVIEW.md).
 
-For any fixed variation and input, the [compact count](docs/COMPACT-COUNTS.md) of source-optimal subvarieties up to full Lie denominator $H$ is $O(H^\varepsilon)$ for every $\varepsilon>0$. Each counted member must lie entirely in the compact set. A distinct estimate gives global finiteness of elliptic optimal points under a logarithmic Weil height cutoff.
+For [rationally simple monodromy](docs/GEOMETRIC.md), the atypical locus of positive period dimension is non-dense under the formal level and properness hypotheses. At monodromy level above two the union of all proper special members of positive period dimension is a proper finite union. For neat monodromy in general, a finite list of auxiliary period maps describes all source optima as fiber components on smooth pieces. Finiteness holds for members where commuting monodromy directions move the Hodge flag in at most one dimension.
+
+[The criterion in period dimension zero](docs/GEOMETRIC.md#period-dimension-zero) applies to fixed and moving parts together. For neat monodromy, finiteness of source optima in every closed input is equivalent to non-density of a finite list of auxiliary loci per irreducible input. With a stable model and descent of all special subvarieties, it suffices to test algebraic points of the images on algebraic inputs. Universally, non-density of the specified period-zero numerical maxima is equivalent to the full formal conjecture. That non-density remains unproved.
+
+For every size bound on [Legendre powers](docs/MODULAR-INDICES.md), finiteness of source optima on all complex closed inputs is equivalent to an arithmetic bound on one matching non-CM pair per residual optimal point. This index estimate remains unproved here. Lean proves non-density of the unlikely locus in affine modular invariant coordinates under the [geometric genericity hypotheses](docs/MODULAR-INDICES.md#geometrically-generic-inputs) of Aslanyan, Eterović and Fowler.
+
+[Sums of powers](docs/MODULAR-INDICES.md#sums-of-powers) give unconditional finiteness at source defect at most two, and in every closed input of a regular pullback with image orbit dimension at most three. [A criterion for general modular finiteness](docs/MODULAR-INDICES.md#an-affine-polynomial-criterion) asks for a polynomial over $\overline{\mathbb Q}$ separating the unlikely algebraic tuples from a general point of each arithmetic input of full rank.
+
+For any fixed variation and input, the [compact count](docs/COMPACT-COUNTS.md) of source-optimal subvarieties up to full Lie denominator $H$ is $O(H^\varepsilon)$ for every $\varepsilon>0$. Each counted member need only meet the compact set. A distinct estimate gives global finiteness of elliptic optimal points under a logarithmic Weil height cutoff.
 
 [André–Oort in Legendre powers](docs/ANDRE-OORT.md) removes all cutoffs for optimal simultaneous CM points and proves finiteness of all optima on inputs of defect at most one. For regular pullbacks with period defect at most one, the numerical conclusion holds. For the full conclusion at a level with proper period map it suffices that the components over the singular locus have period dimension zero. [Modular Mordell–Lang](docs/MODULAR-ORBITS.md) strengthens the pullback result by imposing the defect bound only after deleting constant coordinates of the image closure. The same properness and singularity hypotheses apply. The general discriminant bound is still open.
 
@@ -118,6 +124,16 @@ For general curves in products of Legendre parameter lines, [the remaining equiv
 [On unirational bases](docs/SECTIONS.md#finiteness-without-a-cutoff), the rank-two, ternary and small-domain cases above give finiteness of all atypical divisors with no period dimension bound. In period dimension two, this proves finiteness for **every** positive-period atypical member. It leaves precisely a height bound for the maximal period-zero members of source codimension two.
 
 A [separate projection bound](docs/ISOLATION.md#period-dimension-two) controls the period-zero maximal members in period dimension two when the individual high levels and certain pairs have period dimension at most one and the remaining part passes a finiteness or period test.
+
+### Further cases in small dimension
+
+Lean proves [finiteness for a moving orbit of dimension at most two](docs/DENOMINATORS.md#moving-orbit-dimension-at-most-two) with an elliptic comparison and arbitrary fixed part.
+
+The [denominator estimate for split ternary fibers](docs/DENOMINATORS.md) depends on the complexity of the arithmetic input. For [reciprocal projections of modular triples](docs/DENOMINATORS.md#reciprocal-projections-in-three-coordinates), Lean proves finiteness on a complex curve without a height cutoff.
+
+The [one boundary point theorem](docs/DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product) proves finiteness for complex modular triples with a suitable limit. The two finite invariants may approach the same CM value. [The corresponding variation theorem](docs/DENOMINATORS.md#variations-on-higher-dimensional-bases) allows an arbitrary fixed part when the moving adjoint has an elliptic comparison of period dimension at most one passing a boundary or height test on each required projection.
+
+For [rational three-dimensional monodromy ideals](docs/TERNARY.md) Lean proves descent up to finitely many atypical members on arithmetic bases of period dimension at most one. Finiteness of all relative optima in this setting is equivalent to a polynomial bound for algebraic points of the three-punctured sphere. On that sphere the bound [holds for loop-invariant ideals with rational null vectors](docs/TERNARY.md#a-proved-case-on-the-three-punctured-sphere). The universal bound remains open. On products of two smooth curves an [independent theorem](docs/CORRESPONDENCES.md) counts all atypical correspondences dominant over both curves for external sums, with no restrictions on the monodromy ideals.
 
 ## Results for the arithmetic route
 

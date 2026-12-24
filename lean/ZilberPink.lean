@@ -1,3 +1,10 @@
+import ZilberPink.Geometric.PeriodZero
+import ZilberPink.Geometric.Positive
+import ZilberPink.Geometric.Centralizer
+import ZilberPink.CompactCounts.Meeting
+import ZilberPink.ModularIndices.Criterion
+import ZilberPink.ModularIndices.Generic
+import ZilberPink.ModularIndices.Powers
 import ZilberPink.ModularOrbits
 import ZilberPink.AndreOort
 import ZilberPink.CompactCounts

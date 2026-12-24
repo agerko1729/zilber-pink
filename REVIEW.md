@@ -43,3 +43,12 @@ The title, abstract and main propositions make the assumptions more visible. No 
 ## Build check
 
 The source ZIP contains one file. A clean XeTeX build reproduced the text and rendered pages of the distributed PDF. All 89 pages, 320 internal links, 44 source line references, 36 bibliography entries and the blank author metadata were checked. These checks concern the files and typesetting.
+
+## Dependency reported after revision 8
+
+The dependency check on 24 December 2026 covered [Goel's mixed Hodge preprint, version 2](https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/blob/cc69c446f1bc112a987a154cf6053c1bb8fb1c65/paper/mixed_hodge_zilber_pink_conjecture_v2.tex#L617-L644). It cites [this manuscript at revision dc0ebbe](https://github.com/agerko1729/zilber-pink/blob/dc0ebbe554a5ba8391db32e6bbbff91129b6cbc5/main.tex) for two inputs.
+
+- Transport on the pointed spread has finite orbit on the rational local system of the connected monodromy Lie algebra, used before extending the adjoint in Proposition 7.1.
+- After a finite cover, the moving adjoint on an algebraic base has a filtered regular singular connection over $\overline{\mathbb Q}$ and an arithmetic $2$-adic realization with the stated purity properties, using Propositions 4.1 and 5.1.
+
+The mixed preprint therefore cannot independently certify these two inputs. Its [description of the Lean scope](https://github.com/david44hello/paper_mixed-hodge-zilber-pink-conjecture/blob/cc69c446f1bc112a987a154cf6053c1bb8fb1c65/paper/mixed_hodge_zilber_pink_conjecture_v2.tex#L47) identifies explicit comparison and geometric assumptions. The proof here still lacks formal verification of the trace comparison of Lemma 2.2, the filtered arithmetic descent of Lemma 5.4 and the construction on the total space in Proposition 7.1. The [geometric reduction](lean/docs/GEOMETRIC.md#period-dimension-zero) in this library takes none of these claims as axioms and leaves the required non-density assertion unproved.

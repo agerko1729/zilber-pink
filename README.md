@@ -1,27 +1,24 @@
-# A conditional approach to Zilber–Pink for integral variations of pure Hodge structure
+# Zilber–Pink for integral variations of pure Hodge structure
 
-**Unrefereed, conditional proof proposal.** The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0) for polarizable integral variations of pure Hodge structure on a smooth irreducible quasi-projective complex variety. It includes special subvarieties of period dimension zero and the singularity condition on the period image.
+**The general conjecture remains unproved in this repository.** The [manuscript](integral-zilber-pink.pdf) gives a conditional, unrefereed argument. The [Lean library](lean/README.md) proves reductions and special cases.
 
-[Read the PDF](integral-zilber-pink.pdf) · [LaTeX source](main.tex) · [Source ZIP](arxiv-source.zip) · [Review and open verification questions](REVIEW.md)
+The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0) for polarizable integral variations of pure Hodge structure on smooth irreducible quasi-projective complex varieties. The [Lean statement](lean/ZilberPink/BKUStatement.lean) assumes a proper period map at a connected neat integral level. It includes special subvarieties of period dimension zero and the singularity condition on the period image.
 
 ## Lean formalization
 
-**The general conjecture is unproved in this repository.** The [formal statement](lean/ZilberPink/BKUStatement.lean) assumes a proper period map at a connected neat integral level. Lean proves it equivalent to an [open estimate for complex inputs and points](lean/docs/ORDERS.md#the-missing-arithmetic-bound). For each eligible input and list of moving factors, bound a trace discriminant uniformly over the isolated exceptional points. It suffices to bound it for one pair exhibiting an orbit drop at each point. The pair may vary. The [projector formulation](lean/docs/ISOLATION.md) is also equivalent.
+[Theorem and open hypotheses](lean/THEOREM.md) · [Proofs by topic](lean/docs/README.md) · [Build and audit](lean/README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
-[Exact statement and open problems](lean/THEOREM.md) · [Proofs by topic](lean/docs/README.md) · [Inspect types and axioms](lean/CheckBKU.lean) · [Build and audit](lean/README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
+### Checked results
 
-### What Lean proves
-
-- **[André–Oort](lean/docs/ANDRE-OORT.md) and [modular Mordell–Lang](lean/docs/MODULAR-ORBITS.md).** In powers of the Legendre parameter line, Lean characterizes the irreducible closed sets with dense simultaneous CM points. It also treats any finite collection of prescribed elliptic isogeny classes alongside the CM points. The prescribed parameters can be any members of $\mathbb C\setminus\{0,1\}$.
-- **[A Zilber–Pink case](lean/ZilberPink/ModularOrbits/Pullbacks.lean).** For a regular pullback of a Legendre power, delete the constant coordinates of the image closure. If the generic Hodge orbit dimension there exceeds the dimension of the projected closure by at most one, all period-optimal members are finite in number. At a domain level containing monodromy, the full atypical-locus conclusion holds if the period map is proper and each component over the singular locus of its image has period dimension zero.
-- **[Counting for general variations](lean/docs/COMPACT-COUNTS.md).** Fix an input and a compact subset of the base. For every $\varepsilon>0$ there are $O(H^\varepsilon)$ source-optimal members contained entirely in that subset whose full Hodge Lie projector has denominator at most $H$. This estimate gives no uniform cutoff on the denominator.
-- **[Arithmetic finiteness](lean/docs/COMPACT-COUNTS.md#bounded-weil-height-on-complex-bases).** For elliptic sums on complex bases, optimal points are finite at bounded logarithmic Weil height of the algebraic base point or of the algebraic modular invariants. The [Legendre results](lean/docs/MODULAR-ORBITS.md) also allow invariant heights growing as a small power of joint degree.
-
-Other results cover [bounded discriminants](lean/docs/ORDERS.md), [correspondences between curves](lean/docs/CORRESPONDENCES.md), [ternary monodromy ideals](lean/docs/TERNARY.md), [elliptic comparisons](lean/docs/DENOMINATORS.md) and [filtered Lie connections](lean/docs/SECTIONS.md).
+- **General reduction.** For a fixed variation with neat monodromy, finiteness of source-optimal subvarieties in all closed inputs is equivalent to [non-density of finitely many period-zero loci per irreducible input](lean/docs/GEOMETRIC.md#period-dimension-zero). This non-density remains open in general. A second equivalent formulation of the universal conjecture asks for a [uniform trace discriminant bound](lean/docs/ORDERS.md#the-missing-arithmetic-bound).
+- **Positive period dimension.** Under the formal level and properness hypotheses, for rationally simple monodromy the [positive-period atypical locus](lean/docs/GEOMETRIC.md#when-the-periods-move) is non-dense.
+- **A modular example.** On an irreducible closed subvariety of a Legendre triple with source defect at most two, $j_1+j_2^2+j_3^4=c$ implies finiteness of all source-optimal subvarieties, for any complex $c$. See [sums of powers](lean/docs/MODULAR-INDICES.md#sums-of-powers) for the general statement and pullbacks.
 
 ## Dependencies of the manuscript
 
-Theorem 1.1 assumes the comparison results used from three OpenAI preprints at the [pinned revision](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676). The manuscript does not establish those results independently. In particular, the trace comparison in Lemma 2.2 and the filtered descent test in Lemma 5.4 are proposed extensions that also need independent checking. There is no claim of an unconditional or formally verified solution, effectivity, or priority. The proposed construction in Proposition 7.1 is also outside the Lean proof.
+[PDF](integral-zilber-pink.pdf) · [LaTeX source](main.tex) · [Source ZIP](arxiv-source.zip) · [Review and verification questions](REVIEW.md)
+
+Theorem 1.1 assumes comparison results from [three OpenAI preprints](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676). The trace comparison in Lemma 2.2 and filtered descent test in Lemma 5.4 are proposed extensions requiring independent verification. Lean does not establish these steps or the construction on the total space in Proposition 7.1. No priority or effectivity is claimed.
 
 ## Reading the manuscript
 

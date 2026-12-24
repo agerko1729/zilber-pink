@@ -1,3 +1,10 @@
+import ZilberPink.Geometric.Positive
+import ZilberPink.Geometric.Centralizer
+import ZilberPink.Geometric.PeriodZero
+import ZilberPink.CompactCounts.Meeting
+import ZilberPink.ModularIndices.Criterion
+import ZilberPink.ModularIndices.Generic
+import ZilberPink.ModularIndices.Powers
 import ZilberPink.ModularOrbits
 import ZilberPink.AndreOort
 import ZilberPink.CompactCounts
@@ -810,4 +817,81 @@ open ZilberPink.Legendre.HeckeExcess
 #check residualLoss
 #check finite_optimal_residual_one
 #print axioms finite_optimal_residual_one
+end
+
+-- Geometry of the remaining finiteness problem.
+section
+open ZilberPink.Coordinates ZilberPink.Coordinates.HorizontalDimension
+#check weak_density
+#check Variation.stationary_rank_antitone
+#check source_optima_subset_weak
+#print Variation.DetectsMonodromy
+#check Variation.exists_detecting_factors
+#check Variation.DetectsMonodromy.special_cover
+#check Variation.positive_bku_nondense
+#check Variation.positive_proper_special_locus
+#print axioms Variation.positive_proper_special_locus
+#print FlatFamily.Realizes
+#check FlatFamily.Realizes.period_component
+#check finite_ranked_families
+#print Variation.expectedZeroMaxima
+#check finite_exact_tests
+#check Variation.atypical_open_eq_period_zero
+#check Variation.atypical_nondense_iff_algebraic_period_zero
+#print SmoothPiece.periodZeroImages
+#check Variation.period_zero_on_piece
+#check Variation.finiteOptima_iff_period_zero
+#print axioms Variation.finiteOptima_iff_period_zero
+#check Variation.FiniteOptima.maximal_atypical
+#check BKU.conjecture_iff_expected_zero
+#print axioms BKU.conjecture_iff_expected_zero
+#print Variation.commutingRank
+#print Variation.CentralizerRankLE
+#check Variation.finite_weak_optima_centralizer_one
+#check Variation.ArithmeticSpecials.finite_optima_envelope_centralizer_one
+#print axioms Variation.ArithmeticSpecials.finite_optima_envelope_centralizer_one
+#check finite_flat_families
+#check finite_source_families
+#print axioms finite_source_families
+#check compact_meeting_optima_closed
+#check compact_meeting_maximal_atypical
+#print axioms compact_meeting_maximal_atypical
+#print Variation.CentralizerPreservesFlag
+#check Variation.RestrictedFull.preservesFlag
+#check Variation.finite_weak_optima_centralizer
+#print axioms Variation.finite_weak_optima_centralizer
+#check Variation.ArithmeticSpecials.exists_optimal_spread
+#check Variation.ArithmeticSpecials.finite_selected_envelopes
+#check Variation.ArithmeticSpecials.finite_optima_envelope_centralizer
+#print axioms Variation.ArithmeticSpecials.finite_optima_envelope_centralizer
+end
+
+-- Legendre powers and the unresolved arithmetic cutoff.
+section
+open ZilberPink.Legendre.HeckeExcess.Orbit
+#check bounds_of_arithmetic_projections
+#check geometrically_generic
+#print jClasses
+#print ArithmeticJNonDensity
+#check arithmetic_j_iff_polynomial
+#check finite_iff_arithmetic_j
+#print axioms finite_iff_arithmetic_j
+#check finite_special_projections
+#check power_height_of_growth
+#check finite_optima_power_sum
+#check finite_power_sum_pullback
+#check maximal_atypical_power_sum
+#print axioms maximal_atypical_power_sum
+#check geometrically_generic_invariants
+#print axioms geometrically_generic_invariants
+#check weak_moving_index_bound
+#check transcendental_index_bound
+#print axioms transcendental_index_bound
+#check finite_optima_repeated_growth
+#check finite_pullback_optima_one_algebraic_relation
+#print ResidualTuple
+#print HasBoundedPair
+#print ResidualIndexBound
+#check finite_iff_residual_index
+#print axioms finite_iff_residual_index
 end

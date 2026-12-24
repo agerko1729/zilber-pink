@@ -1,6 +1,6 @@
 # Lean formalization
 
-**The general case is open.** [Mathematical status](THEOREM.md) · [Manuscript and Lean scope](SCOPE.md) · [Proofs by topic](docs/README.md)
+**This library does not prove the general conjecture.** [Mathematical status](THEOREM.md) · [Manuscript and Lean scope](SCOPE.md) · [Proofs by topic](docs/README.md)
 
 ## Statement and hypotheses
 
@@ -18,13 +18,21 @@ git ls-files 'lean/ZilberPink/*Schneider*.lean'
 
 ## Build one result
 
-From `lean/`, use `lake build` with a module name from this table. The umbrella import `ZilberPink` exports the whole library. When a short helper has moved, use the [topic index](docs/README.md) or search for its declaration name with `git grep`.
+From `lean/`, use `lake build` with a module name from this table. The umbrella import `ZilberPink` exports the whole library. For example, build the positive-period proof with `lake build ZilberPink.Geometric.Positive`.
 
 | Result | Module |
 | --- | --- |
+| [Geometry of optimal subvarieties](docs/GEOMETRIC.md) | [Period-zero criterion](ZilberPink/Geometric/PeriodZero.lean) · [Positive periods](ZilberPink/Geometric/Positive.lean) · [Families](ZilberPink/Geometric/Families.lean) · [Centralizer test](ZilberPink/Geometric/Centralizer.lean) |
+| [Arithmetic criterion for Legendre powers](docs/MODULAR-INDICES.md) | [One bounded pair](ZilberPink/ModularIndices/Criterion.lean) · [Affine tests](ZilberPink/ModularIndices/Generic.lean) · [Sums of powers](ZilberPink/ModularIndices/Powers.lean) · [One algebraic relation](ZilberPink/ModularIndices/Relations.lean) |
 | [Modular Mordell–Lang and Zilber–Pink with constant elliptic factors](docs/MODULAR-ORBITS.md) | [Density and finiteness](ZilberPink/ModularOrbits/Theorem.lean) · [Regular pullbacks](ZilberPink/ModularOrbits/Pullbacks.lean) · [Arithmetic fibers](ZilberPink/ModularOrbits/Fibers.lean) |
 | [André–Oort and Zilber–Pink for regular pullbacks](docs/ANDRE-OORT.md) | [`ZilberPink.AndreOort.Theorem`](ZilberPink/AndreOort/Theorem.lean) · [Hecke equations](ZilberPink/AndreOort/Hecke.lean) · [Pullbacks](ZilberPink/AndreOort/Pullbacks.lean) |
-| [Compact counts and bounded Weil height](docs/COMPACT-COUNTS.md) | [`ZilberPink.CompactCounts.Counting`](ZilberPink/CompactCounts/Counting.lean) · [Base height](ZilberPink/CompactCounts/WeilHeight.lean) · [Modular invariants](ZilberPink/CompactCounts/Invariants.lean) |
+| [Compact counts and bounded Weil height](docs/COMPACT-COUNTS.md) | [Compact sets](ZilberPink/CompactCounts/Meeting.lean) · [Base height](ZilberPink/CompactCounts/WeilHeight.lean) · [Modular invariants](ZilberPink/CompactCounts/Invariants.lean) |
+
+<details>
+<summary>More results and their Lean modules</summary>
+
+| Result | Module |
+| --- | --- |
 | [Fields of definition and nonarithmetic atypical members](docs/TERNARY.md) | [`ZilberPink.TernaryDescent.PeriodOne`](ZilberPink/TernaryDescent/PeriodOne.lean) · [Open estimate](ZilberPink/TernaryDescent/ThreePoints.lean) · [Proved case](ZilberPink/TernaryDescent/Isotropic.lean) |
 | [Dominant correspondences of smooth curves](docs/CORRESPONDENCES.md) | [`ZilberPink.Correspondences.Curves`](ZilberPink/Correspondences/Curves.lean) |
 | [Descent on a finite Zariski cover](docs/SECTIONS.md#from-one-germ-to-a-finite-zariski-cover) | [`ZilberPink.FilteredLie.Gluing`](ZilberPink/FilteredLie/Gluing.lean) · [Comparison on fibers](ZilberPink/FilteredLie/Presentation.lean) · [Regularity on arcs](ZilberPink/FilteredLie/Boundary.lean) · [Betti rationality test](docs/SECTIONS.md#what-is-needed-in-the-betti-marking) |
@@ -48,6 +56,8 @@ From `lean/`, use `lake build` with a module name from this table. The umbrella 
 | [Descent of the moving adjoint on a single curve](docs/SECTIONS.md#comparing-the-jets-at-different-points) | [`ZilberPink.Recenter.Curves`](ZilberPink/Recenter/Curves.lean) |
 | [Simultaneous comparison of flag jets and structure constants](docs/SECTIONS.md#comparing-the-jets-at-different-points) | [`ZilberPink.Recenter.Samples`](ZilberPink/Recenter/Samples.lean) |
 | [Arithmeticity of normalized flag jets](docs/SECTIONS.md#what-the-jets-say-about-descent) | [`ZilberPink.FlagJets.Arithmetic`](ZilberPink/FlagJets/Arithmetic.lean) |
+
+</details>
 
 ## Run the checks
 
@@ -78,6 +88,6 @@ lake env leanchecker --fresh ZilberPink
 
 ## Repository practice
 
-Group changes around a proved result, a correction or a substantial improvement to verification. Keep intermediate sketches, generated logs and build products out of the repository. Preserve counterexamples that rule out proposed reductions. Report new theorems with their hypotheses and remaining gaps.
+Group related work in a single reviewed commit. Publish only substantial results, necessary corrections or major improvements to verification. Keep intermediate sketches, generated logs and build products out of the repository. Preserve counterexamples that rule out proposed reductions. Report new theorems with their hypotheses and remaining gaps.
 
 The [manuscript](../README.md#provenance) and the formalization were developed with OpenAI’s Codex.

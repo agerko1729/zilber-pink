@@ -11,19 +11,25 @@ Fix a polarizable integral variation $V$ of pure Hodge structure on a smooth irr
 Let $K\subseteq B$ be compact in the classical topology. Take $D(Z)$ to be the [least common denominator](../ZilberPink/RationalAdvanceMax.lean) of the polarization-orthogonal projector onto the full Hodge Lie algebra at a point of maximal group dimension on $Z$. Then for every $\varepsilon>0$ there is $C>0$ such that for every $H\ge1$,
 
 $$
-\#\{Z\text{ optimal in }Y: Z\subseteq K,\ D(Z)\le H\}
+\#\{Z\text{ optimal in }Y: Z\cap K\ne\varnothing,\ D(Z)\le H\}
 \le C H^\varepsilon .
 $$
 
-[Counting.lean](../ZilberPink/CompactCounts/Counting.lean) proves finiteness at every cutoff and the displayed inequality. The constant can depend on $V,Y,K,\varepsilon$. There is no restriction on the rank, the field of definition, the stationary part, or the family of projectors. The compact set can meet several markings.
+[Meeting.lean](../ZilberPink/CompactCounts/Meeting.lean) proves finiteness at each cutoff and the displayed inequality. The input can also be reducible. The constant can depend on $V,Y,K,\varepsilon$. The compact set can meet several markings. There is no restriction on the field of definition or the stationary part.
 
 | Declaration | Family counted |
-| --- | --- |
+|---|---|
 | `compact_optimal_count` | Distinct optimal points of $Y$ in $K$ |
-| `compact_optima` | Optimal subvarieties of $Y$ entirely contained in $K$ |
-| `compact_maximal_atypical` | Maximal members of the full atypical family entirely contained in $K$ |
+| `compact_meeting_optima_closed` | Optimal subvarieties of any closed input meeting $K$ |
+| `compact_meeting_maximal_atypical` | Maximal members of the full BKU atypical family meeting $K$ |
 
-The last result assumes a domain level containing monodromy and a proper period map at this level. It includes members selected because their entire period image lies in the singular locus. The constant may depend on the level. [Finitely many sections](ISOLATION.md) assign distinct points to the members, preserving their least denominators. The assigned point belongs to the member. This explains the containment hypothesis. A member merely meeting $K$ may have its section point elsewhere. On an affine base only points can be entirely contained in a compact set. On a projective base one may take $K=B$.
+The last result assumes a domain level containing monodromy and a proper period map at that level. It includes members whose entire period image lies in the singular locus. On a projective base one may take $K=B$. The estimate alone gives no uniform upper bound on the denominators.
+
+### Why meeting the compact set suffices
+
+The [earlier containment argument](../ZilberPink/CompactCounts/Counting.lean) uses finitely many algebraic cuts that assign distinct optimal points to members, preserving their denominators. A member meeting $K$ can have its assigned point outside $K$. Also, a special point of intersection can have a different denominator from the generic one.
+
+Take an ultrafilter on the members. Compactness gives a limit of chosen intersection points. [Nearby general samples](../ZilberPink/CompactCounts/Samples.lean) select one bounded projector per member along the filters. The [Weierstrass equations](../ZilberPink/CompactCounts/Sheets.lean), the incidence dimension bound and optimality force a sheet of dimension $\dim Z$ with germ in the member. Monic equations give nonempty fibers over a common open set of projection values, with witnesses in a possibly different compact set. A [generic cut](../ZilberPink/CompactCounts/Projection.lean) gives distinct optimal points of unchanged denominator. The point bound applies there. A finite cover completes the count.
 
 `SubpowerCount.intrinsic` and `SubpowerCount.discriminant` allow cutoffs on [intrinsic tensor height or trace discriminant](ORDERS.md). The order consists of integral Hodge endomorphisms of the **endomorphism lattice** of $V$. The trace is in this representation. Polynomial comparisons preserve the estimate after decreasing the exponent. These counts have no degree weights.
 
