@@ -1,6 +1,6 @@
 # Reducing the conjecture to isolated points
 
-[Proofs by topic](README.md) · [Exact statement and open problems](../THEOREM.md) · [Local isolation](PERIOD-GRAPHS.md#what-this-gives-for-exceptional-points) · [Compact counts](COMPACT-COUNTS.md)
+[Proofs by topic](README.md) · [Exact statement and open problems](../THEOREM.md) · [Local isolation](PERIOD-GRAPHS.md#what-this-gives-for-exceptional-points) · [Global counts](GLOBAL-COUNTS.md)
 
 **The point estimate is open.** Lean proves that it is equivalent to the [proper-map conjecture](../ZilberPink/BKUStatement.lean). For a fixed variation it also constructs finitely many sections that detect special and optimal subvarieties. These reductions do not give an upper bound independent of the exceptional point.
 

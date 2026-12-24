@@ -1,6 +1,6 @@
 # Hodge height and the trace discriminant
 
-[The subpower estimate on compact sets](COMPACT-COUNTS.md#the-estimate) counts optimal and maximal atypical subvarieties by discriminant.
+[The global degree-weighted estimate](GLOBAL-COUNTS.md#the-global-bound) counts optimal and maximal atypical subvarieties by discriminant.
 
 **Lean proves finiteness for bounded discriminants. The bound needed for Zilber–Pink remains open.** See the [conjecture and its scope](../THEOREM.md), the [statement and axiom checks](../CheckBKU.lean) and the [build instructions](../README.md#run-the-checks).
 

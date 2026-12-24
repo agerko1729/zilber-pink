@@ -2,6 +2,9 @@ import ZilberPink.Geometric.Positive
 import ZilberPink.Geometric.Centralizer
 import ZilberPink.Geometric.PeriodZero
 import ZilberPink.CompactCounts.Meeting
+import ZilberPink.GlobalCounts.Weights
+import ZilberPink.GlobalCounts.Criterion
+import ZilberPink.GlobalCounts.Modular
 import ZilberPink.ModularIndices.Criterion
 import ZilberPink.ModularIndices.Generic
 import ZilberPink.ModularIndices.Powers
@@ -749,6 +752,42 @@ open ZilberPink.ConjugateCount
 #check compact_optimal_count
 #print axioms compact_optimal_count
 #print SubpowerCount
+#check ZilberPink.Coordinates.ArcResolution.immersive_unit
+#check MultiLog.compact
+#check ZilberPink.Coordinates.ManyDisk.subpower_divisor
+#check subpower_points
+#check subpower_optima
+#check subpower_period_optima
+#check subpower_maximal_atypical
+#print axioms subpower_optima
+#print axioms subpower_maximal_atypical
+section
+open ZilberPink.Coordinates.LinearDegree
+#print HasDegree
+#check degree_spec
+#check HasDegree.eq
+#check degree_point
+#check degree_on_open
+#print DegreeCount
+#check degree_optima
+#check degree_period_optima
+#check degree_maximal_atypical
+#print axioms degree_optima
+#print axioms degree_maximal_atypical
+#check DegreeCount.intrinsic
+#check DegreeCount.discriminant
+end
+
+#print ConjugateDrop
+#print DegreeEstimate
+#check finiteOptima_iff_conjugate_degree
+#check ZilberPink.Coordinates.BKU.conjecture_iff_conjugate_degree
+#print axioms ZilberPink.Coordinates.BKU.conjecture_iff_conjugate_degree
+#check finite_elliptic_optimal_polynomial_height
+#print ZilberPink.Legendre.HeckeExcess.Orbit.RepeatedIndexBound
+#check ZilberPink.Legendre.HeckeExcess.Orbit.finite_optima_repeated_index_bound
+#print axioms ZilberPink.Legendre.HeckeExcess.Orbit.finite_optima_repeated_index_bound
+#check ZilberPink.Legendre.HeckeExcess.Orbit.finite_optima_repeated_polynomial_height
 #print contained
 #check compact_optima
 #check compact_maximal_atypical

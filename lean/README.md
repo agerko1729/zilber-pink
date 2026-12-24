@@ -26,6 +26,7 @@ From `lean/`, use `lake build` with a module name from this table. The umbrella 
 | [Arithmetic criterion for Legendre powers](docs/MODULAR-INDICES.md) | [One bounded pair](ZilberPink/ModularIndices/Criterion.lean) · [Affine tests](ZilberPink/ModularIndices/Generic.lean) · [Sums of powers](ZilberPink/ModularIndices/Powers.lean) · [One algebraic relation](ZilberPink/ModularIndices/Relations.lean) |
 | [Modular Mordell–Lang and Zilber–Pink with constant elliptic factors](docs/MODULAR-ORBITS.md) | [Density and finiteness](ZilberPink/ModularOrbits/Theorem.lean) · [Regular pullbacks](ZilberPink/ModularOrbits/Pullbacks.lean) · [Arithmetic fibers](ZilberPink/ModularOrbits/Fibers.lean) |
 | [André–Oort and Zilber–Pink for regular pullbacks](docs/ANDRE-OORT.md) | [`ZilberPink.AndreOort.Theorem`](ZilberPink/AndreOort/Theorem.lean) · [Hecke equations](ZilberPink/AndreOort/Hecke.lean) · [Pullbacks](ZilberPink/AndreOort/Pullbacks.lean) |
+| [Global counts and two open arithmetic tests](docs/GLOBAL-COUNTS.md) | [Degree bound](ZilberPink/GlobalCounts/Weights.lean) · [Equivalence](ZilberPink/GlobalCounts/Criterion.lean) · [Modular applications](ZilberPink/GlobalCounts/Modular.lean) |
 | [Compact counts and bounded Weil height](docs/COMPACT-COUNTS.md) | [Compact sets](ZilberPink/CompactCounts/Meeting.lean) · [Base height](ZilberPink/CompactCounts/WeilHeight.lean) · [Modular invariants](ZilberPink/CompactCounts/Invariants.lean) |
 
 <details>

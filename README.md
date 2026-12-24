@@ -10,7 +10,8 @@ The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.100
 
 ### Checked results
 
-- **General reduction.** For a fixed variation with neat monodromy, finiteness of source-optimal subvarieties in all closed inputs is equivalent to [non-density of finitely many period-zero loci per irreducible input](lean/docs/GEOMETRIC.md#period-dimension-zero). This non-density remains open in general. A second equivalent formulation of the universal conjecture asks for a [uniform trace discriminant bound](lean/docs/ORDERS.md#the-missing-arithmetic-bound).
+- **Global counting.** For a fixed variation and closed input, the [optimal subvarieties](lean/docs/GLOBAL-COUNTS.md) of Lie projector denominator at most $H$ form a finite set. Even the sum of their geometric degrees is $O_\varepsilon(H^\varepsilon)$ for every $\varepsilon>0$. This includes points approaching the boundary. No uniform denominator bound is known here.
+- **Open arithmetic conditions.** It suffices to [transport a strict defect drop under conjugation and bound the denominator polynomially in the field degree](lean/docs/GLOBAL-COUNTS.md#two-open-arithmetic-tests). Other equivalent tests use [period dimension zero](lean/docs/GEOMETRIC.md#period-dimension-zero) or a [uniform trace discriminant bound](lean/docs/ORDERS.md#the-missing-arithmetic-bound).
 - **Positive period dimension.** Under the formal level and properness hypotheses, for rationally simple monodromy the [positive-period atypical locus](lean/docs/GEOMETRIC.md#when-the-periods-move) is non-dense.
 - **A modular example.** On an irreducible closed subvariety of a Legendre triple with source defect at most two, $j_1+j_2^2+j_3^4=c$ implies finiteness of all source-optimal subvarieties, for any complex $c$. See [sums of powers](lean/docs/MODULAR-INDICES.md#sums-of-powers) for the general statement and pullbacks.
 

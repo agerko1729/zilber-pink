@@ -341,6 +341,9 @@ import ZilberPink.ZVRecenter
 import ZilberPink.ZilberPinkCertificates
 import ZilberPink.ZilberPinkGrowth
 import ZilberPink.ZilberPinkProjectors
+import ZilberPink.GlobalCounts.Weights
+import ZilberPink.GlobalCounts.Criterion
+import ZilberPink.GlobalCounts.Modular
 
 /-!
 # Partial formalization of the integral Zilber–Pink conjecture

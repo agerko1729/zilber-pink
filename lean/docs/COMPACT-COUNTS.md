@@ -2,6 +2,8 @@
 
 [Statement of Zilber–Pink](../THEOREM.md) · [Period graphs](PERIOD-GRAPHS.md) · [André–Oort](ANDRE-OORT.md) · [Inspect the Lean statements](../CheckBKU.lean)
 
+The [global count](GLOBAL-COUNTS.md) removes the compact-set restriction for full Lie projectors. This guide explains the separate compact proof and its uniformity in auxiliary algebraic families.
+
 For Legendre powers the [estimates in translated period charts](MODULAR-ORBITS.md) treat points approaching the cusps and give finiteness for optimal points with all coordinates in prescribed elliptic isogeny classes or CM.
 
 ## The estimate

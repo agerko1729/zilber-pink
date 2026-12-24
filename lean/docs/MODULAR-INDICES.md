@@ -24,7 +24,14 @@ In each closed complex input, fix any finite list of prescribed Hecke classes. I
 
 Both endpoints count. [`finite_optima_one_algebraic_relation`](../ZilberPink/ModularIndices/Relations.lean) proves that the optima with at most two such slots are finite in number. The prescribed representatives may be transcendental. On a regular pullback, test the closure of the image. With the same cutoff there are finitely many source or period optima in any closed input of the source.
 
-With no restriction on the number of pairs, [`finite_optima_repeated_growth`](../ZilberPink/ModularIndices/Heights.lean) gives finiteness if every repeated non-CM algebraic constant has absolute logarithmic Weil height of its $j$-invariant at most $C D^{\eta(m)}$. Fix $C$, retain the repeated slots and the CM constants, and let $m$ count the retained slots. Then $D$ is the joint degree over $\mathbb Q$ of the retained **Legendre parameters**, and `growthExponent m` gives the positive exponent $\eta(m)$. This version has no prescribed classes. No height bound on CM, moving or unmatched slots is imposed. The height restriction on the repeated slots remains a hypothesis.
+## Polynomial bounds in the field degree
+
+For a source optimum $Z$ in any closed complex input, select its constant CM slots and those constant algebraic slots matching a distinct constant slot. Let $d_Z$ be the joint degree over $\mathbb Q$ of the **Legendre parameters** of the selected slots. [Modular.lean](../ZilberPink/GlobalCounts/Modular.lean) proves finiteness in any dimension for each of the following families.
+
+1. For fixed $A,e\in\mathbb N$, each ordered pair of selected slots beginning with a non-CM slot has index at most $A d_Z^e$. There is no Weil-height cutoff. The index test includes equal slots and gives unmatched pairs index zero.
+2. For fixed $C\in\mathbb R$ and $e\in\mathbb N$, every selected non-CM slot has absolute logarithmic height of its $j$-invariant at most $C d_Z^e$. No height bound is imposed on CM, moving or unmatched slots.
+
+The [global count](GLOBAL-COUNTS.md) allows **any natural exponent** in the second test. The [earlier height bound](../ZilberPink/ModularIndices/Heights.lean) used a small exponent depending on the number of selected slots. Neither test has been established for every optimum with common constants. The first tests all indicated pairs. The residual criterion above asks for one bounded pair.
 
 ## Sums of powers
 

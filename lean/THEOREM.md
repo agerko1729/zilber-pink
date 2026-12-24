@@ -4,6 +4,7 @@
 
 Any one of the following would suffice. Lean proves each equivalent to the formal conjecture.
 
+- [Strict defect drop under conjugation and a polynomial denominator bound in the field degree](docs/GLOBAL-COUNTS.md#two-open-arithmetic-tests), taken together.
 - [Non-density in period dimension zero](docs/GEOMETRIC.md#period-dimension-zero) for all weight-zero systems. It is enough to consider maximal numerical special subvarieties of the generic fiber dimension.
 - [A uniform bound on projector denominators](#the-open-estimate) for one pair of moving factors with a drop in orbit dimension. The [isolated-point version](docs/ISOLATION.md) restricts the inputs, number of factors and Hodge levels.
 - [A uniform bound on trace discriminants](#an-equivalent-test-using-an-integral-order) for such a pair at isolated points.
@@ -66,7 +67,9 @@ For every size bound on [Legendre powers](docs/MODULAR-INDICES.md), finiteness o
 
 [Sums of powers](docs/MODULAR-INDICES.md#sums-of-powers) give unconditional finiteness at source defect at most two, and in every closed input of a regular pullback with image orbit dimension at most three. [A criterion for general modular finiteness](docs/MODULAR-INDICES.md#an-affine-polynomial-criterion) asks for a polynomial over $\overline{\mathbb Q}$ separating the unlikely algebraic tuples from a general point of each arithmetic input of full rank.
 
-For any fixed variation and input, the [compact count](docs/COMPACT-COUNTS.md) of source-optimal subvarieties up to full Lie denominator $H$ is $O(H^\varepsilon)$ for every $\varepsilon>0$. Each counted member need only meet the compact set. A distinct estimate gives global finiteness of elliptic optimal points under a logarithmic Weil height cutoff.
+For any fixed variation and closed input, the [global count](docs/GLOBAL-COUNTS.md) of source or period optima of full Lie projector denominator at most $H$ is finite, and the sum of their geometric degrees is $O_\varepsilon(H^\varepsilon)$ for every $\varepsilon>0$. A proper period map at a domain level containing monodromy gives the same bound for maximal atypical members in the base, including period dimension zero and the singular-image clause. No denominator bound independent of $H$ follows.
+
+[Two arithmetic tests](docs/GLOBAL-COUNTS.md#two-open-arithmetic-tests) together are equivalent to the universal conjecture. On specified inputs, conjugates must retain a strict defect drop and optimal point denominators must be polynomially bounded in the relative field degree. Both tests remain open in general. In Legendre powers a [polynomial index or height bound](docs/MODULAR-INDICES.md#polynomial-bounds-in-the-field-degree) suffices for finiteness of the selected optima.
 
 [André–Oort in Legendre powers](docs/ANDRE-OORT.md) removes all cutoffs for optimal simultaneous CM points and proves finiteness of all optima on inputs of defect at most one. For regular pullbacks with period defect at most one, the numerical conclusion holds. For the full conclusion at a level with proper period map it suffices that the components over the singular locus have period dimension zero. [Modular Mordell–Lang](docs/MODULAR-ORBITS.md) strengthens the pullback result by imposing the defect bound only after deleting constant coordinates of the image closure. The same properness and singularity hypotheses apply. The general discriminant bound is still open.
 
