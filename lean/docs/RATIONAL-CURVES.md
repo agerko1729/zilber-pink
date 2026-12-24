@@ -71,6 +71,8 @@ This construction verifies split lattices and neat monodromy for each of the fou
 
 ## Variations of arbitrary rank
 
+See also the [arithmetic period-one criterion](TERNARY.md#arithmetic-bases-of-period-dimension-at-most-one), which tests the three-punctured sphere without assuming neat monodromy. Lean proves [finiteness on that sphere](TERNARY.md#a-proved-case-on-the-three-punctured-sphere) for loop-invariant rational ternary ideals with rational null vectors.
+
 [`BKU.neat_ternary_ideals`](../ZilberPink/RationalCurves/Ideals.lean) has the level and properness hypotheses of [`BKU.Conjecture`](../ZilberPink/BKUStatement.lean). On a punctured complex line impose one additional condition on the variation. In a [monodromy splitting](../ZilberPink/MOSplit.lean), each minimal nonzero complex ideal of the moving monodromy Lie algebra must have dimension three and be [defined over the rationals](../ZilberPink/SpinDimensionIdeals.lean). The splitting [exists on every smooth base in the model](../ZilberPink/NFMonodromy.lean). Rationality is tested separately on each ideal.
 
 Then there are only finitely many maximal atypical subvarieties, and their union is a proper subset of the base. Both the dimension and singularity criteria are included. The rank and pure weight of the integral variation are unrestricted.

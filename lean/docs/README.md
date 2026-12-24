@@ -4,6 +4,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## Elliptic variations and modular curves
 
+- [Fields of definition, nonarithmetic atypical members and the estimate on the three-punctured sphere](TERNARY.md)
 - [One boundary point for modular triples or disjoint pairs](DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product)
 - [Finiteness in moving orbit dimension at most two with an elliptic comparison](DENOMINATORS.md#moving-orbit-dimension-at-most-two)
 - [Height tests on projections, including integral polynomial products](DENOMINATORS.md#variations-on-higher-dimensional-bases)

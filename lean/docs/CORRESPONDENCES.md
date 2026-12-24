@@ -1,6 +1,14 @@
 # Finiteness for correspondences of period curves
 
-**Proved in Lean.** For an external direct sum on two punctured affine lines, only finitely many atypical subvarieties dominate both lines. This counts all such members, including those meeting only the singularity condition. On a product of any finite number of such lines the corresponding finiteness theorem covers **divisors** dominant over each line. [The general conjecture](../THEOREM.md) remains open in Lean.
+**Proved in Lean.** For an external direct sum of two polarizable integral variations of the same pure weight on **any two smooth complex curves**, only finitely many atypical subvarieties dominate both curves. This counts all such members, including those meeting only the singularity condition. On a product of any finite number of punctured affine lines the corresponding finiteness theorem covers **divisors** dominant over each line. [The general conjecture](../THEOREM.md) remains open in Lean.
+
+## Two smooth curves
+
+[`BKU.dominatingBoth_finite`](../ZilberPink/Correspondences/Curves.lean) applies at any admissible domain level containing monodromy with a proper period map. It counts all members, including those whose entire period image lies in the singular locus of the image of the base. The analytic version uses reduced image closures without properness. Neither the monodromy ideals nor the fields of definition are restricted.
+
+On each curve, take a dense open with a finite covering onto a punctured affine line. Push forward both systems. Pulling them back gives a local Hodge quotient onto the original pair. Any correspondence dominant over both factors meets the product of the opens, and an orbit loss of at least two persists on its projected closure. The punctured-line result below gives finitely many such closures. Above each, there are only finitely many divisorial components. Singularities contribute at most finitely many more divisors at the supplied level. There is also a bound on the number of points in each fiber of the resulting finite family, uniform in the parameter. See the [application to fixed parts](TERNARY.md#which-atypical-members-descend).
+
+This leaves isolated points and members contained in coordinate fibers untreated. The more specific criteria below are for punctured lines.
 
 ## Hypotheses and the two outstanding point problems
 
@@ -143,7 +151,7 @@ Pair detection gives the assertion for finite lists.
 
 ## Relation to earlier work
 
-These are direct formal proofs in a special setting of geometric Zilber–Pink. [Baldi, Klingler and Ullmo, Theorem 3.1 and Remark 3.2](https://arxiv.org/pdf/2107.08838#page=6) give an alternative for components of the closure of the positive-period atypical locus. Their [Definition 3.24 and Corollary 3.25](https://arxiv.org/pdf/2107.08838#page=10) concern finite surjective self-correspondences. [Baldi and Urbanik, Theorem 7.1 and Lemma 7.5](https://arxiv.org/pdf/2406.16628#page=38) give a general description by finitely many families for monodromically atypical weakly special subvarieties. This library counts individual dominant curves for an external direct sum on two punctured lines by a differential argument. It does not formalize those general geometric theorems or assume them as axioms. For the descent results see also the [comparison with Saito–Schnell and Klingler–Otwinowska–Urbanik](ENVELOPES.md#relation-to-earlier-work).
+These are direct formal proofs in a special setting of geometric Zilber–Pink. [Baldi, Klingler and Ullmo, Theorem 3.1 and Remark 3.2](https://arxiv.org/pdf/2107.08838#page=6) give an alternative for components of the closure of the positive-period atypical locus. Their [Definition 3.24 and Corollary 3.25](https://arxiv.org/pdf/2107.08838#page=10) concern finite surjective self-correspondences. [Baldi and Urbanik, Theorem 7.1 and Lemma 7.5](https://arxiv.org/pdf/2406.16628#page=38) give a general description by finitely many families for monodromically atypical weakly special subvarieties. This library counts individual dominant curves for an external direct sum on two punctured lines by a differential argument and transfers the result to two smooth curves. It does not formalize those general geometric theorems or assume them as axioms. For the descent results see also the [comparison with Saito–Schnell and Klingler–Otwinowska–Urbanik](ENVELOPES.md#relation-to-earlier-work).
 
 [Inspect the types and logical axioms](../THEOREM.md#inspect-the-actual-types).
 

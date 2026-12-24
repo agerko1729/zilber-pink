@@ -11,10 +11,146 @@ import ZilberPink.LegendreGermPair
 ## Continuing a filtered comparison with moving punctures
 
 Rational equations are conjugated coefficientwise. Horizontal solutions
-are compared by their jets at a fixed center. Existence of a comparison
+are compared by their jets at conjugate centers. Existence of a comparison
 germ propagates on the complement of the two sets of poles, even when
 analytic continuation around a loop can change the comparison.
 -/
+
+namespace ZilberPink.Fuchsian.FilteredLine
+open Coordinates Filter DiskFlow OrbitDescent.Jet Matrix
+open scoped Topology Matrix.Norms.Frobenius
+noncomputable section
+variable {P : Finset ℂ} {r : ℕ} {x y : ℂ} {A B : Data r}
+
+def genericAct (A : Data r) (σ : ℂ ≃+* ℂ) : Data r := fun k t => (A k (σ.symm t)).map σ
+
+theorem RationalInParameter.generic_acted (ha : RationalInParameter P A) (σ : ℂ ≃+* ℂ) :
+    RationalInParameter (P.image σ) (genericAct A σ) := by
+  intro k
+  obtain ⟨n, p, h⟩ := ha k
+  refine ⟨n, fun i j => (p i j).map σ.toRingHom, fun z hz i j => ?_⟩
+  obtain ⟨u, rfl⟩ := σ.surjective z
+  have hu : u ∉ P := fun hu => hz (Finset.mem_image_of_mem _ hu)
+  have hp : σ (poles P u) = poles (P.image σ) (σ u) := by
+    rw [poles, poles, Finset.prod_image σ.injective.injOn, map_prod]
+    simp only [map_sub]
+  change σ (A k (σ.symm (σ u)) i j) = _
+  rw [σ.symm_apply_apply, h u hu, map_div₀, map_pow, hp]
+  exact congrArg (· / _) (Polynomial.eval_map_apply (p := p i j) σ.toRingHom u).symm
+
+theorem generic_not_mem_image (σ : ℂ ≃+* ℂ) (hx : x ∉ P) (he : σ x = y) : y ∉ P.image σ := by
+  rintro h
+  obtain ⟨u, hu, hu'⟩ := Finset.mem_image.mp h
+  exact hx (σ.injective (hu'.trans he.symm) ▸ hu)
+
+namespace LineJet.Flow
+open private direct_entry reverse_entry from ZilberPink.LineJetState
+variable (F : Flow A x) (G : Flow B y) (σ : ℂ ≃+* ℂ)
+
+private theorem poly_pair (p : Polynomial ℂ) :
+    RationalPair σ F.state G.state (fun t => p.eval (x+t)) (fun t => σ (p.eval (σ.symm (y+t)))) := by
+  have hv : RationalPair σ F.state G.state (fun t => x+t) (fun t => y+t) := RationalPair.coord none
+  have hp (k : ℕ) : RationalPair σ F.state G.state (fun t => (x+t)^k) (fun t => (y+t)^k) := by
+    induction k with
+    | zero => simpa only [pow_zero, map_one] using RationalPair.const (σ := σ) (x := F.state) (y := G.state) 1
+    | succ k ih => simpa only [pow_succ] using ih.mul hv
+  simp_rw [Polynomial.eval_eq_sum_range, map_sum, map_mul, map_pow, σ.apply_symm_apply]
+  exact RationalPair.sum _ _ _ fun i _ => (RationalPair.const _).mul (hp i)
+
+theorem generic_coefficient (ha : RationalInParameter P A) (hx : x ∉ P) (he : σ x = y) (k i j) :
+    RationalPair σ F.state G.state (fun t => A k (x+t) i j) (fun t => genericAct A σ k (y+t) i j) := by
+  obtain ⟨m, q, hq⟩ := ha k
+  let p := (polePolynomial P)^m
+  have hp (t) : p.eval t = poles P t ^ m := by simp only [p, Polynomial.eval_pow, eval_polePolynomial]
+  have hn : p.eval x ≠ 0 := by rw [hp]; exact pow_ne_zero _ ((poles_ne_zero _ _).mpr hx)
+  have hi := (poly_pair F G σ p).inv (by simpa only [add_zero] using hn)
+    (by simpa only [add_zero, ← he, σ.symm_apply_apply, map_ne_zero] using hn)
+  apply ((poly_pair F G σ (q i j)).mul hi).congr
+  · filter_upwards [(translate x).eventually (P.finite_toSet.isClosed.isOpen_compl.eventually_mem hx)] with t ht
+    rw [hq _ ht, hp, div_eq_mul_inv]
+  have hu := (translate y).eventually ((P.image σ).finite_toSet.isClosed.isOpen_compl.eventually_mem
+    (generic_not_mem_image σ hx he))
+  filter_upwards [hu] with t ht
+  have hv : σ.symm (y+t) ∉ P := fun hv => ht (Finset.mem_image.mpr ⟨_, hv, σ.apply_symm_apply _⟩)
+  change _ = σ (A k (σ.symm (y+t)) i j)
+  rw [hq _ hv, hp, map_div₀, div_eq_mul_inv]
+
+theorem generic_ode (G : Flow (genericAct A σ) y) (ha : RationalInParameter P A)
+    (hx : x ∉ P) (he : σ x = y) : ConjugateODE σ F.state G.state := by
+  refine ⟨F.analytic_state, G.analytic_state, ?_, ?_⟩
+  · rintro (_|⟨(_|_), i, j⟩)
+    · simpa [state] using he
+    all_goals simp only [state, direct_zero, reverse_zero, Matrix.one_apply]; split <;> simp
+  rintro (_|⟨(_|_), i, j⟩)
+  · have hd (z : ℂ) : deriv (fun t : ℂ => z+t) = fun _ => 1 :=
+      funext fun t => ((hasDerivAt_id' t).const_add z).deriv
+    simpa only [state, hd, map_one] using RationalPair.const (σ := σ) (x := F.state) (y := G.state) 1
+  · apply RationalPair.congr _ (reverse_entry F i j) (reverse_entry G i j)
+    exact (RationalPair.sum Finset.univ _ _ fun k _ => RationalPair.mul (RationalPair.coord (some (false, i, k)))
+      (F.generic_coefficient G σ ha hx he none k j)).neg
+  apply RationalPair.congr _ (direct_entry F i j) (direct_entry G i j)
+  exact RationalPair.sum Finset.univ _ _ fun k _ => (F.generic_coefficient G σ ha hx he none i k).mul
+    (RationalPair.coord (some (true, k, j)))
+
+variable {F G σ}
+private theorem generic_transfer {f g h k : ℂ → ℂ} (H : ConjugateODE σ F.state G.state)
+    (a : RationalPair σ F.state G.state f g) (b : RationalPair σ F.state G.state h k)
+    (e : f =ᶠ[𝓝 0] h) : g =ᶠ[𝓝 0] k := by
+  have c := a.add b.neg
+  have h₀ : (fun t => f t + -h t) =ᶠ[𝓝 0] (fun _ => 0) := e.mono fun _ hh => by simp only [hh, add_neg_cancel]
+  have ht : analyticOrderAt (fun t => g t + -k t) 0 = ⊤ := by
+    by_contra hn
+    obtain ⟨n, hn⟩ := ENat.exists_nat_gt hn
+    apply hn.not_ge ((natCast_le_analyticOrderAt_iff_iteratedDeriv_eq_zero (c.analytic H).2).mpr ?_)
+    intro i _
+    rw [← c.iterated H i, h₀.iteratedDeriv_eq i]
+    simp
+  exact (analyticOrderAt_eq_top.mp ht).mono fun _ hv => sub_eq_zero.mp (by simpa only [sub_eq_add_neg] using hv)
+
+theorem Flat.generic_acted (hf : F.Flat) (σ : ℂ ≃+* ℂ) (G : Flow (genericAct A σ) y)
+    (ha : RationalInParameter P A) (hx : x ∉ P) (he : σ x = y) : G.Flat := by
+  let R := RationalPair σ F.state G.state
+  let D := genericAct A σ
+  let V (u v : ℂ → Coordinates.Vec r) := ∀ i, R (fun t => u t i) (fun t => v t i)
+  have mv {M N : ℂ → Mat r} {u v : ℂ → Coordinates.Vec r}
+      (hm : ∀ i j, R (fun t => M t i j) (fun t => N t i j)) (h : V u v) :
+      V (fun t => (M t).mulVec (u t)) (fun t => (N t).mulVec (v t)) :=
+    fun i => RationalPair.sum Finset.univ _ _ fun j _ => RationalPair.mul (hm i j) (h j)
+  have br {b c : ℂ → ℂ} {u v w z : ℂ → Coordinates.Vec r}
+      (h : ∀ k i j, R (fun t => A (some k) (b t) i j) (fun t => D (some k) (c t) i j))
+      (p : V u v) (q : V w z) :
+      V (fun t => bracket A (b t) (u t) (w t)) (fun t => bracket D (c t) (v t) (z t)) := by
+    intro i
+    simp only [bracket, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
+    exact RationalPair.sum Finset.univ _ _ fun k _ => RationalPair.mul (p k) (mv (h k) q i)
+  let e := (1 : Mat r).col
+  have hv (j) : V (fun _ => e j) (fun _ => e j) := by
+    intro i
+    have h : σ (e j i) = e j i := by simp only [e, col_apply, one_apply]; split <;> simp
+    simpa only [R, h] using RationalPair.const (σ := σ) (x := F.state) (y := G.state) (e j i)
+  have hc (k i j) : R (fun _ => A (some k) x i j) (fun _ => D (some k) y i j) := by
+    change R _ (fun _ => σ (A (some k) (σ.symm y) i j))
+    rw [← he, σ.symm_apply_apply]
+    exact RationalPair.const _
+  have hd (i j) : R (fun t => F.direct t i j) (fun t => G.direct t i j) := RationalPair.coord (some (true, i, j))
+  have ht (j k i) : ∀ᶠ t in 𝓝 0,
+      (G.direct t).mulVec (bracket D y (e j) (e k)) i =
+        bracket D (y+t) ((G.direct t).mulVec (e j)) ((G.direct t).mulVec (e k)) i := by
+    have hl := mv hd (br (b := fun _ => x) (c := fun _ => y) hc (hv j) (hv k)) i
+    have hr := br (b := fun t => x+t) (c := fun t => y+t) (fun l => F.generic_coefficient G σ ha hx he (some l))
+      (mv hd (hv j)) (mv hd (hv k)) i
+    apply generic_transfer (F.generic_ode σ G ha hx he) hl hr
+    exact ((translate x).eventually hf).mono fun _ hh => congrFun (hh (e j) (e k)) i
+  apply untranslate
+  filter_upwards [eventually_all.mpr fun j => eventually_all.mpr fun k => eventually_all.mpr (ht j k)] with t hh
+  exact bracketMap_of_cols (Q := 1) (by simp) fun j k => funext (hh j k)
+
+end LineJet.Flow
+
+end
+end ZilberPink.Fuchsian.FilteredLine
+
+/-! ## Continuation and arithmetic specializations -/
 
 namespace ZilberPink.Fuchsian.FilteredLine
 open Coordinates Filter DiskFlow Metric OrbitDescent.Jet Matrix
@@ -24,16 +160,8 @@ noncomputable section
 variable {P Q : Finset ℂ} {r : ℕ} {x y : ℂ} {a : Fin r → ℤ} {A B : Data r}
 
 theorem RationalInParameter.acted (ha : RationalInParameter P A) (σ : ArithmeticAut) :
-    RationalInParameter (P.image σ) (act A σ) := by
-  intro k
-  obtain ⟨n, p, h⟩ := ha k
-  refine ⟨n, fun i j => (p i j).map σ.toRingHom, fun z hz i j => ?_⟩
-  obtain ⟨u, rfl⟩ := σ.surjective z
-  have hu : u ∉ P := fun hu => hz (Finset.mem_image_of_mem _ hu)
-  rw [act, conjugate_apply]
-  change σ (A k u i j) = _
-  rw [h u hu, map_div₀, map_pow, Infinitesimal.move_scalar]
-  exact congrArg (· / _) (Polynomial.eval_map_apply (p := p i j) σ.toRingHom u).symm
+    RationalInParameter (P.image σ) (act A σ) :=
+  ha.generic_acted σ.toRingEquiv
 
 theorem germ_exists_of_germ (ha : RationalInParameter P A) (hb : RationalInParameter Q B)
     (hx : x ∉ P ∪ Q) (hy : y ∉ P ∪ Q) (h : ∃ M, Germ a A B x M) :
@@ -61,108 +189,30 @@ theorem germ_exists_of_germ (ha : RationalInParameter P A) (hb : RationalInParam
     exact propext ⟨he w t hw h₀, he t w h₀ hw⟩
   exact (hh.apply_eq_of_preconnectedSpace ⟨x, hx⟩ ⟨y, hy⟩).mp h
 
-theorem not_mem_image (σ : ArithmeticAut) (hx : x ∉ P) (hq : IsAlgebraic ℚ x) : x ∉ P.image σ := by
-  rw [← σ.fix hq]
-  rintro h
-  obtain ⟨u, hu, he⟩ := Finset.mem_image.mp h
-  exact hx (σ.injective he ▸ hu)
+theorem not_mem_image (σ : ArithmeticAut) (hx : x ∉ P) (hq : IsAlgebraic ℚ x) : x ∉ P.image σ :=
+  generic_not_mem_image σ.toRingEquiv hx (σ.fix hq)
 
 namespace LineJet.Flow
 variable (F : Flow A x) (G : Flow B x)
 
 theorem moving_coefficient (ha : RationalInParameter P A) (hz : IsAlgebraic ℚ x)
     (hx : x ∉ P) (σ : ArithmeticAut) (k i j) :
-    F.Pair G σ (fun t => A k (x+t) i j) (fun t => act A σ k (x+t) i j) := by
-  obtain ⟨m, q, hq⟩ := ha k
-  let p := (polePolynomial P)^m
-  have hp (t) : p.eval t = poles P t ^ m := by simp only [p, Polynomial.eval_pow, eval_polePolynomial]
-  have hn (t) (ht : t ∉ P) : p.eval t ≠ 0 := by rw [hp]; exact pow_ne_zero _ ((poles_ne_zero _ _).mpr ht)
-  have hi := RationalPair.inv (F.poly G σ p) (by simpa only [add_zero] using hn x hx)
-    (by simpa only [add_zero, map_ne_zero] using hn _ (show σ.symm x ∉ P by rwa [ArithmeticAut.fix σ.symm hz]))
-  have ho := (translate x).eventually (P.finite_toSet.isClosed.isOpen_compl.eventually_mem hx)
-  apply (RationalPair.mul (F.poly G σ (q i j)) hi).congr
-  · filter_upwards [ho] with t ht
-    rw [hq _ ht, hp, div_eq_mul_inv]
-  have hu := (translate x).eventually ((P.image σ).finite_toSet.isClosed.isOpen_compl.eventually_mem
-    (not_mem_image σ hx hz))
-  filter_upwards [hu] with t ht
-  have hv : σ.symm (x+t) ∉ P := fun hv => ht (Finset.mem_image.mpr ⟨_, hv, σ.apply_symm_apply _⟩)
-  change _ = σ (A k (σ.symm (x+t)) i j)
-  rw [hq _ hv, hp, map_div₀, div_eq_mul_inv]
+    F.Pair G σ (fun t => A k (x+t) i j) (fun t => act A σ k (x+t) i j) :=
+  F.generic_coefficient G σ.toRingEquiv ha hx (σ.fix hz) k i j
 
 variable (σ : ArithmeticAut)
 
-private theorem direct_entry (i j) :
-    (fun t => (A none (x+t) * F.direct t) i j) =ᶠ[𝓝 0] deriv (fun t => F.state t (some (true, i, j))) := by
-  filter_upwards [F.direct_eq] with t ht
-  exact ((LogDegree.entry i j).hasFDerivAt.comp_hasDerivAt t ht.2).deriv.symm
-
-private theorem reverse_entry (i j) :
-    (fun t => -(F.reverse t * A none (x+t)) i j) =ᶠ[𝓝 0] deriv (fun t => F.state t (some (false, i, j))) := by
-  filter_upwards [F.reverse_eq] with t ht
-  exact ((LogDegree.entry i j).hasFDerivAt.comp_hasDerivAt t ht).deriv.symm
-
 theorem moving_ode (G : Flow (act A σ) x) (ha : RationalInParameter P A)
-    (hx : x ∉ P) (hq : IsAlgebraic ℚ x) : ConjugateODE σ.toRingEquiv F.state G.state := by
-  refine ⟨F.analytic_state, G.analytic_state, ?_, ?_⟩
-  · rintro (_|⟨(_|_), i, j⟩)
-    · simpa [state] using σ.fix hq
-    all_goals simp only [state, direct_zero, reverse_zero, Matrix.one_apply]; split <;> simp
-  rintro (_|⟨(_|_), i, j⟩)
-  · have he : deriv (fun t : ℂ => x+t) = fun _ => 1 :=
-      funext fun t => ((hasDerivAt_id' t).const_add x).deriv
-    change F.Pair G σ (deriv (fun t => x+t)) (deriv (fun t => x+t))
-    rw [he]
-    simpa only [map_one, Pair] using RationalPair.const (σ := σ.toRingEquiv) (x := F.state) (y := G.state) 1
-  · apply RationalPair.congr _ (F.reverse_entry i j) (G.reverse_entry i j)
-    exact (RationalPair.sum Finset.univ _ _ fun k _ => RationalPair.mul (F.reverse_pair G σ i k)
-      (F.moving_coefficient G ha hq hx σ none k j)).neg
-  apply RationalPair.congr _ (F.direct_entry i j) (G.direct_entry i j)
-  exact RationalPair.sum Finset.univ _ _ fun k _ => RationalPair.mul (F.moving_coefficient G ha hq hx σ none i k)
-    (F.direct_pair G σ k j)
+    (hx : x ∉ P) (hq : IsAlgebraic ℚ x) : ConjugateODE σ.toRingEquiv F.state G.state :=
+  F.generic_ode σ.toRingEquiv G ha hx (σ.fix hq)
+
 variable {F G σ}
-
-private def VPair (F : Flow A x) (G : Flow B x) (σ : ArithmeticAut) (u v : ℂ → Coordinates.Vec r) :=
-  ∀ i, F.Pair G σ (fun t => u t i) (fun t => v t i)
-
-private theorem pair_mulVec {C D : ℂ → Mat r} {u v : ℂ → Coordinates.Vec r}
-    (h : ∀ i j, F.Pair G σ (fun t => C t i j) (fun t => D t i j)) (k : VPair F G σ u v) :
-    VPair F G σ (fun t => (C t).mulVec (u t)) (fun t => (D t).mulVec (v t)) :=
-  fun i => RationalPair.sum Finset.univ _ _ fun j _ => RationalPair.mul (h i j) (k j)
-
-private theorem pair_bracket {z : ℂ → ℂ} {u v w y : ℂ → Coordinates.Vec r}
-    (h : ∀ k i j, F.Pair G σ (fun t => A (some k) (z t) i j) (fun t => B (some k) (z t) i j))
-    (p : VPair F G σ u v) (q : VPair F G σ w y) :
-    VPair F G σ (fun t => bracket A (z t) (u t) (w t)) (fun t => bracket B (z t) (v t) (y t)) := by
-  intro i
-  simp only [bracket, Finset.sum_apply, Pi.smul_apply, smul_eq_mul]
-  exact RationalPair.sum Finset.univ _ _ fun k _ => RationalPair.mul (p k) (pair_mulVec (h k) q i)
 
 theorem Flat.moving_acted (hf : F.Flat) (σ : ArithmeticAut) (G : Flow (act A σ) x)
     (ha : RationalInParameter P A) (hx : x ∉ P) (hq : IsAlgebraic ℚ x) :
-    G.Flat := by
-  let e := (1 : Mat r).col
-  have he (j) : VPair F G σ (fun _ => e j) (fun _ => e j) := by
-    intro i
-    have h : σ (e j i) = e j i := by simp only [e, col_apply, one_apply]; split <;> simp
-    have hp : F.Pair G σ (fun _ => e j i) (fun _ => σ (e j i)) := RationalPair.const _
-    rwa [h] at hp
-  have hc (k i j) : F.Pair G σ (fun _ => A (some k) x i j) (fun _ => act A σ (some k) x i j) := by
-    change F.Pair G σ _ (fun _ => σ (A (some k) (σ.symm x) i j))
-    rw [ArithmeticAut.fix σ.symm hq]
-    exact RationalPair.const _
-  have hd := F.direct_pair G σ
-  have ht (j k i) : ∀ᶠ t in 𝓝 0,
-      (G.direct t).mulVec (bracket (act A σ) x (e j) (e k)) i =
-        bracket (act A σ) (x+t) ((G.direct t).mulVec (e j)) ((G.direct t).mulVec (e k)) i := by
-    have hl := pair_mulVec hd (pair_bracket (z := fun _ => x) hc (he j) (he k)) i
-    have hr := pair_bracket (z := fun t => x+t) (fun l => F.moving_coefficient G ha hq hx σ (some l))
-      (pair_mulVec hd (he j)) (pair_mulVec hd (he k)) i
-    apply transfer (F.moving_ode σ G ha hx hq) hl hr
-    exact ((translate x).eventually hf).mono fun _ hh => congrFun (hh (e j) (e k)) i
-  apply untranslate
-  filter_upwards [eventually_all.mpr fun j => eventually_all.mpr fun k => eventually_all.mpr (ht j k)] with t hh
-  exact bracketMap_of_cols (Q := 1) (by simp) fun j k => funext (hh j k)
+    G.Flat :=
+  hf.generic_acted σ.toRingEquiv G ha hx (σ.fix hq)
+
 end LineJet.Flow
 end
 end ZilberPink.Fuchsian.FilteredLine
@@ -190,10 +240,22 @@ theorem mul_det (h : C.det ≠ 0) (k : D.det ≠ 0) : (C * D).det ≠ 0 := by
 theorem inv_det (h : C.det ≠ 0) : C⁻¹.det ≠ 0 :=
   (C.isUnit_nonsing_inv_det (isUnit_iff_ne_zero.mpr h)).ne_zero
 
-theorem map_det (h : C.det ≠ 0) : (C.map σ).det ≠ 0 := OrbitDescent.map_det_ne_zero σ h
+namespace Generic
+variable {σ : ℂ ≃+* ℂ}
+
+theorem map_det (h : C.det ≠ 0) : (C.map σ).det ≠ 0 := by
+  change (σ.toRingHom.mapMatrix C).det ≠ 0
+  rw [← RingHom.map_det]
+  exact (map_ne_zero σ).mpr h
 
 theorem upper_map (h : upper a C) : upper a (C.map σ) :=
   fun i j hij => by change σ (C i j) = 0; rw [h i j hij, map_zero]
+
+end Generic
+
+theorem map_det (h : C.det ≠ 0) : (C.map σ).det ≠ 0 := Generic.map_det (σ := σ.toRingEquiv) h
+
+theorem upper_map (h : upper a C) : upper a (C.map σ) := Generic.upper_map (σ := σ.toRingEquiv) h
 
 theorem step_mul (a : Fin r → ℤ) (C D : Mat r) (p : ℤ) :
     step a (C * D) p = C.mulVec '' step a D p := columnSpace_mul ..
@@ -244,22 +306,28 @@ theorem encodes_coordinates (F : Flow A x) (hc : C.det ≠ 0) (h : upper a C) :
   rw [step_mul, he, ← step_mul, show (F.direct t * C) * H t = C from
     mul_nonsing_inv_cancel_left _ _ (isUnit_iff_ne_zero.mpr hL), (step_eq_iff hc).mpr h p]
 
+namespace Generic
+variable {σ : ℂ ≃+* ℂ} {y : ℂ}
+
+private def Entries {I : Type} (σ : ℂ ≃+* ℂ) (u v : ℂ → I → ℂ) (U W : ℂ → Mat r) : Prop :=
+  ∀ i j, RationalPair σ u v (fun t => U t i j) (fun t => W t i j)
+
 section
 variable {I : Type} {u v : ℂ → I → ℂ} {U W Z T : ℂ → Mat r}
 
-private theorem pair_mul (h : RationalEntries σ u v U W) (k : RationalEntries σ u v Z T) :
-    RationalEntries σ u v (fun t => U t * Z t) (fun t => W t * T t) :=
+private theorem pair_mul (h : Entries σ u v U W) (k : Entries σ u v Z T) :
+    Entries σ u v (fun t => U t * Z t) (fun t => W t * T t) :=
   fun i j => RationalPair.sum Finset.univ _ _ fun l _ => (h i l).mul (k l j)
 
-private theorem pair_inv (h : RationalEntries σ u v U W) (hl : (U 0).det ≠ 0) (hr : (W 0).det ≠ 0) :
-    RationalEntries σ u v (fun t => (U t)⁻¹) (fun t => (W t)⁻¹) := by
+private theorem pair_inv (h : Entries σ u v U W) (hl : (U 0).det ≠ 0) (hr : (W 0).det ≠ 0) :
+    Entries σ u v (fun t => (U t)⁻¹) (fun t => (W t)⁻¹) := by
   let X : Matrix (Fin r) (Fin r) (MvPolynomial (Fin r × Fin r) ℚ) := fun i j => MvPolynomial.X (i, j)
   let e := fun L : Mat r => (MvPolynomial.aeval (R := ℚ) (fun i : Fin r × Fin r => L i.1 i.2)).toRingHom
   have he L : (e L).mapMatrix X = L := by ext i j; exact MvPolynomial.aeval_X _ _
   have hp (p : MvPolynomial (Fin r × Fin r) ℚ) :
-      RationalPair σ.toRingEquiv u v (fun t => e (U t) p) (fun t => e (W t) p) := by
+      RationalPair σ u v (fun t => e (U t) p) (fun t => e (W t) p) := by
     induction p using MvPolynomial.induction_on with
-    | C c => simpa [e] using RationalPair.const (σ := σ.toRingEquiv) (x := u) (y := v) (c : ℂ)
+    | C c => simpa [e] using RationalPair.const (σ := σ) (x := u) (y := v) (c : ℂ)
     | add p q ih ik => simpa only [map_add] using ih.add ik
     | mul_X p i ih => simpa [e] using ih.mul (h i.1 i.2)
   have hf L : e L X.det = L.det := by rw [RingHom.map_det, he]
@@ -267,42 +335,52 @@ private theorem pair_inv (h : RationalEntries σ u v U W) (hl : (U 0).det ≠ 0)
   have hh := hp X.det
   simp only [hf] at hh
   intro i j
-  have hj : RationalPair σ.toRingEquiv u v (fun t => (U t).adjugate i j) (fun t => (W t).adjugate i j) := by
+  have hj : RationalPair σ u v (fun t => (U t).adjugate i j) (fun t => (W t).adjugate i j) := by
     simp_rw [← hg]
     exact hp _
   simpa only [Matrix.inv_def, Ring.inverse_eq_inv, Matrix.smul_apply, smul_eq_mul] using (hh.inv hl hr).mul hj
 
-private theorem pair_slice (h : RationalEntries σ u v U W) (hl : U 0 = 1) (hr : W 0 = 1) :
-    RationalEntries σ u v (fun t => LowerGauge.sliceCoordinates a 1 (U t))
+private theorem pair_slice (h : Entries σ u v U W) (hl : U 0 = 1) (hr : W 0 = 1) :
+    Entries σ u v (fun t => LowerGauge.sliceCoordinates a 1 (U t))
       (fun t => LowerGauge.sliceCoordinates a 1 (W t)) := by
   simp only [LowerGauge.sliceCoordinates, inv_one, one_mul]
   apply pair_inv _ (by simp [hl]) (by simp [hr])
   intro i j
   let L : (ℂ → Mat r) → ℂ → Mat r := fun F t k l => if a i < a l then F t k l else (1 : Mat r) k l
   have he (F) (hF : F 0 = 1) : L F 0 = 1 := by ext; simp [L, hF]
-  have hg : RationalEntries σ u v (L U) (L W) := by
+  have hg : Entries σ u v (L U) (L W) := by
     intro k l
     by_cases ha : a i < a l
     · simpa [L, ha] using h k l
     by_cases hh : k = l
-    · simpa [L, ha, hh] using RationalPair.const (σ := σ.toRingEquiv) (x := u) (y := v) 1
-    · simpa [L, ha, hh] using RationalPair.const (σ := σ.toRingEquiv) (x := u) (y := v) 0
+    · simpa [L, ha, hh] using RationalPair.const (σ := σ) (x := u) (y := v) 1
+    · simpa [L, ha, hh] using RationalPair.const (σ := σ) (x := u) (y := v) 0
   exact pair_inv hg (by simp [he U hl]) (by simp [he W hr]) i j
 
 end
 
-theorem coordinates_pair (a : Fin r → ℤ) {F : Flow A x} {G : Flow B x}
-    (h : ConjugateODE σ.toRingEquiv F.state G.state) (hc : C.det ≠ 0) (i j : Fin r) :
-    GermPair σ (fun t => coordinates a F C t i j) (fun t => coordinates a G (C.map σ) t i j) := by
-  have hm : RationalEntries σ F.state G.state (fun _ => C) (fun _ => C.map σ) :=
+/-- In any adapted bases, the flag coordinates are paired rational expressions
+in the normalized solutions. A conjugate ODE then compares every derivative. -/
+theorem coordinates_pair (a : Fin r → ℤ) (F : Flow A x) (G : Flow B y)
+    (hc : C.det ≠ 0) (i j : Fin r) :
+    RationalPair σ F.state G.state (fun t => coordinates a F C t i j)
+      (fun t => coordinates a G (C.map σ) t i j) := by
+  have hm : Entries σ F.state G.state (fun _ => C) (fun _ => C.map σ) :=
     fun k l => RationalPair.const _
-  have hn : RationalEntries σ F.state G.state F.direct G.direct := F.direct_pair G σ
+  have hn : Entries σ F.state G.state F.direct G.direct := fun k l => RationalPair.coord (some (true, k, l))
   have hd := map_det (σ := σ) hc
   have hi := pair_inv (pair_mul hn hm) (by simpa using hc) (by simpa using hd)
   have hs := pair_slice (a := a) (pair_mul hi hm)
     (by simp [nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hc)])
     (by simp [nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hd)])
-  exact (hs i j).germPair h
+  exact hs i j
+
+end Generic
+
+theorem coordinates_pair (a : Fin r → ℤ) {F : Flow A x} {G : Flow B x}
+    (h : ConjugateODE σ.toRingEquiv F.state G.state) (hc : C.det ≠ 0) (i j : Fin r) :
+    GermPair σ (fun t => coordinates a F C t i j) (fun t => coordinates a G (C.map σ) t i j) :=
+  (Generic.coordinates_pair (σ := σ.toRingEquiv) a F G hc i j).germPair h
 
 end
 end ZilberPink.Coordinates.FlagJets.Recenter
@@ -325,6 +403,41 @@ variable {r : ℕ} {σ : ArithmeticAut} {C D : Mat r} {J K : Operation r}
 
 def product (J : Operation r) (u v : Vec r) := (J u).mulVec v
 
+namespace Generic
+variable {σ : ℂ ≃+* ℂ}
+
+def actedProduct (σ : ℂ ≃+* ℂ) (J : Operation r) (u v : Vec r) :=
+  σ ∘ product J (σ.symm ∘ u) (σ.symm ∘ v)
+
+/-- The semilinear map with matrix C preserves the specified product. -/
+def Intertwines (σ : ℂ ≃+* ℂ) (J K : Operation r) (C : Mat r) : Prop :=
+  ∀ u v, C.mulVec (σ ∘ (J u).mulVec v) = (K (C.mulVec (σ ∘ u))).mulVec (C.mulVec (σ ∘ v))
+
+private theorem undo (σ : ℂ ≃+* ℂ) (v : Vec r) : σ.symm ∘ (σ ∘ v) = v :=
+  funext fun i => σ.symm_apply_apply (v i)
+
+theorem intertwines_iff : Intertwines σ J K C ↔ BracketMap C (actedProduct σ J) (product K) := by
+  constructor
+  · intro h u v
+    have he (w : Vec r) : σ ∘ (σ.symm ∘ w) = w := undo σ.symm w
+    simpa only [actedProduct,product,he] using h (σ.symm ∘ u) (σ.symm ∘ v)
+  intro h u v
+  simpa only [actedProduct,product,undo] using h (σ ∘ u) (σ ∘ v)
+
+theorem map_mul_mat (σ : ℂ ≃+* ℂ) (C D : Mat r) : (C * D).map σ = C.map σ * D.map σ :=
+  map_mul σ.toRingHom.mapMatrix C D
+
+private theorem bracket_acted (A : FilteredLine.Data r) (σ : ℂ ≃+* ℂ) (z : ℂ) (u v : Vec r) :
+    bracket (genericAct A σ) (σ z) (σ ∘ u) (σ ∘ v) = σ ∘ bracket A z u v := by
+  have he (k) : genericAct A σ (some k) (σ z) = (A (some k) z).map σ := by
+    change (A (some k) (σ.symm (σ z))).map σ = _
+    rw [σ.symm_apply_apply]
+  funext k
+  simp only [bracket,he,Function.comp_apply,Finset.sum_apply,Pi.smul_apply,smul_eq_mul,
+    Matrix.mulVec,Matrix.map_apply,dotProduct,map_sum,map_mul]
+
+end Generic
+
 def actedProduct (σ : ArithmeticAut) (J : Operation r) (u v : Vec r) :=
   σ ∘ product J (σ.symm ∘ u) (σ.symm ∘ v)
 
@@ -332,17 +445,11 @@ def actedProduct (σ : ArithmeticAut) (J : Operation r) (u v : Vec r) :=
 def Intertwines (σ : ArithmeticAut) (J K : Operation r) (C : Mat r) : Prop :=
   ∀ u v, C.mulVec (σ ∘ (J u).mulVec v) = (K (C.mulVec (σ ∘ u))).mulVec (C.mulVec (σ ∘ v))
 
-theorem intertwines_iff : Intertwines σ J K C ↔ BracketMap C (actedProduct σ J) (product K) := by
-  have h (v : Vec r) : σ ∘ (σ.symm ∘ v) = v := funext fun i => σ.apply_symm_apply (v i)
-  have k (v : Vec r) : σ.symm ∘ (σ ∘ v) = v := funext fun i => σ.symm_apply_apply (v i)
-  constructor
-  · intro he u v
-    simpa only [actedProduct, product, h] using he (σ.symm ∘ u) (σ.symm ∘ v)
-  intro he u v
-  simpa only [actedProduct, product, k] using he (σ ∘ u) (σ ∘ v)
+theorem intertwines_iff : Intertwines σ J K C ↔ BracketMap C (actedProduct σ J) (product K) :=
+  Generic.intertwines_iff (σ := σ.toRingEquiv)
 
 theorem map_mul_mat (σ : ArithmeticAut) (C D : Mat r) : (C * D).map σ = C.map σ * D.map σ :=
-  map_mul σ.toRingHom.mapMatrix C D
+  Generic.map_mul_mat σ.toRingEquiv C D
 
 variable {X : Type} [TopologicalSpace X] {n : ℕ} {M : ProjectiveModel X n} {P : Finset ℂ} {f : ℂ → X}
   {V : Variation M r} {hf : Curve M P f} {x : ℂ}
@@ -395,21 +502,27 @@ theorem native_product (hJ : J.Flat V) (hx : x ∉ P) :
   change L.mulVec (product J u v) = bracket (F.operationData J) t (L.mulVec u) (L.mulVec v)
   simp only [bracket, he, ← J.transformed_sum, hd, product]
 
-theorem acted_product (σ : ArithmeticAut) (hJ : J.Flat V) (hx : x ∉ P) (hq : IsAlgebraic ℚ x) :
-    BracketMap ((F.C (f x) x).map σ) (actedProduct σ J) (bracket (act (F.operationData J) σ) x) := by
+namespace Generic
+variable {y : ℂ}
+
+theorem acted_product (σ : ℂ ≃+* ℂ) (hJ : J.Flat V) (hx : x ∉ P) (hq : σ x = y) :
+    BracketMap ((F.C (f x) x).map σ) (actedProduct σ J) (bracket (genericAct (F.operationData J) σ) y) := by
   let L := F.C (f x) x
   have he (w : Vec r) : (L.map σ).mulVec (σ ∘ w) = σ ∘ L.mulVec w :=
     funext fun i => (σ.toRingHom.map_mulVec L w i).symm
-  have hb := (native_product F J hJ hx).self_of_nhds
-  have hs : Function.Surjective (fun w : Vec r => σ ∘ w) := fun w =>
-    ⟨σ.symm ∘ w, funext fun i => σ.apply_symm_apply (w i)⟩
-  have hi (v : Vec r) : σ.symm ∘ (σ ∘ v) = v := funext fun i => σ.symm_apply_apply (v i)
+  have hs : Function.Surjective (fun w : Vec r => σ ∘ w) := fun w => ⟨σ.symm ∘ w,undo σ.symm w⟩
   intro u v
-  obtain ⟨u, rfl⟩ := hs u
-  obtain ⟨v, rfl⟩ := hs v
-  have hh := bracket_acted (A := F.operationData J) σ x (L.mulVec u) (L.mulVec v)
-  rw [σ.fix hq] at hh
-  rw [actedProduct, hi, hi, he, he, he, hh, hb]
+  obtain ⟨u,rfl⟩ := hs u
+  obtain ⟨v,rfl⟩ := hs v
+  have ht := bracket_acted (F.operationData J) σ x (L.mulVec u) (L.mulVec v)
+  rw [hq] at ht
+  rw [actedProduct,undo,undo,he,he,he,ht,(native_product F J hJ hx).self_of_nhds]
+
+end Generic
+
+theorem acted_product (σ : ArithmeticAut) (hJ : J.Flat V) (hx : x ∉ P) (hq : IsAlgebraic ℚ x) :
+    BracketMap ((F.C (f x) x).map σ) (actedProduct σ J) (bracket (act (F.operationData J) σ) x) :=
+  Generic.acted_product F J σ.toRingEquiv hJ hx (σ.fix hq)
 
 theorem native_flat (hJ : J.Flat V) (hx : x ∉ P) (U : Flow (F.operationData J) x) : U.Flat := by
   have hm := native_product F J hJ hx

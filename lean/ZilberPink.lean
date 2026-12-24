@@ -1,6 +1,6 @@
+import ZilberPink.TernaryDescent.PeriodOne
+import ZilberPink.TernaryDescent.Isotropic
 import ZilberPink.FilteredLie.Boundary
-import ZilberPink.FilteredLie.Arithmetic
-import ZilberPink.FilteredLie.Gluing
 import ZilberPink.Isolation.Projections
 import ZilberPink.PlaneCurves.Products
 import ZilberPink.Monodromy.Rigidity

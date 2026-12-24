@@ -22,6 +22,8 @@ From `lean/`, use `lake build` with a module name from this table. The umbrella 
 
 | Result | Module |
 | --- | --- |
+| [Fields of definition and nonarithmetic atypical members](docs/TERNARY.md) | [`ZilberPink.TernaryDescent.PeriodOne`](ZilberPink/TernaryDescent/PeriodOne.lean) · [Open estimate](ZilberPink/TernaryDescent/ThreePoints.lean) · [Proved case](ZilberPink/TernaryDescent/Isotropic.lean) |
+| [Dominant correspondences of smooth curves](docs/CORRESPONDENCES.md) | [`ZilberPink.Correspondences.Curves`](ZilberPink/Correspondences/Curves.lean) |
 | [Descent on a finite Zariski cover](docs/SECTIONS.md#from-one-germ-to-a-finite-zariski-cover) | [`ZilberPink.FilteredLie.Gluing`](ZilberPink/FilteredLie/Gluing.lean) · [Comparison on fibers](ZilberPink/FilteredLie/Presentation.lean) · [Regularity on arcs](ZilberPink/FilteredLie/Boundary.lean) · [Betti rationality test](docs/SECTIONS.md#what-is-needed-in-the-betti-marking) |
 | [Local filtered Lie connection and arithmetic transitions](docs/SECTIONS.md#local-filtered-lie-connections) | [`ZilberPink.Recenter.Descent`](ZilberPink/Recenter/Descent.lean) |
 | [Monodromy bounds and the neat obstruction](docs/MONODROMY.md#consecutive-hodge-indices) | [`ZilberPink.Monodromy.Width`](ZilberPink/Monodromy/Width.lean) · [Quadratic criterion](ZilberPink/Monodromy/Quadratic.lean) |

@@ -1,6 +1,6 @@
 import ZilberPink.FilteredLie.Boundary
-import ZilberPink.FilteredLie.Arithmetic
-import ZilberPink.FilteredLie.Gluing
+import ZilberPink.TernaryDescent.PeriodOne
+import ZilberPink.TernaryDescent.Isotropic
 import ZilberPink.Isolation.Projections
 import ZilberPink.PlaneCurves.Products
 import ZilberPink.Monodromy.Rigidity
@@ -499,3 +499,111 @@ end
 #check ZilberPink.ConjugateCount.finite_represented_polynomial_height
 #check ZilberPink.ConjugateCount.finite_elliptic_polynomial_height_complex
 #print axioms ZilberPink.ConjugateCount.finite_elliptic_polynomial_height_complex
+
+-- Exact transport for the moving adjoint. Neither monodromy nor the
+-- field comparison is required to preserve the individual ideals.
+#print ZilberPink.Fuchsian.SpinSquare.Dimension.TernaryIdeals
+#print ZilberPink.Coordinates.Descent.ZariskiPresentation.RationalTransport
+#check ZilberPink.Coordinates.Descent.zariski_rational_of_ternary
+#check ZilberPink.Coordinates.Descent.ternary_of_small_factors
+#check ZilberPink.Coordinates.Descent.ZariskiPresentation.RationalTransport.equalities
+#check ZilberPink.Coordinates.Descent.ZariskiPresentation.RationalTransport.number_field
+#check ZilberPink.Coordinates.Descent.legendre_rational_transport_at_loss
+#print axioms ZilberPink.Coordinates.Descent.zariski_rational_of_ternary
+
+-- How many conjugates are needed in the counting argument?
+#print ZilberPink.Coordinates.Variation.favorableTuples
+#check ZilberPink.Coordinates.Variation.finite_favorable_orbits
+#check ZilberPink.Coordinates.Descent.ternary_curve_criterion
+#print axioms ZilberPink.Coordinates.Descent.ternary_curve_criterion
+
+-- The period rank comparison holds without rational transport.
+-- The numerical test also needs rational transport. It omits the
+-- singularity branch of the conjecture.
+#check ZilberPink.Coordinates.Descent.ZariskiPresentation.period_action
+#check ZilberPink.Coordinates.Descent.RationalJetComparisons.numerical_action
+#check ZilberPink.Coordinates.Descent.RationalJetComparisons.optima_action
+#check ZilberPink.Coordinates.Descent.ZariskiPresentation.RationalTransport.complex_optima
+#check ZilberPink.Coordinates.Descent.RationalJetComparisons.complex_inputs
+
+-- Complex inputs can require a field of positive transcendence degree.
+#print ZilberPink.ConjugateCount.relativeDegree
+#print ZilberPink.Coordinates.Variation.smallConjugates
+#check ZilberPink.Coordinates.Variation.finite_relative_orbits
+#check ZilberPink.Coordinates.Variation.LossConjugates.finiteOptima_iff_relative
+
+-- The absolute algebraicity theorem on an arithmetic curve uses
+-- full generic orbit dimension from monodromy.
+#print ZilberPink.Coordinates.Variation.OrbitFromMonodromy
+#check ZilberPink.Coordinates.Variation.ternary_curve_reduction
+#check ZilberPink.Coordinates.Variation.algebraicPoint_of_ternary_drop
+#check ZilberPink.Coordinates.Variation.ternary_criterion_on_curve
+#print axioms ZilberPink.Coordinates.Descent.ZariskiPresentation.RationalTransport.complex_optima
+#print axioms ZilberPink.Coordinates.Variation.algebraicPoint_of_ternary_drop
+
+-- On a complex principal open, finitely many parameters suffice.
+-- They need not be algebraic. A choice of comparison can depend
+-- on both the point and the field automorphism.
+#print ZilberPink.Coordinates.Descent.RationalJetComparisons
+#check ZilberPink.Coordinates.Descent.finite_parameters_jets
+#check ZilberPink.Coordinates.Descent.ternary_jet_comparisons
+#check ZilberPink.Coordinates.Descent.RationalJetComparisons.equalities
+#check ZilberPink.Coordinates.Descent.RationalJetComparisons.complex_optima
+#print axioms ZilberPink.Coordinates.Descent.ternary_jet_comparisons
+
+-- Arbitrary fixed parts on complex curves. The line tests can
+-- overestimate the original losses. The cost bound remains open.
+#check ZilberPink.Coordinates.Variation.complex_curve_reduction
+#check ZilberPink.Coordinates.Descent.frozen_criterion
+#check ZilberPink.Coordinates.Variation.ternary_curve_field
+#check ZilberPink.Coordinates.Variation.complex_ternary_criterion
+#check ZilberPink.Coordinates.BKU.finiteOptima_iff_atypical_curve
+#print axioms ZilberPink.Coordinates.Variation.ternary_curve_field
+#print axioms ZilberPink.Coordinates.Variation.complex_ternary_criterion
+#check ZilberPink.Legendre.Reciprocal.exists_ternary_nonalgebraic_loss
+
+-- Arbitrary same-weight systems on two smooth complex curves.
+#check ZilberPink.Coordinates.Variation.coupledCurves_finite
+#check ZilberPink.Coordinates.BKU.dominatingBoth_finite
+#print axioms ZilberPink.Coordinates.BKU.dominatingBoth_finite
+
+-- Fields of definition. The common parameters may be transcendental.
+#print ZilberPink.Coordinates.SpinProduct.HasTernaryIdeals
+#print ZilberPink.Coordinates.Variation.CommonField
+#check ZilberPink.Coordinates.ModelObj.CountableConjugates.equations
+#check ZilberPink.Coordinates.SpinProduct.HasTernaryIdeals.common_field
+#check ZilberPink.Coordinates.Variation.CommonField.optima
+#check ZilberPink.Coordinates.SpinProduct.HasTernaryIdeals.arithmetic
+#check ZilberPink.Coordinates.SpinProduct.HasTernaryIdeals.power_arithmetic
+#print axioms ZilberPink.Coordinates.SpinProduct.HasTernaryIdeals.common_field
+
+-- On a higher-dimensional base the theorem counts subvarieties.
+#check ZilberPink.Coordinates.Variation.SquareSites.uniform_frozen
+#check ZilberPink.Coordinates.Variation.MonodromySplit.special_descent_zero
+#check ZilberPink.Coordinates.BKU.finite_ternary_transcendental
+#check ZilberPink.Coordinates.BKU.finite_nonarithmetic_period_one
+#print axioms ZilberPink.Coordinates.BKU.finite_nonarithmetic_period_one
+
+-- Conditional reductions. The bounds remain open.
+#print ZilberPink.Coordinates.BKU.TernaryConjecture
+#print ZilberPink.Coordinates.Variation.IsolatedFieldBound
+#check ZilberPink.Coordinates.BKU.ternaryConjecture_iff_field_bound
+#print ZilberPink.Coordinates.RankOneProducts.FrozenTernaryAt
+#print ZilberPink.Coordinates.RankOneProducts.TernaryProperAt
+#print ZilberPink.Coordinates.RankOneProducts.StableTernaryProper
+#check ZilberPink.Coordinates.RankOneProducts.frozenTernaryTest_iff_proper
+#print ZilberPink.Coordinates.SpinProduct.ThreePointBound
+#check ZilberPink.Coordinates.SpinProduct.threePointBound_iff_period_one
+#print axioms ZilberPink.Coordinates.SpinProduct.threePointBound_iff_period_one
+#check ZilberPink.Coordinates.SpinProduct.threePointBound_iff_proper
+#print axioms ZilberPink.Coordinates.SpinProduct.threePointBound_iff_proper
+
+-- On the thrice-punctured sphere the estimate holds when the
+-- ternary ideals are loop-invariant and rationally isotropic.
+#check ZilberPink.Coordinates.SquaredLine.monodromy
+#check ZilberPink.Fuchsian.SpinSquare.split_lattice_of_squares
+#check ZilberPink.Fuchsian.SpinSquare.Dimension.thrice_isotropic_list
+#check ZilberPink.Coordinates.SpinProduct.threePointBound_isotropic
+#check ZilberPink.Coordinates.BKU.thrice_isotropic
+#print axioms ZilberPink.Coordinates.SpinProduct.threePointBound_isotropic
+#print axioms ZilberPink.Coordinates.BKU.thrice_isotropic

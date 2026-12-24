@@ -168,6 +168,8 @@ This result does not construct compatible boundary lattices on a compactificatio
 
 ### What is needed in the Betti marking
 
+For the moving adjoint with individually rational three-dimensional monodromy ideals, [Lean proves the rationality test](TERNARY.md#how-the-fields-are-obtained) on principal affine opens. The denominator bound in the integral marking remains open in general.
+
 Let $R_x$ be the complexified Lie algebra of the point Mumford–Tate group of $U$. Write $E=E_{\sigma,x}$ and $y=\sigma x$. Since $R_x$ is rational, its semilinear image is $S=ER_xE^{-1}$. Let $P_x$ be the rational orthogonal projector onto $R_x$ in the endomorphism space. The transported projector is
 $$
 P'=\operatorname{Ad}(E)\,P_x\,\operatorname{Ad}(E)^{-1}.

@@ -25,57 +25,6 @@ noncomputable section
 variable {r : ℕ} {σ : ArithmeticAut} {A B : FilteredLine.Data r} {x : ℂ}
     {P Q : Finset ℂ} {a : Fin r → ℤ} {C D : Mat r} {F G : ℂ → Mat r}
 
-private theorem jets_iff_upper (U : Flow A x) (W : Flow (act A σ) x) (Z : Flow B x)
-    (ho : ConjugateODE σ.toRingEquiv U.state W.state) (hc : C.det ≠ 0) (hd : D.det ≠ 0)
-    (hp : upper a C) (hg : ∀ i j, AnalyticAt ℂ (fun t => G t i j) 0)
-    (hf : ∀ᶠ t in 𝓝 0, Encodes a (U.direct t * C) (F t))
-    (hk : ∀ᶠ t in 𝓝 0, Encodes a (Z.direct t * D) (G t)) :
-    (∀ i j k, σ (iteratedDeriv k (fun t => F t i j) 0) = iteratedDeriv k (fun t => G t i j) 0) ↔
-      ∀ᶠ t in 𝓝 x, upper a (connect W.U Z.U (D * (C.map σ)⁻¹) t) := by
-  let T := connect W.U Z.U (D * (C.map σ)⁻¹)
-  let H := coordinates a W (C.map σ)
-  have hC := map_det (σ := σ) hc
-  have hl := encodes_coordinates W hC (upper_map hp)
-  have he : F =ᶠ[𝓝 0] coordinates a U C := by
-    filter_upwards [hf, encodes_coordinates U hc hp, U.direct_eq] with t ht hj hi
-    exact ht.unique hj (mul_det hi.1 hc)
-  have hv (i j k) : σ (iteratedDeriv k (fun t => F t i j) 0) = iteratedDeriv k (fun t => H t i j) 0 := by
-    have h : (fun t => F t i j) =ᶠ[𝓝 0] (fun t => coordinates a U C t i j) :=
-      he.mono fun _ hh => congrArg (fun R : Mat r => R i j) hh
-    rw [h.iteratedDeriv_eq k]
-    exact (coordinates_pair a ho hc i j).derivatives k
-  have ht : ∀ᶠ t in 𝓝 0, T (x+t) * (W.direct t * C.map σ) = Z.direct t * D := by
-    filter_upwards [W.direct_eq] with t hh
-    change (Z.direct t * (D * (C.map σ)⁻¹) * (W.direct t)⁻¹) * _ = _
-    simp only [mul_assoc, nonsing_inv_mul_cancel_left _ _ (isUnit_iff_ne_zero.mpr hh.1),
-      nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hC), mul_one]
-  constructor
-  · intro h
-    have hij (i j : Fin r) : ∀ᶠ t in 𝓝 0, G t i j = H t i j := by
-      have hH := (coordinates_pair a ho hc i j).right
-      have hz := DifferentialTests.germ_zero ((hg i j).sub hH) (fun k => by
-        rw [iteratedDeriv_sub (hg i j).contDiffAt hH.contDiffAt, sub_eq_zero]
-        exact (h i j k).symm.trans (hv i j k))
-      exact hz.mono fun _ ht => sub_eq_zero.mp ht
-    apply untranslate
-    filter_upwards [ht, hk, hl, W.direct_eq, eventually_all.mpr fun i => eventually_all.mpr (hij i)]
-      with t hm hn hh hw he
-    have he' : G t = H t := Matrix.ext he
-    have hd' := mul_det (mul_det hw.1 hC) hh.1
-    have hu := upper_mul hn.2.2 (upper_inverse hd' hh.2.2)
-    rw [he', ← hm, mul_assoc (T (x+t)), mul_assoc (T (x+t)),
-      mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hd'), mul_one] at hu
-    exact hu
-  intro h i j k
-  have he' : (fun t => G t i j) =ᶠ[𝓝 0] (fun t => H t i j) := by
-    filter_upwards [(translate x).eventually h, ht, hk, hl, Z.direct_eq] with t hu hm hn hh hz
-    have hv' : Encodes a (Z.direct t * D) (H t) := by
-      refine ⟨hh.1, hh.2.1, ?_⟩
-      rw [← hm, mul_assoc (T (x+t))]
-      exact upper_mul hu hh.2.2
-    rw [hn.unique hv' (mul_det hz.1 hd)]
-  rw [he'.iteratedDeriv_eq k, hv]
-
 private theorem upper_of_germ {L : Mat r} (U : Flow A x) (W : Flow B x) (h : Germ a A B x L) :
     ∀ᶠ t in 𝓝 x, upper a (connect U.U W.U L t) := by
   obtain ⟨S, T, h₀, he⟩ := h
@@ -99,47 +48,98 @@ variable {X Y : Type} [TopologicalSpace X] [TopologicalSpace Y] {m n : ℕ}
   {V : Variation M r} {V' : Variation M' r} {f : ℂ → X} {g : ℂ → Y}
   {hf : Curve M P f} {hg : Curve M' Q g} {J K : Operation r}
 
-/-- In native markings the derivative test is equivalent to a local
-horizontal isomorphism of the two filtered equations. -/
+namespace Generic
+
+variable {σ : ℂ ≃+* ℂ} {y : ℂ}
+
+private theorem jets_iff_upper (U : Flow A x) (W : Flow (genericAct A σ) y) (Z : Flow B y)
+    (ho : ConjugateODE σ U.state W.state) (hc : C.det ≠ 0) (hd : D.det ≠ 0)
+    (hp : upper a C) (hg : ∀ i j, AnalyticAt ℂ (fun t => G t i j) 0)
+    (hf : ∀ᶠ t in 𝓝 0, Encodes a (U.direct t * C) (F t))
+    (hk : ∀ᶠ t in 𝓝 0, Encodes a (Z.direct t * D) (G t)) :
+    (∀ i j k, σ (iteratedDeriv k (fun t => F t i j) 0) = iteratedDeriv k (fun t => G t i j) 0) ↔
+      ∀ᶠ t in 𝓝 y, upper a (connect W.U Z.U (D * (C.map σ)⁻¹) t) := by
+  let T := connect W.U Z.U (D * (C.map σ)⁻¹)
+  let H := coordinates a W (C.map σ)
+  have hC := map_det (σ := σ) hc
+  have hl := encodes_coordinates W hC (upper_map hp)
+  have he : F =ᶠ[𝓝 0] coordinates a U C := by
+    filter_upwards [hf, encodes_coordinates U hc hp, U.direct_eq] with t ht hj hi
+    exact ht.unique hj (mul_det hi.1 hc)
+  have hv (i j k) : σ (iteratedDeriv k (fun t => F t i j) 0) = iteratedDeriv k (fun t => H t i j) 0 := by
+    have h : (fun t => F t i j) =ᶠ[𝓝 0] (fun t => coordinates a U C t i j) :=
+      he.mono fun _ hh => congrArg (fun R : Mat r => R i j) hh
+    rw [h.iteratedDeriv_eq k]
+    exact (coordinates_pair (σ := σ) a U W hc i j).iterated ho k
+  have ht : ∀ᶠ t in 𝓝 0, T (y+t) * (W.direct t * C.map σ) = Z.direct t * D := by
+    filter_upwards [W.direct_eq] with t hh
+    change (Z.direct t * (D * (C.map σ)⁻¹) * (W.direct t)⁻¹) * _ = _
+    simp only [mul_assoc, nonsing_inv_mul_cancel_left _ _ (isUnit_iff_ne_zero.mpr hh.1),
+      nonsing_inv_mul _ (isUnit_iff_ne_zero.mpr hC), mul_one]
+  constructor
+  · intro h
+    have hij (i j : Fin r) : ∀ᶠ t in 𝓝 0, G t i j = H t i j := by
+      have hH := ((coordinates_pair (σ := σ) a U W hc i j).analytic ho).2
+      have hz := DifferentialTests.germ_zero ((hg i j).sub hH) (fun k => by
+        rw [iteratedDeriv_sub (hg i j).contDiffAt hH.contDiffAt, sub_eq_zero]
+        exact (h i j k).symm.trans (hv i j k))
+      exact hz.mono fun _ ht => sub_eq_zero.mp ht
+    apply untranslate
+    filter_upwards [ht, hk, hl, W.direct_eq, eventually_all.mpr fun i => eventually_all.mpr (hij i)]
+      with t hm hn hh hw he
+    have he' : G t = H t := Matrix.ext he
+    have hd' := mul_det (mul_det hw.1 hC) hh.1
+    have hu := upper_mul hn.2.2 (upper_inverse hd' hh.2.2)
+    rw [he', ← hm, mul_assoc (T (y+t)), mul_assoc (T (y+t)),
+      mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr hd'), mul_one] at hu
+    exact hu
+  intro h i j k
+  have he' : (fun t => G t i j) =ᶠ[𝓝 0] (fun t => H t i j) := by
+    filter_upwards [(translate y).eventually h, ht, hk, hl, Z.direct_eq] with t hu hm hn hh hz
+    have hv' : Encodes a (Z.direct t * D) (H t) := by
+      refine ⟨hh.1, hh.2.1, ?_⟩
+      rw [← hm, mul_assoc (T (y+t))]
+      exact upper_mul hu hh.2.2
+    rw [hn.unique hv' (mul_det hz.1 hd)]
+  rw [he'.iteratedDeriv_eq k, hv]
+
+/-- At conjugate centers, comparison of all flag jets in adapted
+bases is equivalent to a local horizontal filtered isomorphism of
+the conjugated equation with the target equation. -/
 theorem chart_germ (H : Global V hf) (H' : Global V' hg)
     (ha : H.Adapted) (hb : H'.Adapted) (he : V'.label = V.label)
-    (hj : J.Flat V) (hk : K.Flat V') (hx : x ∉ P) (hy : x ∉ Q) (hq : IsAlgebraic ℚ x)
+    (hj : J.Flat V) (hk : K.Flat V') (hx : x ∉ P) (hy : y ∉ Q) (hq : σ x = y)
     (hu : Chart V (f x) (fun t => f (x+t)) C F)
-    (hv : Chart V' (g x) (fun t => g (x+t)) D G)
+    (hv : Chart V' (g y) (fun t => g (y+t)) D G)
     (ht : Intertwines σ J K (D * (C.map σ)⁻¹)) :
     (∀ i j k, σ (iteratedDeriv k (fun t => F t i j) 0) = iteratedDeriv k (fun t => G t i j) 0) ↔
-      Germ V.label (act (H.operationData J) σ) (H'.operationData K) x
-        ((H'.C (g x) x * D) * ((H.C (f x) x * C).map σ)⁻¹) := by
-  let L := H.C (f x) x
-  let T := H'.C (g x) x
-  have hL : L.det ≠ 0 := H.C_det ⟨hx, V.covers _⟩
-  have hT : T.det ≠ 0 := H'.C_det ⟨hy, V'.covers _⟩
+      Germ V.label (genericAct (H.operationData J) σ) (H'.operationData K) y
+        ((H'.C (g y) y * D) * ((H.C (f x) x * C).map σ)⁻¹) := by
+  have hL := H.C_det ⟨hx, V.covers _⟩
   have hd := mul_det hL hu.basis
-  have hd' := mul_det hT hv.basis
+  have hd' := mul_det (H'.C_det ⟨hy, V'.covers _⟩) hv.basis
   have hA := regular_data H J hj
-  have hB := regular_data H' K hk
+  have hW := hA.generic_acted σ
+  have hy' := generic_not_mem_image σ hx hq
   obtain ⟨U⟩ := exists_flow hA hx
-  obtain ⟨W⟩ := exists_flow (hA.acted σ) (not_mem_image σ hx hq)
-  obtain ⟨Z⟩ := exists_flow hB hy
-  have hp : upper V.label (L * C) :=
-    (adapted_iff H ha ⟨hx, V.covers _⟩ hu.basis).mp fun p => by simpa only [add_zero] using hu.at_zero p
+  obtain ⟨W⟩ := exists_flow hW hy'
+  obtain ⟨Z⟩ := exists_flow (regular_data H' K hk) hy
+  have hp := (adapted_iff H ha ⟨hx, V.covers _⟩ hu.basis).mp fun p => by simpa only [add_zero] using hu.at_zero p
   have hw := chart_encodes H' K hb hy Z hv
   rw [he] at hw
-  rw [jets_iff_upper U W Z (U.moving_ode σ W hA hx hq) hd hd' hp hv.analytic
-    (chart_encodes H J ha hx U hu) hw]
+  rw [jets_iff_upper U W Z (U.generic_ode σ W hA hx hq)
+    hd hd' hp hv.analytic (chart_encodes H J ha hx U hu) hw]
   refine ⟨fun hh => ?_, upper_of_germ W Z⟩
-  have h₁ := (native_flat H J hj hx U).moving_acted σ W hA hx hq
-  have h₂ := native_flat H' K hk hy Z
-  refine Flow.germ h₁ h₂ (mul_det hd' (inv_det (map_det hd))) ?_ hh
+  have h₁ := (native_flat H J hj hx U).generic_acted σ W hA hx hq
+  refine Flow.germ h₁ (native_flat H' K hk hy Z) (mul_det hd' (inv_det (map_det hd))) ?_ hh
   have hl := (acted_product H J σ hj hx hq).inv (map_det hL)
   have hr := (native_product H' K hk hy).self_of_nhds
-  have hm := (hr.mul (intertwines_iff.mp ht)).mul hl
-  simpa only [map_mul_mat, Matrix.mul_inv_rev, mul_assoc] using hm
+  simpa only [map_mul_mat, Matrix.mul_inv_rev, mul_assoc] using (hr.mul (intertwines_iff.mp ht)).mul hl
 
 /-- A comparison between two normalized flag germs at zero implies
 a comparison at one. The two curves and sets of punctures may differ.
 The concluding change of marking works for every adapted basis. -/
-theorem continue_operation (σ : ArithmeticAut) (hf : Curve M P f) (hg : Curve M' Q g)
+theorem continue_operation (σ : ℂ ≃+* ℂ) (hf : Curve M P f) (hg : Curve M' Q g)
     (h₀ : 0 ∉ P) (h₀' : 0 ∉ Q) (h₁ : 1 ∉ P) (h₁' : 1 ∉ Q)
     (he : V'.label = V.label) (hj : J.Flat V) (hk : K.Flat V')
     (hu : Chart V (f 0) f C F) (hv : Chart V' (g 0) g D G)
@@ -154,14 +154,14 @@ theorem continue_operation (σ : ArithmeticAut) (hf : Curve M P f) (hg : Curve M
             ∀ i j k, σ (iteratedDeriv k (fun t => U t i j) 0) = iteratedDeriv k (fun t => W t i j) 0 := by
   obtain ⟨H, ha, _⟩ := exists_bounded_frame V hf
   obtain ⟨H', hb, _⟩ := exists_bounded_frame V' hg
-  have hq₀ : IsAlgebraic ℚ (0:ℂ) := isAlgebraic_zero
-  have hq₁ : IsAlgebraic ℚ (1:ℂ) := isAlgebraic_one
+  have hq₀ : σ 0 = 0 := map_zero σ
+  have hq₁ : σ 1 = 1 := map_one σ
   have hi := (chart_germ H H' ha hb he hj hk h₀ h₀' hq₀
     (hu.congr (.of_forall fun t => by simp only [zero_add]))
     (hv.congr (.of_forall fun t => by simp only [zero_add])) ht).mp h
-  have hp₀ : 0 ∉ P.image σ ∪ Q := by simp only [Finset.mem_union, not_or]; exact ⟨not_mem_image σ h₀ hq₀, h₀'⟩
-  have hp₁ : 1 ∉ P.image σ ∪ Q := by simp only [Finset.mem_union, not_or]; exact ⟨not_mem_image σ h₁ hq₁, h₁'⟩
-  obtain ⟨A, hA⟩ := germ_exists_of_germ ((regular_data H J hj).acted σ) (regular_data H' K hk) hp₀ hp₁ ⟨_, hi⟩
+  have hp₀ : 0 ∉ P.image σ ∪ Q := by simp only [Finset.mem_union, not_or]; exact ⟨generic_not_mem_image σ h₀ hq₀, h₀'⟩
+  have hp₁ : 1 ∉ P.image σ ∪ Q := by simp only [Finset.mem_union, not_or]; exact ⟨generic_not_mem_image σ h₁ hq₁, h₁'⟩
+  obtain ⟨A, hA⟩ := germ_exists_of_germ ((regular_data H J hj).generic_acted σ) (regular_data H' K hk) hp₀ hp₁ ⟨_, hi⟩
   obtain ⟨ha', hau, hab⟩ := central_of_germ hA
   let L := H.C (f 1) 1
   let T := H'.C (g 1) 1
@@ -187,6 +187,36 @@ theorem continue_operation (σ : ArithmeticAut) (hf : Curve M P f) (hg : Curve M
   change Germ _ _ _ _ ((T * B') * ((L * B).map σ)⁻¹)
   rw [hw, mul_assoc, mul_nonsing_inv _ (isUnit_iff_ne_zero.mpr (map_det (mul_det hL hB))), mul_one]
   exact hA
+
+end Generic
+
+/-- In native markings the derivative test is equivalent to a local
+horizontal isomorphism of the two filtered equations. -/
+theorem chart_germ (H : Global V hf) (H' : Global V' hg)
+    (ha : H.Adapted) (hb : H'.Adapted) (he : V'.label = V.label)
+    (hj : J.Flat V) (hk : K.Flat V') (hx : x ∉ P) (hy : x ∉ Q) (hq : IsAlgebraic ℚ x)
+    (hu : Chart V (f x) (fun t => f (x+t)) C F)
+    (hv : Chart V' (g x) (fun t => g (x+t)) D G)
+    (ht : Intertwines σ J K (D * (C.map σ)⁻¹)) :
+    (∀ i j k, σ (iteratedDeriv k (fun t => F t i j) 0) = iteratedDeriv k (fun t => G t i j) 0) ↔
+      Germ V.label (act (H.operationData J) σ) (H'.operationData K) x
+        ((H'.C (g x) x * D) * ((H.C (f x) x * C).map σ)⁻¹) :=
+  Generic.chart_germ (σ := σ.toRingEquiv) H H' ha hb he hj hk hx hy (σ.fix hq) hu hv ht
+
+theorem continue_operation (σ : ArithmeticAut) (hf : Curve M P f) (hg : Curve M' Q g)
+    (h₀ : 0 ∉ P) (h₀' : 0 ∉ Q) (h₁ : 1 ∉ P) (h₁' : 1 ∉ Q)
+    (he : V'.label = V.label) (hj : J.Flat V) (hk : K.Flat V')
+    (hu : Chart V (f 0) f C F) (hv : Chart V' (g 0) g D G)
+    (ht : Intertwines σ J K (D * (C.map σ)⁻¹))
+    (h : ∀ i j k, σ (iteratedDeriv k (fun t => F t i j) 0) = iteratedDeriv k (fun t => G t i j) 0) :
+    ∃ E : Mat r, E.det ≠ 0 ∧ Intertwines σ J K E ∧
+      ∀ B : Mat r, B.det ≠ 0 → (∀ p, step V.label B p = step V.label (V.H (f 1) (f 1)) p) →
+        let B' := E * B.map σ
+        B'.det ≠ 0 ∧ (∀ p, step V'.label B' p = step V'.label (V'.H (g 1) (g 1)) p) ∧
+          ∀ {U W : ℂ → Mat r}, Chart V (f 1) (fun t => f (1+t)) B U →
+            Chart V' (g 1) (fun t => g (1+t)) B' W →
+            ∀ i j k, σ (iteratedDeriv k (fun t => U t i j) 0) = iteratedDeriv k (fun t => W t i j) 0 :=
+  Generic.continue_operation σ.toRingEquiv hf hg h₀ h₀' h₁ h₁' he hj hk hu hv ht h
 
 end
 end ZilberPink.Coordinates.FlagJets.Recenter
@@ -217,16 +247,19 @@ private theorem onLines_le (h : Normalized V x C F) (hb : p.totalDegree ≤ b) :
   exact inChart_of_curve V hf hz (hp.trans hb) (x := x) (by simpa using V.covers x) h.basis
     (by simp [h.zero]) (ht.eventually h.flags)
 
-/-- A comparison of directional Taylor jets in every adapted basis. -/
+namespace Generic
+
+/-- Corresponding jets in every adapted basis. The automorphism
+need only fix the parameters specified in each application. -/
 def Matches (V : Variation (model p) r) (x : part p) (W : Variation (model q) r) (z : part q)
-    (σ : ArithmeticAut) (E : Mat r) : Prop :=
+    (σ : ℂ ≃+* ℂ) (E : Mat r) : Prop :=
   ∀ (B : Mat r) (U : Vec d → Mat r), Normalized V x B U →
     ∃ T, Normalized W z (E * B.map σ) T ∧
       ∀ v i j k, σ (rayJet U v i j k) = rayJet T (σ ∘ v) i j k
 
 /-- Compare at x, z first. Only the relative displacements are required
 to match. Flat bilinear operations can be carried along as well. -/
-theorem move (σ : ArithmeticAut) (hl : W.label = V.label)
+theorem move (σ : ℂ ≃+* ℂ) (hl : W.label = V.label)
     (hf : Normalized V x C F) (hg : Normalized W z D G)
     (hj : ∀ v i j k, σ (rayJet F v i j k) = rayJet G (σ ∘ v) i j k)
     {J K : Operation r} (ha : J.Flat V) (hb : K.Flat W)
@@ -247,7 +280,7 @@ theorem move (σ : ArithmeticAut) (hl : W.label = V.label)
     (zero_ordinary x y N) (zero_ordinary z w N) (one_ordinary x y N) (one_ordinary z w N) hl ha hb hu hv h₀
     (fun i j k => by
       rw [hw]
-      exact start_jet (σ := σ.toRingEquiv) N i j (hf.analytic i j) (hg.analytic i j)
+      exact start_jet (σ := σ) N i j (hf.analytic i j) (hg.analytic i j)
         (fun v l => hj v i j l) _ k)
   simp only [joinPoints_one] at h
   obtain ⟨E, hE, he, hs⟩ := h
@@ -259,14 +292,14 @@ theorem move (σ : ArithmeticAut) (hl : W.label = V.label)
   have hm := hc (end_chart x y N hU) (end_chart z w N hT)
   have hB : OnLines V.label b T := hl ▸ onLines_le hT (le_max_right ..)
   refine ⟨T, hT, fun v i j k => hN.map_of_arc (onLines_le hU (le_max_left ..)) hB
-    σ.toRingEquiv.toRingHom i j ?_ v k⟩
+    σ.toRingHom i j ?_ v k⟩
   intro a hA
   rw [← end_jet x y N hU i j hA, ← end_jet z w N hT i j hA]
   exact hm i j a
 
 /-- One finite sample at the original pair of centers suffices for
 all endpoint and jet comparisons, in arbitrary rank. -/
-theorem move_of_arc (σ : ArithmeticAut) (hl : W.label = V.label)
+theorem move_of_arc (σ : ℂ ≃+* ℂ) (hl : W.label = V.label)
     (hN : Determines V.label (max p.totalDegree q.totalDegree) N)
     (hf : Normalized V x C F) (hg : Normalized W z D G)
     (hj : ∀ i j k, k ≤ length d N → σ (arcJet N F i j k) = arcJet N G i j k)
@@ -277,7 +310,33 @@ theorem move_of_arc (σ : ArithmeticAut) (hl : W.label = V.label)
   have hB := onLines_le hg (le_max_right p.totalDegree q.totalDegree)
   rw [hl] at hB
   exact fun v i j k => hN.map_of_arc (onLines_le hf (le_max_left ..)) hB
-    σ.toRingEquiv.toRingHom i j (hj i j) v k
+    σ.toRingHom i j (hj i j) v k
+end Generic
+
+/-- A comparison of directional Taylor jets in every adapted basis. -/
+def Matches (V : Variation (model p) r) (x : part p) (W : Variation (model q) r) (z : part q)
+    (σ : ArithmeticAut) (E : Mat r) : Prop :=
+  ∀ (B : Mat r) (U : Vec d → Mat r), Normalized V x B U →
+    ∃ T, Normalized W z (E * B.map σ) T ∧
+      ∀ v i j k, σ (rayJet U v i j k) = rayJet T (σ ∘ v) i j k
+
+theorem move (σ : ArithmeticAut) (hl : W.label = V.label)
+    (hf : Normalized V x C F) (hg : Normalized W z D G)
+    (hj : ∀ v i j k, σ (rayJet F v i j k) = rayJet G (σ ∘ v) i j k)
+    {J K : Operation r} (ha : J.Flat V) (hb : K.Flat W)
+    (h₀ : Intertwines σ J K (D * (C.map σ)⁻¹))
+    (hw : difference z w = σ ∘ difference x y) :
+    ∃ E : Mat r, E.det ≠ 0 ∧ Intertwines σ J K E ∧ Matches V y W w σ E :=
+  Generic.move σ.toRingEquiv hl hf hg hj ha hb h₀ hw
+
+theorem move_of_arc (σ : ArithmeticAut) (hl : W.label = V.label)
+    (hN : Determines V.label (max p.totalDegree q.totalDegree) N)
+    (hf : Normalized V x C F) (hg : Normalized W z D G)
+    (hj : ∀ i j k, k ≤ length d N → σ (arcJet N F i j k) = arcJet N G i j k)
+    {J K : Operation r} (ha : J.Flat V) (hb : K.Flat W)
+    (h₀ : Intertwines σ J K (D * (C.map σ)⁻¹)) (hw : difference z w = σ ∘ difference x y) :
+    ∃ E : Mat r, E.det ≠ 0 ∧ Intertwines σ J K E ∧ Matches V y W w σ E :=
+  Generic.move_of_arc σ.toRingEquiv hl hN hf hg hj ha hb h₀ hw
 
 /-- Every pair of arithmetically conjugate points admits a comparison.
 The definition does not demand a rational map on the flat lattice. -/

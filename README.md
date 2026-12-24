@@ -6,25 +6,21 @@
 
 ## Lean formalization
 
-**The general conjecture is open in this repository.** Lean proves an [equivalence](lean/ZilberPink/Isolation/Theorem.lean) between the [proper-map conjecture](lean/ZilberPink/BKUStatement.lean) and a uniform bound at isolated exceptional points. For each fixed list of moving factors and each eligible input, one denominator bound must work at every such point. The [pair of factors and the rational projector witnessing the drop](lean/docs/ISOLATION.md#the-isolated-point-estimate) may depend on the point. We have no proof of that estimate in general.
+**The general conjecture is unproved in this repository.** Lean [reduces it](lean/ZilberPink/Isolation/Theorem.lean) to a uniform denominator bound at isolated exceptional points. For each list of moving factors and each eligible input, a single bound must work at every such point. The [pair of factors and rational projector](lean/docs/ISOLATION.md#the-isolated-point-estimate) witnessing a loss can depend on the point. This estimate remains open.
 
-[Status of the theorem](lean/THEOREM.md) · [Proofs by topic](lean/docs/README.md) · [Inspect the Lean statements](lean/CheckBKU.lean) · [Build and audit](lean/README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
+[Exact statement and open problems](lean/THEOREM.md) · [Proofs by topic](lean/docs/README.md) · [Inspect types and axioms](lean/CheckBKU.lean) · [Build and audit](lean/README.md#run-the-checks) · [GitHub checks](https://github.com/agerko1729/zilber-pink/actions/workflows/lean.yml)
 
 ### What Lean proves
 
 | Result | Scope |
 | --- | --- |
-| [Reduction to isolated points](lean/docs/ISOLATION.md) | Smaller lists suffice at each Hodge level. [Period bounds on projections](lean/docs/ISOLATION.md#projections-of-maximal-drops) give finiteness cases in period dimension two. For a fixed variation, finitely many sections represent all special subvarieties by distinct points of the same orbit dimension and intrinsic height. |
-| [Finiteness in moving orbit dimension at most two](lean/docs/DENOMINATORS.md#moving-orbit-dimension-at-most-two) | The proper-map conclusion holds for rational ternary moving ideals with rational null vectors and total Lie dimension at most six. The fixed contribution is unrestricted. |
-| [Finiteness on curves](lean/docs/RATIONAL-CURVES.md) | Elliptic sums on punctured lines and [curves in a product of three Legendre parameter lines with one suitable boundary point](lean/docs/DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product). The [variation theorem](lean/docs/DENOMINATORS.md#variations-on-higher-dimensional-bases) allows bases of any dimension when the elliptic comparison has period dimension at most one and passes the projection tests. |
-| [Arithmetic bound](lean/docs/DENOMINATORS.md) | For split ternary systems the generic Lie projector denominator grows at most polynomially in the cost of defining an arithmetic input. Under stronger monodromy hypotheses one may use the arithmetic envelope of a complex input. |
-| [Descent of the filtered Lie connection](lean/docs/SECTIONS.md#from-one-germ-to-a-finite-zariski-cover) | For the moving adjoint on a principal affine open with zero flat ideal, one arithmetic filtered Lie frame at one center gives a finite Zariski cover with arithmetic transitions. Existence holds, for example, for finite same-weight sums of rank-two variations over an algebraic principal open. [Every meromorphic arc has regular-singular pullback](lean/docs/SECTIONS.md#regular-singularity-along-meromorphic-arcs). |
+| [Atypical correspondences](lean/docs/CORRESPONDENCES.md) | For the external sum of two same-weight systems on smooth complex curves, only finitely many atypical subvarieties dominate both curves. |
+| [Fields of definition](lean/docs/TERNARY.md) | When each simple complex monodromy ideal is individually rational and three-dimensional, every special subvariety is defined over the algebraic closure of one finitely generated field. On an arithmetic base of period dimension at most one, only finitely many atypical members fail to descend to $\overline{\mathbb Q}$. |
+| [Finiteness on the three-punctured sphere](lean/docs/TERNARY.md#a-proved-case-on-the-three-punctured-sphere) | The proper-map conjecture holds for the rational ternary ideals above if loops preserve each ideal and its polarization has a nonzero rational null vector. No neatness or rank bound is needed. |
+| [Finiteness with elliptic comparisons](lean/docs/DENOMINATORS.md) | Cases include [elliptic sums on punctured lines](lean/docs/RATIONAL-CURVES.md), at most two rational ternary moving ideals with rational null vectors, and [modular triples with a suitable boundary point](lean/docs/DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product). |
+| [Filtered Lie connections](lean/docs/SECTIONS.md#from-one-germ-to-a-finite-zariski-cover) | For the moving adjoint on a principal affine open with zero flat ideal, finite Zariski descent from a suitable arithmetic germ and regularity along meromorphic arcs. The germ and the comparison preserving rationality of the point Lie space exist for the ternary ideals above on arithmetic principal opens. |
 
-The comparison of complex fibers still needs an [arithmetic test in the integral markings](lean/docs/SECTIONS.md#what-is-needed-in-the-betti-marking). On curves, if the test holds at the conjugates of exceptional points, finiteness reduces to a polynomial bound in the degree of the parameter tuple.
-
-See also [local monodromy and the obstruction at neat levels](lean/docs/MONODROMY.md#quadratic-peripheral-monodromy) and [divisors and pointed curves](lean/docs/SECTIONS.md).
-
-Even on a surface of period dimension two, the maximal atypical points may require a height bound beyond these results. [Finiteness below each cutoff](lean/docs/PROJECTOR-HEIGHT.md) leaves that question open.
+The actual-image results include the singularity condition and require properness at the chosen level. The [remaining point estimate on the three-punctured sphere](lean/docs/TERNARY.md#arithmetic-bases-of-period-dimension-at-most-one) is equivalent to optimal finiteness for individually rational ternary ideals, including permuted ones, on all arithmetic bases of period dimension at most one.
 
 ## Dependencies of the manuscript
 

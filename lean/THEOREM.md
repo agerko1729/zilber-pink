@@ -8,6 +8,8 @@ The [denominator estimate for split ternary fibers](docs/DENOMINATORS.md) depend
 
 The [one boundary point theorem](docs/DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product) proves finiteness for complex modular triples with a suitable limit. The two finite invariants may approach the same CM value. [The corresponding variation theorem](docs/DENOMINATORS.md#variations-on-higher-dimensional-bases) allows an arbitrary fixed part when the moving adjoint has an elliptic comparison of period dimension at most one passing a boundary or height test on each required projection.
 
+For [rational three-dimensional monodromy ideals](docs/TERNARY.md) Lean proves descent up to finitely many atypical members on arithmetic bases of period dimension at most one. Finiteness of all relative optima in this setting is equivalent to a polynomial bound for algebraic points of the three-punctured sphere. On that sphere the bound [holds for loop-invariant ideals with rational null vectors](docs/TERNARY.md#a-proved-case-on-the-three-punctured-sphere). The universal bound remains open. On products of two smooth curves an [independent theorem](docs/CORRESPONDENCES.md) counts all atypical correspondences dominant over both curves for external sums, with no restrictions on the monodromy ideals.
+
 ## The statement
 
 The source is [Baldi, Klingler and Ullmo, Definition 2.2 and Conjecture 2.5](https://arxiv.org/pdf/2107.08838#page=4), with their [proper period map convention](https://arxiv.org/pdf/2107.08838#page=3). The formal statement uses a single pure weight, a [sheaf of integral lattices](docs/SHEAVES.md), a polarization and a holomorphic horizontal filtration on a smooth irreducible complex quasi-projective [coordinate model](ZilberPink/SPModelObj.lean).
