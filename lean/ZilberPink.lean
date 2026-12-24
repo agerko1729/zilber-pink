@@ -242,6 +242,7 @@ import ZilberPink.OptimalPointHeight
 import ZilberPink.OrbitComparisonHorizontal
 import ZilberPink.PairGainAffine
 import ZilberPink.ParallelAmbient
+import ZilberPink.PeriodBounds
 import ZilberPink.PeriodClassMiss
 import ZilberPink.PeriodCodeAtypical
 import ZilberPink.PeriodFactorFlat

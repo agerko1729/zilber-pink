@@ -1,0 +1,54 @@
+# Period graphs and isolated orbit drops
+
+[Proofs by topic](README.md) · [Target conjecture](../THEOREM.md) · [Check the statements and axioms](../CheckBKU.lean)
+
+## The dimension inequality
+
+Let $V$ be a polarizable integral variation of pure Hodge structure on a smooth irreducible complex quasi-projective base $B$. Let $g$ be an immersed holomorphic germ with $e$ parameters on $B$. Let $W$ be its Zariski closure. In a flat marking, take the graph of the Hodge flag along $g$, and let $Z$ be its Zariski closure in the product of $B$ with a coordinate chart for the flag. Then [`period_graph`](../ZilberPink/PeriodBounds/Periods.lean) gives
+
+$$\dim Z \;\ge\; e + m(W).$$
+
+Here $m(W)$ is the dimension of the complex monodromy Lie algebra on a smooth dense piece of $W$ modulo its intersection with the flag stabilizer. It is independent of the piece and the point used to compute it. The [graph coordinates](../ZilberPink/PeriodBounds/Graphs.lean) are lower block unitriangular in the frame at the center. They are uniquely determined by the flag. The center may be singular on $W$. For a nonconstant one-parameter germ, `period_arc` allows ramification at the center.
+
+The more general `lift_bound` starts with an immersed germ $k$ in a second smooth base $C$ and a regular map $f:C\to B$. Suppose a regular invertible matrix on $C$ represents the marked flag along $k$. Then the same inequality holds with $Z$ the closure of $k$ and $W$ the closure of $f\circ k$. The projection need not be immersive. The statements use the library's [coordinate models](../ZilberPink/SPModelObj.lean) and [variation atlases](../ZilberPink/Hodge.lean).
+
+This is a local dimension formulation of [Bakker–Tsimerman's Hodge Ax–Schanuel theorem, Theorem 1.1](https://arxiv.org/pdf/1712.05088#page=2). The files do not include the global conclusion about weak Mumford–Tate subvarieties for arbitrary analytic intersection components, or the [comparison-torsor theorem, Theorem 1.3](https://arxiv.org/pdf/2208.05182#page=4).
+
+## How the proof works
+
+1. [Encode the flag](../ZilberPink/PeriodBounds/FlagLine.lean) by the Plücker line of matrices carrying the standard filtration into it. The infinitesimal stabilizer of this line pulls back to the flag parabolic. The [local span](../ZilberPink/PeriodBounds/PeriodSpan.lean) of the lines is flat and has constant dimension $s>0$.
+2. Form a [Wronskian](../ZilberPink/PeriodBounds/Wronskian.lean) of $s$ derivative columns with least total order among choices independent somewhere. One column has order zero. If the generator is multiplied by $c$, the determinant $\Delta$ scales by $c^s$. Correcting differentiation by $-d\Delta/(s\Delta)$ makes the connection independent of $c$. Solutions are normalized using a logarithm locally at each center. Compare [Etesse, Theorem 1.4.1](https://arxiv.org/pdf/2108.02993#page=14) on generalized Wronskians and [Bakker–Pila–Tsimerman, Theorem 3.9](https://arxiv.org/pdf/2410.01248#page=9) on recovering period fields from derivatives.
+3. [Thicken](../ZilberPink/PeriodBounds/Thickening.lean) a meromorphic disk transversely under a finite coordinate projection. After a power substitution the untwisted flag has a holomorphic representative. At each punctured parameter the comparison is constant in the transverse directions. A [fixed linear projection](../ZilberPink/PeriodBounds/DiskEstimate.lean) works near the puncture unless the determinant vanishes along the disk. The disk tests give a [system with regular complex coefficients](../ZilberPink/PeriodBounds/Frame.lean) on a smooth dense open piece of any closed irreducible input.
+4. [Lift by the inverse solution](../ZilberPink/PeriodBounds/FlagEquation.lean). On the algebraic locus of the lift, a maximal differential image contains all the others. This uses the idea of [Blázquez-Sanz, Casale, Freitag and Nagloo, Lemmas 3.9–3.10](https://arxiv.org/pdf/2102.03384#page=13). [Local transport and perfectness](../ZilberPink/PeriodBounds/Monodromy.lean) put the **induced action** of Lie monodromy in that image. Directions lost on projection preserve the distinguished line. The [rank comparison](../ZilberPink/PeriodBounds/Pfaffian.lean) therefore counts every orbit direction of the original flag.
+
+This construction uses no rationality of the span and no faithful-action hypothesis. It supplies neither a filtered algebraic frame for the original variation nor arithmetic descent of the new system.
+
+## What this gives for exceptional points
+
+Fix an irreducible closed input $Y$. Write $a(W)$ for the generic Hodge orbit dimension on $W$. A point $x\in Y$ is **optimal for source defect** if $a(W)-\dim W>a(x)$ for every positive-dimensional irreducible $W\subseteq Y$ through $x$. A [maximal drop](../ZilberPink/RelativeMaximalPoints.lean) has $a(x)<a(Y)-\dim Y$ while every such $W$ has defect at least $a(Y)-\dim Y$.
+
+* [`compact_optimal_points`](../ZilberPink/PeriodBounds/Compact.lean) gives finiteness on a compact subset of one marking for optimal points represented by one fixed algebraic family of matrices of dimension at most one. The family is the image of a regular matrix on an irreducible closed parameter space of dimension at most one. A representing idempotent acts on endomorphisms. Its fixed space must contain the Hodge grading. Adding this space to the point Lie algebra must leave the rank modulo the flag parabolic unchanged. No height cutoff or convergence hypothesis is used.
+* [`optimal_exclusion`](../ZilberPink/PeriodBounds/Exclusion.lean) uses optimality and the rank comparison at the center alone. If the center is $(x,P_0)$, there are neighborhoods $U$ of $x$ and $N$ of $P_0$ such that any $y\in U\cap Y$ carrying a Lie witness in $N$ from the fixed family equals $x$. Here a Lie witness is an idempotent whose image contains the grading and is closed under brackets. For a maximal drop, `maximal_exclusion` relaxes the center rank bound to strict inequality with $a(Y)-\dim Y$.
+* [`constant_at_optimal`](../ZilberPink/PeriodBounds/Arcs.lean) excludes a nonconstant holomorphic arc **in $Y$** through an optimal point $x$ under the following conditions. Along a sample of nonzero parameters approaching zero, Lie witnesses converge to the full point Lie projector at $x$. Eventually every pair of witness entries satisfies a nontrivial polynomial relation fixed for that pair. One analytic parameter alone does not ensure this algebraic dependence. The sampled points need not be optimal.
+* [`StripChart.projector_cover`](../ZilberPink/PeriodBounds/Strips.lean) covers the base by the images of finitely many strips. In their markings, the entries of an integral numerator for the full Lie projector are bounded by $CH^2$ with $H$ the least denominator. Here $C$ may depend on the variation and strip depths. [`optimal_strip_exclusion`](../ZilberPink/PeriodBounds/StripExclusion.lean) gives the same local exclusion in strip coordinates. It identifies the **base image**, which can have several lifts. `strip_projector` verifies the rank condition for the full point Lie projector.
+
+The [fixed-factor comparison](../ZilberPink/PeriodBounds/Moving.lean) controls the moving rank even at a singular point of $W$. In the compact proof, a sample accumulating at a point gives an analytic plot with a Zariski-dense sample in the locus of its graph. The [upper bound](../ZilberPink/PeriodBounds/Witnesses.lean) is $\dim Z\leq\dim W+1+p$. Here $p$ bounds the rank modulo the flag parabolic of the intersection of the witness space with the moving Lie algebra. Optimality gives $\dim W+1+p\leq m(W)$. A positive-dimensional immersed slice preserving the locus contradicts the graph inequality.
+
+## A fixed family of dimension two
+
+On a compact set $K$ in one marking, fix a regular matrix $A$ on a smooth model $C$ and an irreducible closed $T\subseteq C$ of dimension at most two. Write $P_x$ for the full Lie projector of $x$ in this marking and $D_x$ for its least common denominator. [`compact_surface_projectors`](../ZilberPink/PeriodBounds/Surfaces.lean) proves that for every $\varepsilon>0$ there is a constant $c$ such that for all $H\ge1$,
+
+$$\#\{x\in K\cap Y : x\text{ is optimal for source defect},\ P_x\in A(T),\ D_x\le H\}
+\;\le\; c H^\varepsilon.$$
+
+The set is finite for each $H$. The constant can depend on the variation, $Y$, the marking, $K$, $A$, $T$ and $\varepsilon$. There is no compactness assumption on $T$. In the same file, `compact_surface_samples` allows any representing idempotents in a fixed compact set of matrices. Here the height cutoff applies to the absolute values of a common nonzero denominator and all corresponding numerators. For full projectors, a norm bound on $K$ converts a denominator cutoff into this simultaneous cutoff.
+
+1. [Record the base point, projector and normalized flag together](../ZilberPink/PeriodBounds/JointGraph.lean). For a sample with projector dimension at most $q$, the upper bound on the dimension of the joint locus is $\dim W+q+p$. If the base moves, optimality gives $\dim W+p<m(W)$. Comparing with the graph inequality bounds the differential rank of the joint plot strictly below $q$.
+2. For $q=2$, [reduce to arcs](../ZilberPink/PeriodBounds/SurfaceArcs.lean). For each convergent ultrafilter of sampled pairs, either the base is eventually constant or the image of every sufficiently small parameter disk along one arc belongs to the ultrafilter. The projector entries are analytic along the arc. The arc may depend on the ultrafilter.
+3. [Count distinct base points](../ZilberPink/PeriodBounds/Counting.lean). If the projector entries on the arc satisfy pairwise polynomial relations, the dimension-one argument forces eventual constancy of the base. Otherwise two entries are algebraically independent as germs. A common denominator and two numerators determine their rational values. The [local determinant estimate](COUNTING.md) bounds the number of parameters by any prescribed positive power of the cutoff for sufficiently large height. Compactness gives finitely many pieces for each exponent. Multiple witnesses for a point do not increase the count.
+
+For a general theorem giving covers by definable blocks, see [Habegger and Pila, Theorem 7.1](https://arxiv.org/pdf/1409.0771#page=23). The Lean argument here uses a one-variable determinant estimate and a fixed algebraic family. For a one-dimensional **base**, the [whole-curve count](COUNTING.md) works without a fixed projector family.
+
+## What remains open
+
+There is no bound here on $H$, no uniform count as the algebraic family varies, and no proof that finitely many such families cover the required points. The strips can overlap and are noncompact. An orbit drop on one pair does not by itself give the rank comparison for the whole input. The [isolated discriminant estimate](ORDERS.md#the-missing-arithmetic-bound) and the general Zilber–Pink conjecture remain open in the library.

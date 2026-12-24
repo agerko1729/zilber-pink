@@ -1,5 +1,7 @@
 # Which period image does the theorem test?
 
+[Proofs by topic](README.md) · [Exact statement and open problems](../THEOREM.md)
+
 [Baldi, Klingler and Ullmo, Definition 2.2 and Conjecture 2.5](https://arxiv.org/pdf/2107.08838#page=4) include a special subvariety whenever its **entire** period image lies in the singular locus of the ambient period image. The [manuscript](../../integral-zilber-pink.pdf) uses the reduced image closure in the chosen quotient. Neither a critical point of the map nor a singularity of the source by itself is the stated test.
 
 ## The chosen arithmetic quotient

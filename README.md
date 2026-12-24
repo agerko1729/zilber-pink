@@ -14,6 +14,7 @@
 
 | Result | Scope |
 | --- | --- |
+| [Period graphs and optimal points](lean/docs/PERIOD-GRAPHS.md) | The algebraic closure of an immersed period-graph germ has dimension at least the germ dimension plus the monodromy-orbit dimension on the projected locus. On compact sets in one marking, only finitely many points optimal for source defect in a fixed input have their full Lie projectors in a fixed algebraic curve family. For a fixed surface family the count up to denominator $H$ is $O(H^\varepsilon)$ for each $\varepsilon>0$. |
 | [Finiteness at bounded discriminant](lean/docs/ORDERS.md) | In any rank, a fixed cutoff on the generic discriminant gives finiteness for special subvarieties and for optima in any fixed closed input. The union across variations of fixed rank on the same base is finite if Lie monodromy is full on their endomorphism systems. |
 | [Atypical correspondences](lean/docs/CORRESPONDENCES.md) | For the external sum of two same-weight systems on smooth complex curves, only finitely many atypical subvarieties dominate both curves. |
 | [Fields of definition](lean/docs/TERNARY.md) | When each simple complex monodromy ideal is individually rational and three-dimensional, every special subvariety is defined over the algebraic closure of one finitely generated field. On an arithmetic base of period dimension at most one, only finitely many atypical members fail to descend to $\overline{\mathbb Q}$. |

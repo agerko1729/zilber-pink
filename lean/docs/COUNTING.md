@@ -1,5 +1,7 @@
 # Counting points on a period curve
 
+[Proofs by topic](README.md) · [Exact statement and open problems](../THEOREM.md) · [Compact counts in higher-dimensional bases](PERIOD-GRAPHS.md#a-fixed-family-of-dimension-two)
+
 Fix a polarizable integral pure variation $V$ on a smooth irreducible complex quasi-projective model curve $S$. Write $a(Y)$ for the generic Hodge orbit dimension on $Y$. The loss at $x$ is $a(S)-a(\{x\})$.
 
 **On the entire curve**, for any $\varepsilon>0$ there is a constant $C(V,\varepsilon)$ such that the number of distinct points of loss at least two and height at most $H$ is at most $C(V,\varepsilon)H^\varepsilon$ for $H\ge1$. This is a subpower bound. It leaves open the possibility of infinitely many points whose heights grow sufficiently fast.

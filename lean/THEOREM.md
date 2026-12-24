@@ -60,6 +60,8 @@ The strict inequality matters. [Lean gives a counterexample](ZilberPink/BKUSharp
 
 The [arithmetic route](docs/ARITHMETIC.md) separates estimates at algebraic points from the [residual comparison](docs/JOINT.md) and the passage to complex parameters. The route closest to the manuscript takes moving realizations and finiteness on powers. These premises are unproved in general. Lean [refutes an older unrestricted hypothesis](ZilberPink/BKUPowerObstruction.lean). The [guide by topic](docs/README.md) traces the separate comparisons to the [manuscript review](../REVIEW.md).
 
+For arbitrary inputs, the [period-graph inequality](docs/PERIOD-GRAPHS.md) gives compact finiteness for optimal points represented by one fixed algebraic curve of matrices in a marking. For a fixed surface family, the compact count for full Lie projectors of denominator at most $H$ is $O(H^\varepsilon)$ for every $\varepsilon>0$. A quadratic numerator estimate on finitely many strips still depends on the unbounded denominator. These results leave the uniform estimate above open.
+
 ## Three choices of scope
 
 | Formulation | What Lean proves equivalent to it |

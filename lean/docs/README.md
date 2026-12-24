@@ -27,6 +27,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 - [The two open level assertions, horizontal codimension and the role of period fibers](LEVELS.md)
 - [Remaining finiteness tests on punctured lines at neat levels](COUNTING.md#what-remains-on-a-punctured-line)
 - [Global curve counts, arithmetic applications and a sharper test on pairs](COUNTING.md)
+- [The period-graph dimension inequality, compact counts in fixed families and projector heights](PERIOD-GRAPHS.md)
 - [Hodge endomorphism orders, trace discriminants, uniform finiteness and arithmetic descent](ORDERS.md)
 - [Projector denominators, tensor height and finiteness below a cutoff](PROJECTOR-HEIGHT.md)
 

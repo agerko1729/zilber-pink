@@ -1,3 +1,4 @@
+import ZilberPink.PeriodBounds
 import ZilberPink.HodgeHeight.Frozen
 import ZilberPink.HodgeHeight.Descent
 import ZilberPink.HodgeHeight.Volume
@@ -691,3 +692,37 @@ end
 #print axioms Legendre.ModularValuation.CenteredCubic.full_rank
 #check Legendre.ModularValuation.CenteredCubic.finite_optima
 #print axioms Legendre.ModularValuation.CenteredCubic.finite_optima
+
+section
+open HorizontalDimension
+
+#print Locus
+#print FlagLift
+#print SolutionGraph.Normalized
+#check exists_flagEquation
+#check lift_bound
+#print axioms lift_bound
+#check period_graph
+#print axioms period_graph
+#check period_arc
+#check plot_moving_loss
+#print Witness
+#check constant_at_optimal
+#check optimal_exclusion
+#check maximal_exclusion
+#check optimal_strip_exclusion
+#print axioms optimal_strip_exclusion
+#check strip_projector
+#print Represents
+#check compact_optimal_points
+#print axioms compact_optimal_points
+#check compact_maximalDropsIn
+#check lift_rank
+#check JointGraph.rank_drop
+#print BoundedRatios
+#check compact_surface_samples
+#check compact_surface_projectors
+#print axioms compact_surface_projectors
+#check Variation.StripChart.projector_cover
+#print axioms Variation.StripChart.projector_cover
+end
