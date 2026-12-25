@@ -1,13 +1,7 @@
 import ZilberPink.GeneralSections.Legendre
 import ZilberPink.GeneralSections.Finiteness
-import ZilberPink.MovingPeriods.Locus
-import ZilberPink.MovingPeriods.Criterion
 import ZilberPink.MovingPeriods.Lines
-import ZilberPink.Geometric.PeriodZero
-import ZilberPink.Geometric.Positive
-import ZilberPink.Geometric.Centralizer
 import ZilberPink.CompactCounts.Meeting
-import ZilberPink.ModularIndices.Criterion
 import ZilberPink.ModularIndices.Generic
 import ZilberPink.ModularIndices.Powers
 import ZilberPink.ModularOrbits
@@ -20,14 +14,12 @@ import ZilberPink.BoundaryMatch.Cubic
 import ZilberPink.TernaryDescent.PeriodOne
 import ZilberPink.TernaryDescent.Isotropic
 import ZilberPink.FilteredLie.Boundary
-import ZilberPink.Isolation.Projections
 import ZilberPink.PlaneCurves.Products
 import ZilberPink.Monodromy.Rigidity
 import ZilberPink.Monodromy.Quadratic
 import ZilberPink.BoundaryMatch.Example
 import ZilberPink.BoundaryMatch.Centers
 import ZilberPink.BoundaryMatch.Variations
-import ZilberPink.TernaryHeight.MovingTwo
 import ZilberPink.Isolation.Denominators
 import ZilberPink.TernaryHeight.Curves
 import ZilberPink.Slicing.Applications
@@ -145,7 +137,6 @@ import ZilberPink.CFGraph
 import ZilberPink.CFPower
 import ZilberPink.CauchyJetFixed
 import ZilberPink.CauchyJetNatural
-import ZilberPink.CauchyJetRelabel
 import ZilberPink.CharacterSlideScott
 import ZilberPink.ClassModel
 import ZilberPink.ClosedFamilyContinuityProjection
@@ -180,7 +171,6 @@ import ZilberPink.FineCostProbes
 import ZilberPink.FinitePrecisionLifts
 import ZilberPink.FirstMonodromyMarked
 import ZilberPink.Fixed
-import ZilberPink.FrameConjugatePlaces
 import ZilberPink.FreeMarkingVariation
 import ZilberPink.FrickeIdealRankSix
 import ZilberPink.FrozenPowerCriterion
@@ -338,7 +328,6 @@ import ZilberPink.YUSplitting
 import ZilberPink.YWGap
 import ZilberPink.YWMarking
 import ZilberPink.YWPrecision
-import ZilberPink.YYSwap
 import ZilberPink.ZLFiniteness
 import ZilberPink.ZTLine
 import ZilberPink.ZVLine
@@ -346,11 +335,10 @@ import ZilberPink.ZVRecenter
 import ZilberPink.ZilberPinkCertificates
 import ZilberPink.ZilberPinkGrowth
 import ZilberPink.ZilberPinkProjectors
-import ZilberPink.GlobalCounts.Weights
-import ZilberPink.GlobalCounts.Criterion
 import ZilberPink.GlobalCounts.Modular
-import ZilberPink.ModelConjugation.Criterion
-import ZilberPink.ModelConjugation.Orbits
+import ZilberPink.ArithmeticJets.Registers
+import ZilberPink.ModelConjugation.MaximalSpecial
+import ZilberPink.MovingPeriods.Frozen
 
 /-!
 # Partial formalization of the integral Zilber–Pink conjecture

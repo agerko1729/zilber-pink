@@ -12,21 +12,18 @@ open RiemannCover FrameTaylor ArithmeticFrame
 open scoped Matrix.Norms.L2Operator
 variable {P : Finset ℂ} {K : Set ℂ}
 
-/-- Uniform logarithmic growth even for distant continuations. The
-slope depends only on the compact set of parameters and the punctures.
-The intercept can depend on the arithmetic frame. -/
-theorem uniform_log_growth (hK : IsCompact K) (hP : K ⊆ PathCover.punctured P) :
-    ∃ C : ℝ, 0 ≤ C ∧
-      ∀ (n : ℕ) (M : Model P n) [ConnectedSpace M.Ω] (G : Type) [Group G] [Finite G]
-        (D : Deck M G) (h : M.IsArithmetic) (A : Frame D h),
-      ∃ E : ℝ, 0 ≤ E ∧ ∀ (I : Type) [Fintype I] [DecidableEq I] (ρ : G →* Equiv.Perm I)
-        (s t : List (Step M I)), (∀ a ∈ s, a.centers K) → (∀ a ∈ t, a.centers K) →
-        ∀ k, s.length ≤ k → t.length ≤ k → ∀ d l,
-        let U := gate (product A ρ d l s) (product A ρ d l t)
-        let L := Real.log 8 + 3*(k:ℝ)*(E + (4*(d:ℝ)+2*(l:ℝ))*C)
-        |Real.log ‖U‖| ≤ L ∧ |Real.log ‖U⁻¹‖| ≤ L := by
-  obtain ⟨R,hR,H⟩ := uniform_growth hK hP
-  refine ⟨Real.log R,Real.log_nonneg hR,fun n M _ G _ _ D h A => ?_⟩
+/-- A bound on a single step gives the indicated logarithmic growth
+for both directions of every gate. -/
+theorem TransportGrowth.log_bound {R : ℝ} (H : TransportGrowth P K R) (hR : 1 ≤ R) :
+    ∀ (n : ℕ) (M : Model P n) [ConnectedSpace M.Ω] (G : Type) [Group G] [Finite G]
+      (D : Deck M G) (h : M.IsArithmetic) (A : Frame D h),
+    ∃ E : ℝ, 0 ≤ E ∧ ∀ (I : Type) [Fintype I] [DecidableEq I] (ρ : G →* Equiv.Perm I)
+      (s t : List (Step M I)), (∀ a ∈ s, a.centers K) → (∀ a ∈ t, a.centers K) →
+      ∀ k, s.length ≤ k → t.length ≤ k → ∀ d l,
+      let U := gate (product A ρ d l s) (product A ρ d l t)
+      let L := Real.log 8 + 3*(k:ℝ)*(E + (4*(d:ℝ)+2*(l:ℝ))*Real.log R)
+      |Real.log ‖U‖| ≤ L ∧ |Real.log ‖U⁻¹‖| ≤ L := by
+  intro n M _ G _ _ D h A
   obtain ⟨B,hB,hA⟩ := H n M G D h A
   refine ⟨Real.log B,Real.log_nonneg hB,fun I _ _ ρ s t hs ht k hsk htk d l => ?_⟩
   let F := B*R^(4*d+2*l)
@@ -54,6 +51,22 @@ theorem uniform_log_growth (hK : IsCompact K) (hP : K ⊆ PathCover.punctured P)
     exact hg.1
   · rw [Real.exp_log (zero_lt_one.trans_le ha)]
     exact hg.2
+
+/-- Uniform logarithmic growth even for distant continuations. The
+slope depends only on the compact set of parameters and the punctures.
+The intercept can depend on the arithmetic frame. -/
+theorem uniform_log_growth (hK : IsCompact K) (hP : K ⊆ PathCover.punctured P) :
+    ∃ C : ℝ, 0 ≤ C ∧
+      ∀ (n : ℕ) (M : Model P n) [ConnectedSpace M.Ω] (G : Type) [Group G] [Finite G]
+        (D : Deck M G) (h : M.IsArithmetic) (A : Frame D h),
+      ∃ E : ℝ, 0 ≤ E ∧ ∀ (I : Type) [Fintype I] [DecidableEq I] (ρ : G →* Equiv.Perm I)
+        (s t : List (Step M I)), (∀ a ∈ s, a.centers K) → (∀ a ∈ t, a.centers K) →
+        ∀ k, s.length ≤ k → t.length ≤ k → ∀ d l,
+        let U := gate (product A ρ d l s) (product A ρ d l t)
+        let L := Real.log 8 + 3*(k:ℝ)*(E + (4*(d:ℝ)+2*(l:ℝ))*C)
+        |Real.log ‖U‖| ≤ L ∧ |Real.log ‖U⁻¹‖| ≤ L := by
+  obtain ⟨R,hR,H⟩ := uniform_growth hK hP
+  exact ⟨Real.log R,Real.log_nonneg hR,TransportGrowth.log_bound H hR⟩
 
 end
 end ZilberPink.CauchyGate

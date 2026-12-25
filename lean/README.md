@@ -29,39 +29,11 @@ From `lean/`, use `lake build` with a module name from this table. The umbrella 
 | [Arithmetic criterion for Legendre powers](docs/MODULAR-INDICES.md) | [One bounded pair](ZilberPink/ModularIndices/Criterion.lean) · [Affine tests](ZilberPink/ModularIndices/Generic.lean) · [Sums of powers](ZilberPink/ModularIndices/Powers.lean) · [One algebraic relation](ZilberPink/ModularIndices/Relations.lean) |
 | [Modular Mordell–Lang and Zilber–Pink with constant elliptic factors](docs/MODULAR-ORBITS.md) | [Density and finiteness](ZilberPink/ModularOrbits/Theorem.lean) · [Regular pullbacks](ZilberPink/ModularOrbits/Pullbacks.lean) · [Arithmetic fibers](ZilberPink/ModularOrbits/Fibers.lean) |
 | [André–Oort and Zilber–Pink for regular pullbacks](docs/ANDRE-OORT.md) | [`ZilberPink.AndreOort.Theorem`](ZilberPink/AndreOort/Theorem.lean) · [Hecke equations](ZilberPink/AndreOort/Hecke.lean) · [Pullbacks](ZilberPink/AndreOort/Pullbacks.lean) |
+| [Trace readings and the height slope on a punctured line](docs/ARITHMETIC-JETS.md) | [Pointed programs](ZilberPink/ArithmeticJets/Wires.lean) · [Row matrices](ZilberPink/ArithmeticJets/Rows.lean) |
 | [Global counts and two open arithmetic tests](docs/GLOBAL-COUNTS.md) | [Degree bound](ZilberPink/GlobalCounts/Weights.lean) · [Equivalence](ZilberPink/GlobalCounts/Criterion.lean) · [Modular applications](ZilberPink/GlobalCounts/Modular.lean) |
 | [Compact counts and bounded Weil height](docs/COMPACT-COUNTS.md) | [Compact sets](ZilberPink/CompactCounts/Meeting.lean) · [Base height](ZilberPink/CompactCounts/WeilHeight.lean) · [Modular invariants](ZilberPink/CompactCounts/Invariants.lean) |
 
-<details>
-<summary>More results and their Lean modules</summary>
-
-| Result | Module |
-| --- | --- |
-| [Fields of definition and nonarithmetic atypical members](docs/TERNARY.md) | [`ZilberPink.TernaryDescent.PeriodOne`](ZilberPink/TernaryDescent/PeriodOne.lean) · [Open estimate](ZilberPink/TernaryDescent/ThreePoints.lean) · [Proved case](ZilberPink/TernaryDescent/Isotropic.lean) |
-| [Dominant correspondences of smooth curves](docs/CORRESPONDENCES.md) | [`ZilberPink.Correspondences.Curves`](ZilberPink/Correspondences/Curves.lean) |
-| [Descent on a finite Zariski cover](docs/SECTIONS.md#from-one-germ-to-a-finite-zariski-cover) | [`ZilberPink.FilteredLie.Gluing`](ZilberPink/FilteredLie/Gluing.lean) · [Comparison on fibers](ZilberPink/FilteredLie/Presentation.lean) · [Regularity on arcs](ZilberPink/FilteredLie/Boundary.lean) · [Betti rationality test](docs/SECTIONS.md#what-is-needed-in-the-betti-marking) |
-| [Local filtered Lie connection and arithmetic transitions](docs/SECTIONS.md#local-filtered-lie-connections) | [`ZilberPink.Recenter.Descent`](ZilberPink/Recenter/Descent.lean) |
-| [Monodromy bounds and the neat obstruction](docs/MONODROMY.md#consecutive-hodge-indices) | [`ZilberPink.Monodromy.Width`](ZilberPink/Monodromy/Width.lean) · [Quadratic criterion](ZilberPink/Monodromy/Quadratic.lean) |
-| [Finiteness from one boundary point](docs/DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product) | [`ZilberPink.BoundaryMatch.Finiteness`](ZilberPink/BoundaryMatch/Finiteness.lean) · [Variations](ZilberPink/BoundaryMatch/Variations.lean) · [Example](ZilberPink/BoundaryMatch/Example.lean) |
-| [Isolated point estimate](docs/ISOLATION.md) | [`ZilberPink.Isolation.Theorem`](ZilberPink/Isolation/Theorem.lean) |
-| [Sections for maximal atypical subvarieties](docs/ISOLATION.md#including-the-singularity-test) | [`ZilberPink.Isolation.Atypical`](ZilberPink/Isolation/Atypical.lean) |
-| [Finiteness with an elliptic comparison in moving orbit dimension at most two](docs/DENOMINATORS.md#moving-orbit-dimension-at-most-two) | [`ZilberPink.TernaryHeight.MovingTwo`](ZilberPink/TernaryHeight/MovingTwo.lean) |
-| [Arithmetic envelopes and bounds on complex inputs](docs/DENOMINATORS.md#complex-inputs-and-arithmetic-witnesses) | [`ZilberPink.TernaryHeight.Envelopes`](ZilberPink/TernaryHeight/Envelopes.lean) |
-| [Polynomial denominator bounds for split ternary systems](docs/DENOMINATORS.md#a-denominator-bound-on-arithmetic-subvarieties) | [`ZilberPink.TernaryHeight.Bounds`](ZilberPink/TernaryHeight/Bounds.lean) |
-| [Finiteness with a height restriction on a complex curve](docs/DENOMINATORS.md#height-restrictions-on-a-complex-curve) | [`ZilberPink.TernaryHeight.Curves`](ZilberPink/TernaryHeight/Curves.lean) |
-| [Finiteness without a cutoff for reciprocal modular projections](docs/DENOMINATORS.md#reciprocal-projections-in-three-coordinates) | [`ZilberPink.Reciprocal.Curves`](ZilberPink/Reciprocal/Curves.lean) |
-| [Quartic curve with an exceptional ordinary point](docs/DENOMINATORS.md#a-nonempty-finite-set-of-exceptional-points) | [`ZilberPink.Reciprocal.Example`](ZilberPink/Reciprocal/Example.lean) |
-| [Elliptic sums on punctured lines](docs/RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line) | [`ZilberPink.RationalCurves.Line`](ZilberPink/RationalCurves/Line.lean) |
-| [Rational three-dimensional moving ideals](docs/RATIONAL-CURVES.md#variations-of-arbitrary-rank) | [`ZilberPink.RationalCurves.Ideals`](ZilberPink/RationalCurves/Ideals.lean) |
-| [Remaining tests on a punctured line](docs/COUNTING.md#what-remains-on-a-punctured-line) | [`ZilberPink.RationalCurves.ShortLists`](ZilberPink/RationalCurves/ShortLists.lean) |
-| [Counts and finiteness for divisors](docs/SECTIONS.md) | [`ZilberPink.Slicing.Applications`](ZilberPink/Slicing/Applications.lean) |
-| [One curve preserving the generic group and monodromy Lie algebra](docs/SECTIONS.md#curves-through-a-prescribed-point) | [`ZilberPink.FlagJets.Pointed`](ZilberPink/FlagJets/Pointed.lean) |
-| [Lie projector at arbitrary centers in ternary systems](docs/FIELD.md#projectors-at-arbitrary-centers) | [`ZilberPink.Recenter.Projectors`](ZilberPink/Recenter/Projectors.lean) |
-| [Descent of the moving adjoint on a single curve](docs/SECTIONS.md#comparing-the-jets-at-different-points) | [`ZilberPink.Recenter.Curves`](ZilberPink/Recenter/Curves.lean) |
-| [Simultaneous comparison of flag jets and structure constants](docs/SECTIONS.md#comparing-the-jets-at-different-points) | [`ZilberPink.Recenter.Samples`](ZilberPink/Recenter/Samples.lean) |
-| [Arithmeticity of normalized flag jets](docs/SECTIONS.md#what-the-jets-say-about-descent) | [`ZilberPink.FlagJets.Arithmetic`](ZilberPink/FlagJets/Arithmetic.lean) |
-
-</details>
+See the [topic index](docs/README.md) for other results and their modules.
 
 ## Run the checks
 

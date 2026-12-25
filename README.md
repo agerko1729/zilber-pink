@@ -1,8 +1,8 @@
 # Zilber–Pink for integral variations of pure Hodge structure
 
-**The general conjecture remains unproved in this repository.** The [manuscript](integral-zilber-pink.pdf) gives a conditional, unrefereed argument. The [Lean library](lean/README.md) proves reductions and special cases.
+**The general conjecture remains unproved in this repository.** The [manuscript](integral-zilber-pink.pdf) proposes a conditional, unrefereed argument. The [Lean library](lean/README.md) proves reductions and special cases.
 
-The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0) for polarizable integral variations of pure Hodge structure on smooth irreducible quasi-projective complex varieties. The [Lean statement](lean/ZilberPink/BKUStatement.lean) assumes a proper period map at a connected neat integral level. It includes special subvarieties of period dimension zero and the singularity condition on the period image.
+The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0). The [Lean statement](lean/ZilberPink/BKUStatement.lean) assumes a proper period map at a connected neat integral level. It includes special subvarieties of period dimension zero and the singularity test on the period image.
 
 ## Lean formalization
 
@@ -10,16 +10,14 @@ The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.100
 
 ### Checked results
 
-- **Full moving period dimension.** Under the level and properness hypotheses, [the atypical family is empty](lean/docs/MOVING-PERIODS.md#when-the-periods-fill-the-moving-orbit) when the period dimension equals the dimension of the connected monodromy orbit of Hodge flags. This includes the singularity test and allows arbitrary fixed factors.
-- **Very general sections.** For rationally simple monodromy, [very general quadratic sections](lean/docs/MOVING-PERIODS.md#very-general-curves-and-fixed-summands) of dimension one have finitely many optima on each component if the ambient period dimension is at least two. Linear sections suffice from period dimension three. One may add any stationary summand of the same weight after choosing the section. [Higher-dimensional sections](lean/docs/MOVING-PERIODS.md#sections-of-arbitrary-dimension) have separate results for optima on a component and inside its subvarieties.
-- **Global counting.** For each fixed variation and closed input, the sum of the geometric degrees of the [optimal subvarieties](lean/docs/GLOBAL-COUNTS.md) with Lie projector denominator at most $H$ is $O_\varepsilon(H^\varepsilon)$ for every $\varepsilon>0$.
-- **Field automorphisms.** After fixing one finitely generated field, [period and monodromy orbit dimensions](lean/docs/CONJUGATION.md) are invariant on every subvariety. Invariance of the Hodge orbit dimension holds in [specific classes](lean/docs/MOVING-PERIODS.md#one-fiber-comparison-and-conjugation).
-- **Positive period dimension.** For rationally simple monodromy, under the formal level and properness hypotheses, the [positive-period atypical locus](lean/docs/GEOMETRIC.md#when-the-periods-move) is non-dense.
-- **Modular examples.** In a Legendre product, the section theorem [counts new isogeny classes](lean/docs/MOVING-PERIODS.md#isogeny-classes-on-a-legendre-power) relative to any finite reference list. Other cases include [certain power sums](lean/docs/MODULAR-INDICES.md#sums-of-powers), [curves with a prescribed pole](lean/docs/DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product) and [centered cubics](lean/docs/DENOMINATORS.md#a-family-with-no-single-pole).
+- [Global counting](lean/docs/GLOBAL-COUNTS.md) bounds the total geometric degree of optimal subvarieties below a projector denominator cutoff.
+- [Moving periods](lean/docs/MOVING-PERIODS.md) give emptiness when the periods fill the moving orbit, finiteness on certain very general sections and bounds when one fiber is held fixed.
+- [Conjugation](lean/docs/CONJUGATION.md) preserves period and monodromy orbit dimensions over a suitable field. [Modular examples](lean/docs/EXAMPLES.md) include a nonempty atypical locus.
+- [Arithmetic transport on a punctured line](lean/docs/ARITHMETIC-JETS.md) realizes trace readings at individual embeddings and controls how the height bound grows with the dyadic level.
 
 ### What remains open
 
-The general counting argument needs a polynomial bound on the Lie projector denominator in the field degree of optimal points. For the remaining systems it also needs a strict drop in defect to persist under field automorphisms. See the [precise tests](lean/docs/GLOBAL-COUNTS.md#two-open-arithmetic-tests) and an [equivalent formulation using one fixed fiber](lean/docs/MOVING-PERIODS.md#an-equivalent-test-on-whole-smooth-bases). Both tests remain unproved in general.
+The [counting strategy](lean/docs/GLOBAL-COUNTS.md#two-open-arithmetic-tests) still needs a polynomial bound on projector denominators in the field degree of optimal points and preservation of a strict defect drop under conjugation. The [scope guide](lean/SCOPE.md) compares the Lean results with each section of the manuscript.
 
 ## Dependencies of the manuscript
 

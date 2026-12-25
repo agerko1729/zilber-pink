@@ -31,6 +31,12 @@ simultaneously for **all** $Y$. The variation on both sides is the same $V$. Fix
 
 For a filling system the proper-map conclusion at an arithmetic level on the **entire base** was already [proved](../ZilberPink/BKUCases.lean). The comparison is useful on arbitrary closed inputs and on smaller period images. For example, it applies to the sum of elliptic systems pulled back along several regular maps from a complex curve to the Legendre line. Its conclusion is uniform along the curve even if the joint period image has large codimension.
 
+### Maximal proper special members
+
+Suppose a finite family of period tests detects monodromy loss as in [`DetectsMonodromy`](../ZilberPink/Geometric/Positive.lean). After fixing finitely many coefficients, [`conjugate_maximal`](../ZilberPink/ModelConjugation/MaximalSpecial.lean) preserves the family of maximal proper special subvarieties passing the tests and their Hodge orbit dimensions. Outside a finite exceptional family the orbit loss equals the source codimension. The exceptional members can be fixed by adjoining their defining coefficients.
+
+In the [frozen-pair test](MOVING-PERIODS.md#which-frozen-pairs-still-need-arithmetic-comparison), when $W$ has full monodromy, `transport_iff_except_projected` narrows the strict-drop transport test. It removes pairs admitting a witness whose **entire second projection** lies in a tested maximal member. The witness must have shared rank plus the Hodge orbit loss on that member strictly larger than the base dimension. Containment of a single point of the projection is insufficient. The denominator test is unchanged. General isolated pairs of maximal individual ranks remain unresolved.
+
 ## What remains
 
 [`BKU.conjecture_iff_remaining_arithmetic`](../ZilberPink/ModelConjugation/Criterion.lean) retains the [single weight-zero system tests](../ZilberPink/GlobalCounts/Criterion.lean). On the irreducible inputs $Y$ it suffices to test

@@ -136,3 +136,37 @@ where the two systems are the pullbacks of $W$ by the projections. The denominat
 The [reduction](../ZilberPink/MovingPeriods/Sections.lean) uses induction on dimension, smooth open pieces, and a finite partition of optimal points by individual rank and an ideal of the stationary part. One anchor per part suffices. Outside finitely many proper exceptional members, strict drops at conjugates give optimal points again. [Counting their orbits](../ZilberPink/GlobalCounts/Criterion.lean) finishes the implication. In the converse direction the conjecture gives finiteness, so a constant denominator bound suffices.
 
 See [Habegger and Pila, Theorem 1.2](https://arxiv.org/pdf/1409.0771#page=3) for the orbit-counting strategy and [Klingler and Tayou, Theorem 1.12](https://arxiv.org/pdf/2504.00865#page=4) for reduction to algebraic parameters in the geometric setting. The Lean tests allow transcendental coefficients and anchors. They do not prove either universal arithmetic input or verify the manuscript's trace comparison and filtered descent.
+
+## Which frozen pairs still need arithmetic comparison?
+
+Write $D_V(Z)$ for the least denominator of the polarized projector onto the generic Mumford–Tate Lie algebra of $V$ on $Z$. Weak optima minimize the defect $m(Z)-\dim Z$ strictly against every larger member of the input, where $m$ is the restricted monodromy orbit dimension. The **restricted monodromy** projector is a different operator. [One nonzero integer clears all restricted monodromy projectors](../ZilberPink/MovingPeriods/WeakOptima.lean) on weak optima in a fixed closed input, including every dense smooth parametrization and choice of marking. On a point the restricted monodromy Lie algebra is zero. This uniform bound alone says nothing about $D_V(\{x\})$.
+
+For two systems of the same weight and one fixed closed input, [`linear_bound`](../ZilberPink/MovingPeriods/Projectors.lean) gives
+
+$$
+D_{V\oplus W}(Z)\le C D_W(Z)
+$$
+
+on joint weak optima where the first system has full restricted monodromy Lie algebra. The comparison uses the polarization and the splitting by the joint monodromy ideal. It does not assume the two systems are independent.
+
+### Very general anchors
+
+Fix an irreducible anchor space $S$ on which the restricted Lie algebra is full and an irreducible input $T$ for the second variable. For $u\in S$ write $W_u$ for the constant variation with fiber $W(u)$. [`dominant_bound`](../ZilberPink/MovingPeriods/VeryGeneral.lean) gives
+
+$$
+D_{W_u\oplus W}(\{x\})\le C D_W(\{x\})
+$$
+
+if $x$ is optimal in $T$ for the frozen pair and $(u,x)$ lies on a subvariety of $S\times T$ dominating $S$ whose generic joint Hodge orbit has the same dimension as at $(u,x)$. One $C$ works for all such $u,x$.
+
+The witness exists for every such optimum outside a countable union of proper closed anchor subvarieties. Lean proves that the complement is nonempty. When $T=S$, each such anchor has only finitely many optimal partners of the same individual orbit dimension. Taking $S$ to be the whole base, with full rationally simple monodromy, `simple_degree` transfers a degree estimate for $W$ on $T$ to very general frozen pairs without increasing its exponent.
+
+**The exceptional set may contain every algebraic anchor.** The reduction above calls for *prescribed* anchors, including exceptional ones.
+
+### Prescribed anchors
+
+Suppose monodromy is full and rationally simple. At an anchor of maximal orbit dimension, a [lower-rank frozen optimum](../ZilberPink/MovingPeriods/Frozen.lean) is already optimal without the frozen summand. Its denominator lies between $D_W(\{x\})$ and $D_W(\{u\})D_W(\{x\})$.
+
+On a base of positive dimension $n$, consider the residual reciprocal pairs without shared motion in the [whole-base test](../ZilberPink/MovingPeriods/Criterion.lean). Suppose either individual orbit dimension is maximal. [The rank calculation](../ZilberPink/MovingPeriods/Horizontal.lean) then gives equality of both individual dimensions and the joint orbit dimension with the generic dimension on the base. This calculation only requires that the joint dimension be strictly below the sum, even without optimality. For the residual pairs, the singleton pair is maximal proper special on the square. The horizontal tangent spaces to the Hodge orbits at **both** points have dimension at least $2n$. In particular this case is excluded when the generic orbit dimension is less than $2n$. For the positive-period covering strategy see [Baldi, Klingler and Ullmo](https://arxiv.org/abs/2107.08838).
+
+For a maximal-rank anchor on no positive-dimensional subvariety of period dimension zero, [`simple_anchor_conjugate`](../ZilberPink/MovingPeriods/Frozen.lean) transfers conjugate strict drop on the base from $W$ to the frozen pair if the anchor's horizontal dimension is less than $2n$. The denominator estimate for an arbitrary partner of equal rank is still open. Relations between two fibers can lower their joint orbit dimension without lowering either individual dimension.

@@ -40,6 +40,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## The arithmetic construction in §§2–7
 
+- [Arithmetic transport, simultaneous trace readings and local height bounds](ARITHMETIC-JETS.md)
 - [Traces in Lemma 2.2](TRACE.md), [energy in §3](ENERGY.md), [monodromy bounds](MONODROMY.md), [realization of the moving part](REALIZATION.md)
 - [Filtered descent in §5](DESCENT.md), [frames on a punctured line](FRAMES.md), [rigidity](RIGIDITY.md)
 - [Separated parameters in §6](PARAMETERS.md), [exceptional parameters](ISOLATION.md), [a trace test](MOTION.md), [conjugate traces](SPECTRA.md)

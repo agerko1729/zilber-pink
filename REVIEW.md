@@ -1,12 +1,14 @@
 # Final review of the conditional proof proposal
 
-18 December 2026 · Revision 8
+18 December 2026 · Revision 8 reviewed · Clarification of §6 on 25 December 2026
 
 ## Assessment
 
 One final adversarial review used three automated readers of the same frozen revision. They covered §§2–4 and Appendix A, §§5–6, and §§1 and 7–9, respectively. A further check examined the links between those sections, the scope of the cited results and attribution. The review found no new blocking gap **under the stated comparison hypotheses**. It did not establish the correctness of the three comparison preprints or provide an independent human or formal verification of the proposed extensions.
 
 The [manuscript](integral-zilber-pink.pdf) addresses [Baldi–Klingler–Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0) in the polarizable pure integral setting. Theorem 1.1 is conditional. There is no assertion for general mixed variations or effective bounds for the atypical locus.
+
+The 25 December revision removes a claim in §6 and Appendix B about unbounded orbit sizes. For the integral trace in the marked family, [the Lean bound](lean/ZilberPink/ScalarOrbitFamily.lean) is uniform in the acting group once the rank and a finite generating alphabet of the fiber group are fixed. It bounds an orbit **if it is finite**. The passage from the curve groups to the full parameter group still requires a proof. This clarification leaves all hypotheses of Theorem 1.1 unchanged.
 
 ## What is assumed
 
@@ -26,12 +28,12 @@ Appendix B gives a more detailed account of the inputs. The paper does not repro
 | Theorem 3.3 and §7.1 | Fixed-boundary calculations pass to punctured surfaces by exhaustion. Only the low-energy portion projects injectively. Both the bound on the reduced orbit and control of the marked energy on the approximating curves are needed. There is no a priori bound on the full orbit from the energy estimate alone. |
 | Proposition 4.1 | Specialization must remove inertia on a single integral model at every dyadic level. The purity argument needs an absolutely irreducible restriction and preservation of the residue field. |
 | Lemmas 5.2 and 5.4 | The seed construction starts with Betti and étale data. The comparison must be done on input flags with constant step dimensions before taking the image whose rank jumps. Invoking a theorem that required a de Rham model at this stage would be circular. |
-| Proposition 6.1 and Proposition 7.1 | Orbit sizes on successive approximating curves may be unbounded. The proof uses an algebraic point in a local Hodge locus, restarts the differential equation and transfers the arithmetic action on the whole parameter space. Extension to the complex total space precedes arithmetic realization of its moving Lie algebra. |
+| Proposition 6.1 and Proposition 7.1 | Finiteness for the groups of the approximating curves does not by itself imply finiteness for the full parameter group. The proof uses an algebraic point in a local Hodge locus, restarts the differential equation and transfers the arithmetic action on the whole parameter space. Extension to the complex total space precedes arithmetic realization of its moving Lie algebra. |
 | Theorem 8.1 and §9 | Descent of the optimal subvarieties on algebraic inputs precedes the size estimate. The argument in complex fibers uses joint Mumford–Tate groups. Fixed factors are handled through a fiber of the moving variation. The singularity test uses the reduced closure of the period image in the original quotient. |
 
 These rows describe arguments offered in the manuscript that need verification. They are separate from the adopted preprint results.
 
-## Attribution and changes in this revision
+## Attribution and changes in revision 8
 
 - §1 distinguishes [Klingler's horizontal dimension](https://arxiv.org/abs/1711.09387) from the full domain dimension used here. It compares [Baldi–Urbanik's families](https://arxiv.org/abs/2406.16628v3), [Klingler–Tayou's reduction for geometric origin](https://arxiv.org/abs/2504.00865) and the scope of earlier Shimura results.
 - §4 credits [Litt](https://arxiv.org/abs/1809.03524), [Klevdal–Patrikis](https://arxiv.org/abs/2303.03863v2), [Patrikis](https://arxiv.org/abs/2504.00305v2) and [the proof of EZP Proposition 6.8](https://github.com/openai/math/blob/d8a83e95f2784780115951f4e26343f0de305676/preprints/Effective-Zilber-Pink-for-mixed-Shimura-varieties-December-11-2026/build/main.tex#L1929-L1971). §6 distinguishes the arithmetic orbit from [Litt’s result over a complex function field](https://arxiv.org/abs/2409.02234).
