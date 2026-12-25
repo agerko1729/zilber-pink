@@ -1,3 +1,8 @@
+import ZilberPink.GeneralSections.Legendre
+import ZilberPink.GeneralSections.Finiteness
+import ZilberPink.MovingPeriods.Locus
+import ZilberPink.MovingPeriods.Criterion
+import ZilberPink.MovingPeriods.Lines
 import ZilberPink.Geometric.PeriodZero
 import ZilberPink.Geometric.Positive
 import ZilberPink.Geometric.Centralizer

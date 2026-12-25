@@ -529,7 +529,7 @@ theorem endpoint (hd : sdim Y = 1) (hm : AllMoving Y) (hh : (Y : Set (power 3).X
   obtain ⟨p, hp, hi, hj, hv⟩ := origin_limits hd hm hh
   exact ⟨map p EndpointValues.edge, 1728, 1728, 1728, inferInstance, eventually_map.mpr hp,
     tendsto_map'_iff.mpr hi, tendsto_map'_iff.mpr hj, tendsto_map'_iff.mpr hj, tendsto_map'_iff.mpr hv,
-    CM.PoleLimits.singular_integral EndpointValues.common_limit, .inl (.inl EndpointValues.common_limit)⟩
+    fun _ h => Or.inl h, .inl (.inl EndpointValues.common_limit)⟩
 
 private def weight : Fin 3 → ℕ := ![2, 1, 1]
 

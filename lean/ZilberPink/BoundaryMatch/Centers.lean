@@ -125,8 +125,7 @@ private theorem nonsquare_two : ¬IsSquare (1*2:ℕ) := by
   omega
 
 /-- The independent alternative holds for two ordinary algebraic
-values. The first is an integer, as required if it is also the
-partner of the divergent coordinate. -/
+values. The first is an integer. -/
 theorem independent_centers :
     let a : ℂ := 3456
     let b : ℂ := (37568 + 158464*Complex.I)/25

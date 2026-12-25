@@ -129,11 +129,18 @@ private theorem necessary (h : V.FiniteOptima) (Y : Var) (hd : 0 < sdim Y) :
     exact hy.2 Y Subset.rfl (lt_of_le_of_ne hy.1 hn)
   · simpa only [pow_zero,mul_one] using hN (mem_image_of_mem _ hx)
 
+/-- Transport is required at the indicated starting points. Bounds
+for optimal points must still apply to all the conjugates used. -/
+def TransportFrom (Y : Var) (X : Set B.X) : Prop :=
+  ∃ S : Finset ℂ, ∀ σ : ℂ ≃+* ℂ, (∀ c ∈ S, σ c = c) →
+    ∀ s, B.FieldAction σ s → ∀ x ∈ X,
+      s x ∈ (Y : Set B.X) → V.data.e (point (s x)) < V.data.e Y
+
 /-- Fixing the equations of the exceptional set lets strict drop replace
 optimality at all conjugates of a sample away from that set. -/
-private theorem orbit_lifts {Y : Var} (hd : ConjugateDrop V Y) {D : Set B.X} (hD : IsClosed D)
+private theorem orbit_lifts {Y : Var} {X : Set B.X} (hsx : X ⊆ optimalPoints V Y) (hd : TransportFrom V Y X) {D : Set B.X} (hD : IsClosed D)
     (hopt : ∀ x ∈ (Y : Set B.X), x ∉ D → V.data.e (point x) < V.data.e Y → x ∈ optimalPoints V Y) :
-    ∃ S : Finset ℂ, ∀ x ∈ optimalPoints V Y \ D, ∀ j, B.M.rep x j ≠ 0 →
+    ∃ S : Finset ℂ, ∀ x ∈ X \ D, ∀ j, B.M.rep x j ≠ 0 →
       ∀ u ∈ tupleOrbit (S : Set ℂ) (B.M.chart j x),
         ∃ y ∈ optimalPoints V Y, B.M.rep y j ≠ 0 ∧ B.M.chart j y = u := by
   classical
@@ -145,7 +152,7 @@ private theorem orbit_lifts {Y : Var} (hd : ConjugateDrop V Y) {D : Set B.X} (hD
   rintro x ⟨hx,hn⟩ j hj u ⟨σ,hσ,rfl⟩
   obtain ⟨s,hs⟩ := hT σ (fun c hc => hσ c (by simp [hc]))
   have hy : s x ∈ (Y : Set B.X) := (hU σ (fun c hc => hσ c (by simp [hc])) s hs).le
-    (mem_image_of_mem _ (hx.1 rfl))
+    (mem_image_of_mem _ ((hsx hx).1 rfl))
   have hr := hR σ (fun c hc => hσ c (by simp [hc])) s hs
   have he := hS σ (fun c hc => hσ c (by simp [hc])) s hs x hx hy
   refine ⟨s x,hopt _ hy (fun h => hn (s.injective.mem_set_image.mp (hr.ge h))) he,?_,(hs.chart j x).symm⟩
@@ -153,12 +160,12 @@ private theorem orbit_lifts {Y : Var} (hd : ConjugateDrop V Y) {D : Set B.X} (hD
   rw [hc']
   exact mul_ne_zero hc (by simpa using hj)
 
-private theorem finite_off_closed {Y : Var} (hd : ConjugateDrop V Y) (hb : DegreeEstimate V Y)
+private theorem finite_off_closed_from {Y : Var} {X : Set B.X} (hsx : X ⊆ optimalPoints V Y) (hd : TransportFrom V Y X) (hb : DegreeEstimate V Y)
     {D : Set B.X} (hD : IsClosed D)
     (hopt : ∀ x ∈ (Y : Set B.X), x ∉ D → V.data.e (point x) < V.data.e Y → x ∈ optimalPoints V Y) :
-    (optimalPoints V Y \ D).Finite := by
+    (X \ D).Finite := by
   classical
-  obtain ⟨S,hS⟩ := orbit_lifts V hd hD hopt
+  obtain ⟨S,hS⟩ := orbit_lifts V hsx hd hD hopt
   obtain ⟨A,k,hb⟩ := hb S
   have hp := subpower_points V Y
   obtain ⟨N,hN⟩ := hp.bound_packets A k 1
@@ -199,10 +206,16 @@ private theorem finite_off_closed {Y : Var} (hd : ConjugateDrop V Y) (hb : Degre
     exact ⟨hy w,hbound hd⟩
   have hden : lieDenominator V (point x) ≤ M := by
     calc
-      _ ≤ A * (1 + d)^k := hb x hx.1 j hj hd
+      _ ≤ A * (1 + d)^k := hb x (hsx hx.1) j hj hd
       _ ≤ A * (1 + N)^k := by gcongr
       _ ≤ M := by unfold M; omega
-  exact ⟨hx.1,by exact_mod_cast hden⟩
+  exact ⟨hsx hx.1,by exact_mod_cast hden⟩
+
+theorem finite_from {Y : Var} {X : Set B.X} (hsx : X ⊆ optimalPoints V Y) (hd : TransportFrom V Y X)
+    (he : DegreeEstimate V Y) (hl : ∀ Z < Y, (optimalPoints V Z).Finite) : X.Finite := by
+  obtain ⟨D,hD,hi,hu⟩ := exceptional V Y hl
+  rw [← inter_union_diff X D]
+  exact (hi.subset (inter_subset_inter_left _ hsx)).union (finite_off_closed_from V hsx hd he hD hu)
 
 /-- In every dimension it suffices to transport the strict point defect
 drop and to compare the denominator with the relative degree. Neither
@@ -213,7 +226,7 @@ theorem finiteOptima_iff_conjugate_degree :
   refine ⟨fun h Y hd _ => necessary V h Y hd, fun h => finite_of_open_count V ?_⟩
   intro Y hd hp D hD hu
   obtain ⟨ht,hb⟩ := h Y hd hp
-  exact finite_off_closed V ht hb hD hu
+  exact finite_off_closed_from V Subset.rfl ht hb hD hu
 
 end
 end ZilberPink.ConjugateCount

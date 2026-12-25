@@ -84,14 +84,23 @@ The first equation gives $u^4+v^{-4}=257/16$. In the displayed polynomial in $u,
 
 ## One boundary point of a curve in a Legendre product
 
-Let $Y$ be an irreducible curve in a product of three Legendre parameter lines over $\mathbb C$. Write $j_i$ for the classical invariant in position $i$. Suppose along a sequence in $Y$ that
+Let $Y$ be an irreducible closed curve in a product of three Legendre parameter lines over $\mathbb C$. Label its classical modular invariants $x,y,z$. In the complex setting below, *ordinary* means that the elliptic curve has no complex multiplication (CM). Suppose along one sequence in $Y$ that
 
-- $|j_i| \to \infty$ and $j_p \to a$, where $a$ is an algebraic integer.
-- $j_u \to b$ and $j_v \to c$ for distinct positions $u,v$. At least one of $b,c$ has complex multiplication (CM), or they are related by an isogeny. There is also a [test using complex conjugation](#two-nonisogenous-ordinary-limits).
+$$
+|x|\to\infty,\qquad y\to b,\qquad z\to c.
+$$
 
-The positions can repeat between the two tests. For triples, $p$ is one of $u,v$. [**BoundaryPoint.finite_triple**](../ZilberPink/BoundaryMatch/Finiteness.lean) gives finiteness of **all optimal subvarieties relative to $Y$**. There is no height cutoff or field-of-definition assumption on $Y$. The statement allows any proper filter eventually in $Y$, so it also works without choosing a sequence. There is no restriction on any other way of approaching infinity.
+For the finite limits $b,c$, any one of the following suffices.
 
-For four positions the conclusion is different. Suppose the generic orbit dimension on $Y$ is four. Pair the positions as $(0,1)$ and $(2,3)$. The pole may occur at any position. Test its partner for integrality and the other pair for the conditions on $b,c$. **PairBoundary.finite** gives finitely many points satisfying both isogenies for **this pairing**. Other pairings and triples need their own tests.
+- One is a singular modulus, the invariant of an elliptic curve with complex multiplication (CM).
+- The two are related by an isogeny.
+- They pass the [test using complex conjugation](#two-nonisogenous-ordinary-limits) at every conjugate pair.
+
+[**finite_triple_of_one_pole**](../ZilberPink/BoundaryMatch/Finiteness.lean) gives finiteness of **all source-optimal subvarieties relative to $Y$**. Neither limit has to be an algebraic integer. There is no height cutoff or field-of-definition assumption on the curve. A nontrivial filter eventually in $Y$ suffices. Other branches are unrestricted.
+
+In four positions, suppose the generic Hodge orbit dimension on $Y$ is four and pair the positions as $(0,1)$ and $(2,3)$. Any position may supply the pole. Let $a$ be the finite limit at its partner and $b,c$ the finite limits on the other pair. Use the same test on $b,c$ and impose **BadPlacesCovered**. For every valuation ring $V$ of $\mathbb C$, if $b,c\in V$ then $a\in V$. For example, this holds if $a$ is an algebraic integer or equals $b$. **PairBoundary.finite** gives finitely many points satisfying both isogenies for **this pairing**. The condition is automatic for the triple above by using $y$ as the partner of $x$.
+
+To use `AuxiliaryLimits` or `AuxiliaryLimits.finite`, import [`ZilberPink.BoundaryMatch.Finiteness`](../ZilberPink/BoundaryMatch/Finiteness.lean). The limit conditions use algebraicity and `BadPlacesCovered`. The earlier integral-partner case follows by `BadPlacesCovered.of_integral`.
 
 ### Variations on higher-dimensional bases
 
@@ -143,8 +152,16 @@ Both are ordinary. They are unrelated by isogeny, $b$ is integral, and the deter
 ### Why one boundary point suffices
 
 1. On an arithmetic curve, plane equations give finitely many possible finite limits at a zero of $1/j_i$. The limits are algebraic. Choose linear projections that distinguish the specified tuple. On a monic plane equation, [polynomial interpolation](../ZilberPink/PoleCurve/Interpolation.lean) gives a rational function with a pole at the chosen point, bounded outside each neighborhood of it. Several branches can meet there. [Pulling it back](../ZilberPink/PoleCurve/Parameter.lean) gives a parameter $t$ with finite fibers. Large $|t|$ forces all four limits simultaneously. The finitely many omitted points may be assigned $t=0$.
-2. Integrality of $a$ at finite places and the first isogeny imply that one integer clears the denominators of $t$ on the relevant points. At archimedean places use the second isogeny. For [two CM centers](../ZilberPink/BoundaryMatch/Contact.lean), the first nonzero term of a plane equation in disk coordinates controls the possible rotations. For an [ordinary center](../ZilberPink/BoundaryMatch/Ordinary.lean), the proof uses the library's [quantitative Schneider estimate](../ZilberPink/SchneiderConclusion.lean). In the [conjugation test](../ZilberPink/BoundaryMatch/Conjugate.lean), two nearby fractional linear maps have determinants in different square classes. Cross multiplication gives a nonzero integer quadratic at the ordinary period.
+2. The [finite-place argument](#uniform-control-at-the-finite-places) supplies one denominator for $t$ outside a finite collection of correspondences. At archimedean places use the second isogeny. For [two CM centers](../ZilberPink/BoundaryMatch/Contact.lean), the first nonzero term of a plane equation in disk coordinates controls the possible rotations. For an [ordinary center](../ZilberPink/BoundaryMatch/Ordinary.lean), the proof uses the library's [quantitative Schneider estimate](../ZilberPink/SchneiderConclusion.lean). In the [conjugation test](../ZilberPink/BoundaryMatch/Conjugate.lean), two nearby fractional linear maps have determinants in different square classes. Cross multiplication gives a nonzero integer quadratic at the ordinary period.
 3. Remove the finitely many points on correspondences of bounded index where generic independence is needed. [Separation at every embedding](../ZilberPink/BoundaryMatch/Height.lean) bounds the logarithmic height of $t$ by a polynomial in the logarithm of the second determinant. A [plane equation transfers this to the moving invariant](../ZilberPink/BoundaryMatch/Matches.lean). The [index estimate](../ZilberPink/PlaneCurves/Transport.lean) and [finiteness at controlled height](../ZilberPink/ModularCurves/ComplexHeight.lean) finish the argument. Existing reductions handle nonarithmetic projections, constant slots and smaller orbit dimensions.
+
+### Uniform control at the finite places
+
+For the classical isogeny relation on Tate parameters, see [Daw and Orr, Proposition 4.6 and its proof](https://arxiv.org/pdf/2208.06338#page=21), which cites Tate's theorem on isogenies. The Lean argument works with the modular equations directly.
+
+- **The local parameter.** Over $\mathbb C_p$, the [inverse series](../ZilberPink/BoundaryMatch/Series.lean) gives a unique continuous choice of $q(x)$ for $|x|_p>1$. Its norm is $1/|x|_p$. After clearing powers of the parameter, [integral expansions](../ZilberPink/BoundaryMatch/Expansion.lean) transfer the complex modular polynomial identity to the open disk. For embedded algebraic $x,y$ of norm greater than one, [**Tate.correspondence**](../ZilberPink/BoundaryMatch/Hecke.lean) identifies a match of positive determinant $N$ with the existence of $a,d>0$ such that $ad=N$ and $q(x)^a=q(y)^d$. This convention includes nonprimitive matrices.
+- **A fixed determinant.** Near two finite limits of norm greater than one, the norms of both parameters are constant. Whenever there is a match, these norms fix the exponent ratio $a/d$. For its reduced exponents $r,s$, the quotient $q(x)^r/q(y)^s$ is a root of unity. Distinct roots of unity are uniformly separated in $\mathbb C_p$ for each fixed prime $p$. By continuity, a sufficiently small neighborhood admits at most one such root, so [one positive determinant works throughout it](../ZilberPink/BoundaryMatch/LocalBounds.lean). At two poles with $y^n/x^m$ tending to a unit, the norms again fix the exponent ratio, and $xq(x)$ and $yq(y)$ approach one. Now use $q(x)^m/q(y)^n$ with the original exponents. This root of unity approaches the prescribed unit. The **least** determinant is therefore bounded, although a pair can still satisfy correspondences of arbitrarily large determinant.
+- **Uniformity in the points.** On the arithmetic curve the limits are algebraic, with finitely many conjugates and bad primes. A match preserves membership in each valuation ring. At a prime where the first finite partner has a nonintegral limit, **BadPlacesCovered** makes one limit of the second pair nonintegral. If the other is integral, a match cannot approach both. If both are nonintegral, the preceding local result yields a small correspondence. [Simultaneous control of primes and conjugates](../ZilberPink/BoundaryMatch/Primes.lean) and the [fiber equations](../ZilberPink/BoundaryMatch/Denominators.lean) give integers $D>0,E\ge0$. For points satisfying both isogeny relations and avoiding the correspondences of determinant $1,\ldots,E$ on the tested pair, $Dt$ is an algebraic integer. With two poles, the tested pair is the two divergent coordinates. With one pole, it is the two finite coordinates. The constants are existential.
 
 ## Two divergent invariants on a modular triple
 
@@ -155,7 +172,7 @@ $$
 z\longrightarrow b,\qquad y^n/x^m\longrightarrow 1,
 $$
 
-where $b$ is an algebraic integer that is **not** a singular modulus. A root of unity as the last limit works by increasing both exponents. [SharedPole.finite_triple](../ZilberPink/BoundaryMatch/SharedPole.lean) gives finiteness of **all source-defect optima** in $Y$. Its hypothesis allows any nontrivial filter witnessing these limits. It imposes no condition on the field of definition of $Y$ or on the other branches. The [preceding example](#an-exceptional-point-on-a-curve-with-simultaneous-poles) used a different branch with only one pole.
+where $b$ is any complex number outside the set of singular moduli. A root of unity as the last limit works by increasing both exponents. [SharedPole.finite_triple](../ZilberPink/BoundaryMatch/SharedPole.lean) gives finiteness of **all source-defect optima** in $Y$. Its hypothesis allows any nontrivial filter witnessing these limits. It imposes no condition on the field of definition of $Y$ or on the other branches. The [preceding example](#an-exceptional-point-on-a-curve-with-simultaneous-poles) used a different branch with only one pole.
 
 ### A family with no single pole
 
@@ -165,11 +182,11 @@ $$
 X+Y'+Z=0,\qquad XY'Z=D.
 $$
 
-[CenteredCubic](../ZilberPink/BoundaryMatch/Cubic.lean) proves that the locus contains a curve on which all three invariants vary and the generic Hodge orbit has dimension three. Every closed subset of the locus has only finitely many optima. On a moving component, approach $z=b$. Then $|XY'|\to\infty$ and $X+Y'\to0$. Both diverge and $y^2/x^2\to1$. Permuting the slots gives the other branches. The sum equation rules out divergence of just one invariant while the other two stay bounded.
+[CenteredCubic](../ZilberPink/BoundaryMatch/Cubic.lean) proves that the locus is nonempty. Each irreducible component is a curve on which all three invariants vary and the generic Hodge orbit has dimension three. This component statement holds for any complex center $b$. For $b$ outside the singular moduli or [at $b=0$](#a-cm-limit-with-an-extra-condition), every closed subset of the locus has only finitely many optima. On a moving component, approach $z=b$. Then $|XY'|\to\infty$ and $X+Y'\to0$. Both diverge and $y^2/x^2\to1$. Permuting the slots gives the other branches. The sum equation rules out divergence of just one invariant while the other two stay bounded.
 
 ### The two isogeny degrees
 
-When all three slots vary and $a(Y)=3$, take matches from $z$ to $x$ and $y$ of positive determinants $M$ and $N$. The [correspondence](../ZilberPink/CMHeckeValues.lean) uses integral Möbius matrices and requires no primitivity. Exclude the fixed determinant $mn$ between $x$ and $y$, which costs finitely many points.
+Consider the arithmetic case where $Y$ is defined over $\overline{\mathbb Q}$, all three slots vary and $a(Y)=3$. The finite non-CM limit $b$ is then algebraic. Take matches from $z$ to $x$ and $y$ of positive determinants $M$ and $N$. The [correspondence](../ZilberPink/CMHeckeValues.lean) uses integral Möbius matrices and requires no primitivity. Exclude the fixed determinant $mn$ between $x$ and $y$, which costs finitely many points.
 
 1. A [logarithm near the cusp](../ZilberPink/BoundaryMatch/CuspLog.lean) shows that $m\tau_x-n\tau_y$ is close to an integer for suitable period lifts. Express both periods as fractional linear functions of a period lifting $z$. Clearing denominators gives an integer quadratic. If it vanishes identically, there is a match of determinant $mn$ between the two divergent invariants.
 2. At a fixed lift of $b$, the ordinary-period estimate for a nonzero integer quadratic gives the [lower bound](../ZilberPink/BoundaryMatch/CuspGap.lean)
@@ -178,8 +195,23 @@ When all three slots vary and $a(Y)=3$, take matches from $z$ to $x$ and $y$ of 
    \ \ge\ \exp\!\big[-C(1+\log\max(M,N))^{72}\big].
    $$
    The constant is uniform over the finitely many conjugates of $b$. The estimate applies away from the fixed correspondence and with both $x,y$ nonzero.
-3. For an arithmetic curve a single auxiliary parameter with finite fibers enforces the four limits. The finite-place bound uses the match with $z$ and integrality of $b$. At each complex embedding the fiber equation of whichever error is largest bounds the parameter there. This bounds its **logarithmic** height by a polynomial in $\log\max(M,N)$. Partition the points according to which pair has the larger *minimum* determinant. On each part the bound now works for every determinant of the chosen pair, so the one-pair height argument applies.
+3. For an arithmetic curve a single auxiliary parameter with finite fibers enforces the four limits. The match with $z$ and, where necessary, the simultaneous poles give the same uniform denominator conclusion as above. At each complex embedding the fiber equation of whichever error is largest bounds the parameter there. This bounds its **logarithmic** height by a polynomial in $\log\max(M,N)$. Partition the points according to which pair has the larger *minimum* determinant. On each part the bound now works for every determinant of the chosen pair, so the one-pair height argument applies.
 
-The reduction handles nonarithmetic curves, constant slots, smaller generic ranks and CM exceptions separately. [Papas](https://arxiv.org/abs/2611.39180) treats the classical unlikely-intersection problem for all curves in $Y(1)^3$ in a preliminary preprint. The Lean result here uses a specific boundary hypothesis and does not import that preprint.
+### A CM limit with an extra condition
+
+When $b$ is a singular modulus the ordinary-period estimate in step 2 can fail. [**ContactPole.finite_triple**](../ZilberPink/BoundaryMatch/Ramification.lean) uses the following sufficient condition. Along the branch require $z\ne b$ and
+$$
+\frac{x^{-e}}{z-b},\qquad \frac{y^{-e}}{z-b},\qquad
+\frac{(y^n/x^m-1)^e}{z-b}\ \longrightarrow\ 0 .
+$$
+Here $e$ is a positive integer. For each conjugate $b'$ of $b$ require a quadratic lift $u$ in the upper half-plane with $j(u)=b'$ and $|j(p)-b'|=O(|p-u|^e)$ near $u$. Every CM center admits $e=1$. The Lean definition uses total division. On a moving curve the points with $z=b$ have finite preimage and can be removed when approaching the pole.
+
+The integer quadratic from the cusp estimate can vanish at $u$. If it does, its two roots are $u,\overline u$. Its absolute value at a nearby $p$ is then bounded below by a constant times $|p-u|$. Otherwise there is a lattice lower bound at $u$. This gives separation for the three displayed ratios and $z-b$. At $b=0$ the modular invariant vanishes to order at least three at the elliptic point. On the centered cubic, $z=D/(xy)$ and $x+y=-z$ give the required limits for $e=3$, $m=n=2$.
+
+### Prior results and limits of the proof
+
+For irreducible curves over $\overline{\mathbb Q}$ in $Y(1)^3$ outside proper special subvarieties, see [Papas, Theorem 1.5](https://arxiv.org/pdf/2402.09487#page=3) for two poles with a CM limit, without any rate condition, and one pole with two CM limits. See [Daw, Orr and Papas, Theorem 1.3](https://arxiv.org/pdf/2510.09603#page=4) for one pole with isogenous finite limits.
+
+The reduction handles nonarithmetic curves, constant slots, smaller generic ranks and CM exceptions separately. Preprints by [Papas](https://arxiv.org/abs/2611.39180) and [Jaswal](https://manvirjaswal.github.io/papers/zilber-pink-y13/) claim the classical unlikely-intersection theorem for all curves in $Y(1)^3$. Neither proof is imported here.
 
 These criteria leave open projections for which neither a qualifying boundary point nor the required height bound is known. They do not give the [isolated-point estimate](ISOLATION.md) for general integral variations.

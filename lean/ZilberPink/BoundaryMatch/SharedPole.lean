@@ -80,7 +80,7 @@ end ZilberPink.Legendre.CM.TwoPoles
 # Shared poles on a complex modular triple
 
 Both divergent invariants have positive powers whose ratio tends to one.
-The third tends to an ordinary algebraic integer. There is no condition
+The third has a finite non-CM limit. There is no condition
 on other branches, on the degrees of the projections or on the genus.
 -/
 
@@ -102,7 +102,7 @@ def SharedPole (Y : Subvariety (power k).X) (i j u : Fin k) : Prop :=
     Tendsto (fun p => ‖invariant p i‖) l atTop ∧ Tendsto (fun p => ‖invariant p j‖) l atTop ∧
     Tendsto (fun p => invariant p u) l (𝓝 b) ∧
     Tendsto (fun p => invariant p j ^ n / invariant p i ^ m) l (𝓝 1) ∧
-    IsIntegral ℤ b ∧ b ∉ Andre.singular
+    b ∉ Andre.singular
 
 private theorem open_at_both (hd : sdim Y ≤ 1)
     (ha : Chow.DefinedOverAlgebraics (power k).M.chow (Y : Set (power k).X))
@@ -128,12 +128,12 @@ private theorem open_at_both (hd : sdim Y ≤ 1)
 private theorem SharedPole.parameter (h : SharedPole Y i j u) (hd : sdim Y ≤ 1)
     (ha : Chow.DefinedOverAlgebraics (power k).M.chow (Y : Set (power k).X)) :
     ∃ (b : ℂ) (m n : ℕ) (t : (power k).X → ℂ) (X W Z R : Fiber),
-      IsIntegral ℤ b ∧ b ∉ Andre.singular ∧ 0 < m ∧ 0 < n ∧
+      IsAlgebraic ℚ b ∧ b ∉ Andre.singular ∧ 0 < m ∧ 0 < n ∧
       (∀ w, {p ∈ (Y : Set (power k).X) | t p = w}.Finite) ∧
       (∀ a, X.a a = 0) ∧ (∀ a, W.a a = 0) ∧ (∀ a, Z.a a = b) ∧ (∀ a, R.a a = 1) ∧
       ∀ p ∈ (Y : Set (power k).X), X.On (t p) (invariant p i)⁻¹ ∧ W.On (t p) (invariant p j)⁻¹ ∧
         Z.On (t p) (invariant p u) ∧ R.On (t p) (invariant p j ^ n / invariant p i ^ m) := by
-  obtain ⟨l, b, m, n, hl, hy, hm, hn, hi, hj, hu, hr, hb, ho⟩ := h
+  obtain ⟨l, b, m, n, hl, hy, hm, hn, hi, hj, hu, hr, ho⟩ := h
   letI := hl
   obtain ⟨T, hl', hi', hj'⟩ := open_at_both hd ha hy hi hj
   let l' := comap T.val l
@@ -157,7 +157,9 @@ private theorem SharedPole.parameter (h : SharedPole Y i j u) (hd : sdim Y ≤ 1
       Tendsto (fun p => (f r p)⁻¹) l' (𝓝 0) := by
     apply tendsto_zero_iff_norm_tendsto_zero.mpr
     simpa only [f, norm_inv, Function.comp_def] using tendsto_inv_atTop_zero.comp (h.comp ht)
-  let b' : Coeff := ⟨b, mem_algebraicClosure_iff.mpr (show IsIntegral ℚ b from hb.tower_top).isAlgebraic⟩
+  have hb := hs.limit_alg (hf u) (T.dimension.le.trans hd)
+    (fun p => inv_ne_zero (hi' p)) (hinv i hi) (hu.comp ht)
+  let b' : Coeff := ⟨b, mem_algebraicClosure_iff.mpr hb⟩
   obtain ⟨s, X, W, Z, R, hs', hX, hW, hZ, hR, he⟩ :=
     CM.PoleLimits.exists_parameter (T.dimension.le.trans hd) hs ((hf j).inv hj') (hf u) hratio
       (fun p => inv_ne_zero (hi' p)) (a := 0) (b := b') (c := 1) l'
@@ -243,27 +245,35 @@ theorem SharedPole.finite_triple {Y : Subvariety (power 3).X} {i j u : Fin 3}
   intro _ hr hmove
   obtain ⟨b, m, n, t, X, W, Z, R, hb, ho, hm, hn, hf, hX, hW, hZ, hR, he⟩ := h.parameter hd ha
   obtain ⟨P, hP, hp⟩ := X.auxiliary_relation hX
-  obtain ⟨D, hD, hden⟩ := X.denominator_aux Z hX (fun a => (hZ a).symm ▸ hb)
-  obtain ⟨C, hC, hbound⟩ := CM.TwoPoles.orbit_bound
-    (show IsIntegral ℚ b from hb.tower_top).isAlgebraic ho hm hn hX hW hZ hR
+  obtain ⟨D, L, hD, hden⟩ := Fiber.denominator_shared X W Z R hm hn hX hW
+    (fun a => (hZ a).symm ▸ hb) (fun a => (hR a).symm ▸ isAlgebraic_one)
+    (by intro V a b _; rw [hR b, inv_one]; exact ⟨one_ne_zero, V.one_mem, V.one_mem⟩)
+  obtain ⟨C, hC, hbound⟩ := CM.TwoPoles.orbit_bound hb ho hm hn hX hW hZ hR
+  let B := max (m*n) L
   let E := {p ∈ (Y : Set (power 3).X) | t p = 0 ∨ invariant p i = 0 ∨ invariant p j = 0 ∨
-    CM.Correspondence (m * n) (invariant p i) (invariant p j)}
+    ∃ d, 0 < d ∧ d ≤ B ∧ CM.Correspondence d (invariant p i) (invariant p j)}
   have hE : E.Finite := by
     apply ((hf 0).union ((finite_invariant_fiber hd (hmove i) 0).union
-      ((finite_invariant_fiber hd (hmove j) 0).union (bounded_matches hd hij hr (m*n))))).subset
+      ((finite_invariant_fiber hd (hmove j) 0).union (bounded_matches hd hij hr B)))).subset
     rintro p ⟨hy, ht | hi | hj | he⟩
     · exact .inl ⟨hy, ht⟩
     · exact .inr (.inl ⟨hy, hi⟩)
     · exact .inr (.inr (.inl ⟨hy, hj⟩))
-    exact .inr (.inr (.inr ⟨hy, m*n, mul_pos hm hn, le_rfl, he⟩))
+    exact .inr (.inr (.inr ⟨hy, he⟩))
   let S := ordinaryTriples Y \ E
   have hS : S ⊆ DisjointCusp.below (TriangleCusp.joint 3).V Y :=
     fun _ hx => ordinaryTriples_subset hd hr hx.1
+  have excl (p) (h : p ∈ S) (d : ℕ) (hd : 0 < d) (hle : d ≤ B) :
+      ¬ CM.Correspondence d (invariant p i) (invariant p j) :=
+    fun e => h.2 ⟨h.1.1, .inr (.inr (.inr ⟨d, hd, hle, e⟩))⟩
   have hnz (p) (h : p ∈ S) : t p ≠ 0 ∧ invariant p i ≠ 0 ∧ invariant p j ≠ 0 ∧
-      ¬ CM.Correspondence (m*n) (invariant p i) (invariant p j) := by
-    simpa only [E, mem_setOf_eq, h.1.1, true_and, not_or] using h.2
-  have hc (p) (h : p ∈ S) : IsIntegral ℤ ((D : ℂ) * t p) :=
-    hden (hnz p h).2.1 (he p h.1.1).1 (he p h.1.1).2.2.1 (h.1.2.2 i u)
+      ¬ CM.Correspondence (m*n) (invariant p i) (invariant p j) :=
+    ⟨fun e => h.2 ⟨h.1.1, .inl e⟩, fun e => h.2 ⟨h.1.1, .inr (.inl e)⟩,
+      fun e => h.2 ⟨h.1.1, .inr (.inr (.inl e))⟩, excl p h _ (mul_pos hm hn) (le_max_left ..)⟩
+  have hc (p) (h : p ∈ S) : IsIntegral ℤ ((D : ℂ) * t p) := by
+    obtain ⟨a, b, c, d⟩ := he p h.1.1
+    exact hden (hnz p h).2.1 (hnz p h).2.2.1 a b c d (h.1.2.2 i u) (h.1.2.2 i j)
+      (fun k hk e => excl p h k hk (e.trans (le_max_right ..)))
   have hD' : 0 ≤ Real.log (D : ℝ) := Real.log_nonneg (Nat.one_le_cast.mpr hD)
   have hfin : S.Finite := by
     apply finite_of_two_indices hd (hmove i) hS t

@@ -378,19 +378,6 @@ open Precision.LineApprox CM.PoleLimits
 noncomputable section
 variable {k : ℕ} {Y : Subvariety (power k).X} {i j u v : Fin k}
 
-/-- Above poles of the auxiliary parameter the first invariant
-diverges, the second has integral limits, and the two other
-invariants have algebraic limits satisfying the separation criterion. -/
-def AuxiliaryLimits (Y : Subvariety (power k).X) (i j u v : Fin k) : Prop :=
-  ∃ (t : (power k).X → ℂ) (Z H F G : Fiber),
-    (∀ w, {x ∈ (Y : Set (power k).X) | t x = w}.Finite) ∧
-    (∀ a, Z.a a = 0) ∧ (∀ a, IsIntegral ℤ (H.a a)) ∧
-    (∀ a, IsAlgebraic ℚ (F.a a)) ∧ (∀ b, IsAlgebraic ℚ (G.a b)) ∧
-    (∀ a b, CM.Disk.LimitPair (F.a a) (G.a b)) ∧
-    ∀ x ∈ (Y : Set (power k).X), invariant x i ≠ 0 →
-      Z.On (t x) (invariant x i)⁻¹ ∧ H.On (t x) (invariant x j) ∧
-      F.On (t x) (invariant x u) ∧ G.On (t x) (invariant x v)
-
 private theorem algebraic_of_scaled {t : ℂ} {D : ℕ} (hD : 0 < D) (h : IsIntegral ℤ ((D:ℂ)*t)) :
     IsAlgebraic ℚ t := by
   have h₁ : IsIntegral ℚ ((D:ℂ)*t) := h.tower_top
@@ -399,14 +386,21 @@ private theorem algebraic_of_scaled {t : ℂ} {D : ℕ} (hD : 0 < D) (h : IsInte
   rw [←mul_assoc, inv_mul_cancel₀ (Nat.cast_ne_zero.mpr hD.ne'), one_mul] at h₃
   exact h₃.isAlgebraic
 
-/-- No field of definition of the input or of the auxiliary
-parameter is required. -/
-theorem AuxiliaryLimits.finite (h : AuxiliaryLimits Y i j u v) (hd : sdim Y ≤ 1)
-    (hi : ¬ConstantSlot Y i) (huv : u ≠ v) (hr : (TriangleCusp.joint k).V.data.a Y = k) :
-    {x ∈ matchedLoss Y i j | relatedJ (invariant x u) (invariant x v)}.Finite := by
-  obtain ⟨t, Z, H, F, G, hfiber, hZ, hH, hF, hG, hdep, h⟩ := h
+/-- The finite-place estimate need only hold on the subset of interest.
+The archimedean estimate uses the second pair at every embedding. -/
+theorem finite_of_auxiliary_denominator (hd : sdim Y ≤ 1)
+    (hi : ¬ConstantSlot Y i) (huv : u ≠ v) (hr : (TriangleCusp.joint k).V.data.a Y = k)
+    {S : Set (power k).X} (hS : S ⊆ DisjointCusp.below (TriangleCusp.joint k).V Y)
+    (hmatch : ∀ x ∈ S, relatedJ (invariant x u) (invariant x v))
+    (t : (power k).X → ℂ) (hfiber : ∀ w, {x ∈ (Y : Set (power k).X) | t x = w}.Finite)
+    {Z F G : Fiber} (hZ : ∀ a, Z.a a = 0)
+    (hF : ∀ a, IsAlgebraic ℚ (F.a a)) (hG : ∀ b, IsAlgebraic ℚ (G.a b))
+    (hdep : ∀ a b, CM.Disk.LimitPair (F.a a) (G.a b))
+    (h : ∀ x ∈ S, invariant x i ≠ 0 →
+      Z.On (t x) (invariant x i)⁻¹ ∧ F.On (t x) (invariant x u) ∧ G.On (t x) (invariant x v))
+    {D : ℕ} (hD : 0 < D)
+    (hden : ∀ x ∈ S, invariant x i ≠ 0 → IsIntegral ℤ ((D : ℂ) * t x)) : S.Finite := by
   obtain ⟨P, hP, hrel⟩ := Z.auxiliary_relation hZ
-  obtain ⟨D, hD, hden⟩ := Z.denominator_aux H hZ hH
   obtain ⟨C, b, hC, hbound⟩ := curve_bound hd huv hr t hF hG monotone_id (limit_separation hF hG hdep)
   obtain ⟨E, hE, he⟩ := Z.algebraic_off (fun a => by rw [hZ a]; exact isAlgebraic_zero)
   obtain ⟨U, hU, hu⟩ := F.algebraic_off hF
@@ -414,31 +408,29 @@ theorem AuxiliaryLimits.finite (h : AuxiliaryLimits Y i j u v) (hd : sdim Y ≤ 
     ⋃ w ∈ insert 0 (E ∪ U), {x ∈ (Y : Set (power k).X) | t x = w}
   have hR : R.Finite := (finite_invariant_fiber hd hi 0).union
     (((hE.union hU).insert 0).biUnion (fun w _ => hfiber w))
-  let S := {x ∈ matchedLoss Y i j | relatedJ (invariant x u) (invariant x v)}
-  have hx₀ (x) (hx : x ∈ S \ R) : invariant x i ≠ 0 := fun e => hx.2 (.inl ⟨hx.1.1.1.1, e⟩)
+  have hx₀ (x) (hx : x ∈ S \ R) : invariant x i ≠ 0 := fun e => hx.2 (.inl ⟨(hS hx.1).1, e⟩)
   have ht₀ (x) (hx : x ∈ S \ R) : t x ∉ insert 0 (E ∪ U) :=
-    fun he => hx.2 (.inr (mem_iUnion₂.mpr ⟨t x, he, hx.1.1.1.1, rfl⟩))
+    fun he => hx.2 (.inr (mem_iUnion₂.mpr ⟨t x, he, (hS hx.1).1, rfl⟩))
   have hclear (x) (hx : x ∈ S \ R) : IsIntegral ℤ ((D:ℂ) * t x) := by
-    obtain ⟨h₁, h₂, _, _⟩ := h x hx.1.1.1.1 (hx₀ x hx)
-    exact hden (hx₀ x hx) h₁ h₂ hx.1.1.2
+    exact hden x hx.1 (hx₀ x hx)
   have ha (x) (hx : x ∈ S \ R) :
       IsAlgebraic ℚ (invariant x i) ∧ IsAlgebraic ℚ (invariant x u) ∧ IsAlgebraic ℚ (t x) := by
-    obtain ⟨h₁, _, h₂, _⟩ := h x hx.1.1.1.1 (hx₀ x hx)
+    obtain ⟨h₁, h₂, _⟩ := h x hx.1 (hx₀ x hx)
     have hat := algebraic_of_scaled hD (hclear x hx)
     have hai := he (fun h => ht₀ x hx (.inr (.inl h))) hat h₁
     have hau := hu (fun h => ht₀ x hx (.inr (.inr h))) hat h₂
     exact ⟨by simpa using hai.isIntegral.inv.isAlgebraic, hau, hat⟩
   have hD' : 0 ≤ Real.log (D:ℝ) := Real.log_nonneg (Nat.one_le_cast.mpr hD)
   have hf : (S \ R).Finite := by
-    apply finite_of_auxiliary_height hd hi (fun _ hx => hx.1.1.1) t
-      (fun a => (hfiber a).subset (fun _ hx => ⟨hx.1.1.1.1.1, hx.2⟩)) hP
-      (fun x hx => hrel (hx₀ x hx) (fun e => ht₀ x hx (.inl e)) (h x hx.1.1.1.1 (hx₀ x hx)).1)
-      (fun _ hx => hx.1.2) ha (show 0 ≤ Real.log (D:ℝ) + C by linarith) b
+    apply finite_of_auxiliary_height hd hi (fun _ hx => hS hx.1) t
+      (fun a => (hfiber a).subset (fun _ hx => ⟨(hS hx.1.1).1, hx.2⟩)) hP
+      (fun x hx => hrel (hx₀ x hx) (fun e => ht₀ x hx (.inl e)) (h x hx.1 (hx₀ x hx)).1)
+      (fun x hx => hmatch x hx.1) ha (show 0 ≤ Real.log (D:ℝ) + C by linarith) b
     intro x hx N hN hm K _ w hw
     have hL : 1 ≤ (1+Real.log (N:ℝ))^b := one_le_pow₀
       (le_add_of_nonneg_right (Real.log_nonneg (Nat.one_le_cast.mpr hN)))
-    obtain ⟨_, _, h₁, h₂⟩ := h x hx.1.1.1.1 (hx₀ x hx)
-    have hb := hbound x hx.1.1.1.1 (ha x hx).2.2 (ha x hx).2.1 h₁ h₂ hN hm
+    obtain ⟨_, h₁, h₂⟩ := h x hx.1 (hx₀ x hx)
+    have hb := hbound x (hS hx.1).1 (ha x hx).2.2 (ha x hx).2.1 h₁ h₂ hN hm
     have hd := hclear x hx
     rw [←hw] at hb hd
     exact (height_of_orbit K w hD hd (mul_nonneg (zero_le_one.trans hC) (zero_le_one.trans hL)) hb).trans

@@ -8,6 +8,7 @@
 - [`BKUMain.lean`](ZilberPink/BKUMain.lean) proves `BKU.Conjecture ↔ PairProjector.ComplexEstimate`. The [missing estimate](docs/FACTORS.md) asks for one integer bound, uniform in the point, for each fixed list of irreducible moving systems.
 - [`Isolation/Theorem.lean`](ZilberPink/Isolation/Theorem.lean) proves the equivalence for [isolated points on smaller lists](docs/ISOLATION.md).
 - [Conjugation and the remaining arithmetic tests](docs/CONJUGATION.md) distinguish unconditional orbit dimension comparisons from the open denominator bound. The [criterion](ZilberPink/ModelConjugation/Criterion.lean) states exactly which systems still require a conjugation test.
+- [Moving periods](docs/MOVING-PERIODS.md) covers emptiness when the moving orbit is filled, [very general sections](docs/MOVING-PERIODS.md#sections-of-arbitrary-dimension), elliptic comparisons in moving codimension one and the [equivalent tests on a whole base](ZilberPink/MovingPeriods/Criterion.lean).
 - The [algebraic formulation](docs/SHEAVES.md#algebraic-period-factorizations) also requires existence of dominant period models. The [manuscript route](docs/ARITHMETIC.md) needs separate arithmetic hypotheses. Lean refutes an earlier, stronger hypothesis.
 
 Most files in `ZilberPink/` carry proofs used by other modules. To find a declaration or list the files in a family, run these commands from the repository root.
@@ -23,6 +24,7 @@ From `lean/`, use `lake build` with a module name from this table. The umbrella 
 
 | Result | Module |
 | --- | --- |
+| [Moving periods and very general sections](docs/MOVING-PERIODS.md) | [Emptiness](ZilberPink/MovingPeriods/Regularity.lean) · [Point estimates](ZilberPink/MovingPeriods/Criterion.lean) · [Curves](ZilberPink/GeneralSections/Finiteness.lean) · [Higher dimensions](ZilberPink/GeneralSections/Higher.lean) |
 | [Geometry of optimal subvarieties](docs/GEOMETRIC.md) | [Period-zero criterion](ZilberPink/Geometric/PeriodZero.lean) · [Positive periods](ZilberPink/Geometric/Positive.lean) · [Families](ZilberPink/Geometric/Families.lean) · [Centralizer test](ZilberPink/Geometric/Centralizer.lean) |
 | [Arithmetic criterion for Legendre powers](docs/MODULAR-INDICES.md) | [One bounded pair](ZilberPink/ModularIndices/Criterion.lean) · [Affine tests](ZilberPink/ModularIndices/Generic.lean) · [Sums of powers](ZilberPink/ModularIndices/Powers.lean) · [One algebraic relation](ZilberPink/ModularIndices/Relations.lean) |
 | [Modular Mordell–Lang and Zilber–Pink with constant elliptic factors](docs/MODULAR-ORBITS.md) | [Density and finiteness](ZilberPink/ModularOrbits/Theorem.lean) · [Regular pullbacks](ZilberPink/ModularOrbits/Pullbacks.lean) · [Arithmetic fibers](ZilberPink/ModularOrbits/Fibers.lean) |

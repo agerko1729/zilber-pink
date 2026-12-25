@@ -4,6 +4,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## Bounds for arbitrary variations
 
+- [Moving orbit dimensions, very general sections and a test with one frozen fiber](MOVING-PERIODS.md)
 - [Period-zero tests, positive period dimension, finite families of period fibers and the centralizer condition for finiteness](GEOMETRIC.md)
 
 - [The isolated point estimate, finite sections and the singular locus of the period image](ISOLATION.md)

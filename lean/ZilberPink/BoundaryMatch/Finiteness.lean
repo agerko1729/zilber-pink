@@ -1,4 +1,4 @@
-import ZilberPink.BoundaryMatch.Matches
+import ZilberPink.BoundaryMatch.Denominators
 import ZilberPink.PoleCurve.Parameter
 
 /-!
@@ -129,11 +129,69 @@ theorem finite_curve_of_ordinary_projections [Finite I] {W : WeightedVariation S
 end
 end ZilberPink.Legendre.ModularValuation
 
+/-! ## Finite places for two simultaneous matches -/
+
+namespace ZilberPink.Legendre.ModularValuation
+
+open Set Coordinates Factors DisjointCusp TriangleCusp ConjugateCount ModelObj IncidenceCount
+open Precision.LineApprox CM.PoleLimits
+noncomputable section
+variable {k : ℕ} {Y : Subvariety (power k).X} {i j u v : Fin k}
+
+/-- Away from the places where the second pair can have denominators,
+the finite partner of the pole must be integral. -/
+def BadPlacesCovered (a b c : ℂ) : Prop :=
+  ∀ V : ValuationSubring ℂ, a ∉ V → b ∉ V ∨ c ∉ V
+
+theorem BadPlacesCovered.of_integral {a b c : ℂ} (ha : IsIntegral ℤ a) :
+    BadPlacesCovered a b c := by
+  intro V hn
+  have : IsIntegrallyClosedIn V.toSubring ℂ := inferInstanceAs (IsIntegrallyClosedIn V ℂ)
+  exact (hn (mem_of_integral V.toSubring ha)).elim
+
+/-- Fiber equations at a pole, with separation at the infinite places and
+coverage of denominators at the finite places. -/
+def AuxiliaryLimits (Y : Subvariety (power k).X) (i j u v : Fin k) : Prop :=
+  ∃ (t : (power k).X → ℂ) (Z H F G : Fiber),
+    (∀ w, {x ∈ (Y : Set (power k).X) | t x = w}.Finite) ∧
+    (∀ a, Z.a a = 0) ∧ (∀ a, IsAlgebraic ℚ (H.a a)) ∧
+    (∀ a, IsAlgebraic ℚ (F.a a)) ∧ (∀ b, IsAlgebraic ℚ (G.a b)) ∧
+    (∀ a b c, BadPlacesCovered (H.a a) (F.a b) (G.a c)) ∧
+    (∀ a b, CM.Disk.LimitPair (F.a a) (G.a b)) ∧
+    ∀ x ∈ (Y : Set (power k).X), invariant x i ≠ 0 →
+      Z.On (t x) (invariant x i)⁻¹ ∧ H.On (t x) (invariant x j) ∧
+      F.On (t x) (invariant x u) ∧ G.On (t x) (invariant x v)
+
+/-- Exclude small correspondences before bounding the denominator of
+the parameter. Each excluded correspondence cuts out finitely many points. -/
+theorem AuxiliaryLimits.finite (h : AuxiliaryLimits Y i j u v) (hd : sdim Y ≤ 1)
+    (hi : ¬ConstantSlot Y i) (huv : u ≠ v) (hr : (TriangleCusp.joint k).V.data.a Y = k) :
+    {x ∈ matchedLoss Y i j | relatedJ (invariant x u) (invariant x v)}.Finite := by
+  obtain ⟨t, Z, H, F, G, hf, hZ, hH, hF, hG, hc, hsep, he⟩ := h
+  obtain ⟨D, E, hD, hden⟩ := Fiber.denominator_pairs Z H F G hZ hH hF hG (fun V a b c => hc a b c V)
+  let S := {x ∈ matchedLoss Y i j | relatedJ (invariant x u) (invariant x v)}
+  let R := {x ∈ (Y : Set (power k).X) | ∃ n, 0 < n ∧ n ≤ E ∧
+    CM.Correspondence n (invariant x u) (invariant x v)}
+  have hR : R.Finite := bounded_matches hd huv hr E
+  have hS : (S \ R).Finite := by
+    refine finite_of_auxiliary_denominator hd hi huv hr (fun _ hx => hx.1.1.1) (fun _ hx => hx.1.2)
+      t hf hZ hF hG hsep ?_ hD ?_
+    · intro x hx hn
+      obtain ⟨a, _, b, c⟩ := he x hx.1.1.1.1 hn
+      exact ⟨a, b, c⟩
+    intro x hx hn
+    obtain ⟨a, b, c, d⟩ := he x hx.1.1.1.1 hn
+    exact hden hn a b c d hx.1.1.2 hx.1.2 fun n hp hl hm => hx.2 ⟨hx.1.1.1.1, n, hp, hl, hm⟩
+  exact (hR.union hS).subset (fun x hx => (em (x ∈ R)).imp_right (fun h => ⟨hx, h⟩))
+
+end
+end ZilberPink.Legendre.ModularValuation
+
 /-!
 ## One boundary point of an arithmetic modular curve
 
-One invariant diverges while its partner has an integral limit and
-the two remaining limits satisfy the separation criterion. We pass to an arithmetic smooth
+One invariant diverges. The finite limits satisfy the two tests above.
+On a curve over the algebraic numbers, we pass to a smooth
 open where the first invariant is invertible. The omitted points are
 finite, so the limiting filter lifts to the open. The auxiliary
 parameter can then be extended by zero across the omitted points.
@@ -153,7 +211,7 @@ def BoundaryPoint (Y : Subvariety (power k).X) (i j u v : Fin k) : Prop :=
   ∃ (l : Filter (power k).X) (a b c : ℂ), l.NeBot ∧ (∀ᶠ x in l, x ∈ (Y : Set (power k).X)) ∧
     Tendsto (fun x => ‖invariant x i‖) l atTop ∧ Tendsto (fun x => invariant x j) l (𝓝 a) ∧
     Tendsto (fun x => invariant x u) l (𝓝 b) ∧ Tendsto (fun x => invariant x v) l (𝓝 c) ∧
-    IsIntegral ℤ a ∧ CM.Disk.LimitPair b c
+    BadPlacesCovered a b c ∧ CM.Disk.LimitPair b c
 
 theorem BoundaryPoint.of_sequence {p : ℕ → (power k).X} {a b c : ℂ}
     (hp : ∀ n, p n ∈ (Y : Set (power k).X))
@@ -161,7 +219,7 @@ theorem BoundaryPoint.of_sequence {p : ℕ → (power k).X} {a b c : ℂ}
     (hj : Tendsto (fun n => invariant (p n) j) atTop (𝓝 a))
     (hu : Tendsto (fun n => invariant (p n) u) atTop (𝓝 b))
     (hv : Tendsto (fun n => invariant (p n) v) atTop (𝓝 c))
-    (ha : IsIntegral ℤ a) (hbc : CM.Disk.LimitPair b c) : BoundaryPoint Y i j u v := by
+    (ha : BadPlacesCovered a b c) (hbc : CM.Disk.LimitPair b c) : BoundaryPoint Y i j u v := by
   refine ⟨map p atTop, a, b, c, inferInstance, ?_, ?_, ?_, ?_, ?_, ha, hbc⟩
   · exact eventually_map.mpr (.of_forall hp)
   · exact tendsto_map'_iff.mpr hi
@@ -233,11 +291,20 @@ private theorem extend_parameter (T : OpenCurve Y) (hd : sdim Y ≤ 1) (s : T.ob
   · exact .inr ⟨⟨x, h⟩, rfl, dif_pos h⟩
   exact .inl (dif_neg h)
 
-theorem BoundaryPoint.auxiliary (h : BoundaryPoint Y i j u v) (hd : sdim Y ≤ 1)
-    (ha : Chow.DefinedOverAlgebraics (power k).M.chow (Y : Set (power k).X)) :
-    AuxiliaryLimits Y i j u v := by
-  obtain ⟨l, a, b, c, hl, hY, hi, hj, hu, hv, ha', hbc⟩ := h
-  letI := hl
+/-- At a pole on a curve over the algebraic numbers, finite limits are
+algebraic. One parameter works simultaneously for all three limits. -/
+theorem parameter_at_pole (hd : sdim Y ≤ 1)
+    (ha : Chow.DefinedOverAlgebraics (power k).M.chow (Y : Set (power k).X))
+    {l : Filter (power k).X} [l.NeBot] (hY : ∀ᶠ x in l, x ∈ (Y : Set (power k).X))
+    {a b c : ℂ} (hi : Tendsto (fun x => ‖invariant x i‖) l atTop)
+    (hj : Tendsto (fun x => invariant x j) l (𝓝 a))
+    (hu : Tendsto (fun x => invariant x u) l (𝓝 b)) (hv : Tendsto (fun x => invariant x v) l (𝓝 c)) :
+    IsAlgebraic ℚ a ∧ IsAlgebraic ℚ b ∧ IsAlgebraic ℚ c ∧
+    ∃ (t : (power k).X → ℂ) (Z H F G : Fiber),
+      (∀ w, {x ∈ (Y : Set (power k).X) | t x = w}.Finite) ∧
+      (∀ r, Z.a r = 0) ∧ (∀ r, H.a r = a) ∧ (∀ r, F.a r = b) ∧ (∀ r, G.a r = c) ∧
+      ∀ x ∈ (Y : Set (power k).X), Z.On (t x) (invariant x i)⁻¹ ∧ H.On (t x) (invariant x j) ∧
+        F.On (t x) (invariant x u) ∧ G.On (t x) (invariant x v) := by
   obtain ⟨T, hl', h₀⟩ := open_at_pole hd ha hY hi
   let l' := comap T.val l
   have : l'.NeBot := hl'
@@ -257,23 +324,36 @@ theorem BoundaryPoint.auxiliary (h : BoundaryPoint Y i j u v) (hd : sdim Y ≤ 1
   have hj' : Tendsto (f j) l' (𝓝 a) := hj.comp ht
   have hu' : Tendsto (f u) l' (𝓝 b) := hu.comp ht
   have hv' : Tendsto (f v) l' (𝓝 c) := hv.comp ht
+  have ha' := hs.limit_alg (hf j) hd' hne hs' hj'
   have hb := hs.limit_alg (hf u) hd' hne hs' hu'
   have hc := hs.limit_alg (hf v) hd' hne hs' hv'
-  let a' : Coeff := ⟨a, mem_algebraicClosure_iff.mpr (show IsIntegral ℚ a from ha'.tower_top).isAlgebraic⟩
+  let a' : Coeff := ⟨a, mem_algebraicClosure_iff.mpr ha'⟩
   let b' : Coeff := ⟨b, mem_algebraicClosure_iff.mpr hb⟩
   let c' : Coeff := ⟨c, mem_algebraicClosure_iff.mpr hc⟩
   obtain ⟨p, Z, H, F, G, hp, hZ, hH, hF, hG, he⟩ :=
     CM.PoleLimits.exists_parameter hd' hs (hf j) (hf u) (hf v) hne (a := a') (b := b') (c := c') l' hs' hj' hu' hv'
   obtain ⟨t, ht', ht''⟩ := extend_parameter T hd p hp
-  refine ⟨t, Z, H, F, G, ht', hZ, fun r => ?_, fun r => ?_, fun r => ?_, fun r t => ?_, fun x hx _ => ?_⟩
-  · rw [hH r]; exact ha'
-  · rw [hF r]; exact hb
-  · rw [hG r]; exact hc
-  · rw [hF r, hG t]; exact hbc
+  refine ⟨ha', hb, hc, t, Z, H, F, G, ht', hZ, hH, hF, hG, fun x hx => ?_⟩
   rcases ht'' x hx with ht | ⟨y, rfl, ht⟩
   · simp only [ht, Fiber.On, ne_eq, not_true_eq_false, false_implies, and_self]
   rw [ht]
   exact he y
+
+theorem BoundaryPoint.auxiliary (h : BoundaryPoint Y i j u v) (hd : sdim Y ≤ 1)
+    (ha : Chow.DefinedOverAlgebraics (power k).M.chow (Y : Set (power k).X)) :
+    AuxiliaryLimits Y i j u v := by
+  obtain ⟨l, a, b, c, hl, hY, hi, hj, hu, hv, ha', hbc⟩ := h
+  letI := hl
+  obtain ⟨haa, hb, hc, t, Z, H, F, G, ht', hZ, hH, hF, hG, he⟩ :=
+    parameter_at_pole hd ha hY hi hj hu hv
+  refine ⟨t, Z, H, F, G, ht', hZ, fun r => ?_, fun r => ?_, fun r => ?_,
+    fun r s t => ?_, fun r t => ?_, fun x hx _ => ?_⟩
+  · rw [hH r]; exact haa
+  · rw [hF r]; exact hb
+  · rw [hG r]; exact hc
+  · rw [hH r, hF s, hG t]; exact ha'
+  · rw [hF r, hG t]; exact hbc
+  exact he x hx
 
 end
 end ZilberPink.Legendre.ModularValuation
@@ -303,8 +383,23 @@ theorem BoundaryPoint.finite_triple {Y : Subvariety (power 3).X} {i j u v : Fin 
   apply ((h.auxiliary hd ha).finite hd h.moving huv hr).subset
   exact fun x hx => ⟨⟨ordinaryTriples_subset hd hr hx, hx.2.2 i j⟩, hx.2.2 u v⟩
 
-/-- Any one of the four positions may supply the pole. Its partner
-has an integral limit and the remaining limits satisfy the separation criterion. -/
+open Filter
+open scoped Topology
+
+/-- In a triple the finite partner can be chosen from the second pair.
+There is then no integrality condition on either limit. -/
+theorem finite_triple_of_one_pole {Y : Subvariety (power 3).X} {i u v : Fin 3}
+    (hd : sdim Y ≤ 1) (huv : u ≠ v) {l : Filter (power 3).X} [l.NeBot]
+    (hY : ∀ᶠ x in l, x ∈ (Y : Set (power 3).X))
+    {b c : ℂ} (hi : Tendsto (fun x => ‖invariant x i‖) l atTop)
+    (hu : Tendsto (fun x => invariant x u) l (𝓝 b)) (hv : Tendsto (fun x => invariant x v) l (𝓝 c))
+    (hbc : CM.Disk.LimitPair b c) :
+    (optima (TriangleCusp.joint 3).V.data.e (inside (Y : Set (power 3).X))).Finite := by
+  have h : BoundaryPoint Y i u u v :=
+    ⟨l, b, b, c, inferInstance, hY, hi, hu, hu, hv, fun _ h => Or.inl h, hbc⟩
+  exact h.finite_triple hd huv
+
+/-- Each of the four positions can supply the pole for the indicated pairing. -/
 def PairBoundary (Y : Subvariety (power 4).X) : Prop :=
   BoundaryPoint Y 0 1 2 3 ∨ BoundaryPoint Y 1 0 2 3 ∨
   BoundaryPoint Y 2 3 0 1 ∨ BoundaryPoint Y 3 2 0 1
