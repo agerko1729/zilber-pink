@@ -5,6 +5,8 @@ import ZilberPink.CompactCounts.Meeting
 import ZilberPink.GlobalCounts.Weights
 import ZilberPink.GlobalCounts.Criterion
 import ZilberPink.GlobalCounts.Modular
+import ZilberPink.ModelConjugation.Criterion
+import ZilberPink.ModelConjugation.Orbits
 import ZilberPink.ModularIndices.Criterion
 import ZilberPink.ModularIndices.Generic
 import ZilberPink.ModularIndices.Powers
@@ -933,4 +935,40 @@ open ZilberPink.Legendre.HeckeExcess.Orbit
 #print ResidualIndexBound
 #check finite_iff_residual_index
 #print axioms finite_iff_residual_index
+end
+
+/-! ## Field automorphisms and the remaining arithmetic bounds -/
+
+section
+open ZilberPink.Coordinates ZilberPink.Coordinates.ModelConjugation
+
+#check conjugate_dimensions
+#print axioms ZilberPink.Coordinates.ModelConjugation.conjugate_dimensions
+#check conjugate_weak_optima
+#print DomainInvariant
+#check invariant_filling
+#print axioms ZilberPink.Coordinates.ModelConjugation.invariant_filling
+#print RegularSource
+#check invariant_source_sum
+#print RegularFactors
+#check RegularFactors.of_moving
+#check RegularFactors.of_adjoint
+#check regularFactors_sum
+#check RegularFactors.invariant
+#check SmallIdeals.invariant
+#check invariant_ternary
+#print LargeIdeal
+#check DomainInvariant.finiteOptima_iff
+#check BKU.conjecture_iff_remaining_arithmetic
+#print axioms ZilberPink.Coordinates.BKU.conjecture_iff_remaining_arithmetic
+
+#check orbit_of_countable
+#print OrbitBound
+#print OrbitCriterion
+#check DomainInvariant.optimal_orbits
+#check DomainInvariant.period_optimal_orbits
+#check DomainInvariant.maximal_atypical_orbits
+#print StableOrbitBound
+#check conjecture_iff_orbit_bound
+#print axioms ZilberPink.Coordinates.ModelConjugation.conjecture_iff_orbit_bound
 end

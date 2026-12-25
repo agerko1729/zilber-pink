@@ -4,7 +4,8 @@
 
 Any one of the following would suffice. Lean proves each equivalent to the formal conjecture.
 
-- [Strict defect drop under conjugation and a polynomial denominator bound in the field degree](docs/GLOBAL-COUNTS.md#two-open-arithmetic-tests), taken together.
+- [A polynomial denominator bound in the field degree of optimal points](docs/GLOBAL-COUNTS.md#two-open-arithmetic-tests), together with strict defect drop under conjugation for the [remaining variations](docs/CONJUGATION.md#what-remains).
+- [Stability of the family of maximal atypical members and a polynomial bound in orbit size times geometric degree](docs/CONJUGATION.md#arithmetic-and-geometric-degree-together), over one finitely generated field.
 - [Non-density in period dimension zero](docs/GEOMETRIC.md#period-dimension-zero) for all weight-zero systems. It is enough to consider maximal numerical special subvarieties of the generic fiber dimension.
 - [A uniform bound on projector denominators](#the-open-estimate) for one pair of moving factors with a drop in orbit dimension. The [isolated-point version](docs/ISOLATION.md) restricts the inputs, number of factors and Hodge levels.
 - [A uniform bound on trace discriminants](#an-equivalent-test-using-an-integral-order) for such a pair at isolated points.

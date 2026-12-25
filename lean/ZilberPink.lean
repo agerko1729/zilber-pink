@@ -344,6 +344,8 @@ import ZilberPink.ZilberPinkProjectors
 import ZilberPink.GlobalCounts.Weights
 import ZilberPink.GlobalCounts.Criterion
 import ZilberPink.GlobalCounts.Modular
+import ZilberPink.ModelConjugation.Criterion
+import ZilberPink.ModelConjugation.Orbits
 
 /-!
 # Partial formalization of the integral Zilber–Pink conjecture

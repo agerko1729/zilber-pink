@@ -7,6 +7,7 @@
 - [`BKUStatement.lean`](ZilberPink/BKUStatement.lean) defines the proper-map conjecture of Baldi, Klingler and Ullmo in complex projective coordinates. It quantifies over integral lattice systems of pure weight and permits period dimension zero. The singularity test concerns the entire period image of each special subvariety.
 - [`BKUMain.lean`](ZilberPink/BKUMain.lean) proves `BKU.Conjecture ↔ PairProjector.ComplexEstimate`. The [missing estimate](docs/FACTORS.md) asks for one integer bound, uniform in the point, for each fixed list of irreducible moving systems.
 - [`Isolation/Theorem.lean`](ZilberPink/Isolation/Theorem.lean) proves the equivalence for [isolated points on smaller lists](docs/ISOLATION.md).
+- [Conjugation and the remaining arithmetic tests](docs/CONJUGATION.md) distinguish unconditional orbit dimension comparisons from the open denominator bound. The [criterion](ZilberPink/ModelConjugation/Criterion.lean) states exactly which systems still require a conjugation test.
 - The [algebraic formulation](docs/SHEAVES.md#algebraic-period-factorizations) also requires existence of dominant period models. The [manuscript route](docs/ARITHMETIC.md) needs separate arithmetic hypotheses. Lean refutes an earlier, stronger hypothesis.
 
 Most files in `ZilberPink/` carry proofs used by other modules. To find a declaration or list the files in a family, run these commands from the repository root.

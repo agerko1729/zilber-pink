@@ -4,6 +4,8 @@
 
 ## Status and examples
 
+The [conjugation theorems](docs/CONJUGATION.md) fix a finitely generated field of complex coefficients. For arbitrary systems, period and moving orbit dimensions are preserved. For regular pullbacks of filling systems, certain sums and systems with small monodromy ideals, the full Hodge orbit dimension is preserved. The field can contain transcendental elements. These numerical comparisons leave the manuscript’s filtered descent and trace comparison open.
+
 **[An equivalent estimate at one fiber](docs/PROJECTORS.md)** asks for a single denominator bound per moving system. At every point a rational projector with that bound must certify an upper bound for the Hodge orbit dimension within the dimension of the base. Lean constructs exact projectors at every point. The uniform estimate allowing this error remains open.
 
 The [rational parameter theorem](docs/RATIONAL-CURVES.md) gives the full proper-map conclusion for sums of elliptic variations on arbitrary punctured complex lines. For curves in Legendre powers, the [remaining two tests](ZilberPink/PlaneCurves/Remaining.lean) concern ordinary Hecke matches at algebraic points of arithmetic curves in the third and fourth powers. They exclude rationally parametrized pair projections and certain further cases. Both tests remain open in Lean.

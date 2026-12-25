@@ -15,6 +15,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 - [Remaining finiteness tests on punctured lines at neat levels](COUNTING.md#what-remains-on-a-punctured-line)
 - [Global curve counts, arithmetic applications and a sharper test on pairs](COUNTING.md)
 - [Global subpower counts and two open arithmetic tests](GLOBAL-COUNTS.md)
+- [Field automorphisms, Hodge orbit dimensions, and arithmetic tests for finiteness](CONJUGATION.md)
 - [Compact counts and bounded Weil heights](COMPACT-COUNTS.md)
 - [The period-graph dimension inequality, compact counts in fixed families and projector heights](PERIOD-GRAPHS.md)
 - [Hodge endomorphism orders, trace discriminants, uniform finiteness and arithmetic descent](ORDERS.md)
