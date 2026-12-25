@@ -4,6 +4,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## Bounds for arbitrary variations
 
+- [Removing stationary summands and restricting the open tests to isolated points](MOVING-POINTS.md)
 - [Moving orbit dimensions, very general sections and a test with one frozen fiber](MOVING-PERIODS.md)
 - [Period-zero tests, positive period dimension, finite families of period fibers and the centralizer condition for finiteness](GEOMETRIC.md)
 
@@ -40,6 +41,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## The arithmetic construction in §§2–7
 
+- [Blocked tensor comparison, CAT(0) extension, square criterion and geometric matrix estimates](ADELIC-SPECTRUM.md)
 - [Arithmetic transport, simultaneous trace readings and local height bounds](ARITHMETIC-JETS.md)
 - [Traces in Lemma 2.2](TRACE.md), [energy in §3](ENERGY.md), [monodromy bounds](MONODROMY.md), [realization of the moving part](REALIZATION.md)
 - [Filtered descent in §5](DESCENT.md), [frames on a punctured line](FRAMES.md), [rigidity](RIGIDITY.md)
@@ -53,6 +55,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## Elliptic variations and modular curves
 
+- [Finiteness and projector bounds for powers of linear forms in every dimension](MODULAR-SECTIONS.md)
 - [The remaining isogeny index bound on arithmetic inputs, and unconditional cases on complex inputs](MODULAR-INDICES.md)
 - [Modular Mordell–Lang, fixed elliptic factors and Zilber–Pink at moving defect at most one](MODULAR-ORBITS.md)
 - [André–Oort in all Legendre powers and Zilber–Pink at period defect at most one](ANDRE-OORT.md)

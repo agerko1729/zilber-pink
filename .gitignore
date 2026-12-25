@@ -1,6 +1,5 @@
 /main.pdf
 /main.aux
-/main.log
 /main.toc
 /main.out
 /main.fls
@@ -10,7 +9,12 @@
 
 # Local experiments and build logs
 /tmp/
+/output/
 /lean/tmp/
-/lean/*.log
+*.log
+*.bak
+*.orig
+*.rej
+*~
 .DS_Store
 Thumbs.db

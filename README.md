@@ -10,14 +10,13 @@ The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.100
 
 ### Checked results
 
-- [Global counting](lean/docs/GLOBAL-COUNTS.md) bounds the total geometric degree of optimal subvarieties below a projector denominator cutoff.
-- [Moving periods](lean/docs/MOVING-PERIODS.md) give emptiness when the periods fill the moving orbit, finiteness on certain very general sections and bounds when one fiber is held fixed.
-- [Conjugation](lean/docs/CONJUGATION.md) preserves period and monodromy orbit dimensions over a suitable field. [Modular examples](lean/docs/EXAMPLES.md) include a nonempty atypical locus.
-- [Arithmetic transport on a punctured line](lean/docs/ARITHMETIC-JETS.md) realizes trace readings at individual embeddings and controls how the height bound grows with the dyadic level.
+- [Global counting](lean/docs/GLOBAL-COUNTS.md) bounds the total degree of optimal subvarieties with bounded projector denominator. [Removing fixed summands](lean/docs/MOVING-POINTS.md) reduces the two remaining arithmetic tests to isolated points on fully moving systems.
+- [Joint Legendre systems](lean/docs/MODULAR-SECTIONS.md) have finitely many strict defect drops on a class of $d$-dimensional inputs in $k$ slots defined by powers of rational linear forms. The projector denominator bound holds wherever the Hodge orbit dimension is at most $k-d$.
+- [Spectral comparison](lean/docs/ADELIC-SPECTRUM.md) characterizes the blocked tensor order over number fields. Compatible prices on a finite metric space extend to a complete CAT(0) space. Their existence on the Euclidean plane is equivalent to [failure of one comparison between two explicit tensors](lean/docs/ADELIC-SPECTRUM.md#one-comparison-on-four-legs). That failure remains unproved.
 
 ### What remains open
 
-The [counting strategy](lean/docs/GLOBAL-COUNTS.md#two-open-arithmetic-tests) still needs a polynomial bound on projector denominators in the field degree of optimal points and preservation of a strict defect drop under conjugation. The [scope guide](lean/SCOPE.md) compares the Lean results with each section of the manuscript.
+For the [remaining systems](lean/docs/MOVING-POINTS.md#which-systems-remain) the counting strategy still needs a polynomial bound on projector denominators in the field degree of optimal points and preservation of a strict defect drop under conjugation. The [scope guide](lean/SCOPE.md) compares the Lean results with each section of the manuscript.
 
 ## Dependencies of the manuscript
 

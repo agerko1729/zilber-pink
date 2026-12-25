@@ -1,7 +1,14 @@
+import ZilberPink.Spectrum.Duality
+import ZilberPink.Spectrum.Coupling
+import ZilberPink.Spectrum.WireCriterion
+import ZilberPink.Spectrum.CountLimit
+import ZilberPink.Spectrum.Displacement
 import ZilberPink.GeneralSections.Finiteness
 import ZilberPink.GeneralSections.Legendre
 import ZilberPink.MovingPeriods.Locus
-import ZilberPink.MovingPeriods.Criterion
+import ZilberPink.MovingPeriods.Isolated
+import ZilberPink.ModularSections.Arithmetic
+import ZilberPink.ModularSections.Examples
 import ZilberPink.MovingPeriods.Lines
 import ZilberPink.Geometric.Positive
 import ZilberPink.Geometric.PeriodZero
@@ -59,6 +66,14 @@ end
 /-! ## Equivalent tests on a smooth base with one frozen fiber -/
 
 #print ArithmeticSamples.Moving
+#print BKU.OnlyPointDrops
+#check BKU.conjecture_iff_isolated_moving_arithmetic
+#print axioms BKU.conjecture_iff_isolated_moving_arithmetic
+#check FrozenPower.density
+#check SliceGain.smaller
+#check BKU.power_not_onlyPointDrops
+#print axioms FrozenPower.density
+#print axioms SliceGain.smaller
 #print FrozenOne.sharedRank
 #print FrozenOne.SharedMotion
 #print FrozenOne.reciprocal
@@ -213,3 +228,60 @@ open LinearDegree FrozenOne
 #check Legendre.HeckeExcess.Orbit.independent_legendre_section
 #print axioms Legendre.HeckeExcess.Orbit.independent_legendre_section
 end
+
+/-! ## Powers of linear forms as modular invariants -/
+
+section
+open Legendre.PowerSections
+#print Rule
+#print Rule.Fits
+#check Rule.dimension
+#check Rule.finite_drops
+#check Rule.denominator
+#check Rule.relative_denominator
+#check Rule.dense_equality
+#check Rule.moving_arithmetic
+#check Legendre.PowerSections.examples
+#print axioms Rule.finite_drops
+#print axioms Rule.denominator
+#print axioms Legendre.PowerSections.examples
+end
+
+/-! ## Arithmetic tensor comparison -/
+
+#check ZilberPink.Spectrum.Raw.blocked_iff
+#print axioms ZilberPink.Spectrum.Raw.blocked_iff
+#check ZilberPink.Spectrum.Tensor.extend_modular
+#print axioms ZilberPink.Spectrum.Tensor.extend_modular
+#check ZilberPink.Spectrum.Tensor.modular_interpolate
+#print axioms ZilberPink.Spectrum.Tensor.modular_interpolate
+#check ZilberPink.Spectrum.ModularFamily.extend
+#print axioms ZilberPink.Spectrum.ModularFamily.extend
+#check ZilberPink.Spectrum.Tensor.joint_convex
+#print axioms ZilberPink.Spectrum.Tensor.joint_convex
+#check ZilberPink.Spectrum.ModularFamily.minimal_on_normed
+#print axioms ZilberPink.Spectrum.ModularFamily.minimal_on_normed
+#check ZilberPink.Spectrum.exists_minimal_modular_line
+#print axioms ZilberPink.Spectrum.exists_minimal_modular_line
+#check ZilberPink.Spectrum.Tensor.complete_extension
+#print axioms ZilberPink.Spectrum.Tensor.complete_extension
+#check ZilberPink.Spectrum.ModularFamily.coupling
+#print axioms ZilberPink.Spectrum.ModularFamily.coupling
+#check ZilberPink.Spectrum.Fermion.crossing
+#print axioms ZilberPink.Spectrum.Fermion.crossing
+#check ZilberPink.Spectrum.ModularFamily.hadamard_extension
+#print axioms ZilberPink.Spectrum.ModularFamily.hadamard_extension
+#check ZilberPink.Spectrum.plane_iff_square
+#print axioms ZilberPink.Spectrum.plane_iff_square
+#check ZilberPink.Spectrum.minimal_plane_of_square
+#print axioms ZilberPink.Spectrum.minimal_plane_of_square
+#check ZilberPink.Spectrum.square_of_rational
+#print axioms ZilberPink.Spectrum.square_of_rational
+#check ZilberPink.Spectrum.plane_iff_comparison_fails
+#print axioms ZilberPink.Spectrum.plane_iff_comparison_fails
+#check ZilberPink.Spectrum.Placement.sector_limit
+#print axioms ZilberPink.Spectrum.Placement.sector_limit
+#check ZilberPink.Spectrum.Placement.value_limit
+#print axioms ZilberPink.Spectrum.Placement.value_limit
+#check ZilberPink.Spectrum.Placement.prices
+#print axioms ZilberPink.Spectrum.Placement.prices

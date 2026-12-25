@@ -1,5 +1,7 @@
 # Global counts and two arithmetic tests
 
+The [isolated point criterion](MOVING-POINTS.md) restricts the universal arithmetic tests below to whole bases without stationary summands or positive-dimensional source defect drops.
+
 [Formal target](../THEOREM.md) · [Statements and axioms](../CheckBKU.lean) · [Earlier compact estimates](COMPACT-COUNTS.md)
 
 ## The global bound

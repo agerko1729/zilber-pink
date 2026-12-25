@@ -251,7 +251,7 @@ pullback suffices for finiteness of all optima.
 restricts the extension and ordinary power comparison
 premises to faithful bases of rank and monodromy
 dimension at least four and domain dimension at least
-two. The higher period geometry lemma used there is [now proved](../ZilberPink/AnalyticZilberPinkReduction.lean).
+two. The higher period geometry lemma used there is [proved here](../ZilberPink/AnalyticZilberPinkReduction.lean).
 
 The linear criterion supplies neither the horizontal flags
 nor the arithmetic estimates. In particular, the equivalence

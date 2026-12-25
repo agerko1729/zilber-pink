@@ -7,11 +7,12 @@
 - [`BKUStatement.lean`](ZilberPink/BKUStatement.lean) defines the proper-map conjecture of Baldi, Klingler and Ullmo in complex projective coordinates. It quantifies over integral lattice systems of pure weight and permits period dimension zero. The singularity test concerns the entire period image of each special subvariety.
 - [`BKUMain.lean`](ZilberPink/BKUMain.lean) proves `BKU.Conjecture ↔ PairProjector.ComplexEstimate`. The [missing estimate](docs/FACTORS.md) asks for one integer bound, uniform in the point, for each fixed list of irreducible moving systems.
 - [`Isolation/Theorem.lean`](ZilberPink/Isolation/Theorem.lean) proves the equivalence for [isolated points on smaller lists](docs/ISOLATION.md).
-- [Conjugation and the remaining arithmetic tests](docs/CONJUGATION.md) distinguish unconditional orbit dimension comparisons from the open denominator bound. The [criterion](ZilberPink/ModelConjugation/Criterion.lean) states exactly which systems still require a conjugation test.
-- [Moving periods](docs/MOVING-PERIODS.md) covers emptiness when the moving orbit is filled, [very general sections](docs/MOVING-PERIODS.md#sections-of-arbitrary-dimension), elliptic comparisons in moving codimension one and the [equivalent tests on a whole base](ZilberPink/MovingPeriods/Criterion.lean).
+- [Isolated points on fully moving systems](docs/MOVING-POINTS.md) gives the reduced scope of the two arithmetic tests. [Conjugation](docs/CONJUGATION.md) and [moving periods](docs/MOVING-PERIODS.md) describe additional cases and comparisons.
+- [Modular sections](docs/MODULAR-SECTIONS.md) give an unconditional denominator bound on the specified $d$-dimensional inputs with $k$ Legendre slots, at points of Hodge orbit dimension at most $k-d$. The Hodge orbit dimension equals $k-d$ on a Zariski-dense set.
+- [The tensor spectrum](docs/ADELIC-SPECTRUM.md) gives a comparison used in the arithmetic approach to Lemma 2.2. The comparison between the two sets of embeddings remains open.
 - The [algebraic formulation](docs/SHEAVES.md#algebraic-period-factorizations) also requires existence of dominant period models. The [manuscript route](docs/ARITHMETIC.md) needs separate arithmetic hypotheses. Lean refutes an earlier, stronger hypothesis.
 
-Most files in `ZilberPink/` carry proofs used by other modules. To find a declaration or list the files in a family, run these commands from the repository root.
+The [topic guide](docs/README.md) links directly to the main proofs. Use it to navigate the large `ZilberPink/` directory. To find a declaration or list the files in a family, run these commands from the repository root.
 
 ```sh
 git grep -n -F 'theorem conjecture_iff_isolated_estimate' -- lean/ZilberPink

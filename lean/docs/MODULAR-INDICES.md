@@ -1,5 +1,7 @@
 # The arithmetic bound for Legendre powers
 
+For a polynomial denominator estimate and finite strict intersections in every dimension see [powers of linear forms in modular coordinates](MODULAR-SECTIONS.md).
+
 [Modular Mordell–Lang](MODULAR-ORBITS.md) · [Geometric results](GEOMETRIC.md) · [Types and axioms](../CheckBKU.lean)
 
 Write $L=\mathbb C\setminus\{0,1\}$. On $L^k$ use the sum of the $k$ standard Legendre variations. At a point $x$, the orbit dimension is the number of distinct non-CM elliptic isogeny classes among its coordinates. On a member $W$, take the largest such number $a(W)$. In a fixed closed input, $W$ is source-optimal if every strictly larger irreducible member has strictly greater $a-\dim$.

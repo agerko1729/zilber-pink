@@ -1,5 +1,7 @@
 # Orbit dimensions and the remaining point estimates
 
+The [criterion without a frozen fiber](MOVING-POINTS.md) uses the results below to test only isolated points of fully moving systems.
+
 [Formal conjecture](../ZilberPink/BKUStatement.lean) · [Types and axioms](../CheckBKU.lean)
 
 **The general conjecture remains open here.** The results below prove emptiness of the full atypical family when the periods fill the moving orbit, finiteness in certain other cases, and a reduction of the general conjecture to two arithmetic tests.
