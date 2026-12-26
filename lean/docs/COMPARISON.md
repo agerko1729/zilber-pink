@@ -1,5 +1,7 @@
 # What the two graph comparisons prove
 
+[Main implication](#how-the-deduction-works) · [Missing constructions](#what-still-has-to-be-constructed) · [Height transfer](#transporting-height-estimates-through-representations) · [Point estimates](#quantitative-reductions-for-arithmetic-points) · [Mixed Shimura comparison](#limits-of-direct-transfer-from-the-mixed-shimura-formalization)
+
 The [singleton criteria](POINTS.md) offer another route to finiteness. The rational criterion would extend to general complex bases under an open [matching hypothesis](../ZilberPink/PointRealizationTest.lean).
 
 See [arithmetic realization](REALIZATION.md) for the reduction to a cover and the smaller period tests.

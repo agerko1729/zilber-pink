@@ -2,6 +2,8 @@
 
 Lean proves local quasi-unipotence for holomorphic punctured disks and a fixed-base finiteness theorem for the rational local systems of integral variations. The [energy guide](ENERGY.md) describes how local quasi-unipotence gives differentiable metrics of finite energy.
 
+For Zilber–Pink finiteness see [transvections in small Lie dimension](#finiteness-from-transvections) and [a test on three places per simple ideal](#three-places-per-simple-ideal).
+
 ## Finite punctures, infinity and actual monodromy
 
 At a finite puncture work in $0<|z-p|<R$. At infinity work in $|z|>R$. [Two sheets](../ZilberPink/ZEEnds.lean) cover either region over simply connected sectors of angle $3\pi/2$. The lifts agree on the upper overlap and differ by the peripheral deck map on the lower one. An [angular parameter](../ZilberPink/ZEAngle.lean) is respectively zero and one on the overlaps. It has values in $[0,1]$ and derivative of norm at most $B/|z-p|$, with $p=0$ at infinity. On the pointed path cover the [peripheral labels](../ZilberPink/ZEClass.lean) are exactly classes of a path to the circle, a positive turn in the affine coordinate and the reversed path. At infinity this is a negative turn in the coordinate $1/z$.
@@ -102,3 +104,45 @@ On each such model, [`finite_joint_tests` and `finite_rank_tests`](../ZilberPink
 For any variation on a smooth irreducible model stable over the algebraic numbers, [taking the moving monodromy summand](../ZilberPink/AAJMoving.lean) preserves the all-powers arithmetic finiteness criterion in both directions. The chosen base point and splitting are arbitrary. A [local Hodge representation preserving point orbit ranks](../ZilberPink/AAJRank.lean) preserves them even for simultaneous regular pullbacks. In a direct sum, [differentiation on the point group](../ZilberPink/AAJDerivative.lean) places the two components of the tangent kernel in the two separate parabolic Lie algebras. This gives [rank equality on the sum](../ZilberPink/AAJPair.lean) without assuming independence of the summands. Apply the comparison to the sum of the moving and fixed parts of the adjoint, then [remove the period-zero part](../ZilberPink/AAJFixed.lean) by the frozen-fiber argument.
 
 For any family of rank-$r$ variations on this model, [`ModelObj.finite_moving_tests`](../ZilberPink/AAJTests.lean) yields finitely many weight-zero variations on the same model, each of rank at most $r^2$, with monodromy and generic group having equal Lie algebras. Each is the moving adjoint of a member of the given family. Every member has the same loop traces as a member whose moving adjoint is among the tests. The arithmetic criterion holds for all members of the original family if and only if it holds for the selected moving adjoints. Each test still includes every external power, smooth stable parameter and arithmetic closed input. No equality of individual optimal loci with those of the moving adjoint is asserted.
+
+## Finiteness from transvections
+
+Let $V$ be a polarizable integral variation of one pure weight on a smooth irreducible [coordinate model](../ZilberPink/SPModelObj.lean). Write $\mathfrak h$ for its complex monodromy Lie algebra. Here a *transvection* is an ordinary monodromy matrix $T=1+N$ with $N^2=0$ and $\operatorname{rank}N=1$.
+
+If $\dim\mathfrak h\le 7$, either of the following conditions implies [finiteness of relative optima for source defect in every closed input](../ZilberPink/Monodromy/SmallOptima.lean).
+
+1. Two transvections commute and their increments $N_1,N_2$ are linearly independent.
+2. There is one transvection and unipotents generate the moving adjoint monodromy. Generation by unipotents in the original system suffices. This is the version stated in `BKU.transvection_small`. For the moving-adjoint version, apply `Transvection.finite_of_return` followed by `BKU.of_pullbackZilberPink`.
+
+For a **proper period map** at an admissible arithmetic level containing monodromy, **the maximal atypical subvarieties are finite in number and their union is proper**. The [BKU corollaries](../ZilberPink/Monodromy/SmallOptima.lean) include period dimension zero and the singular-image condition. The base dimension and the fixed part are unrestricted. The first condition requires no generation hypothesis. On a punctured line with neat monodromy the generation in the second condition is automatic.
+
+### Why the two loops suffice
+
+Since $N^2=0$, $\log T=N$. For $X\in\mathfrak h$,
+$$
+[N,[N,X]]=-2\operatorname{tr}(NX)N .
+$$
+The right side is nonzero for some $X$. Thus the squared adjoint has image the rational line through $N$. [Projection to complementary ideals](../ZilberPink/Monodromy/Transvections.lean) forces this line to lie on one side. A simple ideal containing a nonzero rational vector is fixed by field conjugation, since distinct simple ideals are disjoint.
+
+In dimension at most seven, the nonzero simple ideals have dimension three. There are at most two such ideals. Field conjugation permutes them, so fixing one fixes both. In the two-loop case the two vectors are null for the polarization on the moving adjoint. If both lay in the same ternary factor, commutation would force proportionality. There are therefore two factors, each with a rational null vector. Apply the [finiteness theorem for two split factors](../ZilberPink/TernaryHeight/MovingTwo.lean). The argument with unipotent generation instead uses the [decomposition including fixed factors](../ZilberPink/RationalCurves/Ideals.lean).
+
+The [reciprocal Legendre pair](../ZilberPink/Monodromy/SmallOptima.lean) satisfies the two-loop condition in dimension six. The example verifies the matrix hypotheses. Its [finiteness was already known in this library](../ZilberPink/LegendreReciprocalFinite.lean).
+
+**Which weights?** A symmetric polarization excludes a rank-one transvection. Its logarithm is skew-adjoint, so multiplying by the symmetric form gives an alternating matrix of even rank. For weight zero one can use [`finite_of_extremal_pair`](../ZilberPink/Monodromy/SmallOptima.lean) directly. It asks for commuting independent rational elements $u,v$ of $\mathfrak h$ such that $\operatorname{im}((\operatorname{ad}u)^2)=\mathbb C u$ and likewise for $v$.
+
+If transvections generate, [every complex simple ideal is rational](../ZilberPink/Monodromy/Transvections.lean) in arbitrary dimension. On a punctured line this gives the proper-map conclusion when **each** ideal has dimension at most seven, with no bound on their number.
+
+## Three places per simple ideal
+
+On $\mathbb C\setminus P$ take a meridian circuit, including **infinity**. Suppose each meridian in this circuit acts unipotently on the moving adjoint. For each complex simple ideal $J$ of $\mathfrak h$ require
+
+- $\dim J\le 7$,
+- all but at most three circuit letters act as the identity on $J$.
+
+The triples can differ from one ideal to another. [`ThreePerIdeal.finite`](../ZilberPink/Monodromy/ThreePlaces.lean) proves finiteness of relative optima for source defect in every closed input. The proper-map theorem [`BKU.neat_three_per_ideal`](../ZilberPink/Monodromy/ThreePlaces.lean) uses the level conditions of [the conjecture](../ZilberPink/BKUStatement.lean). Neatness gives unipotence of the meridian returns. There is no hypothesis on the rationality of the ideals.
+
+**Why is each ideal rational?** It is ternary by the dimension bound. Field conjugation preserves the identity letters because the ambient loop matrices are rational. In the product of the two block representations, the circuit reduces modulo the common kernel to two generators whose product is also unipotent. In orthogonal coordinates, quaternion lifts of the two generators have scalar part one. The product has scalar part minus one if the character is nonconstant. The [Fricke recursion](../ZilberPink/Monodromy/ParabolicCharacters.lean) identifies the two traces on every word. Using the common kernel ensures both representations use the same word.
+
+For each block the trace on products of infinitesimal adjoints detects the [Killing pairing](../ZilberPink/Monodromy/IdealCharacters.lean) on that ideal and vanishes on the others. Hence the character is nonconstant and separates this ideal from any disjoint ideal. Applying this to the conjugate forces rationality. The [existing rational-ideal theorem](../ZilberPink/RationalCurves/Ideals.lean) gives finiteness. For the classical two-generator trace identity see [Vogt, §2](https://www.numdam.org/item/10.24033/asens.331.pdf#page=6) and [Goldman, Theorem A](https://arxiv.org/pdf/0901.1404#page=3).
+
+If $|P|\le 2$ and the moving monodromy is neat, at most one complex simple ideal can have dimension three. If **all** simple ideals have dimension at most seven, [the total monodromy Lie dimension is then at most three](../ZilberPink/Monodromy/ThreePlaces.lean).

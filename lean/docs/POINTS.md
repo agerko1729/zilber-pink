@@ -1,5 +1,7 @@
 # Two different point tests
 
+[Scope of the point test](#which-points) · [Complex coefficients](#how-the-rational-test-handles-complex-coefficients) · [Hodge tensors](#height-of-one-hodge-class-at-the-point) · [Fixed factors](#a-single-square-for-eliminating-a-fixed-summand) · [Number of factors](#how-many-summands-suffice-for-finiteness)
+
 For the external sum on **two punctured lines**, [the two remaining point problems](CORRESPONDENCES.md#hypotheses-and-the-two-outstanding-point-problems) are finiteness on suitable slices and a height bound on atypical singletons outside the atypical curves. This criterion applies to the individual system at a proper domain level.
 
 [Joint excess on one power](ENVELOPES.md#one-power-of-a-fixed-system) gives a further reformulation of the rational test below. It still requires the open algebraic-point estimate.

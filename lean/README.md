@@ -45,19 +45,25 @@ git grep -n -F 'theorem conjecture_iff_isolated_estimate' -- lean/ZilberPink
 git ls-files 'lean/ZilberPink/*Schneider*.lean'
 ```
 
-From `lean/`, use `lake build` with a module name from this table. The umbrella import `ZilberPink` exports the whole library. For example, build the positive-period proof with `lake build ZilberPink.Geometric.Positive`.
+From `lean/`, use `lake build` with a module name from this table. The umbrella import `ZilberPink` exports the whole library. To find a published module without browsing the large source directory, start with the [topic index](docs/README.md) or search for a declaration with `git grep -n transvection_pair -- ZilberPink`. For example, build the positive-period proof with `lake build ZilberPink.Geometric.Positive`.
 
 | Result | Module |
 | --- | --- |
 | [Equivalence with two arithmetic tests](docs/GLOBAL-COUNTS.md) | [ZilberPink.GlobalCounts.Criterion](ZilberPink/GlobalCounts/Criterion.lean) |
+| [Finiteness from transvections](docs/MONODROMY.md#finiteness-from-transvections) | [ZilberPink.Monodromy.SmallOptima](ZilberPink/Monodromy/SmallOptima.lean) |
+| [Three places per simple ideal](docs/MONODROMY.md#three-places-per-simple-ideal) | [ZilberPink.Monodromy.ThreePlaces](ZilberPink/Monodromy/ThreePlaces.lean) |
 | [Optimal subvarieties of positive period dimension](docs/GEOMETRIC.md) | [ZilberPink.Geometric.Positive](ZilberPink/Geometric/Positive.lean) |
-| [Finite orbits of 2-adic characters on a fixed complex line](docs/SPECTRA.md#dyadic-orbits-on-a-fixed-complex-line) | [ZilberPink.TraceCorrespondence.Ideals](ZilberPink/TraceCorrespondence/Ideals.lean) |
-| [Distance formula with changing spectators](docs/MATRIX-VOLUMES.md#distances-with-changing-spectators) | [ZilberPink.Spectrum.Products.Padded](ZilberPink/Spectrum/Products/Padded.lean) |
-| [Interchange of equations on wire blocks](docs/MATRIX-VOLUMES.md#tensor-products-of-row-presentations) | [ZilberPink.Spectrum.Products.Interchange](ZilberPink/Spectrum/Products/Interchange.lean) |
+| [Finite trace orbits for rational ternary ideals](docs/SPECTRA.md#dyadic-orbits-on-a-fixed-complex-line) | [ZilberPink.TernaryRigidity.Orbits](ZilberPink/TernaryRigidity/Orbits.lean) |
+| [Geometric transport at a generic parameter](docs/TUBES.md#geometric-transport-at-a-generic-parameter) | [ZilberPink.FamilyComparison.Comparison](ZilberPink/FamilyComparison/Comparison.lean) |
+| [Integral Betti inclusion and the remaining test](docs/TUBES.md#which-betti-inclusions-remain) | [ZilberPink.FamilyComparison.Residual](ZilberPink/FamilyComparison/Residual.lean) |
+| [Generic Hodge comparison and marking fields](docs/COVERS.md#one-reference-group-for-all-algebraic-marks) | [ZilberPink.ArithmeticTransport.PrincipalLevel](ZilberPink/ArithmeticTransport/PrincipalLevel.lean) |
+| [Integral fiber actions](docs/COVERS.md#arithmetic-actions-in-the-original-integral-lattice) | [ZilberPink.ArithmeticTransport.FiberActions](ZilberPink/ArithmeticTransport/FiberActions.lean) |
+| [Arithmetic transport over one number field](docs/TUBES.md#arithmetic-transport-over-one-number-field) | [ZilberPink.ArithmeticTransport.Comparison](ZilberPink/ArithmeticTransport/Comparison.lean) |
+| [Reduction to trace tests on exceptional lines](docs/TUBES.md#what-remains-for-the-full-trace-action) | [ZilberPink.ArithmeticTransport.Restriction](ZilberPink/ArithmeticTransport/Restriction.lean) |
 | [Conditional midpoint comparison in Appendix A](docs/MATRIX-VOLUMES.md) | [ZilberPink.Spectrum.Heat.Comparison](ZilberPink/Spectrum/Heat/Comparison.lean) |
 
 ## Repository practice
 
-Keep experiments and build products local. Group changes into one reviewed commit per major result. Document the hypotheses and open steps. Check the build, the axiom audit and a fresh kernel replay before publishing.
+Publish one reviewed commit per mathematical milestone. Examples include proving a case of the conjecture, removing a hypothesis in a main reduction, or correcting a material error. Group supporting lemmas and documentation with that result. Keep experiments in `scratch/` and exclude build products. Before publishing, state the open premises, check the build and axiom audit, and replay the proofs in a fresh kernel.
 
 The [manuscript](../README.md#provenance) and the formalization were developed with OpenAI’s Codex.

@@ -22,6 +22,8 @@ The [scope review](../SCOPE.md) compares the Lean results with the [manuscript](
 
 ## The atypical locus
 
+- [Finiteness from transvections](MONODROMY.md#finiteness-from-transvections) and [three places per simple ideal](MONODROMY.md#three-places-per-simple-ideal)
+
 - [Integral lattices and filtrations](SHEAVES.md), [period images and levels](QUOTIENT.md), [local dimension in §9](GEOMETRY.md), [algebraicity of closed sets](ALGEBRAICITY.md)
 - [Nondensity](NONDENSITY.md), [ordinary powers](POWERS.md), [moving and fixed parts](MOVING.md), [two point tests](POINTS.md), [closed period embeddings](EMBEDDED.md)
 - [The open estimate on pairs](FACTORS.md), [projector denominators](PROJECTORS.md), [projections](PROJECTIONS.md), [alternative sufficient hypotheses](CERTIFICATES.md)
@@ -45,6 +47,9 @@ The [scope review](../SCOPE.md) compares the Lean results with the [manuscript](
 - [Traces in Lemma 2.2](TRACE.md), [energy in §3](ENERGY.md), [monodromy bounds](MONODROMY.md), [realization of the moving part](REALIZATION.md)
 - [Filtered descent in §5](DESCENT.md), [frames on a punctured line](FRAMES.md), [rigidity](RIGIDITY.md)
 - [Separated parameters in §6](PARAMETERS.md), [exceptional parameters](ISOLATION.md), [a trace test](MOTION.md), [ordinary conjugate traces](SPECTRA.md), [dyadic orbits on a complex line](SPECTRA.md#dyadic-orbits-on-a-fixed-complex-line)
+- [Integral arithmetic actions on a covering curve](COVERS.md#arithmetic-actions-in-the-original-integral-lattice) and [degree of the fields of sections](COVERS.md#one-reference-group-for-all-algebraic-marks)
+- [Arithmetic transport and specialization](TUBES.md#arithmetic-transport-over-one-number-field), [remaining full trace tests](TUBES.md#what-remains-for-the-full-trace-action)
+- [Geometric transport and field automorphisms](TUBES.md#geometric-transport-at-a-generic-parameter), [which integral Betti inclusions remain open](TUBES.md#which-betti-inclusions-remain)
 - [Families with constant monodromy](LEAVES.md), [change of parameters](PATCHES.md), [finite covers](COVERS.md), [arithmetic connections](CONNECTIONS.md), [variations on the total space](TUBES.md)
 
 ## Finiteness in §8

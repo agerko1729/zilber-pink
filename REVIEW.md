@@ -2,6 +2,8 @@
 
 18 December 2026 · Revision 8 reviewed · Clarification of §6 on 25 December 2026
 
+This review records the assessment of the dated manuscript. For the current Lean results and unresolved hypotheses, see the [mathematical status](lean/THEOREM.md) and the [section-by-section comparison](lean/SCOPE.md#the-manuscript-section-by-section).
+
 ## Assessment
 
 One final adversarial review used three automated readers of the same frozen revision. They covered §§2–4 and Appendix A, §§5–6, and §§1 and 7–9, respectively. A further check examined the links between those sections, the scope of the cited results and attribution. The review found no new blocking gap **under the stated comparison hypotheses**. It did not establish the correctness of the three comparison preprints or provide an independent human or formal verification of the proposed extensions.

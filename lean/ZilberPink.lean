@@ -1,6 +1,5 @@
 import ZilberPink.GeneralSections.Legendre
 import ZilberPink.GeneralSections.Finiteness
-import ZilberPink.MovingPeriods.Lines
 import ZilberPink.CompactCounts.Meeting
 import ZilberPink.ModularIndices.Generic
 import ZilberPink.ModularIndices.Powers
@@ -16,7 +15,6 @@ import ZilberPink.TernaryDescent.Isotropic
 import ZilberPink.FilteredLie.Boundary
 import ZilberPink.PlaneCurves.Products
 import ZilberPink.Monodromy.Rigidity
-import ZilberPink.Monodromy.Quadratic
 import ZilberPink.BoundaryMatch.Example
 import ZilberPink.BoundaryMatch.Centers
 import ZilberPink.BoundaryMatch.Variations
@@ -124,7 +122,6 @@ import ZilberPink.BKUSupportRecenter
 import ZilberPink.BKUVectorCoefficient
 import ZilberPink.BKUVectorGerm
 import ZilberPink.BKUVectorSeparation
-import ZilberPink.BelyiArithmetic
 import ZilberPink.BelyiSamples
 import ZilberPink.BelyiSplit
 import ZilberPink.BelyiWitness
@@ -163,7 +160,6 @@ import ZilberPink.DominantNoCover
 import ZilberPink.DriftLieJacobian
 import ZilberPink.DyadicIndexSpecial
 import ZilberPink.DyadicPullDegree
-import ZilberPink.EllipticDyadicAdjoint
 import ZilberPink.Energy
 import ZilberPink.EulerDistinction
 import ZilberPink.FFRealization
@@ -224,7 +220,6 @@ import ZilberPink.MRInclusion
 import ZilberPink.MarkedDomainComparison
 import ZilberPink.MarkedGermConclusion
 import ZilberPink.MatchingTensorElliptic
-import ZilberPink.MeridianOrbitRestriction
 import ZilberPink.MetricCompleteSwap
 import ZilberPink.MixedCuspStrict
 import ZilberPink.MixedWordsMoving
@@ -249,7 +244,6 @@ import ZilberPink.PeriodFactorFlat
 import ZilberPink.PeriodOrderLoops
 import ZilberPink.PeriodRationalModel
 import ZilberPink.PeriodSquareJConclusion
-import ZilberPink.PermutedCentroidLinear
 import ZilberPink.PlaneBracketHorizontal
 import ZilberPink.PlaneBundleInterpolate
 import ZilberPink.PointComparison
@@ -272,7 +266,6 @@ import ZilberPink.ReachableReturns
 import ZilberPink.ReadingTangentLower
 import ZilberPink.RealCMDifferences
 import ZilberPink.RegionNearUniform
-import ZilberPink.RelativeLineBetti
 import ZilberPink.RelativeRootDistance
 import ZilberPink.RelativeTailGaussian
 import ZilberPink.RestrictedLevelAffine
@@ -282,7 +275,6 @@ import ZilberPink.RiemannMonodromyCriterion
 import ZilberPink.RootChartContinuation
 import ZilberPink.SampleFlagTests
 import ZilberPink.ScalarOrbitArithmetic
-import ZilberPink.ScalarOrbitSpread
 import ZilberPink.SchottkyParameter
 import ZilberPink.SectionRatiosFinite
 import ZilberPink.SectorJetBands
@@ -295,7 +287,6 @@ import ZilberPink.SliceWitnessModel
 import ZilberPink.SpectraSpecialBare
 import ZilberPink.SpectrumPullTangents
 import ZilberPink.SpinEllipticRank
-import ZilberPink.SpinGraphMeridian
 import ZilberPink.SpinJointScale
 import ZilberPink.SpinLiftMeridians
 import ZilberPink.SpinSweepSquare
@@ -347,7 +338,12 @@ import ZilberPink.Spectrum.Heat.Comparison
 import ZilberPink.Spectrum.Origin.Dyadic
 import ZilberPink.Spectrum.Products.Fixed
 import ZilberPink.Spectrum.Products.Padded
-import ZilberPink.TraceCorrespondence.Ideals
+import ZilberPink.ArithmeticTransport.Comparison
+import ZilberPink.ArithmeticTransport.Restriction
+import ZilberPink.ArithmeticTransport.Separated
+import ZilberPink.ArithmeticTransport.LineSections
+import ZilberPink.Monodromy.SmallOptima
+import ZilberPink.Monodromy.ThreePlaces
 
 /-!
 # Partial formalization of the integral Zilber–Pink conjecture

@@ -8,7 +8,6 @@ import ZilberPink.GeneralSections.Legendre
 import ZilberPink.MovingPeriods.Isolated
 import ZilberPink.ModularSections.Arithmetic
 import ZilberPink.ModularSections.Examples
-import ZilberPink.MovingPeriods.Lines
 import ZilberPink.CompactCounts.Meeting
 import ZilberPink.GlobalCounts.Weights
 import ZilberPink.ModularIndices.Criterion
@@ -16,7 +15,12 @@ import ZilberPink.ModularIndices.Powers
 import ZilberPink.AndreOort
 import ZilberPink.BoundaryMatch.Cubic
 import ZilberPink.BoundaryMatch.Variations
-import ZilberPink.TraceCorrespondence.Ideals
+import ZilberPink.ArithmeticTransport.Comparison
+import ZilberPink.ArithmeticTransport.Restriction
+import ZilberPink.ArithmeticTransport.Separated
+import ZilberPink.ArithmeticTransport.LineSections
+import ZilberPink.Monodromy.SmallOptima
+import ZilberPink.Monodromy.ThreePlaces
 
 /-!
 # The statement, open estimates and proved cases
@@ -98,6 +102,25 @@ end
 #check BKU.moving_near_full
 #check Variation.MovingRigidity.period_optima
 #check Variation.MovingRigidity.minimum_points
+
+/-! ## Transvections and small ideals -/
+
+#print ZilberPink.Coordinates.RankOneReturn
+#print ZilberPink.Coordinates.Transvection.RationalExtremal
+#print ZilberPink.Coordinates.AffineLine.ThreePerIdeal
+#print ZilberPink.Coordinates.AffineLine.UnipotentOnCircuit
+#check ZilberPink.Coordinates.Transvection.finite_of_extremal_pair
+#check ZilberPink.Coordinates.BKU.transvection_pair
+#check ZilberPink.Coordinates.BKU.transvection_small
+#check ZilberPink.Coordinates.BKU.neat_transvection_line
+#check ZilberPink.Coordinates.BKU.transvection_generators_line
+#check ZilberPink.Coordinates.Transvection.reciprocal_returns
+#check ZilberPink.Coordinates.AffineLine.ThreePerIdeal.finite
+#check ZilberPink.Coordinates.BKU.neat_three_per_ideal
+#check ZilberPink.Coordinates.AffineLine.dimension_three_places
+#print axioms ZilberPink.Coordinates.BKU.transvection_pair
+#print axioms ZilberPink.Coordinates.BKU.neat_three_per_ideal
+#print axioms ZilberPink.Coordinates.AffineLine.dimension_three_places
 
 /-! ## Global estimates with a denominator cutoff -/
 
@@ -270,6 +293,99 @@ end
 #print axioms Fuchsian.SpinSquare.uniform_isotropic_field
 #print axioms Fuchsian.SpinSquare.both_of_isotropic
 #print axioms Fuchsian.SpinSquare.both_of_small_ideals
+
+/-! ## Finite trace orbits for rational ternary ideals -/
+
+#check ZilberPink.Coordinates.AffineLine.hasMarkedAdjoint_iff_complex
+#check ZilberPink.Fuchsian.SpinSquare.complex_orbit_rank_three
+#check ZilberPink.RiemannCover.uniform_line_three
+#print axioms ZilberPink.RiemannCover.uniform_line_three
+#check ZilberPink.Fuchsian.SpinSquare.uniform_complex_three
+#check ZilberPink.Fuchsian.SpinSquare.complex_orbit_dimension_le_five
+
+-- The based action can permute rational simple ideals.
+#print ZilberPink.Fuchsian.SpinSquare.Permuted.TernaryIdeals
+#check ZilberPink.Fuchsian.SpinSquare.complex_of_ternary
+#print axioms ZilberPink.Fuchsian.SpinSquare.complex_of_ternary
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.finiteTrace_ternary
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.finiteTrace_small
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.finiteTrace_ternary
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.finiteTrace_small
+#check ZilberPink.Fuchsian.SpinSquare.markedAdjoint_small
+#check ZilberPink.Fuchsian.SpinSquare.adjoint_and_presentation_small
+#print axioms ZilberPink.Fuchsian.SpinSquare.complex_orbit_rank_three
+#print axioms ZilberPink.Fuchsian.SpinSquare.adjoint_and_presentation_small
+
+/-! ## Geometric transport on pointed punctured lines -/
+
+#print ZilberPink.Energy.Characters.Family.ChartFamily
+#print ZilberPink.RiemannCover.coefficientOrbit
+#print ZilberPink.RiemannCover.fixesParameters
+#print ZilberPink.Coordinates.ResidualBetti
+#check ZilberPink.Coordinates.lineBetti_iff_generic
+#check ZilberPink.Coordinates.primitiveBetti_iff_residual
+#check ZilberPink.Coordinates.AffineLine.coefficient_of_primitive
+#check ZilberPink.Coordinates.TubeModel.Envelope.lift_iff_separated
+#print axioms ZilberPink.Coordinates.primitiveBetti_iff_residual
+#print axioms ZilberPink.Coordinates.TubeModel.Envelope.lift_iff_separated
+#check ZilberPink.Energy.Characters.Family.ChartFamily.action_closure
+#check ZilberPink.Energy.Characters.Family.finite_iff_coefficient_orbit
+#check ZilberPink.Coordinates.TubeModel.exists_action_envelope
+#check ZilberPink.Coordinates.TubeModel.Envelope.ordered_lift_iff
+#check ZilberPink.Coordinates.TubeModel.Envelope.uniform_small
+#check ZilberPink.Coordinates.AffineLine.stableBetti_iff_coefficient_orbit
+#check ZilberPink.Coordinates.AffineLine.primitive_iff_coefficient_orbit
+#check ZilberPink.Coordinates.AffineLine.spread_small
+#print axioms ZilberPink.Energy.Characters.Family.ChartFamily.action_closure
+#print axioms ZilberPink.Coordinates.AffineLine.stableBetti_iff_coefficient_orbit
+#print axioms ZilberPink.Coordinates.TubeModel.Envelope.uniform_small
+
+/-! ## Arithmetic transport and full marked orbits -/
+
+#print ZilberPink.Energy.Characters.Family.LoopTransport
+#print ZilberPink.Energy.Characters.Family.LoopTransport.Compares
+#print ZilberPink.Energy.Characters.Family.parameterGroup
+#print ZilberPink.Energy.Characters.Family.ChartOver
+#print ZilberPink.Coordinates.AffineLine.FullOrbit
+#print ZilberPink.RiemannCover.ThreePointReturns
+#print ZilberPink.Coordinates.ResidualFull
+#check ZilberPink.Energy.Characters.Family.compact_presentations
+#check ZilberPink.Energy.Characters.Family.ChartFamily.arithmetic_transport
+#check ZilberPink.Energy.Characters.Family.ChartFamily.decomposition
+#check ZilberPink.Energy.Characters.Family.finite_parameter_iff
+#check ZilberPink.Energy.Characters.Family.ChartFamily.joined_full_iff
+#check ZilberPink.Energy.Characters.Family.ChartFamily.joined_orbits
+#check ZilberPink.Energy.Characters.Family.ChartFamily.specialize_iff
+#check ZilberPink.Coordinates.TubeModel.Envelope.full_iff_specialization
+#check ZilberPink.Coordinates.TubeModel.Envelope.full_iff_separated
+#check ZilberPink.Coordinates.allFullOrbits_iff
+#check ZilberPink.RiemannCover.full_pullback_iff
+#check ZilberPink.Coordinates.allFullOrbits_iff_finite_tests
+#print axioms ZilberPink.Coordinates.allFullOrbits_iff_finite_tests
+#print axioms ZilberPink.Energy.Characters.Family.ChartFamily.arithmetic_transport
+#print axioms ZilberPink.Energy.Characters.Family.ChartFamily.joined_orbits
+#print axioms ZilberPink.Coordinates.TubeModel.Envelope.full_iff_separated
+#print axioms ZilberPink.Coordinates.allFullOrbits_iff
+
+/-! ## Integral sections over arithmetic curves -/
+
+#print ZilberPink.Coordinates.CurveAction.IntegralExtension
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.finiteTrace_iff_integral
+#check ZilberPink.Coordinates.CurveAction.IntegralExtension.localAction_intertwines
+#check ZilberPink.Coordinates.CurveAction.IntegralExtension.localAction_path
+
+-- Test the full principal subgroup at a generic frame of the curve.
+-- The analogous equivalence for a single section at a special point is open.
+#check ZilberPink.Coordinates.CurveAction.IntegralExtension.atFour_restricts
+#check ZilberPink.Coordinates.CurveAction.IntegralExtension.stable_iff_generic
+#check ZilberPink.Coordinates.CurveAction.IntegralExtension.markFour_field
+#check ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.moving_comparison
+#check ZilberPink.Coordinates.AffineLine.integral_line_curve
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.finiteTrace_iff_integral
+#print axioms ZilberPink.Coordinates.ProjectiveModel.CurveProjection.Arithmetic.moving_comparison
+#print axioms ZilberPink.Coordinates.CurveAction.IntegralExtension.markFour_field
+#print axioms ZilberPink.Coordinates.AffineLine.integral_line_curve
+#print axioms ZilberPink.Coordinates.CurveAction.IntegralExtension.localAction_path
 
 /-! ## Arithmetic tensor comparison -/
 
