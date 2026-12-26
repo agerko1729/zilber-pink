@@ -41,7 +41,9 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 
 ## The arithmetic construction in §§2–7
 
+- [Tensor heights, stationary local prices and the bridge inequality](LOCAL-PRICES.md)
 - [Blocked tensor comparison, CAT(0) extension, square criterion and geometric matrix estimates](ADELIC-SPECTRUM.md)
+- [Arithmetic row matrices and comparison of midpoint distances at two places](MATRIX-VOLUMES.md)
 - [Arithmetic transport, simultaneous trace readings and local height bounds](ARITHMETIC-JETS.md)
 - [Traces in Lemma 2.2](TRACE.md), [energy in §3](ENERGY.md), [monodromy bounds](MONODROMY.md), [realization of the moving part](REALIZATION.md)
 - [Filtered descent in §5](DESCENT.md), [frames on a punctured line](FRAMES.md), [rigidity](RIGIDITY.md)

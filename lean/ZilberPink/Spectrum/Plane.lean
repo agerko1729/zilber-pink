@@ -10,6 +10,7 @@ then has exactly its Euclidean distance in the rescaled metric.
 -/
 
 namespace ZilberPink.Spectrum.ModularFamily
+open SpectralFamily
 open Curvature Filter Set
 noncomputable section
 variable {X K : Type*} [PseudoMetricSpace X] [Field K] [NumberField K]
@@ -110,8 +111,8 @@ theorem square_model (h : SquareTest K) :
       (i : Fin 4 → Y), (∀ C, 0 ≤ W C) ∧ (∀ a b, W (Config.pair a b) = dist a b) ∧
       CAT0 Y ∧ ∀ a b, dist (i a) (i b) = dist (corner a) (corner b) := by
   obtain ⟨f, r, hf, hr, hg⟩ := h
-  obtain ⟨W, F, hW, hd, _⟩ := realize_family f hf id
-  let A := ModularFamily.scale F r
+  obtain ⟨W, F, hW, hd, _⟩ := realize_family (mode := .modular) f hf id
+  let A := SpectralFamily.scale F r
   letI := MetricSpace.induced corner corners_injective inferInstance
   have he (a b : Fin 4) : r * W (Config.pair a b) = dist a b := by
     rw [hd]

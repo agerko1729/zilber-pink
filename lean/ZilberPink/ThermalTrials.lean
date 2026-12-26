@@ -6,14 +6,15 @@ namespace ZilberPink.Thermal
 open Set Function Filter
 open scoped Topology
 noncomputable section
+universe u
 
 open MeasureTheory Transport.Replica
 
 /-- The marginal laws are prescribed. The two readings of the trial
 can be dependent. The common center is chosen before either reading. -/
-structure Pair {X : Type} [MeasurableSpace X] (ν : Measure X)
+structure Pair {X : Type u} [MeasurableSpace X] (ν : Measure X)
     (error : X → ℝ) (t : Scale) (C : ℝ) where
-  Ω : Type
+  Ω : Type u
   measurableSpace : MeasurableSpace Ω
   μ : Measure Ω
   prob : IsProbabilityMeasure μ
@@ -31,7 +32,7 @@ structure Pair {X : Type} [MeasurableSpace X] (ν : Measure X)
 
 attribute [instance] Pair.measurableSpace Pair.prob
 
-theorem Pair.estimate {X : Type} [MeasurableSpace X] {ν : Measure X} {e : X → ℝ}
+theorem Pair.estimate {X : Type u} [MeasurableSpace X] {ν : Measure X} {e : X → ℝ}
     {t : Scale} {C : ℝ} (A : Pair ν e t C) (he : Integrable e ν) :
     (∫ x, e x ∂ν) ≤ 12*C^2*t.rate := by
   obtain ⟨hi,hu⟩ := A.S.reader_error A.bridge A.limit A.fits A.left

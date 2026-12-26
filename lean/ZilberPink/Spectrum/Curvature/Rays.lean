@@ -14,7 +14,7 @@ def Blow (o : X) := {x : ℕ → X // ∃ R : ℝ, ∀ n : ℕ, ((n:ℝ)+1) * di
 end ZilberPink.Spectrum.Curvature
 
 /-!
-## Modular families on rescaled sequences
+## Spectral families on rescaled sequences
 
 Transporting a diagonal tensor to the base point bounds the width
 of a configuration by the sum of the distances of its entries to
@@ -24,10 +24,11 @@ that point. Each rescaled width therefore ranges in a compact interval.
 namespace ZilberPink.Spectrum.Curvature
 open Filter Tensor
 noncomputable section
+variable {mode : OrderKind}
 variable {X K : Type*} [PseudoMetricSpace X] [Field K] [NumberField K]
   {W : Config X → ℝ}
 
-private theorem width_le_sum (o : X) (F : ModularFamily K W) (hW : ∀ C, 0 ≤ W C)
+private theorem width_le_sum (o : X) (F : SpectralFamily K mode W) (hW : ∀ C, 0 ≤ W C)
     (hd : ∀ a b, W (Config.pair a b) = dist a b) (C : Config X) :
     W C ≤ ∑ i, dist (C.point i) o := by
   let D := Config.of (fun _ : C.leg => o)
@@ -42,14 +43,14 @@ private theorem width_le_sum (o : X) (F : ModularFamily K W) (hW : ∀ C, 0 ≤ 
   simp only [hd, ha, Nat.cast_ofNat, ← Finset.sum_mul] at h
   exact le_of_mul_le_mul_right ((le_abs_self _).trans h) (Real.log_pos (by norm_num))
 
-theorem blow_family (o : X) (F : ModularFamily K W) (hW : ∀ C, 0 ≤ W C)
+theorem blow_family (o : X) (F : SpectralFamily K mode W) (hW : ∀ C, 0 ≤ W C)
     (hd : ∀ a b, W (Config.pair a b) = dist a b) :
-    ∃ (V : Config (Blow o) → ℝ) (_G : ModularFamily K V), (∀ C, 0 ≤ V C) ∧
+    ∃ (V : Config (Blow o) → ℝ) (_G : SpectralFamily K mode V), (∀ C, 0 ≤ V C) ∧
       ∀ x y : Blow o, Tendsto (fun n : ℕ => ((n:ℝ)+1) * dist (x.val n) (y.val n))
         (Ultrafilter.of (atTop : Filter ℕ)) (nhds (V (Config.pair x y))) := by
   let f (n : ℕ) (x : Blow o) := x.val n
   let w (n : ℕ) (C : Config (Blow o)) := ((n:ℝ)+1) * W (C.move (f n))
-  let B (n : ℕ) : ModularFamily K (w n) := ModularFamily.scale (F.pull (f n)) ((n:ℝ)+1)
+  let B (n : ℕ) : SpectralFamily K mode (w n) := SpectralFamily.scale (F.pull (f n)) ((n:ℝ)+1)
   choose R hR using fun x : Blow o => x.property
   let A := {v : Config (Blow o) → ℝ | ∀ C, v C ∈ Set.Icc 0 (∑ i, R (C.point i))}
   have hA : IsCompact A := isCompact_pi_infinite fun _ => isCompact_Icc
@@ -62,14 +63,14 @@ theorem blow_family (o : X) (F : ModularFamily K W) (hW : ∀ C, 0 ≤ W C)
         mul_le_mul_of_nonneg_left (width_le_sum o F hW hd (C.move (f n))) hn
       _ ≤ _ := by rw [Finset.mul_sum]; exact Finset.sum_le_sum (fun i _ => hR (C.point i) n)
   let U := Ultrafilter.of (atTop : Filter ℕ)
-  have hb : pricesOver K A ∈ U.map (fun n => (B n).prices) :=
+  have hb : pricesOfKind mode K A ∈ U.map (fun n => (B n).prices) :=
     Ultrafilter.mem_map.mpr (Eventually.of_forall fun n => ⟨w n, hw n, B n, rfl⟩)
-  obtain ⟨_, ⟨V, hV, G, rfl⟩, hl⟩ := (compact_over hA).ultrafilter_le_nhds' _ hb
+  obtain ⟨_, ⟨V, hV, G, rfl⟩, hl⟩ := (compact_kind mode hA).ultrafilter_le_nhds' _ hb
   change Tendsto (fun n => (B n).prices) U (nhds G.prices) at hl
   refine ⟨V, G, fun C => (hV C).1, fun x y => ?_⟩
   have h := (tendsto_pi_nhds.mp (tendsto_pi_nhds.mp hl (Config.pair x y)) 2).div_const (Real.log 2)
   have hp : Real.log 2 ≠ 0 := (Real.log_pos (by norm_num)).ne'
-  simpa only [ModularFamily.prices, map_ofNat, mul_div_cancel_right₀ _ hp, w, Config.move_pair, hd] using h
+  simpa only [SpectralFamily.prices, map_ofNat, mul_div_cancel_right₀ _ hp, w, Config.move_pair, hd] using h
 
 end
 end ZilberPink.Spectrum.Curvature

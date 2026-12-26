@@ -19,7 +19,7 @@ theorem extends_embedding (σ : L →+* ℂ) : ∃ τ : ℂ ≃+* ℂ, ∀ a : L
   exact ⟨τ,fun a => hτ a.val⟩
 
 namespace Sampling
-variable {X : Type} [MeasurableSpace X] {μ : Measure X} (P : Sampling L μ)
+variable {X : Type*} [MeasurableSpace X] {μ : Measure X} (P : Sampling L μ)
     [IsProbabilityMeasure μ] [FiniteDimensional ℚ K] (h : K ≤ L)
     (g : GalQ) {i : K} (h₀ : embedding K 1 i = Complex.I) (h₁ : embedding K g i = Complex.I)
     (t : Scale) (ht : t.delta ≤ 1 / (finrank ℚ K : ℝ))

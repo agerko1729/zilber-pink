@@ -117,9 +117,11 @@ private theorem pivot_product (u v : Word p q) (a b : ∀ i, Fin p → D i) :
   change (∏ k, T (A k) (P.label (v k), (B k).2)) = _
   simp only [h, Fintype.prod_boole, he]
 
-theorem cloud_pivot [Fintype κ] [DecidableEq κ] [Nonempty κ] [∀ i, Fintype (D i)] (v : Word p q) :
-    ((diagonal (multiplicity (count v))).times (star (fun i => Fin p → D i))).Restr
-      (cloud D e T (count (P.label ∘ v))) := by
+/-- Each pivot word selects distinct coordinates at every site. -/
+theorem cloud_pivot_embedding [Fintype κ] [DecidableEq κ] [Nonempty κ] [∀ i, Fintype (D i)] (v : Word p q) :
+    let X : Raw (Option κ) K := (diagonal (multiplicity (count v))).times (star (fun i => Fin p → D i))
+    let Y := cloud D e T (count (P.label ∘ v))
+    ∃ b : ∀ i, X.site i ↪ Y.site i, ∀ x, X.val x = Y.val (fun i => b i (x i)) := by
   classical
   let S := Finset.univ.filter (fun w : Word p q => count w = count v)
   let N := Thermal.multiplicity (count v)
@@ -134,7 +136,18 @@ theorem cloud_pivot [Fintype κ] [DecidableEq κ] [Nonempty κ] [∀ i, Fintype 
   let B := cloud D e T (count (P.label ∘ v))
   let f : ∀ i, A.site i → B.site i := Option.rec
     (fun z k => (w z.1 k, e (fun i => z.2 i k))) (fun _ z => (flag z.1, z.2))
-  refine restr_of_val f fun x => ?_
+  have hf (i) : Function.Injective (f i) := by
+    cases i with
+    | none =>
+      intro a b h
+      refine Prod.ext (hw (funext fun k => congrArg Prod.fst (congrFun h k))) ?_
+      funext i k
+      exact congrFun (e.injective (congrArg Prod.snd (congrFun h k))) i
+    | some i =>
+      intro a b h
+      have h₂ := congrArg Prod.snd h
+      exact Prod.ext (hi (congrArg Prod.fst h)) h₂
+  refine ⟨fun i => ⟨f i, hf i⟩, fun x => ?_⟩
   let u : Option κ → Fin N := fun i => (x i).1
   let a : ∀ i, Fin p → D i := (x none).2
   let b : ∀ i, Fin p → D i := fun i => (x (some i)).2
@@ -147,6 +160,12 @@ theorem cloud_pivot [Fintype κ] [DecidableEq κ] [Nonempty κ] [∀ i, Fintype 
   rw [diagonal_at o, pivot_product D e T σ P]
   simp only [hi.eq_iff, hw.eq_iff, hc, and_true, j, ite_and, ite_mul, one_mul, zero_mul, star, a, b]
   split_ifs <;> rfl
+
+theorem cloud_pivot [Fintype κ] [DecidableEq κ] [Nonempty κ] [∀ i, Fintype (D i)] (v : Word p q) :
+    ((diagonal (multiplicity (count v))).times (star (fun i => Fin p → D i))).Restr
+      (cloud D e T (count (P.label ∘ v))) := by
+  obtain ⟨b,hb⟩ := cloud_pivot_embedding D e T σ P v
+  exact restr_of_val (fun i => b i) hb
 
 end
 end ZilberPink.Spectrum.Raw

@@ -12,10 +12,11 @@ list has price zero, so shrinking gives a bound proportional
 to the scale.
 -/
 
-namespace ZilberPink.Spectrum.ModularFamily
+namespace ZilberPink.Spectrum.SpectralFamily
 open Tensor
 noncomputable section
-variable {X K : Type*} [Field K] [NumberField K] {W : Config X → ℝ} (F : ModularFamily K W)
+variable {mode : OrderKind}
+variable {X K : Type*} [Field K] [NumberField K] {W : Config X → ℝ} (F : SpectralFamily K mode W)
   {ι : Type} [Fintype ι] [DecidableEq ι] [Nontrivial ι]
 
 theorem joint_convex (hW : ∀ C, 0 ≤ W C) (t : ℝ) (ht : 0 ≤ t) (ht' : t ≤ 1)
@@ -41,7 +42,7 @@ theorem joint_convex (hW : ∀ C, 0 ≤ W C) (t : ℝ) (ht : 0 ≤ t) (ht' : t �
       wireDist (F.eval C) a b = s * wireDist (F.eval C) c d := by
     rw [F.pair_width C, F.pair_width C, mul_left_comm s] at hs
     exact mul_left_cancel₀ hc hs
-  have hj := Tensor.joint_convex (F.eval C) (fun _ _ h => F.mono C _ _ (blocked_of_le h)) t ht ht' x u v w
+  have hj := Tensor.joint_convex (F.eval C) (fun _ _ h => F.mono C _ _ (mode.of_le h)) t ht ht' x u v w
     (fun i => eq_dist _ _ _ _ t (h₁ i)) (fun i => eq_dist _ _ _ _ (1-t) (h₂ i))
   rw [mul_left_comm (1-t), mul_left_comm t, ← mul_add]
   exact mul_le_mul_of_nonneg_left hj (hW C)
@@ -111,7 +112,7 @@ theorem translate (C : Config X) (x : Tensor C.leg K) (a : X) :
     (funext fun i => add_zero (C.point i))
 
 end
-end ZilberPink.Spectrum.ModularFamily
+end ZilberPink.Spectrum.SpectralFamily
 
 /-!
 ## Minimality allowing the widths to vary
@@ -123,6 +124,7 @@ unbounded normed space.
 -/
 
 namespace ZilberPink.Spectrum.ModularFamily
+open SpectralFamily
 open Set Tensor
 noncomputable section
 variable {X K : Type*} [Field K] [NumberField K] {W V : Config X → ℝ}
@@ -237,6 +239,7 @@ increasing order has length equal to the diameter.
 -/
 
 namespace ZilberPink.Spectrum.ModularFamily
+open SpectralFamily
 open Tensor
 variable {K : Type*} [Field K] [NumberField K] {W : Config ℝ → ℝ}
 

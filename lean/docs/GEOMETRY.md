@@ -56,6 +56,6 @@ Consider what happens if removing the exceptional set makes the image meagre. [N
 
 ## What remains
 
-[ArcResolutionDone](../ZilberPink/ArcResolutionDone.lean) proves algebraicity of bounded class counts and transported loci for every smooth model in this library. The proof uses [local holomorphic lifts](QUOTIENT.md#period-closures-on-arbitrary-smooth-bases). It leaves open the full algebraic space of pairs in [Cattani, Deligne and Kaplan](https://arxiv.org/pdf/alg-geom/9402009#page=2).
+The [algebraicity guide](ALGEBRAICITY.md) states what is proved for bounded counts and transported loci. The full algebraic space of pairs studied by Cattani, Deligne and Kaplan remains open here.
 
 [ComparisonInputs](../ZilberPink/ComparisonInputs.lean) combines these results with finiteness of the optima on the base and on the test input, or with [arithmetic comparison families](COMPARISON.md) that would imply the finiteness. The [quotient guide](QUOTIENT.md) explains the singularity test, its low-dimensional cases and the remaining comparison with a reduced analytic image.

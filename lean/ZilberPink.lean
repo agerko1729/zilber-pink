@@ -304,9 +304,6 @@ import ZilberPink.StalkEmbeddedPoints
 import ZilberPink.SurjectiveConjecture
 import ZilberPink.TateType
 import ZilberPink.ThermalConstant
-import ZilberPink.ThermalGathering
-import ZilberPink.ThermalPackets
-import ZilberPink.ThermalSelection
 import ZilberPink.TubeModelObstruction
 import ZilberPink.VolumePerturbation
 import ZilberPink.WallPlotFull
@@ -335,7 +332,6 @@ import ZilberPink.ZVRecenter
 import ZilberPink.ZilberPinkCertificates
 import ZilberPink.ZilberPinkGrowth
 import ZilberPink.ZilberPinkProjectors
-import ZilberPink.ArithmeticJets.Registers
 import ZilberPink.ModelConjugation.MaximalSpecial
 import ZilberPink.MovingPeriods.Frozen
 import ZilberPink.ModularSections.Arithmetic
@@ -343,8 +339,14 @@ import ZilberPink.ModularSections.Examples
 import ZilberPink.MovingPeriods.Isolated
 import ZilberPink.Spectrum.CountLimit
 import ZilberPink.Spectrum.Coupling
-import ZilberPink.Spectrum.Displacement
-import ZilberPink.Spectrum.WireCriterion
+import ZilberPink.Spectrum.Adelic.Measures
+import ZilberPink.Spectrum.Presentations.Centering
+import ZilberPink.Spectrum.Presentations.Direct
+import ZilberPink.Spectrum.Presentations.Growth
+import ZilberPink.Spectrum.Heat.Comparison
+import ZilberPink.Spectrum.Origin.Dyadic
+import ZilberPink.Spectrum.Products.Fixed
+import ZilberPink.Spectrum.Products.Padded
 
 /-!
 # Partial formalization of the integral Zilber–Pink conjecture

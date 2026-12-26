@@ -142,7 +142,7 @@ For the interior comparison [AuxiliaryJetMeasurements](../ZilberPink/AuxiliaryJe
 
 The auxiliary hypothesis still requires the *normalized* solution to belong to the group. [AuxiliaryJetRecenter](../ZilberPink/AuxiliaryJetRecenter.lean) translates such a solution in its implicit coordinates and restores the initial value by right multiplication. Each [Taylor test](../ZilberPink/AuxiliaryJetEquations.lean) of a rational equation then vanishes as a rational function of the center. Its numerator belongs to the auxiliary chart prime and hence to the representative prime. [AuxiliaryJetGroup](../ZilberPink/AuxiliaryJetGroup.lean) deduces the group equations in the entire normalized germ at the representative. This argument works at each individual index for equations of arbitrary height. The [maximal rank comparison](../ZilberPink/AuxiliaryJetTransfer.lean) for the jet matrices still uses fixed degree and order and holds eventually. This proves the transfer without constructing the measured bands themselves.
 
-The [measured-volume criterion](../ZilberPink/MeasuredPowerCriterion.lean) derives the [intrinsic height estimate](HEIGHT.md#height-bounds-from-measured-polynomial-lattices) from controlled growth of the measurement scale. Compact inputs need only the interior estimates. In general one also needs the stated affine and volume estimates near the boundary.
+See the [criterion for powers](POWERS.md) for the growth condition that yields the [intrinsic height estimate](HEIGHT.md#height-bounds-from-measured-polynomial-lattices) and the additional estimates needed near the boundary.
 
 ## Arithmetic point heights
 

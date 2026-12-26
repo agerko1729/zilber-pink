@@ -2,7 +2,7 @@ import ZilberPink.Spectrum.FamilyExtension
 import Mathlib.Topology.MetricSpace.Completion
 
 /-!
-# Ultralimits of compatible modular evaluations
+# Ultralimits of compatible spectral evaluations
 
 Each coordinate ranges over a compact spectrum. Its value at a
 nonzero tensor is at least one, so taking the logarithm preserves
@@ -12,6 +12,7 @@ convergence. The limit satisfies all the compatibility identities.
 namespace ZilberPink.Spectrum
 open Tensor Filter
 noncomputable section
+variable {mode : OrderKind}
 variable {J X Y K : Type*} [Field K] [NumberField K]
 
 @[simp] theorem Config.move_pair (f : X → Y) (a b : X) :
@@ -20,22 +21,22 @@ variable {J X Y K : Type*} [Field K] [NumberField K]
   funext i
   cases i <;> rfl
 
-namespace ModularFamily
+namespace SpectralFamily
 
-def scale {V : Config Y → ℝ} (G : ModularFamily K V) (r : ℝ) :
-    ModularFamily K (fun C => r * V C) where
+def scale {V : Config Y → ℝ} (G : SpectralFamily K mode V) (r : ℝ) :
+    SpectralFamily K mode (fun C => r * V C) where
   eval := G.eval
   mono := G.mono
   compatible C D p hp x := by rw [mul_assoc, mul_assoc, G.compatible C D p hp x]
 
-def pull {W : Config Y → ℝ} (F : ModularFamily K W) (f : X → Y) :
-    ModularFamily K (W ∘ Config.move f) where
+def pull {W : Config Y → ℝ} (F : SpectralFamily K mode W) (f : X → Y) :
+    SpectralFamily K mode (W ∘ Config.move f) where
   eval C := F.eval (C.move f)
   mono C := F.mono (C.move f)
   compatible C D p hp x := F.compatible (C.move f) (D.move f) p
     (by change f ∘ C.point = (f ∘ D.point) ∘ p; rw [hp, Function.comp_assoc]) x
 
-@[simp] theorem prices_pull {W : Config Y → ℝ} (F : ModularFamily K W) (f : X → Y)
+@[simp] theorem prices_pull {W : Config Y → ℝ} (F : SpectralFamily K mode W) (f : X → Y)
     (C : Config X) (x : Tensor C.leg K) : (F.pull f).prices C x = F.prices (C.move f) x := rfl
 
 private theorem compact_limit [TopologicalSpace Y] (U : Ultrafilter J) {s : Set Y}
@@ -44,19 +45,19 @@ private theorem compact_limit [TopologicalSpace Y] (U : Ultrafilter J) {s : Set 
   hs.ultrafilter_le_nhds' (U.map f) (Ultrafilter.mem_map.mpr (Eventually.of_forall hf))
 
 theorem ultralimit (U : Ultrafilter J) (W : J → Config X → ℝ)
-    (F : ∀ i, ModularFamily K (W i)) (h : ∀ i C, W i C ∈ Set.Icc 0 1) :
-    ∃ (W' : Config X → ℝ) (G : ModularFamily K W'), (∀ C, W' C ∈ Set.Icc 0 1) ∧
+    (F : ∀ i, SpectralFamily K mode (W i)) (h : ∀ i C, W i C ∈ Set.Icc 0 1) :
+    ∃ (W' : Config X → ℝ) (G : SpectralFamily K mode W'), (∀ C, W' C ∈ Set.Icc 0 1) ∧
       (∀ C, Tendsto (fun i => W i C) U (nhds (W' C))) ∧
       ∀ C x, Tendsto (fun i => (F i).prices C x) U (nhds (G.prices C x)) := by
   choose V hV ht using fun C => compact_limit U isCompact_Icc (fun i => W i C) (fun i => h i C)
-  have hs (C : Config X) : ∃ g : Tensor C.leg K →+* ℝ, MonotoneMap blocked g ∧
+  have hs (C : Config X) : ∃ g : Tensor C.leg K →+* ℝ, MonotoneMap mode.rel g ∧
       ∀ x, Tendsto (fun i => (F i).prices C x) U (nhds (V C * Real.log (g x))) := by
-    obtain ⟨_, ⟨g, hg, rfl⟩, hl⟩ := compact_limit U bounded_blocked.compact_spectrum
+    obtain ⟨_, ⟨g, hg, rfl⟩, hl⟩ := compact_limit U mode.bounded.compact_spectrum
       (fun i => ⇑((F i).eval C)) (fun i => ⟨(F i).eval C, (F i).mono C, rfl⟩)
     refine ⟨g, hg, fun x => ?_⟩
     by_cases hx : x = 0
     · simp [hx, prices]
-    have hp : 0 < g x := zero_lt_one.trans_le (by simpa using hg _ _ (bounded_blocked.one hx))
+    have hp : 0 < g x := zero_lt_one.trans_le (by simpa using hg _ _ (mode.bounded.one hx))
     exact (ht C).mul ((tendsto_pi_nhds.mp hl x).log hp.ne')
   choose g hg hl using hs
   refine ⟨V, ⟨g, hg, ?_⟩, hV, ht, hl⟩
@@ -64,12 +65,12 @@ theorem ultralimit (U : Ultrafilter J) (W : J → Config X → ℝ)
   exact tendsto_nhds_unique_of_eventuallyEq (hl C x) (hl D (place p x))
     (Eventually.of_forall fun i => (F i).compatible C D p hp x)
 
-end ModularFamily
+end SpectralFamily
 end
 end ZilberPink.Spectrum
 
 /-!
-## Extending a modular family to the metric completion
+## Extending a spectral family to the metric completion
 
 Approximate each point by a sequence from the original space.
 For points in the image we can take a constant sequence. Different
@@ -77,9 +78,10 @@ representatives of such a point have distance zero, so transport
 preserves the price even before taking the ultralimit.
 -/
 
-namespace ZilberPink.Spectrum.ModularFamily
+namespace ZilberPink.Spectrum.SpectralFamily
 open Tensor Filter UniformSpace
 noncomputable section
+variable {mode : OrderKind}
 variable {X K : Type*} [PseudoMetricSpace X] [Field K] [NumberField K]
 
 private theorem approximate (y : Completion X) :
@@ -94,7 +96,7 @@ private theorem approximate (y : Completion X) :
   refine ⟨v, ?_, fun x hx => (hy ⟨x, hx⟩).elim⟩
   simpa only [hv] using ht
 
-variable {W : Config X → ℝ} (F : ModularFamily K W) (hW : ∀ C, W C ∈ Set.Icc 0 1)
+variable {W : Config X → ℝ} (F : SpectralFamily K mode W) (hW : ∀ C, W C ∈ Set.Icc 0 1)
   (hd : ∀ a b, W (Config.pair a b) = dist a b)
 include hW hd
 
@@ -108,7 +110,7 @@ private theorem prices_dist_zero (C : Config X) (f : C.leg → X) (h : ∀ i, di
 /-- The completed family has the metric of the completion on pairs and
 preserves all the weighted logarithms along the canonical map. -/
 theorem completion :
-    ∃ (V : Config (Completion X) → ℝ) (G : ModularFamily K V), (∀ C, V C ∈ Set.Icc 0 1) ∧
+    ∃ (V : Config (Completion X) → ℝ) (G : SpectralFamily K mode V), (∀ C, V C ∈ Set.Icc 0 1) ∧
       (∀ a b, V (Config.pair a b) = dist a b) ∧
       ∀ C x, G.prices (C.move ((↑) : X → Completion X)) x = F.prices C x := by
   choose v hv he using approximate (X := X)
@@ -127,4 +129,4 @@ theorem completion :
   exact prices_dist_zero F hW hd C (f n ∘ D.point) (fun i => he _ _ rfl n) x
 
 end
-end ZilberPink.Spectrum.ModularFamily
+end ZilberPink.Spectrum.SpectralFamily

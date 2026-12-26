@@ -2,11 +2,11 @@
 
 [Dimension and finiteness](../ZilberPink/ModularSections/Dimension.lean) · [Projector estimates](../ZilberPink/ModularSections/Arithmetic.lean) · [Examples](../ZilberPink/ModularSections/Examples.lean)
 
-**Unconditional in the class below.** The direct denominator bound includes a Zariski-dense set of points at the expected orbit dimension. Only the points *strictly* below that dimension form a finite set.
+**Unconditional in the class below.** The denominator estimate applies up to and including the threshold $k-d$. On each input $Y$ the maximum Hodge orbit dimension is $k$. Points at the threshold $k-d$ are Zariski dense in $Y$. Those strictly below it form a finite subset of $Y$.
 
 ## The inputs
 
-Use the joint Legendre variation on $L^k$, where $L=\mathbb C\setminus\{0,1\}$. Write $j_i$ for the classical modular invariant in slot $i$. A point has Hodge orbit dimension $a(x)$ equal to the number of distinct non-CM isogeny classes among its slots. The formal relation between two slots is a match of periods by a rational matrix of positive determinant. A fixed-determinant correspondence allows imprimitive integral matrices.
+Use the joint Legendre variation on $L^k$, where $L=\mathbb C\setminus\{0,1\}$. Write $j_i$ for the classical modular invariant in slot $i$. A point has Hodge orbit dimension $a(x)$ equal to the number of distinct non-CM isogeny classes among its slots. The formal relation between two slots is a match of periods by a rational matrix of positive determinant. No identification with algebraic isogenies of a family of elliptic curves is needed or proved here. A fixed-determinant correspondence allows imprimitive integral matrices.
 
 Take integers $0<d\le k$ and positive exponents $b_i$ with $b_i>d\,b_j$ for $j<i$. Consider $d$-dimensional irreducible closed $Y\subseteq L^k$ such that every point of $Y$ satisfies
 

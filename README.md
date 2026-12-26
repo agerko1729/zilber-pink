@@ -10,13 +10,15 @@ The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.100
 
 ### Checked results
 
-- [Global counting](lean/docs/GLOBAL-COUNTS.md) bounds the total degree of optimal subvarieties with bounded projector denominator. [Removing fixed summands](lean/docs/MOVING-POINTS.md) reduces the two remaining arithmetic tests to isolated points on fully moving systems.
+- [Global counting](lean/docs/GLOBAL-COUNTS.md) bounds the total degree of optimal subvarieties with bounded projector denominator.
 - [Joint Legendre systems](lean/docs/MODULAR-SECTIONS.md) have finitely many strict defect drops on a class of $d$-dimensional inputs in $k$ slots defined by powers of rational linear forms. The projector denominator bound holds wherever the Hodge orbit dimension is at most $k-d$.
-- [Spectral comparison](lean/docs/ADELIC-SPECTRUM.md) characterizes the blocked tensor order over number fields. Compatible prices on a finite metric space extend to a complete CAT(0) space. Their existence on the Euclidean plane is equivalent to [failure of one comparison between two explicit tensors](lean/docs/ADELIC-SPECTRUM.md#one-comparison-on-four-legs). That failure remains unproved.
+- [Tensor comparison](lean/docs/ADELIC-SPECTRUM.md) reduces existence of a minimal modular plane to the failure of [one comparison over the rationals](lean/docs/ADELIC-SPECTRUM.md#one-comparison-on-four-legs). That failure remains unproved in Lean here.
+- On such a plane, [Appendix A](lean/docs/MATRIX-VOLUMES.md) compares padded midpoint distances at two sampled places under arithmetic, layout, gate and probability bounds. Specified dyadic gates also give a tangent lower bound at one place.
+- For [products of wire presentations](lean/docs/MATRIX-VOLUMES.md#distances-with-changing-spectators), the two orders of imposing equations give the same quotient point. Under explicit bounds on four spectator layouts, their squared midpoint distance adds to that of the main factors. Agreement of this correction across places remains open.
 
 ### What remains open
 
-For the [remaining systems](lean/docs/MOVING-POINTS.md#which-systems-remain) the counting strategy still needs a polynomial bound on projector denominators in the field degree of optimal points and preservation of a strict defect drop under conjugation. The [scope guide](lean/SCOPE.md) compares the Lean results with each section of the manuscript.
+The counting argument needs two estimates on [isolated optimal points of fully moving systems](lean/docs/MOVING-POINTS.md#which-systems-remain). Conjugation must preserve a strict defect drop, and the projector denominator must grow at most polynomially in the field degree. The [scope guide](lean/SCOPE.md) compares the Lean results with each section of the manuscript.
 
 ## Dependencies of the manuscript
 
@@ -30,13 +32,13 @@ Theorem 1.1 assumes comparison results from [three OpenAI preprints](https://git
 
 ## Building the manuscript
 
-The ZIP contains the same standalone `main.tex` as this repository. The bibliography is inline. No other project files or shell escape are required. A TeX Live build command is
+The ZIP contains the same standalone `main.tex`, including the bibliography. To compile with TeX Live, run
 
 ```sh
 latexmk -xelatex -halt-on-error main.tex
 ```
 
-The distributed PDF was built and checked with Tectonic 0.17.0 (XeTeX). Run `tectonic main.tex` to produce `main.pdf`. Page breaks may vary with the TeX distribution.
+The distributed PDF uses Tectonic 0.17.0 and XeTeX. Page breaks may vary.
 
 ## Provenance
 

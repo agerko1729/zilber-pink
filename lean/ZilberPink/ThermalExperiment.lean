@@ -7,13 +7,14 @@ namespace ZilberPink.Thermal
 open Set Function Filter
 open scoped Topology
 noncomputable section
+universe u
 
 open MeasureTheory
 
 /-- One cloud probability space and two packet events, common to all
 tests and replica sizes at fixed cloud size and outer scale. -/
 structure Experiment (t : Scale) where
-  Ω : Type
+  Ω : Type u
   measurableSpace : MeasurableSpace Ω
   μ : Measure Ω
   prob : IsProbabilityMeasure μ

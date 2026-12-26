@@ -9,7 +9,7 @@ noncomputable section
 
 open MeasureTheory
 
-variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω}
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
 structure Packet (μ : Measure Ω) (δ : ℝ) where
   event : Set Ω

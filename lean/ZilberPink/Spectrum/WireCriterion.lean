@@ -11,6 +11,7 @@ Four points of their sector realize the distances of a square.
 -/
 
 namespace ZilberPink.Spectrum.ModularFamily
+open SpectralFamily
 open Curvature Tensor
 noncomputable section
 variable {K : Type*} [Field K] [NumberField K]
@@ -184,11 +185,11 @@ theorem square_iff_comparison_fails : SquareTest K ↔ ¬ blocked (across K) (ar
   rw [blocked_iff] at h
   push Not at h
   obtain ⟨f, hf, hl⟩ := h
-  obtain ⟨X, m, c, W, F, i, hW, hd, _, _, he, hg⟩ := complete_extension f hf
+  obtain ⟨X, m, c, W, F, i, hW, hd, _, _, he, hg⟩ := complete_extension (mode := .modular) f hf
   letI := m
   letI := c
   have hn := fun C => (hW C).1
-  refine F.square_of_four hn hd (F.cat0 hn hd hg) (a := i 0) (b := i 2) (c := i 1) (d := i 3) ?_
+  refine ModularFamily.square_of_four F hn hd (F.cat0 hn hd hg) (a := i 0) (b := i 2) (c := i 1) (d := i 3) ?_
   simp only [he]
   exact four_strict f hf hl
 

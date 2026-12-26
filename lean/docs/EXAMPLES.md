@@ -110,7 +110,9 @@ The [exact union](../ZilberPink/LegendreSlopeLocus.lean) consists of the center 
 
 More generally, a matched germ admits a rational match exactly when the two parameters satisfy a nonzero polynomial relation over $\mathbb C$. The [curve of a rational correspondence](../ZilberPink/LegendreAutDescent.lean) is defined over the algebraic numbers. Along the curve one parameter is algebraic if and only if the other is. These arguments give no uniform bound on the number of simultaneous exceptions on a specified arithmetic curve.
 
-### Elliptic period correspondences
+<a name="elliptic-period-correspondences-1"></a>
+
+## Elliptic period correspondences
 
 For a nonsingular two-by-two matrix $T$, [`Matches T u v`](../ZilberPink/LegendreMatch.lean) says $T_{00}u+T_{01}=v(T_{10}u+T_{11})$. At one point, a match by an invertible rational matrix identifies the two weight-one Hodge filtrations. The joint orbit has the same dimension as the first orbit, at most one. [`Matches.marked_orbit_eq` and `Matches.pointRank_le`](../ZilberPink/CorrespondenceRankMarked.lean) allow independent choices of marking.
 
@@ -127,14 +129,6 @@ The proof uses two fundamental matrices $A,B$ of elliptic periods and derivative
 A second version, `Legendre.Corresponds.conjugate`, starts instead with a polynomial relation with nonzero vertical derivative and an automorphism fixing the algebraic numbers. `Legendre.Corresponds.recenter` produces such a simple branch whenever the graph satisfies a nonzero polynomial. It preserves the entire ideal of the germ.
 
 `Legendre.RationalCorresponds.recover` propagates a rational match from any sufficiently close translated center by integral chart changes and analytic uniqueness. `Legendre.PeriodSquare.Graph.rational_from_simple` therefore reduces rationality on an algebraic matched germ to rationality on simple germs with the same hull. `Legendre.PeriodSquare.Graph.exists_conjugate_rational` and `Legendre.PeriodSquare.exceptional_conjugate` in `LegendreAutDiagonal` take rationality on simple branches as an explicit argument. The second result uses a nondiagonal rational correspondence through the diagonal to detect quadratic periods at the conjugate parameter. The matrix implementing the match there can differ from the matrix at the original point.
-
-## Elliptic period correspondences
-
-For a nonsingular two-by-two matrix $T$, [`Matches T u v`](../ZilberPink/LegendreMatch.lean) says $T_{00}u+T_{01}=v(T_{10}u+T_{11})$. At one point, a match by an invertible rational matrix identifies the two weight-one Hodge filtrations. The joint orbit has the same dimension as the first orbit, at most one. [`Matches.marked_orbit_eq` and `Matches.pointRank_le`](../ZilberPink/CorrespondenceRankMarked.lean) allow independent choices of marking.
-
-Suppose two upper half-plane period charts on a smooth irreducible base satisfy a single nonsingular complex match near a point and the first period is nonconstant there. [`MatchGerm.rational`](../ZilberPink/CorrespondenceRankRational.lean) proves that the matching matrix is a nonzero complex multiple of a rational matrix. The match [continues along paths](../ZilberPink/CorrespondenceRankPath.lean) with both markings transported. Three distinct values determine a projective transformation. On returning around a loop, the two monodromy matrices have determinant one, so [the intertwining equation holds up to sign](../ZilberPink/CorrespondenceRankSign.lean). These signed equations are rational. Irreducibility of the first rank-two monodromy makes their nonsingular solutions [unique up to scalar](../ZilberPink/CorrespondenceRankSchur.lean).
-
-For Legendre parameters $a,b$, let $x$ be a point where $a$ is not locally constant and $b=y(a-a(x))$ near $x$. If the germ $t\mapsto (a(x)+t,y(t))$ has a complex period match, [`rational_of_corresponds`](../ZilberPink/CorrespondenceRank.lean) gives a rational match of the same germ and `domain_le_of_corresponds` bounds the joint orbit dimension on the whole base by one. [`PlaneGraph.graph_of_equation`](../ZilberPink/CorrespondenceRankEquation.lean) verifies the local graph hypothesis when both pairs solve the same polynomial equation, agree at the center, and the partial derivative in the second coordinate is nonzero there.
 
 ## Orbit ranks and special subvarieties of the Legendre square
 

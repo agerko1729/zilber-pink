@@ -71,7 +71,7 @@ theorem Scale.dimensions (t : Scale) {n : ℝ} (hn : 0 < n)
 theorem Scale.eventually_fits (t : Scale) {n C : ℝ} (hn : 0 < n) (hC : 1 ≤ C)
     (A w c : ℝ) (hw : 0 ≤ w) :
     ∀ᶠ B : ℝ in atTop, ∀ D ≥ (0:ℝ), temperature n B * D ≤ 2*t.eta*Real.sqrt t.r →
-      ∀ (I Ω : Type) [MeasurableSpace Ω] (μ : Measure Ω) (S : Sectors μ I) (R : ℝ),
+      ∀ (I Ω : Type*) [MeasurableSpace Ω] (μ : Measure Ω) (S : Sectors μ I) (R : ℝ),
         S.tau = temperature n B → S.flags ≤ C → S.logQ ≤ C → t.signal ≤ C*R →
         S.logD ≤ n*B*C*(t.m+t.r)+w*Real.log (D+1)+c → S.budget ≤ A+C*(1+t.h+t.m)*D →
         S.Fits t (C+1) R := by

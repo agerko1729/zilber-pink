@@ -114,13 +114,41 @@ structure Config (X : Type*) where
 
 attribute [instance] Config.finite Config.dec Config.two
 
+/-- Two orders on the tensor semiring. The geometric construction
+works for either order. Arithmetic comparison needs the second. -/
+inductive OrderKind
+  | ordinary
+  | modular
+
+namespace OrderKind
+variable {ι : Type} {K : Type*} [Fintype ι] [DecidableEq ι] [Nontrivial ι]
+  [Field K] [NumberField K]
+
+abbrev rel : OrderKind → Tensor ι K → Tensor ι K → Prop
+  | .ordinary => (· ≤ ·)
+  | .modular => blocked
+
+theorem bounded (k : OrderKind) : Bounded (k.rel (ι := ι) (K := K)) := by
+  cases k with
+  | ordinary => exact Tensor.bounded
+  | modular => exact Tensor.bounded_blocked
+
+theorem of_le (k : OrderKind) {a b : Tensor ι K} (h : a ≤ b) : k.rel a b := by
+  cases k with
+  | ordinary => exact h
+  | modular => exact Tensor.blocked_of_le h
+
+end OrderKind
+
 variable {X : Type*} (K : Type*) [Field K] [NumberField K]
 
-structure ModularFamily (W : Config X → ℝ) where
+structure SpectralFamily (mode : OrderKind) (W : Config X → ℝ) where
   eval : ∀ C : Config X, Tensor C.leg K →+* ℝ
-  mono : ∀ C, MonotoneMap blocked (eval C)
+  mono : ∀ C, MonotoneMap mode.rel (eval C)
   compatible : ∀ (C D : Config X) (p : C.leg → D.leg), C.point = D.point ∘ p →
     ∀ x, W C * Real.log (eval C x) = W D * Real.log (eval D (place p x))
+
+abbrev ModularFamily (W : Config X → ℝ) := SpectralFamily K .modular W
 
 /-- Finite realizations with the stated widths suffice. The scale
 and the realizing spectral point may change with the finite family. -/
@@ -189,8 +217,10 @@ variable {X K : Type*} [Field K] [NumberField K] {W : Config X → ℝ}
 
 abbrev Prices (X K : Type*) [Field K] := ∀ C : Config X, Tensor C.leg K → ℝ
 
-def ModularFamily.prices (F : ModularFamily K W) : Prices X K :=
+def SpectralFamily.prices {mode : OrderKind} (F : SpectralFamily K mode W) : Prices X K :=
   fun C x => W C * Real.log (F.eval C x)
+
+open SpectralFamily (prices)
 
 omit [NumberField K] in
 private theorem closed_below (p : Prices X K) : IsClosed (Iic p) := by
@@ -200,12 +230,12 @@ private theorem closed_below (p : Prices X K) : IsClosed (Iic p) := by
     isClosed_le ((continuous_apply x).comp (continuous_apply C)) continuous_const
 
 /-- Prices whose widths belong to a prescribed set. -/
-def pricesOver (K : Type*) [Field K] [NumberField K] (A : Set (Config X → ℝ)) : Set (Prices X K) :=
-  {v | ∃ W ∈ A, ∃ F : ModularFamily K W, F.prices = v}
+def pricesOfKind (mode : OrderKind) (K : Type*) [Field K] [NumberField K] (A : Set (Config X → ℝ)) : Set (Prices X K) :=
+  {v | ∃ W ∈ A, ∃ F : SpectralFamily K mode W, F.prices = v}
 
-theorem compact_over {A : Set (Config X → ℝ)} (hA : IsCompact A) : IsCompact (pricesOver K A) := by
-  let S : Set (Prices X K) := {v | ∀ C, v C ∈ spectrum blocked}
-  have hs : IsCompact S := isCompact_pi_infinite (fun _ => bounded_blocked.compact_spectrum)
+theorem compact_kind (mode : OrderKind) {A : Set (Config X → ℝ)} (hA : IsCompact A) : IsCompact (pricesOfKind mode K A) := by
+  let S : Set (Prices X K) := {v | ∀ C, v C ∈ spectrum mode.rel}
+  have hs : IsCompact S := isCompact_pi_infinite (fun _ => mode.bounded.compact_spectrum)
   let Z := (Config X → ℝ) × Prices X K
   let L (v : Z) (C : Config X) (x : Tensor C.leg K) :=
     v.1 C * Real.log (max 1 (v.2 C x))
@@ -223,7 +253,7 @@ theorem compact_over {A : Set (Config X → ℝ)} (hA : IsCompact A) : IsCompact
       isClosed_iInter fun _ => isClosed_iInter fun x =>
         isClosed_eq ((continuous_apply x).comp (continuous_apply C))
           ((continuous_apply (place p x)).comp (continuous_apply D))
-  have h : pricesOver K A = L '' (A ×ˢ S) ∩ E := by
+  have h : pricesOfKind mode K A = L '' (A ×ˢ S) ∩ E := by
     ext v
     constructor
     · rintro ⟨W, hW, f, rfl⟩
@@ -231,21 +261,27 @@ theorem compact_over {A : Set (Config X → ℝ)} (hA : IsCompact A) : IsCompact
       have hu : u ∈ S := fun C => ⟨f.eval C, f.mono C, rfl⟩
       refine ⟨⟨(W, u), ⟨hW, hu⟩, ?_⟩, f.compatible⟩
       funext C x
-      exact congrArg (W C * ·) (bounded_blocked.log_max_eq (hu C) x)
+      exact congrArg (W C * ·) (mode.bounded.log_max_eq (hu C) x)
     rintro ⟨⟨⟨W, u⟩, ⟨hW, hu⟩, rfl⟩, he⟩
     choose f hf hh using fun C => hu C
     have hv (C) (x) : W C * Real.log (f C x) = L (W, u) C x := by
       unfold L
-      rw [bounded_blocked.log_max_eq (hu C), ← hh C]
+      rw [mode.bounded.log_max_eq (hu C), ← hh C]
     exact ⟨W, hW, ⟨f, hf, fun C D p hp x => by rw [hv, hv, he C D p hp x]⟩,
       funext fun C => funext fun x => hv C x⟩
   rw [h]
   exact ((hA.prod hs).image hl).inter_right he
 
+abbrev pricesOver (K : Type*) [Field K] [NumberField K] (A : Set (Config X → ℝ)) :=
+  pricesOfKind .modular K A
+
+theorem compact_over {A : Set (Config X → ℝ)} (hA : IsCompact A) : IsCompact (pricesOver K A) :=
+  compact_kind .modular hA
+
 theorem ModularFamily.compact_prices :
     IsCompact (range (prices : ModularFamily K W → Prices X K)) := by
   have h := compact_over (K := K) (isCompact_singleton (x := W))
-  simpa [pricesOver, Set.range] using h
+  simpa [pricesOver, pricesOfKind, Set.range] using h
 
 /-- Existence of a pointwise minimal family below any one family.
 Equality is equality of prices, since zero width need not determine

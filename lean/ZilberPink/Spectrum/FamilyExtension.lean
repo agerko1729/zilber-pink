@@ -72,21 +72,11 @@ private theorem extend_local (a : Finset (Config X))
   · rw [hw A hA, hw B hB, mul_assoc, mul_assoc, ← hv, ← hv, place_comp, hp, Function.comp_assoc]
   rw [ht C hC, ← hw C hC]
 
-/-- Extend the weighted logarithms to a number field. The rational
-comparison by modular copies is required only where the weight is nonzero. -/
-theorem ModularFamily.extend
-    (hf : ∀ C, W C ≠ 0 → ∀ A B : Raw C.leg ℚ, (∀ x, ∃ a : 𝓞 ℚ, A.val x = (a : ℚ)) →
-      (∀ x, ∃ a : 𝓞 ℚ, B.val x = (a : ℚ)) → A.ModularCopies B →
-      F.eval C (ofRaw A) ≤ F.eval C (ofRaw B)) :
-    ∃ G : ModularFamily K W,
-      ∀ C x, W C * Real.log (G.eval C (Tensor.extend K x)) = W C * Real.log (F.eval C x) := by
-  have hd (C : Config X) : ∃ f : Tensor C.leg K →+* ℝ, MonotoneMap blocked f ∧
-      ∀ x, W C * Real.log (f (Tensor.extend K x)) = W C * Real.log (F.eval C x) := by
-    by_cases hc : W C = 0
-    · obtain ⟨f, hm⟩ := exists_modular (ι := C.leg) (K := K)
-      exact ⟨f, hm, fun _ => by rw [hc, zero_mul, zero_mul]⟩
-    obtain ⟨f, hm, he⟩ := extend_modular K (F.eval C) (hf C hc)
-    exact ⟨f, hm, fun _ => by rw [← he]; rfl⟩
+/-- Combine compatible extensions on all finite lists of points. -/
+theorem ModularFamily.extend_local_prices
+    (hd : ∀ D : Config X, ∃ f : Tensor D.leg K →+* ℝ, MonotoneMap blocked f ∧
+      ∀ x, W D * Real.log (f (Tensor.extend K x)) = W D * Real.log (F.eval D x)) :
+    ∃ G : ModularFamily K W, ∀ C x, G.prices C (Tensor.extend K x) = F.prices C x := by
   let S := fun C : Config X => Tensor C.leg K
   let R := fun C : Config X => (blocked : S C → S C → Prop)
   let E := fun (C D : Config X) (x : S C) (y : S D) =>
@@ -103,22 +93,40 @@ theorem ModularFamily.extend
     exact hp C hC t)
   exact ⟨⟨g, hg, fun C D p h x => hE C D _ _ ⟨p, h, rfl⟩⟩, fun C x => hP C _ _ ⟨x, rfl, rfl⟩⟩
 
+/-- Extend the weighted logarithms to a number field. The rational
+comparison by modular copies is required only where the weight is nonzero. -/
+theorem ModularFamily.extend
+    (hf : ∀ C, W C ≠ 0 → ∀ A B : Raw C.leg ℚ, (∀ x, ∃ a : 𝓞 ℚ, A.val x = (a : ℚ)) →
+      (∀ x, ∃ a : 𝓞 ℚ, B.val x = (a : ℚ)) → A.ModularCopies B →
+      F.eval C (ofRaw A) ≤ F.eval C (ofRaw B)) :
+    ∃ G : ModularFamily K W,
+      ∀ C x, W C * Real.log (G.eval C (Tensor.extend K x)) = W C * Real.log (F.eval C x) := by
+  have hd (C : Config X) : ∃ f : Tensor C.leg K →+* ℝ, MonotoneMap blocked f ∧
+      ∀ x, W C * Real.log (f (Tensor.extend K x)) = W C * Real.log (F.eval C x) := by
+    by_cases hc : W C = 0
+    · obtain ⟨f, hm⟩ := exists_modular (ι := C.leg) (K := K)
+      exact ⟨f, hm, fun _ => by rw [hc, zero_mul, zero_mul]⟩
+    obtain ⟨f, hm, he⟩ := extend_modular K (F.eval C) (hf C hc)
+    exact ⟨f, hm, fun _ => by rw [← he]; rfl⟩
+  exact ModularFamily.extend_local_prices K F hd
+
 end
 end ZilberPink.Spectrum
 
-/-! ## Moving the positions of a compatible modular family -/
+/-! ## Moving the positions of a compatible spectral family -/
 
 namespace ZilberPink.Spectrum
 open Tensor
 noncomputable section
+variable {mode : OrderKind}
 variable {X : Type*} {ι : Type} [Fintype ι] [DecidableEq ι] [Nontrivial ι]
 
 abbrev Config.of (x : ι → X) : Config X := ⟨ι, x⟩
 
 abbrev Config.pair (a b : X) := Config.of (fun i : Bool => if i then b else a)
 
-namespace ModularFamily
-variable {K : Type*} [Field K] [NumberField K] {W : Config X → ℝ} (F : ModularFamily K W)
+namespace SpectralFamily
+variable {K : Type*} [Field K] [NumberField K] {W : Config X → ℝ} (F : SpectralFamily K mode W)
 
 /-- The global two-point width equals the scaled local wire distance. -/
 theorem pair_width (C : Config X) (p q : C.leg) :
@@ -140,7 +148,7 @@ theorem transport (hW : ∀ C, 0 ≤ W C) (A : Raw ι K) (f g : ι → X) :
   let v : ι → C.leg := Sum.inr
   have hu := F.compatible (Config.of f) C u rfl (ofRaw A)
   have hv := F.compatible (Config.of g) C v rfl (ofRaw A)
-  have h := log_transport (F.eval C) (fun _ _ h => F.mono C _ _ (blocked_of_le h)) A u v
+  have h := log_transport (F.eval C) (fun _ _ h => F.mono C _ _ (mode.of_le h)) A u v
   unfold prices
   rw [hu, hv, ← mul_sub, abs_mul, abs_of_nonneg (hW C)]
   refine (mul_le_mul_of_nonneg_left h (hW C)).trans_eq ?_
@@ -149,7 +157,7 @@ theorem transport (hW : ∀ C, 0 ≤ W C) (A : Raw ι K) (f g : ι → X) :
   rw [← mul_assoc, ← F.pair_width]
   rfl
 
-end ModularFamily
+end SpectralFamily
 end
 end ZilberPink.Spectrum
 
@@ -158,6 +166,7 @@ end ZilberPink.Spectrum
 namespace ZilberPink.Spectrum
 open Tensor
 noncomputable section
+variable {mode : OrderKind}
 variable {ι : Type} {X K : Type*} [Fintype ι] [DecidableEq ι] [Nontrivial ι] [Field K]
 
 theorem Tensor.width_univ (f : Tensor ι K →+* ℝ) (hm : MonotoneMap (· ≤ ·) f) :
@@ -167,10 +176,10 @@ theorem Tensor.width_univ (f : Tensor ι K →+* ℝ) (hm : MonotoneMap (· ≤ 
   norm_num only [Nat.cast_ofNat] at h
   exact mul_right_cancel₀ (Real.log_pos (by norm_num : (1:ℝ) < 2)).ne' (h.symm.trans (one_mul _).symm)
 
-theorem ModularFamily.pair_le [NumberField K] {W : Config X → ℝ} (F : ModularFamily K W)
+theorem SpectralFamily.pair_le [NumberField K] {W : Config X → ℝ} (F : SpectralFamily K mode W)
     (C : Config X) (hC : 0 ≤ W C) (i j : C.leg) :
     W (Config.pair (C.point i) (C.point j)) ≤ W C := by
-  have hm : MonotoneMap (· ≤ ·) (F.eval C) := fun _ _ h => F.mono C _ _ (blocked_of_le h)
+  have hm : MonotoneMap (· ≤ ·) (F.eval C) := fun _ _ h => F.mono C _ _ (mode.of_le h)
   have h := dist_le_width _ hm (Finset.mem_univ i) (Finset.mem_univ j)
   rw [width_univ _ hm] at h
   rw [F.pair_width]

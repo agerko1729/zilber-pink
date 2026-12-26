@@ -2,20 +2,21 @@ import ZilberPink.Spectrum.Homogeneity
 import Mathlib.Topology.MetricSpace.Completion
 import ZilberPink.Spectrum.Segments
 
-/-! # The pseudometric supplied by a modular family -/
+/-! # The pseudometric supplied by a spectral family -/
 
-namespace ZilberPink.Spectrum.ModularFamily
+namespace ZilberPink.Spectrum.SpectralFamily
 open Tensor
 noncomputable section
+variable {mode : OrderKind}
 variable {X K : Type*} [Field K] [NumberField K] {W : Config X → ℝ}
-  (F : ModularFamily K W) (hW : ∀ C, 0 ≤ W C)
+  (F : SpectralFamily K mode W) (hW : ∀ C, 0 ≤ W C)
 include F hW
 
 private theorem pair_laws (a b c : X) :
     W (Config.pair a a) = 0 ∧ W (Config.pair a b) = W (Config.pair b a) ∧
       W (Config.pair a c) ≤ W (Config.pair a b) + W (Config.pair b c) := by
   let C := Config.of (![a, b, c] : Fin 3 → X)
-  have h := wireDist_laws (F.eval C) (fun _ _ h => F.mono C _ _ (blocked_of_le h))
+  have h := wireDist_laws (F.eval C) (fun _ _ h => F.mono C _ _ (mode.of_le h))
     (0:Fin 3) (1:Fin 3) (2:Fin 3)
   let d := fun i j : Fin 3 => W (Config.pair (C.point i) (C.point j))
   have he (i j : Fin 3) : d i j = W C * wireDist (F.eval C) i j := F.pair_width C i j
@@ -51,7 +52,7 @@ theorem dist_convex (t : ℝ) (ht : 0 ≤ t) (ht' : t ≤ 1) {a b c d y z : X}
   exact le_of_mul_le_mul_right hl (Real.log_pos (by norm_num))
 
 end
-end ZilberPink.Spectrum.ModularFamily
+end ZilberPink.Spectrum.SpectralFamily
 
 /-!
 ## Segments in the metric completion
@@ -62,11 +63,12 @@ thus determines distances along the whole segment. For each fixed
 fraction the interpolation is nonexpansive in its pair of endpoints.
 -/
 
-namespace ZilberPink.Spectrum.ModularFamily
+namespace ZilberPink.Spectrum.SpectralFamily
 open UniformSpace Set
 noncomputable section
+variable {mode : OrderKind}
 variable {X K : Type*} [PseudoMetricSpace X] [Field K] [NumberField K] {W : Config X → ℝ}
-  (F : ModularFamily K W) (hW : ∀ C, 0 ≤ W C) (hd : ∀ a b, W (Config.pair a b) = dist a b)
+  (F : SpectralFamily K mode W) (hW : ∀ C, 0 ≤ W C) (hd : ∀ a b, W (Config.pair a b) = dist a b)
   (hi : ∀ (a b : X) (t : ℝ), 0 ≤ t → t ≤ 1 →
     ∃ c, dist a c = t * dist a b ∧ dist c b = (1-t) * dist a b)
 include F hW hd hi
@@ -152,10 +154,10 @@ theorem geodesic_completion (x y : Completion X) :
     (hf t ht a b).1 (hf t ht a b).2
 
 end
-end ZilberPink.Spectrum.ModularFamily
+end ZilberPink.Spectrum.SpectralFamily
 
 /-!
-## Complete geodesic extension of a modular spectral point
+## Complete geodesic extension of a spectral point
 
 The original list has width one. Its actual semiring homomorphism
 is preserved, including at zero. Labels at distance zero can coalesce.
@@ -163,34 +165,35 @@ is preserved, including at zero. Labels at distance zero can coalesce.
 
 namespace ZilberPink.Spectrum.Tensor
 noncomputable section
+variable {mode : OrderKind}
 variable {ι : Type} {K : Type*} [Fintype ι] [DecidableEq ι] [Nontrivial ι]
-    [Field K] [NumberField K] (f : Tensor ι K →+* ℝ) (hf : MonotoneMap blocked f)
+    [Field K] [NumberField K] (f : Tensor ι K →+* ℝ) (hf : MonotoneMap mode.rel f)
 include hf
 
 open UniformSpace
 
-private theorem recover {X : Type} {W : Config X → ℝ} (F : ModularFamily K W)
+private theorem recover {X : Type} {W : Config X → ℝ} (F : SpectralFamily K mode W)
     (i : ι → X) (h : ∀ x, F.prices (Config.of i) x = Real.log (f x)) :
     W (Config.of i) = 1 ∧ F.eval (Config.of i) = f := by
   let C := Config.of i
   have hu : W C = 1 := by
     have h₂ := h 2
-    rw [ModularFamily.prices, map_ofNat, map_ofNat] at h₂
+    rw [SpectralFamily.prices, map_ofNat, map_ofNat] at h₂
     exact mul_right_cancel₀ (Real.log_pos (by norm_num : (1:ℝ) < 2)).ne' (h₂.trans (one_mul _).symm)
   refine ⟨hu, DFunLike.ext _ _ fun x => ?_⟩
   by_cases hx : x = 0
   · simp [hx]
-  have pos (g : Tensor ι K →+* ℝ) (hg : MonotoneMap blocked g) : 0 < g x :=
-    zero_lt_one.trans_le (by simpa using hg _ _ (bounded_blocked.one hx))
+  have pos (g : Tensor ι K →+* ℝ) (hg : MonotoneMap mode.rel g) : 0 < g x :=
+    zero_lt_one.trans_le (by simpa using hg _ _ (mode.bounded.one hx))
   have hl := h x
-  rw [ModularFamily.prices, hu, one_mul] at hl
+  rw [SpectralFamily.prices, hu, one_mul] at hl
   exact Real.log_injOn_pos (pos _ (F.mono C)) (pos f hf) hl
 
-/-- The complete metric space carries a modular family on all finite
+/-- The complete metric space carries a family of the same order on all finite
 lists. The original spectral point is recovered on its image list. -/
 theorem complete_extension :
     ∃ (X : Type) (_ : MetricSpace X) (_ : CompleteSpace X)
-      (W : Config X → ℝ) (G : ModularFamily K W) (i : ι → X),
+      (W : Config X → ℝ) (G : SpectralFamily K mode W) (i : ι → X),
       (∀ C, W C ∈ Set.Icc 0 1) ∧ (∀ a b, W (Config.pair a b) = dist a b) ∧
       W (Config.of i) = 1 ∧ G.eval (Config.of i) = f ∧
       (∀ a b, dist (i a) (i b) = wireDist f a b) ∧

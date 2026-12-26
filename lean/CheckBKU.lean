@@ -1,20 +1,16 @@
-import ZilberPink.Spectrum.Duality
+import ZilberPink.Spectrum.Origin.Dyadic
+import ZilberPink.Spectrum.Heat.Comparison
+import ZilberPink.Spectrum.Adelic.Measures
 import ZilberPink.Spectrum.Coupling
-import ZilberPink.Spectrum.WireCriterion
 import ZilberPink.Spectrum.CountLimit
-import ZilberPink.Spectrum.Displacement
 import ZilberPink.GeneralSections.Finiteness
 import ZilberPink.GeneralSections.Legendre
-import ZilberPink.MovingPeriods.Locus
 import ZilberPink.MovingPeriods.Isolated
 import ZilberPink.ModularSections.Arithmetic
 import ZilberPink.ModularSections.Examples
 import ZilberPink.MovingPeriods.Lines
-import ZilberPink.Geometric.Positive
-import ZilberPink.Geometric.PeriodZero
 import ZilberPink.CompactCounts.Meeting
 import ZilberPink.GlobalCounts.Weights
-import ZilberPink.ModelConjugation.Criterion
 import ZilberPink.ModularIndices.Criterion
 import ZilberPink.ModularIndices.Powers
 import ZilberPink.AndreOort
@@ -269,8 +265,8 @@ end
 #print axioms ZilberPink.Spectrum.ModularFamily.coupling
 #check ZilberPink.Spectrum.Fermion.crossing
 #print axioms ZilberPink.Spectrum.Fermion.crossing
-#check ZilberPink.Spectrum.ModularFamily.hadamard_extension
-#print axioms ZilberPink.Spectrum.ModularFamily.hadamard_extension
+#check ZilberPink.Spectrum.SpectralFamily.hadamard_extension
+#print axioms ZilberPink.Spectrum.SpectralFamily.hadamard_extension
 #check ZilberPink.Spectrum.plane_iff_square
 #print axioms ZilberPink.Spectrum.plane_iff_square
 #check ZilberPink.Spectrum.minimal_plane_of_square
@@ -285,3 +281,131 @@ end
 #print axioms ZilberPink.Spectrum.Placement.value_limit
 #check ZilberPink.Spectrum.Placement.prices
 #print axioms ZilberPink.Spectrum.Placement.prices
+
+#check ZilberPink.Spectrum.Local.HeightExclusion
+#check ZilberPink.Spectrum.Tensor.blocked_extend_iff
+#print axioms ZilberPink.Spectrum.Tensor.blocked_extend_iff
+#check ZilberPink.Spectrum.ModularFamily.extend_minimal
+#print axioms ZilberPink.Spectrum.ModularFamily.extend_minimal
+#check ZilberPink.Spectrum.plane_iff_rational_obstruction
+#print axioms ZilberPink.Spectrum.plane_iff_rational_obstruction
+#check ZilberPink.Spectrum.Local.envelope
+#print axioms ZilberPink.Spectrum.Local.envelope
+#check ZilberPink.Spectrum.Local.rate_le_iff_short
+#print axioms ZilberPink.Spectrum.Local.rate_le_iff_short
+#check ZilberPink.Spectrum.Local.product_distribution
+#print axioms ZilberPink.Spectrum.Local.product_distribution
+#check ZilberPink.Spectrum.Local.matrix_height
+#print axioms ZilberPink.Spectrum.Local.matrix_height
+#check ZilberPink.Spectrum.Adelic.stationary_bridges
+#print axioms ZilberPink.Spectrum.Adelic.stationary_bridges
+#check ZilberPink.Spectrum.Phase.bridge
+#print axioms ZilberPink.Spectrum.Phase.bridge
+#check ZilberPink.Spectrum.Adelic.AllBridges.matrix_mean
+#print axioms ZilberPink.Spectrum.Adelic.AllBridges.matrix_mean
+#check ZilberPink.Spectrum.Adelic.stationary_plane_iff
+#print axioms ZilberPink.Spectrum.Adelic.stationary_plane_iff
+#check ZilberPink.Spectrum.Adelic.stationary_comparison
+#print axioms ZilberPink.Spectrum.Adelic.stationary_comparison
+#check ZilberPink.Spectrum.Adelic.LocalExtension.stationary
+#print axioms ZilberPink.Spectrum.Adelic.LocalExtension.stationary
+#check ZilberPink.Spectrum.Adelic.Evaluation.logPrice_harmonic
+#print axioms ZilberPink.Spectrum.Adelic.Evaluation.logPrice_harmonic
+#check ZilberPink.Spectrum.Parity.label_price_height
+#print axioms ZilberPink.Spectrum.Parity.label_price_height
+#check ZilberPink.Spectrum.Parity.minimal_prices
+#print axioms ZilberPink.Spectrum.Parity.minimal_prices
+#check ZilberPink.Spectrum.Parity.SharpLabels.direct
+#print axioms ZilberPink.Spectrum.Parity.SharpLabels.direct
+#check ZilberPink.Spectrum.Code.information_width
+#print axioms ZilberPink.Spectrum.Code.information_width
+#check ZilberPink.Spectrum.Square.minimal_price_height
+#print axioms ZilberPink.Spectrum.Square.minimal_price_height
+#check ZilberPink.Spectrum.Square.price_plane_iff
+#print axioms ZilberPink.Spectrum.Square.price_plane_iff
+#check ZilberPink.Spectrum.Square.minimal_distribution
+#print axioms ZilberPink.Spectrum.Square.minimal_distribution
+#check ZilberPink.Spectrum.Square.lattice_estimates
+#print axioms ZilberPink.Spectrum.Square.lattice_estimates
+#check ZilberPink.Spectrum.Lift.transfer
+#print axioms ZilberPink.Spectrum.Lift.transfer
+#check ZilberPink.Spectrum.Local.matrix_prices
+#print axioms ZilberPink.Spectrum.Local.matrix_prices
+#check ZilberPink.Spectrum.Local.archPrice
+#print axioms ZilberPink.Spectrum.Local.archPrice
+#check ZilberPink.Spectrum.Local.archPrice_bound
+#print axioms ZilberPink.Spectrum.Local.archPrice_bound
+
+/-! ## Comparison and exact simulation on retained sites -/
+
+#check ZilberPink.Spectrum.Bounded.log_approx
+#print axioms ZilberPink.Spectrum.Bounded.log_approx
+#check ZilberPink.Spectrum.Bounded.boundaryTest
+#print axioms ZilberPink.Spectrum.Bounded.boundaryTest
+#check ZilberPink.Spectrum.BoundaryTest.extract
+#print axioms ZilberPink.Spectrum.BoundaryTest.extract
+#check ZilberPink.Spectrum.Raw.chunk_simulation
+#print axioms ZilberPink.Spectrum.Raw.chunk_simulation
+#check ZilberPink.Spectrum.TileFamily.simulate
+#print axioms ZilberPink.Spectrum.TileFamily.simulate
+#check ZilberPink.Spectrum.Raw.gridSum_partition
+#print axioms ZilberPink.Spectrum.Raw.gridSum_partition
+#check ZilberPink.Spectrum.TileFamily.extract_array
+#print axioms ZilberPink.Spectrum.TileFamily.extract_array
+#check ZilberPink.Spectrum.LocalNorm.grid_discard_scale
+#print axioms ZilberPink.Spectrum.LocalNorm.grid_discard_scale
+#check ZilberPink.Spectrum.Adelic.Evaluation.hubLog_finite_iff
+#print axioms ZilberPink.Spectrum.Adelic.Evaluation.hubLog_finite_iff
+#check ZilberPink.Spectrum.Adelic.Evaluation.extendedVolume_harmonic
+#print axioms ZilberPink.Spectrum.Adelic.Evaluation.extendedVolume_harmonic
+#check ZilberPink.Spectrum.Adelic.Evaluation.hubLog_determinant
+#print axioms ZilberPink.Spectrum.Adelic.Evaluation.hubLog_determinant
+#check ZilberPink.Spectrum.Adelic.MatrixRun.fromPackets
+#print axioms ZilberPink.Spectrum.Adelic.MatrixRun.fromPackets
+#check ZilberPink.Spectrum.Adelic.MatrixRun.estimates
+#print axioms ZilberPink.Spectrum.Adelic.MatrixRun.estimates
+#check ZilberPink.Spectrum.Adelic.MatrixRun.select
+#print axioms ZilberPink.Spectrum.Adelic.MatrixRun.select
+#check ZilberPink.Spectrum.Adelic.MatrixRun.original_difference
+#print axioms ZilberPink.Spectrum.Adelic.MatrixRun.original_difference
+#check ZilberPink.CauchyGate.WireProgram.Cloud.scored_controls
+#print axioms ZilberPink.CauchyGate.WireProgram.Cloud.scored_controls
+
+/-! ## What is needed to compare two midpoint distances -/
+
+#check ZilberPink.Spectrum.Presentation.Runs.select
+#print axioms ZilberPink.Spectrum.Presentation.Runs.select
+#check ZilberPink.Spectrum.Presentation.EndpointControl.tight
+#print axioms ZilberPink.Spectrum.Presentation.EndpointControl.tight
+#check ZilberPink.Spectrum.Presentation.Experiments.Compares.unpad
+#print axioms ZilberPink.Spectrum.Presentation.Experiments.Compares.unpad
+
+/-! ## Row actions at the neutral origin -/
+
+#check ZilberPink.Spectrum.Presentation.Scales.origin_action
+#print axioms ZilberPink.Spectrum.Presentation.Scales.origin_action
+#check ZilberPink.Spectrum.Presentation.Scales.packet_stable
+#print axioms ZilberPink.Spectrum.Presentation.Scales.packet_stable
+
+/-! ## Comparison with one ungated product per place -/
+
+#check ZilberPink.Spectrum.Presentation.Layout.reference_stable
+#print axioms ZilberPink.Spectrum.Presentation.Layout.reference_stable
+#check ZilberPink.Spectrum.Presentation.Experiments.Compares.gates
+#print axioms ZilberPink.Spectrum.Presentation.Experiments.Compares.gates
+
+/-! ## Comparison under bounds on the heated register and gates -/
+
+#check ZilberPink.Spectrum.Presentation.Reference.estimate_of_heated
+#print axioms ZilberPink.Spectrum.Presentation.Reference.estimate_of_heated
+#check ZilberPink.Spectrum.Presentation.Experiments.Compares.of_bounds
+#print axioms ZilberPink.Spectrum.Presentation.Experiments.Compares.of_bounds
+#check ZilberPink.Spectrum.Presentation.Runs.distances
+#print axioms ZilberPink.Spectrum.Presentation.Runs.distances
+
+/-! ## Ideal tangent directions of the sampled dyadic programs -/
+
+#check ZilberPink.Spectrum.Presentation.Scales.robust
+#print axioms ZilberPink.Spectrum.Presentation.Scales.robust
+#check ZilberPink.Spectrum.Presentation.Layout.marked_lower
+#print axioms ZilberPink.Spectrum.Presentation.Layout.marked_lower

@@ -223,6 +223,7 @@ on dividing by the scale of the terminal log dimensions.
 namespace ZilberPink.Spectrum
 open Curvature Filter
 noncomputable section
+variable {mode : OrderKind}
 
 namespace Tensor
 open Fermion
@@ -278,9 +279,9 @@ theorem crosses : Crosses (wireDist f) := by
 
 end Tensor
 
-namespace ModularFamily
+namespace SpectralFamily
 variable {K X : Type*} [Field K] [NumberField K] [PseudoMetricSpace X]
-  {W : Config X → ℝ} (F : ModularFamily K W)
+  {W : Config X → ℝ} (F : SpectralFamily K mode W)
 include F
 
 theorem crosses (hW : ∀ C, 0 ≤ W C) (hd : ∀ a b, W (Config.pair a b) = dist a b) :
@@ -292,7 +293,7 @@ theorem crosses (hW : ∀ C, 0 ≤ W C) (hd : ∀ a b, W (Config.pair a b) = dis
   let D (i j : Fin 8) := dist (z i) (z j)
   have he (i j) : D i j = W C * Tensor.wireDist f i j :=
     (hd _ _).symm.trans (F.pair_width C i j)
-  have hf : MonotoneMap (· ≤ ·) f := fun _ _ h => F.mono C _ _ (Tensor.blocked_of_le h)
+  have hf : MonotoneMap (· ≤ ·) f := fun _ _ h => F.mono C _ _ (mode.of_le h)
   have h := Tensor.crosses f hf t u δ ht hu hδ 0 1 2 3 4 5 6 7
   have hm := mul_le_mul_of_nonneg_left h (hW C)
   rw [mul_max_of_nonneg _ _ (hW C)] at hm
@@ -305,7 +306,7 @@ theorem crosses (hW : ∀ C, 0 ≤ W C) (hd : ∀ a b, W (Config.pair a b) = dis
   · ring
   congr 1 <;> ring
 
-end ModularFamily
+end SpectralFamily
 
 end
 end ZilberPink.Spectrum

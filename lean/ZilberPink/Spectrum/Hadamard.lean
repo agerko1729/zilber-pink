@@ -12,6 +12,7 @@ metric by the original width. This leaves the uniformity unchanged.
 
 namespace ZilberPink.Spectrum
 noncomputable section
+variable {mode : OrderKind}
 
 private abbrev rescale (Y : Type*) [MetricSpace Y] {r : ℝ} (hr : 0 < r) : MetricSpace Y where
   dist x y := r * dist x y
@@ -29,13 +30,13 @@ private abbrev rescale (Y : Type*) [MetricSpace Y] {r : ℝ} (hr : 0 < r) : Metr
     rintro ⟨e, he, h⟩
     exact ⟨e/r, div_pos he hr, fun _ _ h' => h ((lt_div_iff₀' hr).mp h')⟩)
 
-namespace ModularFamily
+namespace SpectralFamily
 variable {X : Type} [MetricSpace X] [Fintype X] [DecidableEq X] {K : Type*} [Field K] [NumberField K]
-  {W : Config X → ℝ} (F : ModularFamily K W)
+  {W : Config X → ℝ} (F : SpectralFamily K mode W)
 
 theorem finite_extension (hW : ∀ C, 0 ≤ W C) (hd : ∀ a b, W (Config.pair a b) = dist a b) :
     ∃ (Y : Type) (_ : MetricSpace Y) (_ : CompleteSpace Y)
-      (V : Config Y → ℝ) (G : ModularFamily K V) (i : X → Y),
+      (V : Config Y → ℝ) (G : SpectralFamily K mode V) (i : X → Y),
       (∀ C, 0 ≤ V C) ∧ (∀ a b, V (Config.pair a b) = dist a b) ∧
       Isometry i ∧ (∀ C x, G.prices (C.move i) x = F.prices C x) ∧
       ∀ x y : Y, ∃ g : ℝ → Y, g 0 = x ∧ g 1 = y ∧
@@ -54,7 +55,7 @@ theorem finite_extension (hW : ∀ C, 0 ≤ W C) (hd : ∀ a b, W (Config.pair a
     exact (dist_pos.mpr hxy).trans_le h
   obtain ⟨Y, dY, hY, V, G, i, hV, hpair, hone, hf, hdist, hgeo⟩ :=
     Tensor.complete_extension (F.eval C) (F.mono C)
-  refine ⟨Y, rescale Y hr, hY, fun D => W C * V D, ModularFamily.scale G (W C), i,
+  refine ⟨Y, rescale Y hr, hY, fun D => W C * V D, SpectralFamily.scale G (W C), i,
     fun D => mul_nonneg hr.le (hV D).1, fun a b => congrArg (W C * ·) (hpair a b), ?_, ?_, ?_⟩
   · have he (a b : X) : W C * dist (i a) (i b) = dist a b := by
       rw [hdist, ←F.pair_width C, hd]
@@ -73,7 +74,7 @@ theorem finite_extension (hW : ∀ C, 0 ≤ W C) (hd : ∀ a b, W (Config.pair a
   change W C * dist (g s) (g t) = |s-t| * (W C * dist x y)
   rw [hg s hs t ht, mul_left_comm]
 
-end ModularFamily
+end SpectralFamily
 end
 end ZilberPink.Spectrum
 
@@ -104,7 +105,7 @@ end
 end ZilberPink.Spectrum.Curvature
 
 /-!
-## Nonpositive curvature for modular tensor prices
+## Nonpositive curvature for tensor prices
 
 Take the limit of the rescaled configurations at the midpoint.
 Its opposite rays keep their original separation. Comparison with
@@ -112,11 +113,12 @@ the third ray gives the squared midpoint inequality. Convexity of
 distance then extends the inequality to the entire segment.
 -/
 
-namespace ZilberPink.Spectrum.ModularFamily
+namespace ZilberPink.Spectrum.SpectralFamily
 open Curvature
 noncomputable section
+variable {mode : OrderKind}
 variable {X K : Type*} [PseudoMetricSpace X] [Field K] [NumberField K] {W : Config X → ℝ}
-  (F : ModularFamily K W) (hW : ∀ C, 0 ≤ W C) (hd : ∀ a b, W (Config.pair a b) = dist a b)
+  (F : SpectralFamily K mode W) (hW : ∀ C, 0 ≤ W C) (hd : ∀ a b, W (Config.pair a b) = dist a b)
 include F hW hd
 
 theorem busemann : Busemann X :=
@@ -164,10 +166,10 @@ theorem compare_sides (hi : Along X) {x y z p q : X} {s t : ℝ}
   linarith only [h₁, mul_le_mul_of_nonneg_left h₂ ht.1]
 
 end
-end ZilberPink.Spectrum.ModularFamily
+end ZilberPink.Spectrum.SpectralFamily
 
 /-!
-## Finite modular spaces embed with their prices
+## Finite spectral spaces embed with their prices
 
 This is the finite-extension clause of OpenAI, *Adelic
 comparison for tensors and Hodge filtrations*, Lemma A.5.
@@ -178,6 +180,7 @@ Their squared distances satisfy the CAT(0) inequality.
 namespace ZilberPink.Spectrum
 open Curvature
 noncomputable section
+variable {mode : OrderKind}
 variable {X : Type} [MetricSpace X]
 
 def Curvature.Geodesic (X : Type*) [MetricSpace X] : Prop :=
@@ -196,16 +199,16 @@ def Curvature.CAT0 (X : Type*) [MetricSpace X] : Prop :=
   Geodesic X ∧ ∀ (x y z m : X) (t : ℝ), t ∈ Set.Icc 0 1 → Splits t x y m →
     dist z m ^2 ≤ (1-t)*dist z x ^2 + t*dist z y ^2 - t*(1-t)*dist x y ^2
 
-variable {K : Type*} [Field K] [NumberField K] {W : Config X → ℝ} (F : ModularFamily K W)
+variable {K : Type*} [Field K] [NumberField K] {W : Config X → ℝ} (F : SpectralFamily K mode W)
   (hW : ∀ C, 0 ≤ W C) (hd : ∀ a b, W (Config.pair a b) = dist a b)
 include F hW hd
 
-theorem ModularFamily.cat0 (h : Geodesic X) : CAT0 X :=
+theorem SpectralFamily.cat0 (h : Geodesic X) : CAT0 X :=
   ⟨h, fun _ _ z _ _ ht hm => F.squared_convexity hW hd h.along z ht.1 ht.2 hm⟩
 
 /-- Comparison with any Euclidean triangle having the same side
 lengths, including a degenerate one. -/
-theorem ModularFamily.compare_triangle (h : Geodesic X) {x y z p q : X}
+theorem SpectralFamily.compare_triangle (h : Geodesic X) {x y z p q : X}
     {s t : ℝ} (hs : s ∈ Set.Icc 0 1) (ht : t ∈ Set.Icc 0 1)
     (hp : Splits s x y p) (hq : Splits t x z q) (a b c : ℂ)
     (h₁ : dist x y = dist a b) (h₂ : dist x z = dist a c) (h₃ : dist y z = dist b c) :
@@ -220,9 +223,9 @@ theorem ModularFamily.compare_triangle (h : Geodesic X) {x y z p q : X}
 
 /-- Finite spaces embed isometrically, preserving the prices
 on every original configuration. -/
-theorem ModularFamily.hadamard_extension [Fintype X] [DecidableEq X] :
+theorem SpectralFamily.hadamard_extension [Fintype X] [DecidableEq X] :
     ∃ (Y : Type) (_ : MetricSpace Y) (_ : CompleteSpace Y)
-      (V : Config Y → ℝ) (G : ModularFamily K V) (i : X → Y),
+      (V : Config Y → ℝ) (G : SpectralFamily K mode V) (i : X → Y),
       (∀ C, 0 ≤ V C) ∧ (∀ a b, V (Config.pair a b) = dist a b) ∧
       Isometry i ∧ (∀ C x, G.prices (C.move i) x = F.prices C x) ∧ CAT0 Y := by
   obtain ⟨Y, m, c, V, G, i, hV, he, hi, hp, hg⟩ := F.finite_extension hW hd

@@ -10,7 +10,7 @@ noncomputable section
 open NumberField MeasureTheory RiemannCover GaloisPacket
 
 namespace Places
-variable {Ω : Type} [MeasurableSpace Ω] {μ : Measure Ω}
+variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
 
 /-- Only the marginal law of the place is used. Auxiliary local data
 can vary arbitrarily across the fibers. -/

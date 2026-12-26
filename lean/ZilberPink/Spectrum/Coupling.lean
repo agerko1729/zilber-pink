@@ -10,6 +10,7 @@ determined by the individual marginals, even for dependent choices.
 -/
 
 namespace ZilberPink.Spectrum.ModularFamily
+open SpectralFamily
 open Set
 variable {X K : Type*} [MetricSpace X] [Field K] [NumberField K] {W : Config X → ℝ}
   (F : ModularFamily K W) (hW : ∀ C, 0 ≤ W C) (hd : ∀ a b, W (Config.pair a b) = dist a b)
@@ -97,14 +98,14 @@ theorem Tensor.modular_joint_law (f : Tensor τ K →+* ℝ) (hf : MonotoneMap b
     (choice : J → ι → Bool) (hm : ∀ i, (∑ j, if choice j i then w j else 0) = t i) :
     Real.log (f (place z x)) ≤
       ∑ j, w j * Real.log (f (place (fun i => if choice j i then b i else a i) x)) := by
-  obtain ⟨Y, hy, cy, W, F, k, hW, hd, hu, he, hk, hg⟩ := complete_extension f hf
+  obtain ⟨Y, hy, cy, W, F, k, hW, hd, hu, he, hk, hg⟩ := complete_extension (mode := .modular) f hf
   letI := hy
   letI := cy
-  have h := F.joint_law (fun C => (hW C).1) hd hg x (k ∘ a) (k ∘ b) (k ∘ z) t ht
+  have h := ModularFamily.joint_law F (fun C => (hW C).1) hd hg x (k ∘ a) (k ∘ b) (k ∘ z) t ht
     (by simpa only [Function.comp_apply, hk] using hl)
     (by simpa only [Function.comp_apply, hk] using hr) w hw hs choice hm
   have hv (p : ι → τ) : F.prices (Config.of (k ∘ p)) x = Real.log (f (place p x)) := by
-    unfold ModularFamily.prices
+    unfold SpectralFamily.prices
     rw [F.compatible (Config.of (k ∘ p)) (Config.of k) p rfl x, hu, he, one_mul]
   rw [hv] at h
   refine h.trans_eq (Finset.sum_congr rfl fun j _ => ?_)
@@ -137,7 +138,7 @@ theorem ModularFamily.coupling {W : Config X → ℝ} (F : ModularFamily K W)
   have hz := F.compatible (Config.of z) C y rfl x
   have hc (j : J) := F.compatible (Config.of (fun i => if choice j i then b i else a i))
     C (c j) (by funext i; unfold c; simp only [Function.comp_apply, apply_ite C.point]; rfl) x
-  unfold prices
+  unfold SpectralFamily.prices
   simp_rw [hz, hc]
   by_cases he : W C = 0
   · simp [he]
