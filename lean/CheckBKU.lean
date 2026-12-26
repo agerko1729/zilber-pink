@@ -16,6 +16,7 @@ import ZilberPink.ModularIndices.Powers
 import ZilberPink.AndreOort
 import ZilberPink.BoundaryMatch.Cubic
 import ZilberPink.BoundaryMatch.Variations
+import ZilberPink.TraceCorrespondence.Ideals
 
 /-!
 # The statement, open estimates and proved cases
@@ -242,6 +243,33 @@ open Legendre.PowerSections
 #print axioms Rule.denominator
 #print axioms Legendre.PowerSections.examples
 end
+
+/-! ## Dyadic traces on a fixed marked punctured line -/
+
+-- The first group acts on a fixed line, even with transcendental
+-- punctures. The uniform field criterion assumes orbit finiteness.
+#print AffineLine.complexAction
+#check RiemannCover.paired_invariant
+#check RiemannCover.complex_of_pairs
+#check RiemannCover.uniform_complex_field
+
+-- These results prove finiteness for the specified variations.
+#print Fuchsian.SpinSquare.Isotropic
+#check Fuchsian.SpinSquare.complex_orbit_rank_le_two
+#check Fuchsian.SpinSquare.uniform_complex_isotropic
+#check Fuchsian.SpinSquare.complex_orbit_of_small_ideals
+#print axioms Fuchsian.SpinSquare.complex_orbit_rank_le_two
+#print axioms Fuchsian.SpinSquare.uniform_complex_isotropic
+#print axioms Fuchsian.SpinSquare.complex_orbit_of_small_ideals
+
+-- Over the algebraic numbers one also gets the two conclusions
+-- for the moving Lie system.
+#check Fuchsian.SpinSquare.uniform_isotropic_field
+#check Fuchsian.SpinSquare.both_of_isotropic
+#check Fuchsian.SpinSquare.both_of_small_ideals
+#print axioms Fuchsian.SpinSquare.uniform_isotropic_field
+#print axioms Fuchsian.SpinSquare.both_of_isotropic
+#print axioms Fuchsian.SpinSquare.both_of_small_ideals
 
 /-! ## Arithmetic tensor comparison -/
 

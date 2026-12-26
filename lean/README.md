@@ -49,8 +49,9 @@ From `lean/`, use `lake build` with a module name from this table. The umbrella 
 
 | Result | Module |
 | --- | --- |
-| [Equivalence with two arithmetic tests](docs/GLOBAL-COUNTS.md) | [Counting criterion](ZilberPink/GlobalCounts/Criterion.lean) |
+| [Equivalence with two arithmetic tests](docs/GLOBAL-COUNTS.md) | [ZilberPink.GlobalCounts.Criterion](ZilberPink/GlobalCounts/Criterion.lean) |
 | [Optimal subvarieties of positive period dimension](docs/GEOMETRIC.md) | [ZilberPink.Geometric.Positive](ZilberPink/Geometric/Positive.lean) |
+| [Finite orbits of 2-adic characters on a fixed complex line](docs/SPECTRA.md#dyadic-orbits-on-a-fixed-complex-line) | [ZilberPink.TraceCorrespondence.Ideals](ZilberPink/TraceCorrespondence/Ideals.lean) |
 | [Distance formula with changing spectators](docs/MATRIX-VOLUMES.md#distances-with-changing-spectators) | [ZilberPink.Spectrum.Products.Padded](ZilberPink/Spectrum/Products/Padded.lean) |
 | [Interchange of equations on wire blocks](docs/MATRIX-VOLUMES.md#tensor-products-of-row-presentations) | [ZilberPink.Spectrum.Products.Interchange](ZilberPink/Spectrum/Products/Interchange.lean) |
 | [Conditional midpoint comparison in Appendix A](docs/MATRIX-VOLUMES.md) | [ZilberPink.Spectrum.Heat.Comparison](ZilberPink/Spectrum/Heat/Comparison.lean) |

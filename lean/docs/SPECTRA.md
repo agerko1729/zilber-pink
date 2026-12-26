@@ -1,6 +1,6 @@
 # Conjugate traces on a complex punctured line
 
-The traces here come from ordinary analytic continuation **after** conjugating the coefficients of the differential equation. One automorphism of $\mathbb C$ fixing $\overline{\mathbb Q}$ pointwise acts simultaneously on the coefficients and the punctures. Integrality means that all return **traces** lie in $\mathbb Z$. The return matrices in the identity frame are not asserted to have integer entries. The universal integrality assertion is open. This page gives the proved cases and sharper tests for the [conditional Zilber–Pink deduction](CERTIFICATES.md).
+Ordinary conjugate traces come from analytic continuation **after** conjugating the coefficients of the differential equation. One automorphism of $\mathbb C$ fixing $\overline{\mathbb Q}$ pointwise acts simultaneously on the coefficients and the punctures. Integrality means that all return **traces** lie in $\mathbb Z$. The return matrices in the identity frame are not asserted to have integer entries. The universal integrality assertion is open. This page gives the proved cases and sharper tests for the [conditional Zilber–Pink deduction](CERTIFICATES.md).
 
 ## Ordinary conjugate traces in rank three
 
@@ -12,7 +12,7 @@ For a field derivation $\delta$ over the algebraic numbers, put $\dot A(t)=\delt
 
 [Nine rational isometries](../ZilberPink/SpinRotateBasis.lean) spanning the matrix algebra have nearby fixed lines for the short products used in the proof. The fixed points can differ for every product. After trace normalization, the variations of pair and triple traces vanish. They give an [inner derivation](../ZilberPink/SpinInner.lean), hence a [common correction](../ZilberPink/SpinPinNeutral.lean) for the nearby rational isometries. The [corrected local solutions](../ZilberPink/SpinJetCanonical.lean) agree modulo scalars under a change of marking. The [flat form](../ZilberPink/SpinGlobalForm.lean) gives a global trace primitive, and [analytic continuation at ordinary critical points](../ZilberPink/SpinGlobalRemoval.lean) finishes the gluing. The [local correction criterion](../ZilberPink/SpinGlobalCriterion.lean) works in every rank.
 
-[SpinJetResidual](../ZilberPink/SpinJetResidual.lean) restricts the finite lists of rationally irreducible moving systems to **rank six or at least eight**. The normalized equation certificates on these lists are equivalent to the universal ordinary trace condition. The corresponding restrictions on the countable collections of integer relation ideals and of patterns over arithmetic closures give equivalent tests. Under any of these hypotheses the analytic conjecture is equivalent to the rational point test. Passing all remaining tests and establishing the rational point test are still required for that approach. The rank-three result does not identify ordinary return loops with Galois substitutions on étale loops or prove dyadic orbit finiteness. The use of a one-dimensional conic on which the period germ is locally open is important. In particular a general curve in a product of two conics need not have this property for rational actions on the product.
+[SpinJetResidual](../ZilberPink/SpinJetResidual.lean) restricts the finite lists of rationally irreducible moving systems to **rank six or at least eight**. The normalized equation certificates on these lists are equivalent to the universal ordinary trace condition. The corresponding restrictions on the countable collections of integer relation ideals and of patterns over arithmetic closures give equivalent tests. Under any of these hypotheses the analytic conjecture is equivalent to the rational point test. Passing all remaining tests and establishing the rational point test are still required for that approach. The ordinary trace result does not identify analytic continuation with Galois substitution on profinite loops. There is a [separate proof of finite dyadic orbit](#dyadic-orbits-on-a-fixed-complex-line) for rationally isotropic polarizations on a fixed complex punctured line. The use of a one-dimensional conic on which the period germ is locally open is important. In particular a general curve in a product of two conics need not have this property for rational actions on the product.
 
 ## Fields of definition of special points in rank three
 
@@ -310,6 +310,39 @@ The proof separates two cases. Zero period gives finite monodromy. Otherwise a T
 The [change of basepoint theorem](../ZilberPink/GaloisMarkAction.lean) applies to arbitrary ranks and complex punctures. If the same field automorphism preserves the punctures and fixes both marks, path transport intertwines its two actions up to a **single inner conjugation** on the profinite fundamental group. For any finite list of conjugated covering pairs, a connected normal covering dominates their marked target sheets. The proof [finds a common path correction](../ZilberPink/GaloisMarkLift.lean) there and uses compactness to obtain one correction for all pairs. As trace is invariant under conjugation, [the finite-orbit conclusion](../ZilberPink/GaloisMarkCharacter.lean) applies also at marks deleted in the comparison.
 
 This gives the arithmetic tests of [§§2–5](../../main.tex) in this range by a modular argument. Neither a rigidity index nor a finite braid orbit is assumed. The argument does not establish the general arithmetic energy comparison.
+
+## Dyadic orbits on a fixed complex line
+
+Let $P$ be any finite subset of $\mathbb C$, and $x\in\mathbb C\setminus P$. Put $K=\mathbb Q(P,x)$. The group $G$ of field automorphisms of $\mathbb C$ preserving $P$ as a set and fixing $x$ [acts on the profinite completion](../ZilberPink/TraceCorrespondence/MarkedAction.lean) of the topological fundamental group of the punctured line at $x$.
+
+For a polarized integral variation $V$ of pure Hodge structure, let $\chi_V$ send a profinite loop to the trace of its $2$-adic monodromy. The orbit of the **whole function** $\chi_V$ under $G$ is finite in each of the following cases.
+
+- [Rank at most two](../ZilberPink/TraceCorrespondence/Ideals.lean), with no further restriction.
+- [Rank three](../ZilberPink/TraceCorrespondence/Isotropic.lean) with a [rationally isotropic polarization](../ZilberPink/SpinLiftHyperbolic.lean). At one point $z$ there must be a **nonzero rational** vector $v$ with $v^\top Q_z v=0$. A [nontrivial projective unipotent](../ZilberPink/SpinLiftCriterion.lean) in monodromy suffices. A split integral marking is unnecessary.
+- [Neat monodromy in rank three](../ZilberPink/TraceCorrespondence/Ideals.lean). In arbitrary rank it suffices that [rational ideals of filtered rank at most one](../ZilberPink/ModelConjugation/Ideals.lean) span the monodromy Lie algebra and that the monodromy is neat or generated by unipotents.
+
+### One field for all finite orbits of bounded rank
+
+For each rank bound $R$ there is a [finite extension $F/K$ inside $\mathbb C$](../ZilberPink/TraceCorrespondence/Uniform.lean). Write $H$ for its pointwise stabilizer in $G$. Then $[G:H]$ is finite. For **every** $V$ of rank at most $R$ whose orbit is finite, $H$ fixes $\chi_V$ and
+$$
+\#(G\cdot\chi_V)\le [G:H].
+$$
+The cases above discharge the finite-orbit hypothesis. In particular, [one extension works for all rationally isotropic rank-three variations](../ZilberPink/TraceCorrespondence/Isotropic.lean) on the fixed marked line. If $P,x$ are algebraic, Lean also proves the corresponding rank-three bound for the subgroup of the absolute Galois group of $\mathbb Q$ preserving $P,x$, using a finite normal extension of $\mathbb Q$. Neither field is computed. A finite orbit allows infinitely many distinct trace values.
+
+### Proof and prior results
+
+1. Zero period dimension gives finite monodromy. Otherwise the [null conic and Legendre period](../ZilberPink/SpinGraphConstruct.lean) give an equation $q(X,Y)=0$. On the locus $\partial_Y q\ne0$, a fixed positive power of every ordinary source loop has a partner. For **every** pair at the chosen marks, the [return matrices](../ZilberPink/SpinLoopSpectrum.lean) in suitable frames satisfy $U=c\,\operatorname{Sym}^2 T$, $c^6=1$ and $\det(T)^2=1$. Hence $\operatorname{tr}(U^6)=\operatorname{tr}(T^6)^2-1$.
+2. An automorphism fixing the equation and preserving both marked lines preserves the [closure of the pairs](../ZilberPink/TraceCorrespondence/PairedLoops.lean) in the **product** of the profinite completions. In a product neighborhood it suffices to match the endpoints on two connected finite covers. [Path connectedness inside a locally closed set](../ZilberPink/TraceCorrespondence/Components.lean) gives new paths through the conjugated endpoints. Field automorphisms need not be continuous for the classical topology.
+3. To fix auxiliary complex parameters, use [Hilbert’s Nullstellensatz and basis theorem](../ZilberPink/TraceCorrespondence/Coefficients.lean). The action on loops depends only on the automorphism on the relative algebraic closure of $K$. Fixing finitely many coefficients algebraic over $K$ lets one choose another automorphism agreeing there and fixing the auxiliary parameters. The parameters themselves may be transcendental.
+4. The [transfer theorem](../ZilberPink/TraceCorrespondence/Transfer.lean) uses continuity, invariance of trace under inner conjugation when changing marks and [descent from a positive power](../ZilberPink/PowerTraceVariation.lean). The input on the Legendre line comes independently from the [two-generator identity](../ZilberPink/FrickeHodge.lean). Once isotropic rank three is proved, it applies to the moving adjoint of a nonconstant rank-two system. The [substitution kernel modulo four](../ZilberPink/ArithmeticTraceFixed.lean) gives uniformity for all finite orbits up to the rank bound.
+
+For the classical background see the guides to [Hodge locus algebraicity](ALGEBRAICITY.md) (Cattani, Deligne and Kaplan), [Riemann existence and base change](COVERS.md) (SGA 1, XII.5.1 and Landesman, Theorem 1.1), and [two-generator trace identities](TRACE.md) (Vogt and Goldman).
+
+### What this establishes in the manuscript
+
+For algebraic punctures and mark this proves the **finite-orbit conclusion** of [§2](../../main.tex) in the stated cases, independently of Lemma 2.2. Together with the ordinary trace theorem it gives a [dyadic adjoint extension](../ZilberPink/ScottLine.lean) on an open subgroup of finite index and a presentation of the **moving Lie system** with connection, filtration and bracket over the algebraic numbers. See [the adjoint criterion and its relation to Litt’s work](REALIZATION.md).
+
+For arbitrary complex punctures the result concerns the fixed marked line. It gives no field of definition of the original variation and no identification with the arithmetic fundamental group of a varying family. The quantitative trace comparison in Lemma 2.2, general rationally anisotropic rank three, the general filtered descent in §5 and the passage to varying parameters in §6 remain open here.
 
 ## The same three-point tests for two arithmetic questions
 

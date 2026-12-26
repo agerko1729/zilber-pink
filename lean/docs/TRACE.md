@@ -2,11 +2,19 @@
 
 [Proofs by topic](README.md) · [Exact statement and open problems](../THEOREM.md)
 
-For a fixed arithmetic punctured line and a pointed covering curve, see the [construction of the Galois action](COVERS.md#the-pointed-galois-action) and [the resulting trace, direct image and adjoint criteria](COVERS.md#which-arithmetic-traces-are-controlled). The conditions concerning more general bases and families are described below. The [arithmetic transport guide](ARITHMETIC-JETS.md) gives the height slope and explains which residue each operator reads.
+For a fixed arithmetic punctured line and a pointed covering curve, see the [construction of the Galois action](COVERS.md#the-pointed-galois-action) and [the resulting trace, direct image and adjoint criteria](COVERS.md#which-arithmetic-traces-are-controlled). For a proof independent of the packet comparison, see [dyadic orbits on a fixed complex line](SPECTRA.md#dyadic-orbits-on-a-fixed-complex-line). The [arithmetic transport guide](ARITHMETIC-JETS.md) gives the height slope and explains which residue each operator reads.
 
 [Section 2 of the manuscript](../../main.tex) seeks congruence of a pointed system under arithmetic transport at precisions growing as a power of the approximation scale. [`Markings.eventual_congruence_of_rectangles`](../ZilberPink/YARectangle.lean) proves a conditional form of this assertion. The [arithmetic curve construction](#arithmetic-packets-at-a-fixed-algebraic-parameter) supplies actual packets from a putative infinite orbit. **The arithmetic and Hodge inputs needed to realize the geometric experiment remain open.** The normalized group action, finite digit experiment, probability selection and recovery of second moments have independent proofs.
 
 [Spectral comparison over a number field](ADELIC-SPECTRUM.md) establishes the blocked order and its spectral characterization in the cited adelic preprint. The [two-packet estimates](MATRIX-VOLUMES.md) still require minimal prices on the Euclidean plane.
+
+**In this guide**
+
+- [The pointed trace](#integral-hodge-realization-of-the-pointed-trace) and [the digit experiments](#what-the-digit-experiments-measure)
+- [The swap and rectangle estimates](#the-swap-and-rectangle-estimates)
+- [Scope of the arithmetic conclusion](#scope-of-the-arithmetic-conclusion) and [remaining estimates](#remaining-arithmetic-estimates)
+- [A finite test on a fixed curve](#a-finite-arithmetic-test-on-a-fixed-curve) and [arithmetic extensions on punctured spheres](#arithmetic-extensions-on-punctured-spheres)
+- [The original and moving trace criteria](#the-original-and-moving-trace-criteria-are-equivalent) and [return disks inside a prescribed curve](#return-disks-inside-a-prescribed-curve)
 
 ## Normalization and the fixed base change
 

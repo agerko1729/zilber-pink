@@ -347,6 +347,7 @@ import ZilberPink.Spectrum.Heat.Comparison
 import ZilberPink.Spectrum.Origin.Dyadic
 import ZilberPink.Spectrum.Products.Fixed
 import ZilberPink.Spectrum.Products.Padded
+import ZilberPink.TraceCorrespondence.Ideals
 
 /-!
 # Partial formalization of the integral Zilber–Pink conjecture

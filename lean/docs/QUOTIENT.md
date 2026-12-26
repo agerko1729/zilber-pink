@@ -4,6 +4,14 @@
 
 [Baldi, Klingler and Ullmo, Definition 2.2 and Conjecture 2.5](https://arxiv.org/pdf/2107.08838#page=4) include a special subvariety whenever its **entire** period image lies in the singular locus of the ambient period image. The [manuscript](../../integral-zilber-pink.pdf) uses the reduced image closure in the chosen quotient. Neither a critical point of the map nor a singularity of the source by itself is the stated test.
 
+**In this guide**
+
+- [The chosen arithmetic quotient](#the-chosen-arithmetic-quotient) and [what the period rank measures](#what-the-period-rank-measures)
+- [Compact bases](#compact-bases) and [remaining hypotheses](#remaining-hypotheses)
+- [Extending a period map across a puncture](#extending-a-period-map-across-a-puncture) and [bounded classes at arbitrary crossings](#bounded-classes-at-arbitrary-crossings)
+- [Comparing singular image germs](#comparing-singular-image-germs)
+- [Period closures on arbitrary smooth bases](#period-closures-on-arbitrary-smooth-bases) and [algebraicity of the singular preimage](#algebraicity-of-the-singular-preimage)
+
 ## The chosen arithmetic quotient
 
 Start with [ArithmeticFiniteness](../ZilberPink/ArithmeticFiniteness.lean). This **open proposition** uses the [generic domain](../ZilberPink/HodgeDomain.lean) of the variation. Write $G$ for its generic Mumford–Tate group in a reference lattice, $D$ for the orbit of its central filtration under the identity component of $G(\mathbb R)$, and $G_{\mathbb Z}^+$ for the integral elements of $G$ preserving $D$.

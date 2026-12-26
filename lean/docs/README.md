@@ -1,21 +1,18 @@
 # Proofs by topic
 
-Start with the [statement and open estimate](../THEOREM.md). The [scope review](../SCOPE.md) compares the Lean library with the [manuscript](../../main.tex). Each note links to the declarations it discusses. A conditional reduction is useful only if its hypotheses can be proved.
+[Conjecture and scope](../THEOREM.md) · [Unconditional bounds](../THEOREM.md#two-unconditional-bounds) · [Proved cases](../THEOREM.md#unconditional-instances) · [Open estimates](../THEOREM.md#the-route-through-the-counting-theorem)
+
+The [scope review](../SCOPE.md) compares the Lean results with the [manuscript](../../main.tex). The guides below link to the Lean statements and their hypotheses.
 
 ## Bounds for arbitrary variations
 
-- [Removing stationary summands and restricting the open tests to isolated points](MOVING-POINTS.md)
-- [Moving orbit dimensions, very general sections and a test with one frozen fiber](MOVING-PERIODS.md)
-- [Period-zero tests, positive period dimension, finite families of period fibers and the centralizer condition for finiteness](GEOMETRIC.md)
-
-- [The isolated point estimate, finite sections and the singular locus of the period image](ISOLATION.md)
-- [Bounds on projections of maximal drops and finiteness for period-zero members](ISOLATION.md#projections-of-maximal-drops)
-- [Counts and finiteness for divisors, including the residual period-zero problem in period dimension two](SECTIONS.md)
-- [A pointed curve preserving the generic Hodge group and monodromy Lie algebra, and a test for arithmeticity of flag derivatives](SECTIONS.md#curves-through-a-prescribed-point)
+- [Removing stationary summands](MOVING-POINTS.md) and [sections with one fixed fiber](MOVING-PERIODS.md)
+- [Period dimension zero, period fibers and centralizers](GEOMETRIC.md)
+- [The open estimate at isolated points](ISOLATION.md) and [projections of maximal drops](ISOLATION.md#projections-of-maximal-drops)
+- [Counting divisors](SECTIONS.md) and [curves preserving the generic Hodge group and monodromy Lie algebra](SECTIONS.md#curves-through-a-prescribed-point)
 - [Local monodromy, arithmetic rigidity and the quadratic test at neat levels](MONODROMY.md#consecutive-hodge-indices)
 - [The two open level assertions, horizontal codimension and the role of period fibers](LEVELS.md)
-- [Remaining finiteness tests on punctured lines at neat levels](COUNTING.md#what-remains-on-a-punctured-line)
-- [Global curve counts, arithmetic applications and a sharper test on pairs](COUNTING.md)
+- [Curve counts](COUNTING.md) and [open tests on punctured lines](COUNTING.md#what-remains-on-a-punctured-line)
 - [Global subpower counts and two open arithmetic tests](GLOBAL-COUNTS.md)
 - [Field automorphisms, Hodge orbit dimensions, and arithmetic tests for finiteness](CONJUGATION.md)
 - [Compact counts and bounded Weil heights](COMPACT-COUNTS.md)
@@ -47,7 +44,7 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 - [Arithmetic transport, simultaneous trace readings and local height bounds](ARITHMETIC-JETS.md)
 - [Traces in Lemma 2.2](TRACE.md), [energy in §3](ENERGY.md), [monodromy bounds](MONODROMY.md), [realization of the moving part](REALIZATION.md)
 - [Filtered descent in §5](DESCENT.md), [frames on a punctured line](FRAMES.md), [rigidity](RIGIDITY.md)
-- [Separated parameters in §6](PARAMETERS.md), [exceptional parameters](ISOLATION.md), [a trace test](MOTION.md), [conjugate traces](SPECTRA.md)
+- [Separated parameters in §6](PARAMETERS.md), [exceptional parameters](ISOLATION.md), [a trace test](MOTION.md), [ordinary conjugate traces](SPECTRA.md), [dyadic orbits on a complex line](SPECTRA.md#dyadic-orbits-on-a-fixed-complex-line)
 - [Families with constant monodromy](LEAVES.md), [change of parameters](PATCHES.md), [finite covers](COVERS.md), [arithmetic connections](CONNECTIONS.md), [variations on the total space](TUBES.md)
 
 ## Finiteness in §8
@@ -63,15 +60,12 @@ Start with the [statement and open estimate](../THEOREM.md). The [scope review](
 - [André–Oort in all Legendre powers and Zilber–Pink at period defect at most one](ANDRE-OORT.md)
 - [Optimal points at bounded logarithmic Weil height on arbitrary complex bases](COMPACT-COUNTS.md#bounded-weil-height-on-complex-bases)
 - [Fields of definition, nonarithmetic atypical members and the estimate on the three-punctured sphere](TERNARY.md)
-- [Two divergent modular invariants and a family of cubic curves](DENOMINATORS.md#two-divergent-invariants-on-a-modular-triple)
-- [One boundary point for modular triples or disjoint pairs](DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product)
-- [Finiteness in moving orbit dimension at most two with an elliptic comparison](DENOMINATORS.md#moving-orbit-dimension-at-most-two)
-- [Height tests on projections, including integral polynomial products](DENOMINATORS.md#variations-on-higher-dimensional-bases)
-- [Generic projector denominators, finiteness on complex curves with a height restriction, and reciprocal projections without a cutoff](DENOMINATORS.md)
-- [Two modular conditions for complex rational functions and the remaining tests for curves](RATIONAL-CURVES.md)
-- [Elliptic variations](RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line), [period curves on unirational bases](RATIONAL-CURVES.md#higher-dimensional-bases), [rank-three factors of weight zero](RATIONAL-CURVES.md#weight-zero-and-the-open-estimate)
-- [Variations of arbitrary rank with rational three-dimensional monodromy ideals at neat levels](RATIONAL-CURVES.md#variations-of-arbitrary-rank)
-- [Sums with one-dimensional moving domains and unrestricted rank](RATIONAL-CURVES.md#sums-with-one-dimensional-moving-domains)
+- [Projector denominators on modular curves](DENOMINATORS.md)
+  - [Two divergent invariants](DENOMINATORS.md#two-divergent-invariants-on-a-modular-triple) and [a single boundary point](DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product)
+  - [Moving orbit dimension at most two](DENOMINATORS.md#moving-orbit-dimension-at-most-two) and [height tests on projections](DENOMINATORS.md#variations-on-higher-dimensional-bases)
+- [Rational curves and open modular tests](RATIONAL-CURVES.md)
+  - [Elliptic systems on punctured lines](RATIONAL-CURVES.md#elliptic-variations-on-a-punctured-line), [period curves on unirational bases](RATIONAL-CURVES.md#higher-dimensional-bases) and [weight zero](RATIONAL-CURVES.md#weight-zero-and-the-open-estimate)
+  - [Three-dimensional monodromy ideals](RATIONAL-CURVES.md#variations-of-arbitrary-rank) and [sums with one-dimensional moving domains](RATIONAL-CURVES.md#sums-with-one-dimensional-moving-domains)
 - [Discriminant estimates at finite places](FINITE-DISCRIMINANT.md)
 - [A simpler proof for polynomial invariants and the result with two moving factors](COMMON-POLE.md)
 
