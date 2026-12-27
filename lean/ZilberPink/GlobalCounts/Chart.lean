@@ -97,9 +97,9 @@ variable {P : V.PowerCusp f} {Y : Subvariety A.X} {j : Fin A.n} {ψ : Disk k d �
 /-- Use one common scaling factor at each height cutoff. -/
 theorem ChartBound.subpower (h : ChartBound P Y j ψ (2 * Real.pi) δ e) (hδ : 0 < δ) (hk : 0 < k) :
     ∃ D : ℝ, 0 < D ∧ SubpowerCount (divisorPoints V Y (place P) j ψ D)
-      (fun y => lieDenominator V (ZilberPink.point y)) := by
+      (GradingProjector.separationCost V Y) := by
   classical
-  obtain ⟨L, ε, C, hL, hε, hC, hscale⟩ := P.uniform_scale hk 1
+  obtain ⟨L, ε, C, hL, hε, hC, hscale⟩ := P.witness_scale hk 1
   obtain ⟨D, hD, hlift⟩ := principal_lift (k := k) (d := d) L hL hε
   refine ⟨min δ D, lt_min hδ hD, fun η hη => ProjectiveModel.subpower_of_card_bounds (C := e) ?_ η hη⟩
   intro m
@@ -114,8 +114,8 @@ theorem ChartBound.subpower (h : ChartBound P Y j ψ (2 * Real.pi) δ e) (hδ : 
     obtain ⟨⟨ho, t, he, ht, hne, hψ, hi⟩, hc⟩ := hE i.val i.property
     obtain ⟨u, hu, hun, hz, hz', hz'', hy⟩ := hlift t (ht.trans (min_le_right ..)) hne
     have hf := (value_lifted P (down_logValue fun i => (hu i).2.1)).trans he
-    obtain ⟨S⟩ := P.exists_full hz
-    obtain ⟨hl, hb⟩ := hh _ hz hz' hz'' hy (by rwa [hf]) S
+    obtain ⟨S⟩ := P.exists_separating (Y := Y) hz (by rwa [hf])
+    obtain ⟨hl, hb⟩ := hh _ hz hz' hz'' hy (by rwa [hf]) S.witness
     let x : Sample k d r := (t, a • S.val, u, a)
     refine ⟨x, he, ⟨⟨hu, ha, he.symm ▸ ho, hψ, hi, hz, S, rfl⟩, ht.trans (min_le_left ..), hl, hun, han⟩, rfl, hb.mono ?_⟩
     rw [pow_succ' H (m * 3), pow_mul]
@@ -143,7 +143,7 @@ private theorem domain_preserves {P : V.PowerCusp f} {Y : Subvariety A.X} {j : F
     Preserves z.2.1 V.label (JointCusp.action P.N (logValue z.2.2.1) * P.F z.1) := by
   obtain ⟨he, ha, _, _, _, hl, M, hm⟩ := hz
   rw [hm, preserves_smul_iff ha, hfr.iff (down_logValue (fun i => (he i).2.1))]
-  exact P.full_preserves M
+  exact P.witness_preserves hl M.witness
 
 /-- Choose the radius before the height exponent. The allowed matrix, scaling
 factor and reciprocal logarithms range over compact sets. -/
@@ -224,7 +224,7 @@ theorem subpower (P : V.PowerCusp f) (Y : Subvariety A.X) (j : Fin A.n) (ψ : Di
     (hf : ∀ x, x.1 ∈ PuncturedCube.region k → x.2 ∈ Metric.ball 0 1 → A.M.AnalyticSource f x)
     (hψ : AnalyticAt ℂ ψ 0) (hk : 0 < k) :
     ∃ D : ℝ, 0 < D ∧ SubpowerCount (divisorPoints V Y (place P) j ψ D)
-      (fun y => lieDenominator V (ZilberPink.point y)) := by
+      (GradingProjector.separationCost V Y) := by
   obtain ⟨δ, hδ, h⟩ := compact P Y j ψ (2 * Real.pi) hf hψ
   exact h.subpower hδ hk
 
@@ -283,7 +283,7 @@ theorem subpower_divisor (V : Variation A.M r) (Y : Subvariety A.X) (f : Disk k 
     (ψ : Disk k d → Vec A.n) (hk : 0 < k)
     (hf : ∀ x, x.1 ∈ PuncturedCube.region k → x.2 ∈ Metric.ball 0 1 → A.M.AnalyticSource f x)
     (hψ : AnalyticAt ℂ ψ 0) :
-    ∃ δ : ℝ, 0 < δ ∧ SubpowerCount (divisorPoints V Y f j ψ δ) (fun y => lieDenominator V (ZilberPink.point y)) := by
+    ∃ δ : ℝ, 0 < δ ∧ SubpowerCount (divisorPoints V Y f j ψ δ) (GradingProjector.separationCost V Y) := by
   obtain ⟨P⟩ := V.exists_powerCusp hk hf
   let w := ramify (d := d) P.m
   let ξ := ψ ∘ w

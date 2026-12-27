@@ -27,7 +27,21 @@ Extending an adapted basis gives a common holomorphic frame of all steps near th
 
 [SheafHodgeInverse](../ZilberPink/SheafHodgeInverse.lean) recovers all the original atlas data. [StalkVariationInverse](../ZilberPink/StalkVariationInverse.lean) recovers the filtration and the form on the complexified stalks. With the markings fixed, all splitting choices give the same [groups](../ZilberPink/StalkSplittingGroups.lean), [levels](../ZilberPink/StalkSplittingLevels.lean), [period map and singular locus](../ZilberPink/StalkSplittingImage.lean), and [atypical subvarieties](../ZilberPink/StalkSplittingLocus.lean) at a fixed domain level.
 
-The construction uses the coordinate model of the base, a fixed Hodge type, and marked trivializations. The connection condition is evaluated in germs. The library does not construct an equivalence of categories with filtered analytic vector bundles on arbitrary ringed spaces. For the comparison of the **output** with the reduced algebraic period image, see [Scope](../SCOPE.md#comparison-still-needed).
+### Independence from the lattice presentation
+
+[**`StalkVariation.bku_of_iso`**](../ZilberPink/SheafComparison/Locus.lean) compares two presentations of the same rank and pure weight on one smooth coordinate base. Give an isomorphism of the **integral sheaves** whose complexification preserves every filtration step on each stalk. The comparison allows different polarizations, trivializing opens and orderings of the Hodge indices.
+
+The matrix $e_z$ at the reference point conjugates $\Gamma$ to $e_z\Gamma e_z^{-1}$. Monodromy containment, connected integral level, finite index and neatness transfer. Properness is equivalent at the two levels. **The two sets of atypical subvarieties coincide**, including members qualifying by singularity alone. This assertion compares corresponding levels. It gives no invariance under independent choices of level.
+
+1. [Construct the matrices](../ZilberPink/SheafComparison/Stalks.lean) from the images of basis sections under the sheaf isomorphism.
+2. [Intertwine parallel transport](../ZilberPink/SheafComparison/Transport.lean) along each path. Recover the Hodge pieces by intersecting filtration steps with their complex conjugates. Compare period ranks by the kernels of the flag derivatives.
+3. [Identify the domain quotients](../ZilberPink/SheafComparison/Identification.lean) by a map of frames $A\mapsto e_z A R$. The constant matrix $R$ accounts for the choice of Hodge indices. The homeomorphism preserves relative holomorphic germs in both directions. Hence it preserves regularity on the **actual** period image of each subvariety and on that of the base.
+
+### Changing the coordinate base
+
+Let $F\colon A\to B$ be a bijection of smooth bases regular in charts in both directions. Use the pullback variation on $A$, the same level and corresponding reference points. [`RegularIso.maximal_atypical_eq`](../ZilberPink/SheafComparison/Base.lean) identifies the two families of maximal members by direct image under $F$. The orbit dimensions and the actual period images agree for corresponding subvarieties. This comparison only requires the level to contain monodromy. Properness is separately equivalent on the two bases.
+
+These results work on the given coordinate models. The connection condition is evaluated in germs. The library does not construct an equivalence of categories with filtered analytic vector bundles on arbitrary ringed spaces. For the comparison of the **output** with the reduced algebraic period image, see [Scope](../SCOPE.md#comparison-still-needed).
 
 ## Functions on period closures
 
@@ -73,7 +87,7 @@ $$
 \text{AlgebraicPeriodModels}\ \land\ \text{PointDegreeBound}.
 $$
 
-Both obligations on the right remain open in Lean. The second [assertion](HEIGHT.md#two-equivalent-open-estimates) is an equivalent form of the analytic conjecture. [A point model](../ZilberPink/BBTPoint.lean) exists at every domain level in period dimension zero. Rank at most three, zero period dimension, orbit dimension at most one and full period dimension give finiteness for every supplied dominant model. The library uses complex coordinate models throughout. It does not construct an analytification functor on arbitrary algebraic spaces.
+Both obligations on the right remain open in Lean. The second [assertion](HEIGHT.md#two-equivalent-open-estimates) is an equivalent form of the analytic conjecture. [A point model](../ZilberPink/BBTPoint.lean) exists at every domain level in period dimension zero. For every supplied dominant model, any one of four conditions on the base suffices for finiteness. They are lattice rank at most three, $p(B)=0$, $a(B)\le 1$, or $p(B)=a(B)$, where $p$ is period dimension and $a$ is generic orbit dimension. The library uses complex coordinate models throughout. It does not construct an analytification functor on arbitrary algebraic spaces.
 
 ## Classifying periods without a factorization
 

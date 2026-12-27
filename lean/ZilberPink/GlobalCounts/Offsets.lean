@@ -213,6 +213,56 @@ variable {B : ModelObj} {r k d l n q p : ℕ} {V : Variation B.M r} {f : Vec k �
     {j : Fin B.n} {W Y : Subvariety B.X} {M G H : Vec l → Mat (r * r)}
 
 /-- Joint parameter cost in an integral chart with any number of logarithms. -/
+theorem parameter_cost_of_witness {N : ℕ} {b : ℤ} (hz : AnalyticAt ℂ z 0) (ha : z 0 ∈ region k d)
+    (hg : B.M.Plot (P.value ∘ z)) (hs : AnalyticAt ℂ s 0) (hM : ContinuousAt M 0)
+    (hw : Locus (B := B) (P.value ∘ z) W)
+    (S : LieWitness V.weight V.label (V.Q P.center) (P.H (z 0)) N b) (he : M 0 = S.P.val)
+    (hp : ∀ᶠ t in 𝓝 0, Preserves (M t) V.label (P.H (z t)))
+    (hc : Controlled s M) (hdep : DimAtMost (𝓝 0) s q)
+    (hj : B.M.rep (P.value (z 0)) j ≠ 0)
+    (hd : Function.Injective (fderiv ℂ (fun t => (B.M.chart j (P.value (z t)), s t)) 0)) :
+    (l : ℤ) + V.data.e W ≤ (q : ℤ) + b := by
+  obtain ⟨γ, hγ⟩ := P.coherent_transport hz ha hg
+  let E := V.transportChange γ
+  let J := E.endChange
+  have hT : ContinuousAt (J.act ∘ M) 0 := ((sandwich J.l J.v).toContinuousLinearMap.continuous.continuousAt).comp hM
+  have hfix : Controlled s (J.act ∘ M) := ((Controlled.const J.l).mul hc).mul (Controlled.const J.v)
+  obtain ⟨T, hT'⟩ := S.marked E (V.transportChange_integral γ)
+    (P.pencils.marked _ ha).1 (V.polarized _ _ (V.covers _)) (V.transportChange_isometry γ) hγ.self_of_nhds
+  have hpr : ∀ᶠ t in 𝓝 0, Preserves (J.act (M t)) V.label (V.H (P.value (z 0)) (P.value (z t))) := by
+    filter_upwards [hp, hγ] with t ht hv
+    intro X hX
+    have hr := E.reverse.maps_parabolic (fun l => E.reverse_image (hv l)) hX
+    rw [← E.act_reverse X, JointGraph.action_transport]
+    exact E.maps_parabolic hv (ht _ hr)
+  exact MultiGraph.center_cost_of_witness (V := V) (g := fun t => P.value (z t)) (E := fun t => J.act (M t))
+    hg hs hT hw ⟨T, (congrArg J.act he).trans hT'.symm⟩ hpr hfix hdep hj hd
+
+/-- A witness below the defect of every larger competitor still forces
+the recorded base point to be stationary. -/
+theorem separating_offsets (hz : AnalyticAt ℂ z 0) (ha : z 0 ∈ region k d)
+    (hg : B.M.Plot (P.value ∘ z)) (hM : AnalyticAt ℂ M 0) (hs : AnalyticAt ℂ s 0)
+    (hG : ContinuousAt G 0) (hH : ContinuousAt H 0) (hcG : Controlled s G) (hcH : Controlled s H)
+    (hy : ∀ᶠ t in 𝓝 0, P.value (z t) ∈ (Y : Set B.X))
+    (S : P.SeparatingProjector Y ha) (he : G 0 * M 0 * H 0 = S.val)
+    (hpr : ∀ᶠ t in 𝓝 0, Preserves (G t * M t * H t) V.label (P.H (z t)))
+    (hq : DimAtMost (𝓝 0) (pack ∘ M) q) (hp : DimAtMost (𝓝 0) s p)
+    (hj : B.M.rep (P.value (z 0)) j ≠ 0)
+    (hd : Function.Injective (fderiv ℂ (fun t => (B.M.chart j (P.value (z t)), M t, s t)) 0))
+    (hl : q + p ≤ l) : ∀ᶠ t in 𝓝 0, P.value (z t) = P.value (z 0) := by
+  obtain ⟨hu, hb, hi⟩ := MultiGraph.witness_data (hg.analytic_chart hj) hM hs hq hp hd
+  by_contra hm
+  obtain ⟨Z, hZ⟩ := exists_locus hg
+  have hlt : ZilberPink.point (P.value (z 0)) < Z := by
+    refine lt_of_le_of_ne (singleton_subset_iff.mpr hZ.lands.self_of_nhds) ?_
+    intro h
+    exact hm (hZ.lands.mono fun _ hh => h.ge hh)
+  have hh := S.separates Z (hZ.minimal _ Y.isClosed hy) hlt
+  have h := P.parameter_cost_of_witness hz ha hg hu ((hG.mul hM.continuousAt).mul hH) hZ S.witness he hpr
+    (hcG.frame hcH M) hb hj hi
+  omega
+
+/-- Joint parameter cost in an integral chart with any number of logarithms. -/
 theorem parameter_cost (hz : AnalyticAt ℂ z 0) (ha : z 0 ∈ region k d)
     (hg : B.M.Plot (P.value ∘ z)) (hs : AnalyticAt ℂ s 0) (hM : ContinuousAt M 0)
     (hw : Locus (B := B) (P.value ∘ z) W)

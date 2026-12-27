@@ -3,7 +3,7 @@ import ZilberPink.GlobalCounts.Projectors
 /-!
 # Samples in a punctured polydisk
 
-Use a scaled Lie projector and the reciprocals of the logarithms as
+Use a scaled separating Lie projector and the reciprocals of the logarithms as
 coordinates. The scaling factor is the only fixed parameter. An
 analytic branch through a sample recovers the local filtration.
 -/
@@ -47,7 +47,7 @@ def domain (P : V.PowerCusp f) (Y : Subvariety A.X) (j : Fin A.n) (ψ : Disk k d
   ZilberPink.point (place P s.1) ∈ optima V.data.e (inside (Y : Set A.X)) ∧
   (∀ᶠ x in 𝓝 s.1, A.M.rep (place P x) j ≠ 0 ∧ A.M.chart j (place P x) = ψ x) ∧
   Function.Injective (fderiv ℂ ψ s.1) ∧
-  ∃ (ha : lifted (logValue s.2.2.1) s.1 ∈ region k d) (M : P.FullProjector ha),
+  ∃ (ha : lifted (logValue s.2.2.1) s.1 ∈ region k d) (M : P.SeparatingProjector Y ha),
     s.2.1 = s.2.2.2 • M.val}
 
 def param (s : Sample k d r) : Vec 1 := fun _ => s.2.2.2

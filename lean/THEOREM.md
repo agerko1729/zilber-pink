@@ -13,7 +13,19 @@ a(Y)-\dim Y\ \ge\ a(B)-\dim B
 \qquad\text{whenever }\dim Y>0.
 $$
 
-**It suffices to prove that points with $a(x)<a(B)-\dim B$ are not Zariski dense.** The conjecture is also equivalent to both of the following estimates together, universally on these test systems.
+**It suffices to prove that points with $a(x)<a(B)-\dim B$ are not Zariski dense.**
+
+For the general proper-map problem the [counting theorem](docs/GLOBAL-COUNTS.md#counting-with-a-single-tensor-line) includes the singularity clause. One fixed bound on the tensor indices works for all maximal atypical members. The sum of degrees at length at most $H$ is $O(H^\varepsilon)$ for every $\varepsilon>0$. A family growing as slowly as $\log H$ could still be infinite.
+
+### One open estimate on selected conjugates
+
+On each such base, fix finitely many complex coefficients and a bound on tensor formats. For each point of strict drop, find a nonempty finite set $E$ of distinct conjugates under automorphisms fixing these coefficients and acting on the model. If the orbit is infinite, include the point itself. At each selected conjugate require one nonzero integral Hodge tensor line of polarization length at most $(1+A)(1+|E|)^k$. Its stabilizer inside the generic group must have orbit rank $<a(B)-\dim B$. The coefficients, format bound and constants $A,k$ are common to the base and variation. The tensor and path used to mark it can vary.
+
+[**BKU.conjecture_iff_short_orbits**](ZilberPink/GlobalCounts/ConjugateLines.lean) proves that the conjecture is equivalent to this estimate on all the stated moving bases. The [count of members with a short witness](docs/GLOBAL-COUNTS.md#counting-with-a-single-tensor-line) proves sufficiency. A finite family has bounded witnesses, which gives necessity with singletons. The admissible conjugates might be too few for the polynomial bound. No general lower bound on their number is proved.
+
+### Two estimates for whole orbits
+
+The conjecture is also equivalent to both of the following estimates together, universally on these test systems.
 
 1. After fixing finitely many complex coefficients, conjugates of these points on the base still satisfy the strict inequality.
 2. Over each finitely generated coefficient field, the denominator, in the integral endomorphism lattice, of the orthogonal projector onto the point's Hodge Lie algebra is bounded polynomially in the joint field degree of its chart coordinates whenever that degree is finite.
@@ -25,6 +37,8 @@ The [global counting theorem](docs/GLOBAL-COUNTS.md) bounds total geometric degr
 A [second counting argument](docs/ISOLATION.md#two-arithmetic-estimates) tests finite lists of simple factors on closed inputs. The hypotheses differ from the smooth-base test above. It asks for control of conjugation on a specified sublist, possibly the entire list. For growth with field degree it measures only individual factors losing orbit dimension and dependent pairs losing orbit dimension. **Every** such loss must satisfy the bound. The [polynomial estimate that combines these denominators](docs/PROJECTOR-HEIGHT.md#bounds-from-individual-factors-and-pairs) is unconditional. It applies to positive-dimensional subvarieties too.
 
 When the complex simple monodromy Lie ideals are individually rational and three-dimensional, [no separate conjugation hypothesis is needed](docs/TERNARY.md#bases-of-any-period-dimension). In this case it suffices to prove non-density of algebraic points of excessive loss in the sum of a system with full monodromy Lie algebra and a fixed fiber. Only principal opens defined over the algebraic numbers are tested.
+
+The [residual criterion](docs/ISOLATION.md#residual-estimates) discards certain linked pairs before either test and proves the conjugation inequality on subcollections with enough retained loss. It still leaves both assertions open in general.
 
 ## The statement
 
@@ -84,6 +98,8 @@ Another [equivalence](docs/LEVELS.md) asks for finiteness in generic adjoint Hod
 - [Elliptic systems on rational curves](docs/RATIONAL-CURVES.md), including the singularity test for a proper map at an arithmetic level.
 - [Modular André–Oort](docs/ANDRE-OORT.md), [prescribed isogeny classes](docs/MODULAR-ORBITS.md) and [powers of rational linear forms in every dimension](docs/MODULAR-SECTIONS.md). The last case includes a denominator bound on a dense set at the boundary of strict defect drop.
 - [Emptiness when the moving orbit is filled and finiteness on certain sections](docs/MOVING-PERIODS.md).
+
+[Centralizers and relative orbit dimensions](docs/GEOMETRIC.md#centralizers-and-relative-orbit-dimensions) give finiteness for explicitly bounded subfamilies, including a singularity test at proper level. The numerical centralizer inequality cannot hold at period dimension zero if the base has positive period dimension.
 
 ### Further cases in small dimension
 

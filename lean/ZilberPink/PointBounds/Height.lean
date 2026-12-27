@@ -6,12 +6,13 @@ import ZilberPink.RationalAdvanceColumn
 import ZilberPink.RationalAdvanceMax
 
 /-!
-# The native projector from one short detecting line
+# The Lie projector of a group detected by one short line
 
 The rational covector is a multiple of the polarization paired
 against the integral detector. The scalar test for the detector
 then intertwines the two Weil operators. Its polarized adjoint
 forms an integral clearing problem with a short orthonormal model.
+The group may be larger than the point group.
 -/
 
 namespace ZilberPink.Coordinates.Intrinsic
@@ -43,7 +44,8 @@ theorem line_kernel {G : Set (Mat r)} (hG : RationalGroup G) (D : LineDetector G
   rw [he,dotProduct_smul,smul_eq_mul,smul_smul,mul_comm]
 
 set_option maxHeartbeats 900000 in
-theorem line_tests (hB : Polarized w a Q B) (D : LineDetector (pointGroup w a B))
+theorem line_tests_containing (hB : Polarized w a Q B) {M : Set (Mat r)}
+    (hM : RationalGroup M) (hT : hodgeTorus w a B ⊆ M) (D : LineDetector M)
     {c : ℂ} (hc : c ≠ 0) (hR : FixedSpan.Integral (c • rho D.m D.k q))
     {T : Mat r} (ht : IsUnit T.det) (he : Tᴴ*T = (q).transpose*W)
     {H : ℕ} (hh : (Tensor.pair D.m D.k Q D.v D.v).re ≤ (H:ℝ)^2) :
@@ -53,11 +55,10 @@ theorem line_tests (hB : Polarized w a Q B) (D : LineDetector (pointGroup w a B)
     let G := probe (c • star u) u u
     (∀ i, ‖u i‖ ≤ H) ∧ FixedSpan.Integral F ∧
     F * action W = ρ W * F ∧ G * action T = ρ T * F ∧
-    ∀ x, F.mulVec x = 0 ↔ x ∈ subspace (lieSpace (rational_pointGroup w a B hB.basis)) := by
+    ∀ x, F.mulVec x = 0 ↔ x ∈ subspace (lieSpace hM) := by
   let ρ := rho (r := r) D.m D.k
   let u := (ρ T).mulVec D.v
   let z := (ρ q).transpose.mulVec D.v
-  have hT := torus_le_pointGroup w a B
   obtain ⟨p,hp⟩ := D.exists_homogeneousWeight hB.basis hT
   have hv : D.v ∈ hodgeVectors w a B D.m D.k p := ⟨D.integral,D.balanced_of_torus hB hT,hp⟩
   obtain ⟨he',hs⟩ := tensor_frame hB hv he
@@ -72,7 +73,7 @@ theorem line_tests (hB : Polarized w a Q B) (D : LineDetector (pointGroup w a B)
     rw [D.integral.real] at h
     exact h.ne'
   refine ⟨fun i => ?_,integral_probe (integral_covector hR D.integral) D.integral D.integral,?_,?_,
-    fun x => line_kernel (rational_pointGroup w a B hB.basis) D _ hz x⟩
+    fun x => line_kernel hM D _ hz x⟩
   · rw [hs] at hh
     exact (sq_le_sq₀ (norm_nonneg _) (Nat.cast_nonneg _)).mp
       ((Finset.single_le_sum (f:=fun j => ‖u j‖^2) (fun _ _ => sq_nonneg _) (Finset.mem_univ i)).trans hh)
@@ -80,6 +81,19 @@ theorem line_tests (hB : Polarized w a Q B) (D : LineDetector (pointGroup w a B)
       (by rw [mulVec_smul,show z = (rho D.m D.k q).transpose.mulVec D.v from rfl,covector_fixed hB hv])
     rwa [hf] at h
   exact probe_change (c • z) (c • star u) D.v D.v T ht (by rw [mulVec_smul,he'])
+
+theorem line_tests (hB : Polarized w a Q B) (D : LineDetector (pointGroup w a B))
+    {c : ℂ} (hc : c ≠ 0) (hR : FixedSpan.Integral (c • rho D.m D.k q))
+    {T : Mat r} (ht : IsUnit T.det) (he : Tᴴ*T = (q).transpose*W)
+    {H : ℕ} (hh : (Tensor.pair D.m D.k Q D.v D.v).re ≤ (H:ℝ)^2) :
+    let ρ := rho (r := r) D.m D.k
+    let u := (ρ T).mulVec D.v
+    let F := probe (c • (ρ q).transpose.mulVec D.v) D.v D.v
+    let G := probe (c • star u) u u
+    (∀ i, ‖u i‖ ≤ H) ∧ FixedSpan.Integral F ∧
+    F * action W = ρ W * F ∧ G * action T = ρ T * F ∧
+    ∀ x, F.mulVec x = 0 ↔ x ∈ subspace (lieSpace (rational_pointGroup w a B hB.basis)) :=
+  line_tests_containing hB (rational_pointGroup _ _ _ hB.basis) (torus_le_pointGroup _ _ _) D hc hR ht he hh
 
 private theorem self_adjoint {U : Submodule ℂ (Vec r)} (P : Projector Q U) :
     q * P.val = P.valᴴ * q := by
@@ -91,11 +105,12 @@ private theorem self_adjoint {U : Submodule ℂ (Vec r)} (P : Projector Q U) :
   exact P.adj
 
 /-- The constant is fixed before selecting the Hodge frame. -/
-theorem line_denominator (Q : Matrix (Fin r) (Fin r) ℚ) (m k : ℕ) :
-    ∃ C : ℕ, ∀ {w a B} (hB : Polarized w a Q B) (D : LineDetector (pointGroup w a B)),
+theorem line_denominator_containing (Q : Matrix (Fin r) (Fin r) ℚ) (m k : ℕ) :
+    ∃ C : ℕ, ∀ {w a B} (_hB : Polarized w a Q B) {M : Set (Mat r)}
+      (hM : RationalGroup M) (_hT : hodgeTorus w a B ⊆ M) (D : LineDetector M),
       D.m = m → D.k = k → ∀ H : ℕ, 1 ≤ H →
       (Tensor.pair D.m D.k Q D.v D.v).re ≤ (H:ℝ)^2 →
-      ∀ P : Projector (form Q) (subspace (lieSpace (rational_pointGroup w a B hB.basis))),
+      ∀ P : Projector (form Q) (subspace (lieSpace hM)),
       ∃ d : ℤ, d ≠ 0 ∧ FixedSpan.Integral ((d:ℂ) • P.val) ∧ d.natAbs ≤ C*H^(9*(r*r)) := by
   by_cases hn : Q.det = 0
   · exact ⟨0,fun {_ _ _} hB => (hB.nondegenerate hn).elim⟩
@@ -112,7 +127,7 @@ theorem line_denominator (Q : Matrix (Fin r) (Fin r) ℚ) (m k : ℕ) :
   obtain ⟨N,hN⟩ := exists_nat_ge ‖b*c‖
   let K := max L N
   refine ⟨C*(1+Fintype.card J*K^3)^(r*r),?_⟩
-  intro w a B hB D hm hk H hH hh P
+  intro w a B hB M hM htM D hm hk H hH hh P
   subst m k
   obtain ⟨T,ht,he,he',he''⟩ := frame hB
   let W₀ := torusOperator w a B Complex.I
@@ -120,7 +135,7 @@ theorem line_denominator (Q : Matrix (Fin r) (Fin r) ℚ) (m k : ℕ) :
   let u := (ρ T).mulVec D.v
   let F : Unit → Matrix J (Fin (r*r)) ℂ := fun _ => probe (c • R.transpose.mulVec D.v) D.v D.v
   let G : Unit → Matrix J (Fin (r*r)) ℂ := fun _ => probe (c • star u) u u
-  obtain ⟨hu,hi,hf,hg,hker⟩ := line_tests hB D hc hR ht he hh
+  obtain ⟨hu,hi,hf,hg,hker⟩ := line_tests_containing hB hM htM D hc hR ht he hh
   have hT : IsUnit (ρ T).det := (isUnit_iff_isUnit_det _).mp
     (rho_isUnit _ _ ((isUnit_iff_isUnit_det _).mpr ht))
   have hU : IsUnit (action T).det := isUnit_iff_ne_zero.mpr (action_det_ne ht.ne_zero)
@@ -146,6 +161,15 @@ theorem line_denominator (Q : Matrix (Fin r) (Fin r) ℚ) (m k : ℕ) :
   calc
     _ ≤ H^9 + Fintype.card J * (K*H^3)^3 := Nat.add_le_add_right (one_le_pow₀ hH) _
     _ = _ := by ring
+
+theorem line_denominator (Q : Matrix (Fin r) (Fin r) ℚ) (m k : ℕ) :
+    ∃ C : ℕ, ∀ {w a B} (hB : Polarized w a Q B) (D : LineDetector (pointGroup w a B)),
+      D.m = m → D.k = k → ∀ H : ℕ, 1 ≤ H →
+      (Tensor.pair D.m D.k Q D.v D.v).re ≤ (H:ℝ)^2 →
+      ∀ P : Projector (form Q) (subspace (lieSpace (rational_pointGroup w a B hB.basis))),
+      ∃ d : ℤ, d ≠ 0 ∧ FixedSpan.Integral ((d:ℂ) • P.val) ∧ d.natAbs ≤ C*H^(9*(r*r)) := by
+  obtain ⟨C, h⟩ := line_denominator_containing Q m k
+  exact ⟨C, fun {w a B} hB => h hB (rational_pointGroup w a B hB.basis) (torus_le_pointGroup w a B)⟩
 
 end
 end ZilberPink.Coordinates.Intrinsic

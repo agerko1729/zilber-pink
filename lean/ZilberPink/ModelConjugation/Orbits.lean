@@ -6,8 +6,9 @@ import ZilberPink.ModelConjugation.Dimensions
 # Conjugate orbits and the sum of geometric degrees
 
 For a family with a subpower bound on the sum of degrees, a
-polynomial bound for the Lie denominator on complete orbits forces
-finiteness. The denominator need not be constant on an orbit.
+polynomial bound on complexity in the sum of degrees of a finite
+set forces all such sets into one finite family. We apply this
+first to the Lie denominator on complete orbits. The denominator need not be constant on an orbit.
 Source optima, period optima and maximal atypical members all have
 the required count. At a proper domain level the last family
 includes the singular period image clause.
@@ -53,15 +54,15 @@ private theorem countable_family (h : DegreeCount B O (lieDenominator V)) : O.Co
   refine (countable_iUnion hf).mono fun Y hY => mem_iUnion_of_mem (lieDenominator V Y) ?_
   exact ⟨hY,le_add_of_nonneg_right zero_le_one⟩
 
-/-- Count members whose entire finite orbit belongs to the counted
-family and satisfies the bound. No invariance of the family is needed. -/
-theorem finite_polynomial_orbits (hO : DegreeCount B O (lieDenominator V)) (S : Finset ℂ) (a k : ℕ) :
-    {Y : Var | (orbit B S Y).Finite ∧ orbit B S Y ⊆ O ∧
-      ∀ Z ∈ orbit B S Y, lieDenominator V Z ≤ a * (1 + totalDegree B S Y)^k}.Finite := by
+/-- Count all members of finite sets whose complexity grows at most
+polynomially in the sum of their projective degrees. -/
+theorem finite_degree_packets {D : Var → ℕ} (hO : DegreeCount B O D) (a k : ℕ) :
+    {Y : Var | ∃ E : Finset Var, Y ∈ E ∧ ∀ Z ∈ E,
+      Z ∈ O ∧ D Z ≤ a * (1 + E.sum (degree B))^k}.Finite := by
   classical
-  let F := fun H : ℝ => {Y ∈ O | (lieDenominator V Y : ℝ) ≤ a * (1+H)^k}
+  let F := fun H : ℝ => {Y ∈ O | (D Y : ℝ) ≤ a * (1+H)^k}
   have hb (H : ℝ) (hH : 1 ≤ H) (Y : Var) (hY : Y ∈ F H) :
-      Y ∈ O ∧ (lieDenominator V Y : ℝ) ≤ (a*2^k : ℕ) * H^k := by
+      Y ∈ O ∧ (D Y : ℝ) ≤ (a*2^k : ℕ) * H^k := by
     refine ⟨hY.1,hY.2.trans ?_⟩
     rw [Nat.cast_mul,Nat.cast_pow,Nat.cast_ofNat,mul_assoc,←mul_pow]
     exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by linarith) (by linarith) _) (Nat.cast_nonneg _)
@@ -69,34 +70,44 @@ theorem finite_polynomial_orbits (hO : DegreeCount B O (lieDenominator V)) (S : 
   let H := max 1 (C^2)
   obtain ⟨hF,_⟩ := h H (le_max_left ..)
   refine hF.subset ?_
-  rintro Y ⟨ho,hi,hY⟩
-  let N := totalDegree B S Y
-  have hy := orbit_self (B := B) S Y
-  have hn : 0 < N := Nat.mul_pos ((ncard_pos ho).mpr ⟨Y,hy⟩) (degree_spec B Y).2
+  rintro Y ⟨E, hy, hE⟩
+  let N := E.sum (degree B)
+  have hn : 0 < N := (degree_spec B Y).2.trans_le
+    (Finset.single_le_sum (fun Z _ => Nat.zero_le (degree B Z)) hy)
   obtain ⟨hf,hf'⟩ := h N (Nat.one_le_cast.mpr hn)
-  have ht : ho.toFinset ⊆ hf.toFinset := by
-    intro Z hz
-    have hZ := ho.mem_toFinset.mp hz
-    exact hf.mem_toFinset.mpr ⟨hi hZ,by exact_mod_cast hY Z hZ⟩
-  have he : ho.toFinset.sum (degree B) = N := by
-    unfold N totalDegree
-    rw [ncard_eq_toFinset_card _ ho]
-    exact Finset.sum_const_nat (by
-      intro Z hZ
-      obtain ⟨_,_,A,rfl⟩ := ho.mem_toFinset.mp hZ
-      exact A.degree Y)
+  have ht : E ⊆ hf.toFinset := by
+    intro Z hZ
+    obtain ⟨hz, hd⟩ := hE Z hZ
+    exact hf.mem_toFinset.mpr ⟨hz, by exact_mod_cast hd⟩
   have hh : (N : ℝ) ≤ C * Real.sqrt N := by
     rw [Real.sqrt_eq_rpow]
     have hle := Finset.sum_le_sum_of_subset (f := degree B) ht
-    rw [he] at hle
     exact (Nat.cast_le.mpr hle).trans hf'
   have hr : Real.sqrt N ≤ C := by
     apply le_of_mul_le_mul_right _ (Real.sqrt_pos.mpr (Nat.cast_pos.mpr hn))
     rwa [Real.mul_self_sqrt (Nat.cast_nonneg _)]
   have hN : (N : ℝ) ≤ H := ((Real.sq_sqrt (Nat.cast_nonneg N)).ge.trans
     (pow_le_pow_left₀ (Real.sqrt_nonneg _) hr 2)).trans (le_max_right ..)
-  have hsmall := (hf.mem_toFinset.mp (ht (ho.mem_toFinset.mpr hy))).2
-  exact ⟨hi hy,hsmall.trans (by gcongr)⟩
+  obtain ⟨hi, hb⟩ := hf.mem_toFinset.mp (ht hy)
+  exact ⟨hi, hb.trans (by gcongr)⟩
+
+/-- Count members whose entire finite orbit belongs to the counted
+family and satisfies the bound. No invariance of the family is needed. -/
+theorem finite_polynomial_orbits (hO : DegreeCount B O (lieDenominator V)) (S : Finset ℂ) (a k : ℕ) :
+    {Y : Var | (orbit B S Y).Finite ∧ orbit B S Y ⊆ O ∧
+      ∀ Z ∈ orbit B S Y, lieDenominator V Z ≤ a * (1 + totalDegree B S Y)^k}.Finite := by
+  classical
+  refine (finite_degree_packets hO a k).subset ?_
+  rintro Y ⟨ho, hi, hY⟩
+  refine ⟨ho.toFinset, ho.mem_toFinset.mpr (orbit_self S Y), fun Z hz => ?_⟩
+  have he : ho.toFinset.sum (degree B) = totalDegree B S Y := by
+    rw [totalDegree, ncard_eq_toFinset_card _ ho]
+    exact Finset.sum_const_nat (by
+      intro W hW
+      obtain ⟨_,_,A,rfl⟩ := ho.mem_toFinset.mp hW
+      exact A.degree Y)
+  rw [he]
+  exact ⟨hi (ho.mem_toFinset.mp hz), hY Z (ho.mem_toFinset.mp hz)⟩
 
 private theorem family_test (hO : DegreeCount B O (lieDenominator V)) (S : Finset ℂ)
     (hs : ∀ σ, Fix σ S → Nonempty (Action B σ)) (hi : ∀ Y ∈ O, orbit B S Y ⊆ O) :

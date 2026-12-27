@@ -91,10 +91,10 @@ private theorem immersive_chart (L : Ultrafilter B.X) :
 
 variable (V : Variation B.M r)
 
-/-- Optimal points of bounded Lie denominator satisfy a global subpower
-estimate. The input may be defined over arbitrary complex coefficients. -/
-theorem subpower_points (Y : Subvariety B.X) :
-    SubpowerCount (optimalPoints V Y) (fun y => lieDenominator V (ZilberPink.point y)) := by
+/-- Count optimal points by the least denominator of any Lie
+witness below the defect of every strictly larger member. -/
+theorem subpower_separation (Y : Subvariety B.X) :
+    SubpowerCount (optimalPoints V Y) (GradingProjector.separationCost V Y) := by
   apply SubpowerCount.of_ultra
   intro L
   obtain ⟨k,j,g,hg,hv,hl⟩ := immersive_chart (L.map Subtype.val)
@@ -138,6 +138,19 @@ theorem subpower_points (Y : Subvariety B.X) :
       ((hg u hu).differentiableAt.hasFDerivAt.comp a hasFDerivAt_fst).fderiv]
     exact fun _ _ h => Prod.ext (hi h) (Subsingleton.elim _ _)
   exact ⟨_,he,hcount.mono (by rintro _ ⟨x,hx,rfl⟩; exact hx)⟩
+
+/-- Optimal points of bounded Lie denominator satisfy a global subpower
+estimate. The input may be defined over arbitrary complex coefficients. -/
+theorem subpower_points (Y : Subvariety B.X) :
+    SubpowerCount (optimalPoints V Y) (fun y => lieDenominator V (ZilberPink.point y)) := by
+  intro ε hε
+  obtain ⟨c, hc, h⟩ := subpower_separation V Y ε hε
+  refine ⟨c, hc, ?_⟩
+  intro H hH S
+  obtain ⟨hf, hb⟩ := h H hH
+  have hs : S ⊆ {y ∈ optimalPoints V Y | (GradingProjector.separationCost V Y y : ℝ) ≤ H} :=
+    fun _ hx => ⟨hx.1, (Nat.cast_le.mpr (GradingProjector.separating_lie hx.1).cost).trans hx.2⟩
+  exact ⟨hf.subset hs, (Nat.cast_le.mpr (ncard_le_ncard hs hf)).trans hb⟩
 
 /-- Count all source optima, in every dimension, on a closed input. -/
 theorem subpower_optima {D : Set B.X} (hD : IsClosed D) :

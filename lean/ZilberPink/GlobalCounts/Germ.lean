@@ -173,7 +173,7 @@ theorem stationary {P : V.PowerCusp f} {Y : Subvariety A.X} {j : Fin A.n}
     (heq : ∀ᶠ t in 𝓝 0, ∀ i, MultiLog.Equation (c i) (g t).1.1 (g t).2.2.1)
     (hr : q + k ≤ l + p) :
     ∀ᶠ t in 𝓝 0, ψ (g t).1 = ψ (g 0).1 := by
-  obtain ⟨hu, hn, ho, hc, hψ', hz₀, S, hS⟩ := hmem
+  obtain ⟨hu, hn, _, hc, hψ', hz₀, S, hS⟩ := hmem
   let x t := (g t).1
   let u t := (g t).2.2.1
   let a := (g 0).2.2.2
@@ -201,14 +201,12 @@ theorem stationary {P : V.PowerCusp f} {Y : Subvariety A.X} {j : Fin A.n}
     ((heq.and hdown).mono fun t h => by rw [Function.comp_apply, h.2]; exact h.1)
   have hv : ∀ᶠ t in 𝓝 0, P.value (z t) = place P (x t) := hdown.mono fun t h => value_lifted P h
   have hz' : z 0 = lifted (logValue (u 0)) (x 0) := congrArg (fun v => lifted v (x 0)) hb₀
-  have hz₁ : ∃ (ha : z 0 ∈ region k d) (T : P.FullProjector ha), M 0 = T.val := by
+  have hz₁ : ∃ (ha : z 0 ∈ region k d) (T : P.SeparatingProjector Y ha), M 0 = T.val := by
     rw [hz']
     exact ⟨hz₀, S, by unfold M; rw [hS, smul_smul, inv_mul_cancel₀ hn, one_smul]⟩
   obtain ⟨h₀, T, hT⟩ := hz₁
   have hplot := P.value_plot hf hz h₀
   have hy : ∀ᶠ t in 𝓝 0, P.value (z t) ∈ (Y : Set A.X) := (hv.and hY).mono fun _ h => h.1.symm ▸ h.2
-  change ZilberPink.point (place P (x 0)) ∈ _ at ho
-  rw [← hv.self_of_nhds] at ho
   have hchart : ∀ᶠ t in 𝓝 0, A.M.rep (P.value (z t)) j ≠ 0 ∧ A.M.chart j (P.value (z t)) = ψ (x t) := by
     filter_upwards [hv, hx.continuousAt.eventually hc] with t ht h
     rwa [ht]
@@ -233,8 +231,8 @@ theorem stationary {P : V.PowerCusp f} {Y : Subvariety A.X} {j : Fin A.n}
     have hh : Preserves (M t) V.label (JointCusp.action P.N (logValue (u t)) * P.F (x t)) :=
       (preserves_smul_iff (inv_ne_zero hn)).mpr hp
     simpa only [G, H, s, neg_sub] using hh.joint (z := b (x t)) P.logs.commute
-  have hsbase := P.optimal_offsets hz h₀ hplot hM hs (analytic_end P.logs hs).continuousAt
-    (analytic_end P.logs hs.neg).continuousAt hG hH hy ho T hzero hpr hdim (DimAtMost.of_submodule U hsU)
+  have hsbase := P.separating_offsets hz h₀ hplot hM hs (analytic_end P.logs hs).continuousAt
+    (analytic_end P.logs hs.neg).continuousAt hG hH hy T hzero hpr hdim (DimAtMost.of_submodule U hsU)
     hj hd (by omega)
   filter_upwards [hchart, hsbase] with t ht h
   exact ht.2.symm.trans ((congrArg (A.M.chart j) h).trans hchart.self_of_nhds.2)

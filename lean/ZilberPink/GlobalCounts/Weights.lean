@@ -1,3 +1,4 @@
+import ZilberPink.GlobalCounts.Members
 import ZilberPink.Isolation.Projections
 import ZilberPink.GlobalCounts.Degree
 import ZilberPink.GlobalCounts.Theorem
@@ -89,9 +90,24 @@ private theorem common (Y : Var) (m : ℕ) :
   rw [hm]
   exact hcut.2.1 Z (mem_insert_of_mem _ (Or.inl (Or.inl hz))) Q hqz (Subset.trans hqt htv)
 
+private theorem indexed_cover {X T I : Type} {A : Set X} {L : X → ℕ}
+    {F : Set I} (hF : F.Finite) (U : I → Set T) (d : I → T → ℕ)
+    (hU : ∀ i ∈ F, SubpowerCount (U i) (d i)) {f : X → T} (hi : InjOn f A)
+    (h : ∀ x ∈ A, ∃ i ∈ F, f x ∈ U i ∧ d i (f x) ≤ L x) :
+    SubpowerCount A L := by
+  let C i := {x ∈ A | f x ∈ U i ∧ d i (f x) ≤ L x}
+  have hc (i) (hi' : i ∈ F) : SubpowerCount (C i) L := by
+    refine SubpowerCount.of_finite_cover (finite_singleton i) (fun _ => U i) (d i)
+      (fun _ _ => hU i hi') (hi.mono (fun _ hx => hx.1)) ?_
+    exact fun x hx => ⟨i, mem_singleton i, hx.2⟩
+  refine SubpowerCount.of_finite_cover hF C L hc Function.injective_id.injOn ?_
+  intro x hx
+  obtain ⟨i, hi', hd⟩ := h x hx
+  exact ⟨i, hi', ⟨hx, hd⟩, le_rfl⟩
+
 private theorem one_dimension (Y : Var) (m : ℕ) :
     SubpowerCount (copies B {W ∈ optima V.data.e (inside (Y : Set B.X)) | sdim W = m})
-      (lieDenominator V ∘ Prod.fst) := by
+      (GradingProjector.memberCost V (Y : Set B.X) ∘ Prod.fst) := by
   classical
   let A := {W ∈ optima V.data.e (inside (Y : Set B.X)) | sdim W = m}
   obtain ⟨F,hF,hF'⟩ := common V Y m
@@ -118,15 +134,14 @@ private theorem one_dimension (Y : Var) (m : ℕ) :
       (hZ.minimal W hW.member (he ▸ hW.cut.mem_member))
     subst Z
     exact Prod.ext rfl ((hf W hw).1 hi hj he)
-  apply SubpowerCount.of_finite_cover hF (optimalPoints V) (fun x => lieDenominator V (point x))
-    (fun T _ => subpower_points V T) hi
+  apply indexed_cover hF (optimalPoints V) (GradingProjector.separationCost V)
+    (fun T _ => subpower_separation V T) hi
   rintro ⟨W,i⟩ ⟨hw,hi⟩
   obtain ⟨T,ht,h⟩ := (hf W hw).2 i hi
-  exact ⟨T,ht,h.optimal hw.1,(denominator_eq_of_same_orbit V
-    (singleton_subset_iff.mpr h.cut.mem_member) h.point_rank).le⟩
+  exact ⟨T,ht,h.optimal hw.1,((GradingProjector.memberCost_spec hw.1).section_bound h).cost⟩
 
 private theorem irreducible_count (Y : Var) :
-    SubpowerCount (copies B (optima V.data.e (inside (Y : Set B.X)))) (lieDenominator V ∘ Prod.fst) := by
+    SubpowerCount (copies B (optima V.data.e (inside (Y : Set B.X)))) (GradingProjector.memberCost V (Y : Set B.X) ∘ Prod.fst) := by
   refine SubpowerCount.of_finite_cover (finite_Iic (sdim Y).toNat) _ _
     (fun m _ => one_dimension V Y m) Function.injective_id.injOn ?_
   rintro ⟨W,i⟩ ⟨hw,hi⟩
@@ -134,14 +149,21 @@ private theorem irreducible_count (Y : Var) :
   have hm : sdim W = (sdim W).toNat := (Int.toNat_of_nonneg (Int.natCast_nonneg _)).symm
   exact ⟨(sdim W).toNat,Int.toNat_le_toNat hd,⟨⟨hw,hm⟩,hi⟩,le_rfl⟩
 
-private theorem lifted_optima {D : Set B.X} (hD : IsClosed D) :
-    SubpowerCount (copies B (optima V.data.e (inside D))) (lieDenominator V ∘ Prod.fst) := by
+private theorem lifted_gap {D : Set B.X} (hD : IsClosed D) :
+    SubpowerCount (copies B (optima V.data.e (inside D))) (GradingProjector.memberCost V D ∘ Prod.fst) := by
   letI := B.M.noetherian
-  refine SubpowerCount.of_finite_cover (finite_maximalMembers_inside hD) _ _
+  refine indexed_cover (finite_maximalMembers_inside hD) _ _
     (fun Y _ => irreducible_count V Y) Function.injective_id.injOn ?_
   rintro ⟨W,i⟩ ⟨hw,hi⟩
   obtain ⟨Y,hy,hle⟩ := exists_maximal_inside hD hw.1
-  exact ⟨Y,hy,⟨⟨hle,fun T ht hl => hw.2 T (Subset.trans ht hy.1) hl⟩,hi⟩,le_rfl⟩
+  exact ⟨Y,hy,⟨⟨hle,fun T ht hl => hw.2 T (Subset.trans ht hy.1) hl⟩,hi⟩,
+    ((GradingProjector.memberCost_spec hw).subset hy.1).cost⟩
+
+private theorem lifted_optima {D : Set B.X} (hD : IsClosed D) :
+    SubpowerCount (copies B (optima V.data.e (inside D))) (lieDenominator V ∘ Prod.fst) := by
+  refine SubpowerCount.of_finite_cover (finite_singleton ()) (fun _ => copies B (optima V.data.e (inside D)))
+    (GradingProjector.memberCost V D ∘ Prod.fst) (fun _ _ => lifted_gap V hD) Function.injective_id.injOn ?_
+  exact fun w hw => ⟨(), mem_singleton (), hw, (GradingProjector.member_lie hw.1).cost⟩
 
 open private RankSections.optimal_input from ZilberPink.Isolation.Atypical
 open private OrbitLoss.atypical_families from ZilberPink.Isolation.Projections
@@ -156,7 +178,7 @@ private theorem lifted_atypical {z : B.X} {Γ : Subgroup (RationalChange r)}
   let D := V.chosenPeriodMap hg ⁻¹' V.hodgeSingular hg
   have hF : (inputs (B := B) D).Finite := (finite_maximalMembers_inside h.2.1).insert _
   refine SubpowerCount.of_finite_cover hF _ _
-    (fun Y _ => irreducible_count V Y) Function.injective_id.injOn ?_
+    (fun Y _ => lifted_optima V Y.isClosed) Function.injective_id.injOn ?_
   rintro ⟨W,i⟩ ⟨hw,hi⟩
   obtain ⟨Y,hY,ho,_⟩ := RankSections.optimal_input V h.2.1 h.2.2 hw
   exact ⟨Y,hY,⟨ho,hi⟩,le_rfl⟩
@@ -197,6 +219,12 @@ private theorem sum_of_copies {O : Set Var} {L : Var → ℕ}
   rw [ncard_coe_finset] at hb
   simp only [F,Finset.card_sigma,Finset.card_range] at hb
   exact ⟨hs,le_trans (by exact_mod_cast hb) hc⟩
+
+/-- Count optima by the cost of any witness that keeps their defect
+below every larger competitor. No properness or simplicity is required. -/
+theorem degree_separation {D : Set B.X} (hD : IsClosed D) :
+    DegreeCount B (optima V.data.e (inside D)) (GradingProjector.memberCost V D) :=
+  sum_of_copies (lifted_gap V hD)
 
 /-- Sum of degrees of source optima up to a full Lie denominator. -/
 theorem degree_optima {D : Set B.X} (hD : IsClosed D) :

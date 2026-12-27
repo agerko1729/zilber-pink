@@ -2,7 +2,7 @@
 
 **The general conjecture remains unproved in this repository.** The [manuscript](integral-zilber-pink.pdf) proposes a conditional, unrefereed argument. The [Lean library](lean/README.md) proves reductions and special cases.
 
-The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0). The [Lean statement](lean/ZilberPink/BKUStatement.lean) asks for finiteness of the maximal atypical special subvarieties. It assumes a proper period map at a connected neat integral level. It includes special subvarieties of period dimension zero and the singularity test on the period image.
+The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0). The [Lean statement](lean/ZilberPink/BKUStatement.lean) asks for finiteness of the maximal atypical special subvarieties. It assumes a proper period map at a connected neat integral level. It includes special subvarieties of period dimension zero and the singularity test on the period image. The [comparison](lean/SCOPE.md#comparison-still-needed) between the coordinate model and the usual category of variations also remains open.
 
 ## Lean formalization
 
@@ -10,18 +10,16 @@ The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.100
 
 ### Checked results
 
-- For [a finite sum of variations of the same weight](lean/docs/PROJECTOR-HEIGHT.md#bounds-from-individual-factors-and-pairs), Lean bounds the full Hodge Lie projector denominator polynomially using individual factors and certain pairs. This gives a [count of optimal subvarieties](lean/docs/GLOBAL-COUNTS.md) under those smaller denominator cutoffs.
-- If each complex simple ideal of the connected monodromy Lie algebra is three-dimensional and individually defined over $\mathbb Q$, the [moving adjoint is a rational Hodge summand on a closed fiber](lean/docs/REALIZATION.md#realization-on-a-closed-fiber). The construction uses a finite cover of a dense open. In this class the conjecture on complex bases reduces to [one open test on algebraic points](lean/docs/TERNARY.md#bases-of-any-period-dimension).
-- [Finiteness cases](lean/THEOREM.md#unconditional-instances) include [curves with specified local monodromy](lean/docs/TERNARY.md#finiteness-from-meridian-powers) and [optimal subvarieties of curves in $Y(1)^3$ with two poles and a CM limit](lean/docs/DENOMINATORS.md#two-poles-and-a-cm-limit). For this boundary case on Hodge-generic curves over $\overline{\mathbb Q}$ see [Papas, Theorem 1.5](https://arxiv.org/pdf/2402.09487#page=3).
+- [Independence from the presentation](lean/docs/SHEAVES.md#independence-from-the-lattice-presentation) holds under filtered integral sheaf isomorphisms at conjugate levels and regular isomorphisms of the coordinate base. Both preserve the family of maximal atypical members.
+- [Global counting](lean/docs/GLOBAL-COUNTS.md#counting-with-a-single-tensor-line) covers **both** clauses of atypicality. For a proper period map, every maximal member admits a separating integral tensor line within one common bound on the two tensor indices. Members admitting such a line of length at most $H$ have total degree $O(H^\varepsilon)$ for every $\varepsilon>0$. No uniform length bound is proved. See the [comparison with Urbanik](lean/docs/GLOBAL-COUNTS.md#relation-to-previous-work).
+- [Finiteness without a cutoff](lean/docs/GEOMETRIC.md#centralizers-and-relative-orbit-dimensions) holds for subfamilies defined by a monodromy centralizer or the relative orbit dimension of a pair. The centralizer test cannot settle the numerical case at period dimension zero on a base of positive period dimension.
+- [Other proved cases](lean/THEOREM.md#unconditional-instances) include curves with specified local monodromy and curves in $Y(1)^3$ with two poles and a CM limit. See [Papas, Theorem 1.5](https://arxiv.org/pdf/2402.09487#page=3) for the latter boundary case on Hodge-generic curves over $\overline{\mathbb Q}$.
 
 ### What remains open
 
-In the [general reduction to isolated points](lean/docs/ISOLATION.md#two-arithmetic-estimates), two bounds would finish the Lean proof.
+One [open estimate on selected conjugates](lean/THEOREM.md#one-open-estimate-on-selected-conjugates) would suffice. On certain smooth bases where all strict defect drops are points, find enough distinct conjugates with short tensor lines witnessing a drop. The permitted length grows polynomially in the number selected. Lean proves equivalence with the conjecture, leaving this arithmetic estimate open.
 
-1. Limit the increase in Hodge orbit dimension under field automorphisms so the strict defect drop survives.
-2. Bound the projector denominators of **every** relevant factor and pair polynomially in the field degree of the point.
-
-See the [exact hypotheses in Lean](lean/ZilberPink/Isolation/PairEstimates.lean) and the [comparison with the manuscript](lean/SCOPE.md).
+An [alternative criterion](lean/docs/ISOLATION.md#residual-estimates) separates rank under conjugation from denominator growth with field degree. Lean reduces the denominator bound to individual factors and certain pairs. If each complex simple monodromy ideal has dimension three and is defined over $\mathbb Q$, a [closed-fiber realization](lean/docs/REALIZATION.md#realization-on-a-closed-fiber) reduces the conjecture in that class to [one test on algebraic points](lean/docs/TERNARY.md#bases-of-any-period-dimension).
 
 ## Dependencies of the manuscript
 

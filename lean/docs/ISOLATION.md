@@ -63,6 +63,32 @@ $R$ retains each individual loss relative to $B$. It also retains a maximal fact
 
 The earlier uniform estimate needs one witness at each point. This polynomial estimate applies to **every** losing factor and every dependent pair that loses orbit dimension. Both arithmetic assertions remain open in general.
 
+### Residual estimates
+
+[**conjecture_iff_residual_estimates**](../ZilberPink/Isolation/Residual.lean) narrows both open tests. Write $L_K=a_K(Y)-a_K(x)$ for the loss on the sum of a subset $K\subseteq H$. The margin is still the **whole** list’s excess $b=L_H-d$.
+
+On one nonempty relative Zariski open of $Y$, [simultaneous bounds](../ZilberPink/MovingPeriods/SeparateFactors.lean) apply to all subsets. The [period depth](../ZilberPink/MovingPeriods/PeriodDepth.lean) $t_U=\min_{Z\supseteq Y}(\operatorname{codim}_B Z+p_U(Z))$ bounds from below the codimension of every period-zero subvariety for $U$ through $x$. Suppose
+
+$$
+L_I<\sum_{U\in I} t_U\qquad(\varnothing\ne I\subseteq K).
+$$
+
+Put each factor of $K$ on its own copy of $B$. Some special subvariety through the diagonal tuple has positive period in every factor. Its generic Hodge orbit and restricted monodromy orbit both have dimension $a_K(x)$. Fixing finitely many coefficients uniformly in $x,Y,K$ preserves the restricted monodromy orbit dimension under conjugation. The excess of Hodge orbit dimension over monodromy orbit dimension on the conjugate is at most the sum of the individual excesses. This bounds [the conjugate rank gain](../ZilberPink/Isolation/RetainedLoss.lean) on $K$ by
+
+$$
+\sum_{U\in K}\max(0,L_{\{U\}}-c_U),
+\qquad c_U=1\ \text{at level at most one},\quad c_U=2\ \text{otherwise}.
+$$
+
+On a base stable over $\overline{\mathbb Q}$, the same bound holds for the [gain on the arithmetic envelope of the point](../ZilberPink/ModelConjugation/RetainedLoss.lean). If the bound is at most one, any source optimum for $K$ through $x$ in an arithmetic input is defined over $\overline{\mathbb Q}$.
+
+Thus individual losses of at most one allow no rank increase under the strict inequalities. For $K=H$ these inequalities require $\sum t_U>d+b$. They cannot hold for a single factor on the whole base. For the low-level test they hold if every $p_U(Y)<p_U(B)$ and $b<|H|$.
+
+[**ResidualEstimates**](../ZilberPink/Isolation/Residual.lean) asks for the following on the remaining points.
+
+1. **Gain.** Test subsets of the factors in $R$. If a pair adds no rank over one partner at the conjugate, deleting the other factor cannot reduce the gain. [Moving quotients](../ZilberPink/MovingPeriods/MovingLinks.lean) furnish such equalities, as does domain invariance of both the pair and the partner when their point ranks agree. Unresolved subsets exclude both cases. Each maximal-rank factor must have a dependent partner in the subset. Lower bounds for loss retained at conjugates add on disjoint subsets. Test a point only if some unresolved $K$ has $L_K\ge b$ and every certified retained loss $k$ leaves $L_K-k\ge b$. At that point require gain $<b$ for **every** unresolved noninvariant subset with loss at least $b$, using one coefficient set across points and subsets.
+2. **Denominators.** Keep the field-degree test for every losing factor and every losing dependent pair [uncovered in both orders](../ZilberPink/Isolation/UncoveredPairs.lean), even where no gain test is needed. A covered pair’s denominator is polynomially bounded in its partner’s. Under additivity, dependence of distinct factors lowers the pair’s rank increment over the partner. [Covered drops and the specified horizontal quotients](../ZilberPink/Isolation/CoveredDrops.lean) lie in a proper closed subset of $Y$ and are discarded before either test. On curves this subset is finite.
+
 ## Finitely many sections for a fixed variation
 
 Here the variation $V$ is arbitrary. Call $W\subseteq Y$ relatively special if every strictly larger subvariety inside $Y$ has larger orbit dimension. On the whole smooth base this is ordinary specialness. For fixed $V,Y$, [**sections_exist**](../ZilberPink/Isolation/Sections.lean) gives a finite family of closed irreducible sections $T\subseteq Y$, each with $a(T)=a(Y)$ and $p(T)=\dim T$. It assigns distinct points $x_W\in W\cap T$ to **all** relatively special $W$. For the section used by $W$,

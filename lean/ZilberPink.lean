@@ -1,5 +1,4 @@
 import ZilberPink.FamilyComparison.Filling
-import ZilberPink.Isolation.PairEstimates
 import ZilberPink.MovingPeriods.AnchorDegree
 import ZilberPink.MovingPeriods.OmittedFactors
 import ZilberPink.TernaryComparison.PointTests
@@ -96,7 +95,6 @@ import ZilberPink.BKUAnchorMonodromyFull
 import ZilberPink.BKUAnchorOneArity
 import ZilberPink.BKUAnchorOptimaTest
 import ZilberPink.BKUAnchorSimpleGroups
-import ZilberPink.BKUAnchorStrata
 import ZilberPink.BKUAnchorTupleOptimal
 import ZilberPink.BKUBalanceOptimal
 import ZilberPink.BKUBalanceTernary
@@ -326,7 +324,6 @@ import ZilberPink.ZVRecenter
 import ZilberPink.ZilberPinkCertificates
 import ZilberPink.ZilberPinkGrowth
 import ZilberPink.ZilberPinkProjectors
-import ZilberPink.ModelConjugation.MaximalSpecial
 import ZilberPink.ModularSections.Arithmetic
 import ZilberPink.ModularSections.Examples
 import ZilberPink.Spectrum.CountLimit
@@ -344,6 +341,14 @@ import ZilberPink.ArithmeticTransport.Restriction
 import ZilberPink.ArithmeticTransport.Separated
 import ZilberPink.Monodromy.SmallOptima
 import ZilberPink.Monodromy.ThreePlaces
+import ZilberPink.Geometric.CentralizerGaps
+import ZilberPink.Geometric.Diagonal
+import ZilberPink.Geometric.RelativeRank
+import ZilberPink.GlobalCounts.ConjugateLines
+import ZilberPink.Isolation.Residual
+import ZilberPink.ModelConjugation.RetainedLoss
+import ZilberPink.SheafComparison.Base
+import ZilberPink.SheafComparison.Locus
 
 /-!
 # Partial formalization of the integral Zilber–Pink conjecture

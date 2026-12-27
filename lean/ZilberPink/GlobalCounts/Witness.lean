@@ -1,4 +1,5 @@
 import ZilberPink.CompactCounts.Incidence
+import ZilberPink.GlobalCounts.Gap
 
 /-!
 # Joint incidence with auxiliary parameters
@@ -136,15 +137,16 @@ theorem complex_upper (hk : (space B n r).M.Plot K) (hz : Locus (B := space B n 
 variable {V : Variation B.M r} {E : Vec d → Mat (r * r)}
   {W : Subvariety B.X} {g : Vec d → B.X} {u : Vec d → Vec n} {j : Fin B.n}
 
-private theorem flag_cost (hk : (space B n r).M.Plot K) (hI : Immersive (B := space B n r) K)
+private theorem flag_cost {m : ℕ} {s : ℤ} (hk : (space B n r).M.Plot K) (hI : Immersive (B := space B n r) K)
     (hf : FlagLift (V.pullback (regular B n r)) matrix K)
     (hn : ∀ᶠ t in 𝓝 0, SolutionGraph.Normalized V.label
       (V.H (project (K 0)) (project (K 0))) (matrix (K t)))
     (hw : Locus (project ∘ K) W) (hE : ContinuousAt E 0)
-    (he : E 0 = (V.gradingProjector (project (K 0))).val)
+    (he : ∃ T : GradingProjector.LieWitness V.weight V.label (V.Q (project (K 0)))
+      (V.H (project (K 0)) (project (K 0))) m s, E 0 = T.P.val)
     (hp : ∀ᶠ t in 𝓝 0, Preserves (E t) V.label (V.H (project (K 0)) (project (K t))))
     (hfix : Controlled (param ∘ K) E) (hdep : DimAtMost (𝓝 0) (param ∘ K) q) :
-    (d : ℤ) + V.data.e W ≤ (q : ℤ) + V.pointOrbitRank (project (K 0)) := by
+    (d : ℤ) + V.data.e W ≤ (q : ℤ) + s := by
   obtain ⟨Z, hz⟩ := exists_locus (B := space B n r) hk
   have hs := hz.minimal _ (SolutionGraph.normalized_closed (base B n) _ _) hn
   obtain ⟨Q⟩ := B.exists_smoothPiece W
@@ -167,19 +169,27 @@ private theorem flag_cost (hk : (space B n r).M.Plot K) (hI : Immersive (B := sp
     apply complex_upper (w := V.weight) (N := N) hk hz hb hs hfix hdep
     filter_upwards [hu, hf, hN, hp, hT] with t ht hf hN hp hr
     exact ⟨H t, (V.polarized x _ ht).basis, hf, hN.2.1, hp, hN.1, hr⟩
-  have h₂ : (p : ℤ) ≤ Filtered.rank F (V.pointLieSpace x ⊓ N) := by
-    obtain ⟨h₁, h₂, h₃, _⟩ := full_incidence (V.covers x) (V.gradingProjector x)
-    have h := tangent_rank hb N h₁ h₂ h₃
-    rw [fixedSpace_eq (V.gradingProjector x)] at h
+  obtain ⟨T, he⟩ := he
+  let L := V.pointLieSpace x ⊔ T.L
+  have h₂ : (p : ℤ) ≤ Filtered.rank F (L ⊓ N) := by
+    have hG : grade V.weight V.label (V.H x x) ∈ fixedSpace T.P.val := by
+      rw [fixedSpace_eq T.P]
+      exact T.contains
+    have hn : Normalizes (fixedSpace T.P.val) (grade V.weight V.label (V.H x x)) := by
+      rw [fixedSpace_eq T.P]
+      exact T.closed _ T.contains
+    have ht := tangent_rank hb N (T.P.mul_eq T.P) hG hn
+    rw [fixedSpace_eq T.P] at ht
     unfold p
     rw [he]
-    exact h
-  have h₃ : Filtered.rank F (V.pointLieSpace x ⊓ N) + V.data.a W ≤
-      (V.pullback Q.regular).monodromyOrbitRank y + V.pointOrbitRank x :=
-    hN.self_of_nhds.2.2 (V.covers x) _ le_rfl
+    exact ht.trans (Filtered.rank_mono F (inf_le_inf_right N le_sup_right))
+  have h₃ : Filtered.rank F (L ⊓ N) + V.data.a W ≤
+      (V.pullback Q.regular).monodromyOrbitRank y + Filtered.rank F L :=
+    hN.self_of_nhds.2.2 (V.covers x) L le_sup_left
+  have hc : Filtered.rank F L ≤ s := GradingProjector.gap_rank T
   have h₄ := lift_bound (V := V) (regular B n r) (SolutionGraph.regular_matrix (base B n) r)
     SolutionGraph.unit hk hI hf hz hw Q y
-  change (d : ℤ) + (V.data.a W - sdim W) ≤ (q : ℤ) + V.pointOrbitRank x
+  change (d : ℤ) + (V.data.a W - sdim W) ≤ (q : ℤ) + s
   omega
 
 private def joint (g : Vec d → B.X) (u : Vec d → Vec n) (t : Vec d) : (base B n).X :=
@@ -238,13 +248,14 @@ theorem Controlled.mul {l : ℕ} {P T : Vec d → Mat l} (hP : Controlled u P) (
 
 /-- The bound uses the algebraic dimension of the full parameter tuple.
 The operator only has to equal the full projector at the center. -/
-theorem center_cost (hg : B.M.Plot g) (hu : AnalyticAt ℂ u 0) (hE : ContinuousAt E 0)
+theorem center_cost_of_witness {m : ℕ} {s : ℤ} (hg : B.M.Plot g) (hu : AnalyticAt ℂ u 0) (hE : ContinuousAt E 0)
     (hw : Locus (B := B) g W)
-    (he : E 0 = (V.gradingProjector (g 0)).val)
+    (he : ∃ T : GradingProjector.LieWitness V.weight V.label (V.Q (g 0)) (V.H (g 0) (g 0)) m s,
+      E 0 = T.P.val)
     (hp : ∀ᶠ t in 𝓝 0, Preserves (E t) V.label (V.H (g 0) (g t)))
     (hfix : Controlled u E) (hdep : DimAtMost (𝓝 0) u q) (hj : B.M.rep (g 0) j ≠ 0)
     (hd : Function.Injective (fderiv ℂ (fun t => (B.M.chart j (g t), u t)) 0)) :
-    (d : ℤ) + V.data.e W ≤ (q : ℤ) + V.pointOrbitRank (g 0) := by
+    (d : ℤ) + V.data.e W ≤ (q : ℤ) + s := by
   let U := V.pullback (B.M.regular_fst (affine n).M)
   obtain ⟨hk, hI⟩ := joint_immersive hg hu hj hd
   obtain ⟨K, hK, hK', hkg, hf, _, hn⟩ := SolutionGraph.exists_flag_lift (B := base B n) U hk hI
@@ -257,12 +268,27 @@ theorem center_cost (hg : B.M.Plot g) (hu : AnalyticAt ℂ u 0) (hE : Continuous
     change AffinePrincipal.vec _ (K t).fst.snd = u t
     rw [ht]
     exact PeriodAffine.coords_into _
-  rw [← hx 0]
-  apply flag_cost hK hK' hf _ (hproj.symm ▸ hw) hE _ _ (hparam.symm ▸ hfix) (hparam.symm ▸ hdep)
+  apply flag_cost (m := m) hK hK' hf _ (hproj.symm ▸ hw) hE _ _ (hparam.symm ▸ hfix) (hparam.symm ▸ hdep)
   · rw [hx 0]
     exact hn
   · rwa [hx 0]
   simpa only [hx] using hp
+
+theorem center_cost (hg : B.M.Plot g) (hu : AnalyticAt ℂ u 0) (hE : ContinuousAt E 0)
+    (hw : Locus (B := B) g W)
+    (he : E 0 = (V.gradingProjector (g 0)).val)
+    (hp : ∀ᶠ t in 𝓝 0, Preserves (E t) V.label (V.H (g 0) (g t)))
+    (hfix : Controlled u E) (hdep : DimAtMost (𝓝 0) u q) (hj : B.M.rep (g 0) j ≠ 0)
+    (hd : Function.Injective (fderiv ℂ (fun t => (B.M.chart j (g t), u t)) 0)) :
+    (d : ℤ) + V.data.e W ≤ (q : ℤ) + V.pointOrbitRank (g 0) := by
+  let x := g 0
+  let P := V.gradingProjector x
+  obtain ⟨b, hb, hi⟩ := P.clears
+  let G := V.markedGroup_rational (V.covers x)
+  let T : GradingProjector.LieWitness V.weight V.label (V.Q x) (V.H x x) b.natAbs (V.pointOrbitRank x) :=
+    ⟨_, P, GradingLie.rational_lie G, GradingLie.closed_lie G,
+      grade_mem_lie _ _ _ (V.polarized x x (V.covers x)).basis, le_rfl, b, hb, le_rfl, hi⟩
+  exact center_cost_of_witness hg hu hE hw ⟨T, he⟩ hp hfix hdep hj hd
 
 end
 end ZilberPink.Coordinates.HorizontalDimension.MultiGraph

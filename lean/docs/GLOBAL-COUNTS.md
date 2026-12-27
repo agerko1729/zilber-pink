@@ -1,4 +1,4 @@
-# Global counts and two arithmetic tests
+# Global counts and open arithmetic estimates
 
 The [isolated point criterion](MOVING-POINTS.md) restricts the universal arithmetic tests below to whole bases without stationary summands or positive-dimensional source defect drops.
 
@@ -31,6 +31,42 @@ The constant can depend on the base, $V$, $Y$ and $\varepsilon$. There is no com
 The last result requires a proper period map at a [domain level](../ZilberPink/IntegralPresentation.lean) containing monodromy. The chosen group must preserve the domain and have a finite-index subgroup inside the integral generic group. The result includes period dimension zero and the singular-image clause.
 
 **The count does not prove finiteness without a cutoff.** Even logarithmic growth satisfies the displayed bound. No effective constants are given.
+
+### Counting with a single tensor line
+
+The same degree bound holds with a larger family at each cutoff. In [`degree_separation`](../ZilberPink/GlobalCounts/Weights.lean), replace $D(W)$ by the least positive denominator of **any** [separating projector](../ZilberPink/GlobalCounts/Members.lean). At one point of maximal group dimension on $W$, choose a rational Lie subalgebra of the endomorphisms containing the circle grading. If its image modulo the flag stabilizer has dimension $s$, require
+
+$$
+s < e(T)+\dim W \qquad (W\subsetneq T\subseteq Y).
+$$
+
+Use the polarization-orthogonal projector onto that Lie algebra. The condition implies source optimality. The member's own Lie algebra always works at an optimum. The least cost is therefore at most $D(W)$.
+
+For a [tensor version](../ZilberPink/GlobalCounts/TensorCount.lean), fix a reference fiber and transport the filtration at the chosen point there. Take a nonzero integral vector $v$ in a [tensor representation](../ZilberPink/Detector.lean) with both format indices $m,k\le b$. Require that the Hodge torus stabilize its **line**, and that the polarization self-pairing be at most $H^2$ for a positive integer $H$. Intersect the Lie algebra of the line stabilizer with the ambient generic Mumford–Tate Lie algebra. If the resulting rank modulo the flag stabilizer satisfies the displayed inequality, a separating projector has denominator at most $A H^j$ with $A,j$ independent of the member. The theorem also allows any fixed rational Lie subalgebra containing the transported grading in place of the ambient algebra.
+
+Write $\delta(W)=a(W)-p(W)$. For a special $W$ maximal among those with $\delta(W)<\delta(B)$, it suffices to require $s<\delta(B)+p(W)$. This numerical count needs no properness or level hypothesis.
+
+**Both clauses of atypicality.** At a domain level containing monodromy, use the generic Lie algebra as ambient algebra. Let $S$ be the preimage of the singular locus of the period image. Among the maximal BKU members, `shortAtypical` selects those passing the numerical test above or those contained in $S$ with a line satisfying
+
+$$
+s< e(T)+\dim W\qquad\text{for every irreducible closed }W\subsetneq T\subseteq S.
+$$
+
+For each $b$ and $\varepsilon>0$, `degree_short_atypical` bounds their degree sum by $O(H^\varepsilon)$, counting each member once. For a **proper** period map, `exists_shortAtypical` gives one $b$ for which every maximal BKU member qualifies at some $H$. Indeed, a member maximal by singularity alone is source-optimal in $S$, and an exact-rank witness works in either test. Only the bound on format indices is common. The length can vary with $W$.
+
+Why can the rank exceed $a(W)$? The point Lie algebra [adds no directions modulo the flag stabilizer](../ZilberPink/GlobalCounts/Gap.lean) to the chosen Lie algebra. This gives the required dimension inequality for the period graph. Transport through the rational normalizer extends the certificate at one generic mark to every point of $W$. On a complementary section the displayed inequality is exactly the strict separation needed for the count. When $s=a(W)$, `denominator_of_short_exact` bounds $D(W)$ itself by a polynomial in $H$. This applies, in particular, to a line passing the numerical test with $\delta(B)-\delta(W)=1$. For larger $s$ the estimate is on the separating projector.
+
+### Selected conjugates
+
+[**`finite_shortConjugates`**](../ZilberPink/GlobalCounts/ConjugateLines.lean) fixes the input, a finite set $S$ of complex coefficients, $b$ and polynomial constants. Select any nonempty finite set $E$ of distinct conjugates of a member under automorphisms fixing $S$ and acting on the coordinate base. Each selected conjugate must lie in the input and have a separating line of length at most
+
+$$
+(1+A)\left(1+\sum_{Z\in E}\deg Z\right)^k.
+$$
+
+On an infinite orbit the member being counted must belong to $E$. On a finite orbit it can be any member. **Only finitely many members qualify.** Indeed the sum of degrees on $E$ is then bounded by a constant times its square root. The resulting uniform cutoff puts all the selected sets in one finite family. Taking the union of the finite orbits represented there still gives a finite set.
+
+On the [isolated moving bases](MOVING-POINTS.md), `BKU.conjecture_iff_short_orbits` asks for such a set for **each** point $x$ with $a(x)<e(B)$. Use $|E|$ for the sum and require $s<e(B)$ at the selected points. The absence of larger defect drops ensures separation. Converse necessity follows by choosing singleton sets in a finite family. This **open estimate** makes no demand on the rank or the tensor length of the other conjugates.
 
 ### What degree means here
 
@@ -72,7 +108,7 @@ The [compact-set theorem](COMPACT-COUNTS.md) alone leaves open what happens as p
 
 ## Relation to previous work
 
-- [Urbanik, Definition 1.9 and Theorem 1.10](https://arxiv.org/pdf/2512.04491#page=4) proves a global estimate for isolated period-zero atypical members when the generic adjoint group is rationally simple. Here [Urbanik’s definition of isolated](https://arxiv.org/pdf/2512.04491#page=3) requires maximality among **all** proper special subvarieties. He uses special Mumford–Tate groups and source codimension. The BKU test in this library uses period-image codimensions and a singularity clause. Urbanik bounds a **sum of projective degrees** using tensor order and polarization pairing. The tensor can define an atypical subdomain larger than the member’s generic domain. No polynomial bound on the full Lie denominator in terms of this single tensor is proved here. The two degree sums use different cutoffs.
+- [Urbanik, Definition 1.9 and Theorem 1.10](https://arxiv.org/pdf/2512.04491#page=4) proves a global estimate for isolated period-zero atypical members when the generic adjoint group is rationally simple. Here [Urbanik’s definition of isolated](https://arxiv.org/pdf/2512.04491#page=3) requires maximality among **all** proper special subvarieties. He uses special Mumford–Tate groups and source codimension. The BKU test in this library uses period-image codimensions and a singularity clause. Urbanik bounds a **sum of projective degrees** using tensor order and polarization pairing. The tensor can define an atypical subdomain larger than the member’s generic domain. The Lean tensor count uses a **line** in an augmented tensor representation and a filtered rank threshold. Urbanik uses a **vector** stabilizer and source codimension. The project does not prove that one theorem specializes to the other.
 - For counting distinct projections and combining upper bounds with large Galois orbits, see [Habegger–Pila, Theorem 1.2 and Corollary 7.2](https://arxiv.org/pdf/1409.0771). For analytic interpolation and Weierstrass decomposition, see [Binyamini–Novikov](https://arxiv.org/pdf/1605.04537).
 - For the broader Hodge-theoretic setting see [Bakker–Klingler–Tsimerman on definability](https://arxiv.org/abs/1810.04801) and [Bakker–Tsimerman on Ax–Schanuel](https://benjamin-bakker.github.io/hodge.ax.schanuel.pdf). For a different use of discriminant and counting bounds for Hecke translates in the Siegel setting see [Baldi–Binyamini–Daw–Urbanik, §1.3](https://arxiv.org/pdf/2612.07478#page=5).
 

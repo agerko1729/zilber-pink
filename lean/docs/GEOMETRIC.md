@@ -71,6 +71,44 @@ For the chosen triple above, the represented orbit dimension $m_U$ is bounded by
 
 Assume again that monodromy is neat. If the model is stable over $\overline{\mathbb Q}$ and all special subvarieties are defined over that field, the same test on the **arithmetic envelope** of each member also yields finiteness for source optima. The envelope is the smallest subvariety defined over $\overline{\mathbb Q}$ containing the member. The [spreading argument](../ZilberPink/Geometric/Spread.lean) lifts each optimum to an optimum on a common total space. Its image closure is the envelope. The original optimum is a component of the intersection of its envelope with the fixed input. This uses arithmeticity of special subvarieties as a hypothesis. It does not prove the arithmetic comparisons of the manuscript.
 
+### Centralizers and relative orbit dimensions
+
+Write $c(W)$ for the commuting rank above and $s(W)=a(W)-m(W)$. [One point suffices](../ZilberPink/Geometric/CentralizerGaps.lean#L229) to compute $c(W)$ on any smooth model whose regular map to $B$ has image closure $W$.
+
+Fix a closed input $Y$. Intersect the ambient generic Lie algebra with the Lie normalizer of restricted monodromy. In arbitrary weight, without neatness or simplicity, [`centralizer_cert_on_weak`](../ZilberPink/Geometric/CentralizerGaps.lean#L86) bounds the denominator of the projector onto **this intersection** uniformly over all weak optima $W$ in $Y$, smooth presentations and marks. The rank of the intersection modulo $F^0$ is at most
+$$
+m(W)+c(W)+s(B).
+$$
+[Finitely many weak optima](../ZilberPink/Geometric/CentralizerGaps.lean#L272) have this bound strictly below $a(T)$ for every $W\subsetneq T\subseteq Y$. This includes all weak optima with $c(W)\le1$ and all source optima with $c(W)\le s(W)-s(B)+1$.
+
+Among [maximal numerically atypical special members](../ZilberPink/Geometric/CentralizerGaps.lean#L297) of $B$, finiteness holds for
+$$
+c(W)\le m(B)-m(W)-[p(B)-p(W)].
+$$
+If $p(W)=0<p(B)$, then $m(W)=0$ and $c(W)=m(B)$, so [this test fails](../ZilberPink/Geometric/CentralizerGaps.lean#L356). At a domain level containing monodromy with a proper period map, the [BKU version](../ZilberPink/Geometric/CentralizerGaps.lean#L331) proves finiteness of maximal atypical members, including those atypical solely by singularity, under the bound $c(W)\le s(W)-s(B)+\max(1,\delta(B)-\delta(W))$.
+
+For a local Hodge representation $V$ of $J$, put $i=a_J-a_V$. Suppose certificates for $V$ lift to $J$ at marks $x\in A$, with a new denominator bound depending only on the initial bound and an extra rank allowance of $i(\{x\})$. [One finite list](../ZilberPink/Geometric/RelativeRank.lean#L35) in $Y$ then suffices for all $W\subseteq Y$ where some $x\in W\cap A$ has Mumford–Tate group for $J$ of the generic dimension on $W$. Each lies in a listed $T$ with $i(T)=i(W)$. Hence only finitely many such $W$ are optimal for $i$ in $Y$. For irreducible $Y$, take the maximal members with $e_J(W)<e_J(Y)$. [Finitely many](../ZilberPink/Geometric/RelativeRank.lean#L99) have such a mark and satisfy $i(Y)-i(W)\ge\dim Y-\dim W$.
+
+For $J=U\oplus V$, [finiteness](../ZilberPink/Geometric/RelativeRank.lean#L144) holds among maximal numerical members with
+$$
+p_J(B)-p_J(W)\le i(B)-i(W)
+$$
+if $U$ has full monodromy on $W$ (equality of monodromy and generic Lie algebras). In positive rank, fullness forces weight zero since nonzero weight gives scalar dilations and monodromy preserves the polarization. Source optima with this fullness condition are finite in $Y$ if $V$ has finite source optima in every closed input. In weight zero, [`CoveredPair`](../ZilberPink/Isolation/UncoveredPairs.lean#L85) gives [another lifting criterion](../ZilberPink/Geometric/RelativeRank.lean#L172) when $U$ has full, rationally simple monodromy on $B$. One such mark of generic group dimension suffices for the same numerical test.
+
+Under these weight-zero ambient hypotheses, take an irreducible curve $Y$ with $i(Y)>0$ and $a_U(B)>1$. Write $L,R$ for the pullbacks of $U,V$ along the two projections. [`finite_curve_intersections`](../ZilberPink/Isolation/CoveredDrops.lean#L137) proves that the union of the diagonal intersections is finite over **all** irreducible $Z\subseteq Y^2$ satisfying
+$$
+p_L(Z)>0,\qquad a_L(Z)=a_U(B),\qquad a_{L\oplus R}(Z)<a_L(Z)+a_R(Z).
+$$
+Both ranks can fall at the intersection. No horizontal gap or degree bound is required.
+
+**Pairs of any common pure weight.** Passing from $U,V$ to $\operatorname{End}(U),\operatorname{End}(V)$ preserves the joint orbit dimension and period dimension on every subvariety. The [three resulting theorems](../ZilberPink/Geometric/RelativeRank.lean) use the same inequalities for the original pair.
+
+- `finite_end_restricted_numerical` tests fullness of $\operatorname{End}(U)$ on the member.
+- `finite_end_restricted_optima` uses that same fullness condition and assumes finiteness of source optima for $V$ in every closed input.
+- `finite_end_curve_intersections` uses full, rationally simple monodromy for $\operatorname{End}(U)$ on the base and the curve hypotheses above.
+
+**Example of the two numerical tests.** Take the [moving system of the Legendre pair](../ZilberPink/LegendrePair.lean) on $C=\mathbb A^1\setminus\{0,1,2\}$. Its monodromy Lie algebra is full, with orbit dimension two and period dimension one. On $C^2$ take the sum of the two pullbacks. Independent loops give the product Lie algebra on the surface. On the diagonal the two pullbacks coincide, so the restricted monodromy is diagonal and its centralizer in the product Lie algebra is zero. The period defect falls from $4-2$ to $2-1$. The only strict irreducible enlargement is the surface, so the diagonal is special and maximal numerical. Its increment over the second pullback falls from two to zero while the period dimension falls by one. [`Legendre.exists_numerical_diagonal`](../ZilberPink/Geometric/Diagonal.lean) verifies the ranks, maximality and both tests for this positive-period example.
+
 ## Why density forces a full orbit
 
 The geometric argument rests on [`weak_density`](../ZilberPink/Geometric/Density.lean). Fix an irreducible input $Y$ and an integer $\alpha$. Suppose the members of $Y$ of weak defect below $\alpha$ and positive period dimension for every variation on a given finite list have Zariski-dense union. Then every nonempty relative Zariski open meets a member with these properties and with $a(W)=a(Y)$. This member can be newly constructed.
