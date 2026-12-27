@@ -45,6 +45,25 @@ Fix a tensor format of dimension $n$ and a total weight. Work in a marking where
 
 `RationalAdvance.near_integer_columns` gives one constant near each base point, uniform in both the nearby point $y$ and every $Y$ containing $y$. It produces $r^2$ integral matrices with entries of absolute value at most $C D(Y)$ in this local marking. Their complex span is closed under brackets, contains the point Lie algebra and grading at $y$, and has filtered rank equal to the generic orbit dimension of $Y$. This local bound on entries uses the local Weil metric. The global denominator bound above uses similarity invariance.
 
+## Bounds from individual factors and pairs
+
+Fix a finite list $L$ of variations of the same weight on a smooth base, and an irreducible closed input $Y$. Write $a_U$ for Hodge orbit dimension and $D_U$ for the denominator of the full Lie projector of $U$. Set $W=\bigoplus L$.
+
+[**Theorem**](../ZilberPink/HodgeHeight/Pairs.lean) (`denominator_of_losing_pairs`). There are nonnegative integers $C,e$ such that for every irreducible closed $Z\subseteq Y$ and integer $N\ge 1$, the following two tests imply $D_W(Z)\le C N^e$.
+
+1. For every $U$ in $L$ with $a_U(Z)<a_U(Y)$, require $D_U(Z)\le N$.
+2. For each two-entry sublist $[U,V]$, put $J=U\oplus V$. Require $D_J(Z)\le N$ if **both** $a_J(Z)<a_J(Y)$ and $a_J(Z)<a_U(Z)+a_V(Z)$.
+
+The entries are taken in list order. The theorem allows repetitions, arbitrary adjoint levels, and dependencies already present on $Y$. There is no simplicity or optimality hypothesis. Applying [the global count](GLOBAL-COUNTS.md) with a smaller exponent gives `degree_optima_of_losing_pairs`. Among source optima of $W$ in $Y$ meeting the two tests, the sum of projective degrees is at most $C_{L,Y,\varepsilon} N^\varepsilon$ for every $\varepsilon>0$.
+
+**Proof.** At a common generic point of $Z$ use the following induction.
+
+- For a sublist whose orbit dimension on $Z$ equals its generic value on $Y$, the denominator is unchanged. For [two blocks of additive orbit dimension](../ZilberPink/HodgeHeight/AdditiveSums.lean), their direct sum of Lie algebras gives an auxiliary space of the required filtered rank. The product of their denominators clears its projector.
+- For [three blocks](../ZilberPink/HodgeHeight/PairConstraints.lean), impose each pair's Lie algebra as a constraint, leaving the third block free. Brackets and projection onto the derived ideals show that the intersection has the same image modulo the flag stabilizer as the joint Lie algebra. This proves equality of filtered ranks. It makes no identification of centers.
+- [Bound the projector of the intersection](../ZilberPink/HodgeHeight/Intersections.lean). Clear denominators in the complements of the three lifted projectors. The sum of their squares has kernel equal to the intersection in a common positive metric. A characteristic polynomial coefficient bounds the denominator of its kernel projector. The [exact filtered rank estimate](../ZilberPink/HodgeHeight/ExactRank.lean) now bounds the denominator for the actual joint Lie algebra.
+
+For a longer list take the tail as the third block. Each pair then uses a shorter list. The [open arithmetic estimate](ISOLATION.md#two-arithmetic-estimates) must supply $N$ in terms of the field degree of a point.
+
 ## Finiteness below a fixed cutoff
 
 For every fixed $N$ [the following families are finite](../ZilberPink/PointBounds/Certificates.lean).

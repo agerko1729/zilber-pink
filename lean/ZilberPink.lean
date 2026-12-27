@@ -1,3 +1,9 @@
+import ZilberPink.FamilyComparison.Filling
+import ZilberPink.Isolation.PairEstimates
+import ZilberPink.MovingPeriods.AnchorDegree
+import ZilberPink.MovingPeriods.OmittedFactors
+import ZilberPink.TernaryComparison.PointTests
+import ZilberPink.TernaryComparison.Realization
 import ZilberPink.TernaryComparison.MarkedPoints
 import ZilberPink.TernaryComparison.UnipotentCovers
 import ZilberPink.GeneralSections.Legendre
@@ -71,7 +77,6 @@ import ZilberPink.AYExtension
 import ZilberPink.AdjointTraceTotal
 import ZilberPink.AffineObstruction
 import ZilberPink.AlgebraicLocalRatios
-import ZilberPink.AnalyticFiberField
 import ZilberPink.AndreDilation
 import ZilberPink.AndrePeriodPullback
 import ZilberPink.ArbitraryCoordinates
@@ -90,7 +95,6 @@ import ZilberPink.BKUAnchorFiberUniform
 import ZilberPink.BKUAnchorMonodromyFull
 import ZilberPink.BKUAnchorOneArity
 import ZilberPink.BKUAnchorOptimaTest
-import ZilberPink.BKUAnchorPoint
 import ZilberPink.BKUAnchorSimpleGroups
 import ZilberPink.BKUAnchorStrata
 import ZilberPink.BKUAnchorTupleOptimal
@@ -323,10 +327,8 @@ import ZilberPink.ZilberPinkCertificates
 import ZilberPink.ZilberPinkGrowth
 import ZilberPink.ZilberPinkProjectors
 import ZilberPink.ModelConjugation.MaximalSpecial
-import ZilberPink.MovingPeriods.Frozen
 import ZilberPink.ModularSections.Arithmetic
 import ZilberPink.ModularSections.Examples
-import ZilberPink.MovingPeriods.Isolated
 import ZilberPink.Spectrum.CountLimit
 import ZilberPink.Spectrum.Coupling
 import ZilberPink.Spectrum.Adelic.Measures

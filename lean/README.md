@@ -6,8 +6,8 @@
 
 - [`BKUStatement.lean`](ZilberPink/BKUStatement.lean) defines the proper-map conjecture of Baldi, Klingler and Ullmo in complex projective coordinates. It quantifies over integral lattice systems of pure weight and permits period dimension zero. The singularity test concerns the entire period image of each special subvariety.
 - [`BKUMain.lean`](ZilberPink/BKUMain.lean) proves `BKU.Conjecture ↔ PairProjector.ComplexEstimate`. The [missing estimate](docs/FACTORS.md) asks for one integer bound, uniform in the point, for each fixed list of irreducible moving systems.
-- [`Isolation/Theorem.lean`](ZilberPink/Isolation/Theorem.lean) proves the equivalence for [isolated points on smaller lists](docs/ISOLATION.md).
-- For the two remaining arithmetic tests, see [fully moving systems](docs/MOVING-POINTS.md). For the conditional argument in the manuscript and the comparison with standard definitions, see [Scope](SCOPE.md).
+- [`Isolation/PairEstimates.lean`](ZilberPink/Isolation/PairEstimates.lean) proves `BKU.Conjecture ↔ IsolatedPairArithmetic`. The [two arithmetic hypotheses](docs/ISOLATION.md#two-arithmetic-estimates) concern conjugation and growth with field degree. Both are open.
+- In the [rational three-dimensional ideal case](docs/TERNARY.md#bases-of-any-period-dimension), only the estimate on arithmetic bases remains. [Scope](SCOPE.md) distinguishes the Lean results from the conditional manuscript and records the comparisons still needed with standard definitions.
 
 ## Run the checks
 
@@ -38,18 +38,18 @@ lake env leanchecker --fresh ZilberPink
 
 ## Build one result
 
-The [topic guide](docs/README.md) links directly to the main proofs. Use it to navigate the large `ZilberPink/` directory. To find a declaration or list the files in a family, run these commands from the repository root.
+From `lean/`, run `lake build` followed by a module name from the table. The umbrella import `ZilberPink` exports the entire library. For more results, use the [topic guide](docs/README.md) or search the sources.
 
 ```sh
-git grep -n -F 'theorem conjecture_iff_isolated_estimate' -- lean/ZilberPink
-git ls-files 'lean/ZilberPink/*Schneider*.lean'
+git grep -n -F 'theorem denominator_of_losing_pairs' -- ZilberPink
+lake build ZilberPink.HodgeHeight.Pairs
 ```
-
-From `lean/`, use `lake build` with a module name from this table. The umbrella import `ZilberPink` exports the whole library. To find a published module without browsing the large source directory, start with the [topic index](docs/README.md) or search for a declaration with `git grep -n transvection_pair -- ZilberPink`. For example, build the positive-period proof with `lake build ZilberPink.Geometric.Positive`.
 
 | Result | Module |
 | --- | --- |
-| [Equivalence with two arithmetic tests](docs/GLOBAL-COUNTS.md) | [ZilberPink.GlobalCounts.Criterion](ZilberPink/GlobalCounts/Criterion.lean) |
+| [Two arithmetic tests on isolated points](docs/ISOLATION.md#two-arithmetic-estimates) | [ZilberPink.Isolation.PairEstimates](ZilberPink/Isolation/PairEstimates.lean) |
+| [Rational Hodge summand on a closed fiber](docs/REALIZATION.md#realization-on-a-closed-fiber) | [ZilberPink.TernaryComparison.Realization](ZilberPink/TernaryComparison/Realization.lean) |
+| [Arithmetic criteria for ternary ideals](docs/TERNARY.md#bases-of-any-period-dimension) | [ZilberPink.TernaryComparison.PointTests](ZilberPink/TernaryComparison/PointTests.lean) |
 | [Finiteness from transvections](docs/MONODROMY.md#finiteness-from-transvections) | [ZilberPink.Monodromy.SmallOptima](ZilberPink/Monodromy/SmallOptima.lean) |
 | [Three places per simple ideal](docs/MONODROMY.md#three-places-per-simple-ideal) | [ZilberPink.Monodromy.ThreePlaces](ZilberPink/Monodromy/ThreePlaces.lean) |
 | [Optimal subvarieties of positive period dimension](docs/GEOMETRIC.md) | [ZilberPink.Geometric.Positive](ZilberPink/Geometric/Positive.lean) |
@@ -68,6 +68,6 @@ From `lean/`, use `lake build` with a module name from this table. The umbrella 
 
 ## Repository practice
 
-Publish one reviewed commit per mathematical milestone. Examples include proving a case of the conjecture, removing a hypothesis in a main reduction, or correcting a material error. Group supporting lemmas and documentation with that result. Keep experiments in `scratch/` and exclude build products. Before publishing, state the open premises, check the build and axiom audit, and replay the proofs in a fresh kernel.
+Publish only after a substantive mathematical advance or correction. Batch related results into a single reviewed commit. Examples include proving a case of the conjecture, removing a hypothesis in a main reduction, or correcting a material error. Group supporting lemmas and documentation with that result. Keep experiments in `scratch/` and exclude build products. Before publishing, state the open premises, check the build and axiom audit, and replay the proofs in a fresh kernel.
 
 The [manuscript](../README.md#provenance) and the formalization were developed with OpenAI’s Codex.

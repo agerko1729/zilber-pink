@@ -20,6 +20,12 @@ $$
 
 The [global counting theorem](docs/GLOBAL-COUNTS.md) bounds total geometric degree under a denominator cutoff. With the two estimates it also bounds the size of the Galois orbits and removes the cutoff. [Known conjugation results](docs/CONJUGATION.md#what-remains) cover some systems. Proving both estimates in general is still an open task. No theorem about the cited comparison preprints appears on the Lean axiom list.
 
+### A criterion using smaller projectors
+
+A [second counting argument](docs/ISOLATION.md#two-arithmetic-estimates) tests finite lists of simple factors on closed inputs. The hypotheses differ from the smooth-base test above. It asks for control of conjugation on a specified sublist, possibly the entire list. For growth with field degree it measures only individual factors losing orbit dimension and dependent pairs losing orbit dimension. **Every** such loss must satisfy the bound. The [polynomial estimate that combines these denominators](docs/PROJECTOR-HEIGHT.md#bounds-from-individual-factors-and-pairs) is unconditional. It applies to positive-dimensional subvarieties too.
+
+When the complex simple monodromy Lie ideals are individually rational and three-dimensional, [no separate conjugation hypothesis is needed](docs/TERNARY.md#bases-of-any-period-dimension). In this case it suffices to prove non-density of algebraic points of excessive loss in the sum of a system with full monodromy Lie algebra and a fixed fiber. Only principal opens defined over the algebraic numbers are tested.
+
 ## The statement
 
 The source is [Baldi, Klingler and Ullmo, Definition 2.2 and Conjecture 2.5](https://arxiv.org/pdf/2107.08838#page=4), with their [proper period map convention](https://arxiv.org/pdf/2107.08838#page=3). The formal statement uses a single pure weight, a [sheaf of integral lattices](docs/SHEAVES.md), a polarization and a holomorphic horizontal filtration on a smooth irreducible complex quasi-projective [coordinate model](ZilberPink/SPModelObj.lean).

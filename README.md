@@ -10,32 +10,24 @@ The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.100
 
 ### Checked results
 
-[Global counting](lean/docs/GLOBAL-COUNTS.md) and [reduction to isolated points](lean/THEOREM.md#the-route-through-the-counting-theorem) make the Lean conjecture equivalent to the two open assertions below. The [proved cases](lean/THEOREM.md#unconditional-instances) include finiteness from [two transvections](lean/docs/MONODROMY.md#finiteness-from-transvections) or [three places per simple ideal](lean/docs/MONODROMY.md#three-places-per-simple-ideal) under the indicated dimension and monodromy hypotheses.
-
-On a complex curve in $Y(1)^3$ with [two poles and a limit with complex multiplication (CM)](lean/docs/DENOMINATORS.md#two-poles-and-a-cm-limit), suppose one point has three distinct non-CM isogeny classes. Then only finitely many points have at most one. No rate of approach to the boundary is required. See [Papas, Theorem 1.5](https://arxiv.org/pdf/2402.09487#page=3) for the classical case.
-
-On a punctured complex line, suppose each complex simple monodromy Lie ideal is individually defined over $\mathbb Q$ and has dimension three. Monodromy may permute the ideals.
-
-| Result | Further hypotheses |
-| --- | --- |
-| [Finiteness of maximal atypical members](lean/docs/TERNARY.md#finiteness-from-meridian-powers) | Either of two local monodromy tests, a domain level containing monodromy and a proper period map. No test at infinity or neatness is required. |
-| [Finite orbit of the full 2-adic trace](lean/docs/SPECTRA.md#dyadic-orbits-on-a-fixed-complex-line) | None. See also the [result on arithmetic covering curves](lean/docs/COVERS.md#arithmetic-actions-in-the-original-integral-lattice). |
-| [Arithmetic invariance of the Hodge Lie projector in one or two fibers](lean/docs/TERNARY.md#arithmetic-invariance-of-the-point-projector) | Algebraic punctures and marks. The result concerns the moving adjoint. Invariance alone gives no [denominator bound](lean/docs/TERNARY.md#arithmetic-bases-of-period-dimension-at-most-one). |
+- For [a finite sum of variations of the same weight](lean/docs/PROJECTOR-HEIGHT.md#bounds-from-individual-factors-and-pairs), Lean bounds the full Hodge Lie projector denominator polynomially using individual factors and certain pairs. This gives a [count of optimal subvarieties](lean/docs/GLOBAL-COUNTS.md) under those smaller denominator cutoffs.
+- If each complex simple ideal of the connected monodromy Lie algebra is three-dimensional and individually defined over $\mathbb Q$, the [moving adjoint is a rational Hodge summand on a closed fiber](lean/docs/REALIZATION.md#realization-on-a-closed-fiber). The construction uses a finite cover of a dense open. In this class the conjecture on complex bases reduces to [one open test on algebraic points](lean/docs/TERNARY.md#bases-of-any-period-dimension).
+- [Finiteness cases](lean/THEOREM.md#unconditional-instances) include [curves with specified local monodromy](lean/docs/TERNARY.md#finiteness-from-meridian-powers) and [optimal subvarieties of curves in $Y(1)^3$ with two poles and a CM limit](lean/docs/DENOMINATORS.md#two-poles-and-a-cm-limit). For this boundary case on Hodge-generic curves over $\overline{\mathbb Q}$ see [Papas, Theorem 1.5](https://arxiv.org/pdf/2402.09487#page=3).
 
 ### What remains open
 
-For [the isolated optimal points in the reduction](lean/docs/MOVING-POINTS.md#which-systems-remain), prove both of the following uniformly in the point.
+In the [general reduction to isolated points](lean/docs/ISOLATION.md#two-arithmetic-estimates), two bounds would finish the Lean proof.
 
-1. Conjugation preserves the strict defect drop after fixing finitely many coefficients.
-2. Over each fixed finitely generated field $K\subset\mathbb C$, the denominator of the Hodge Lie projector is polynomially bounded in the joint degree of the chart coordinates over $K$ whenever that degree is finite. The polynomial may depend on $K$.
+1. Limit the increase in Hodge orbit dimension under field automorphisms so the strict defect drop survives.
+2. Bound the projector denominators of **every** relevant factor and pair polynomially in the field degree of the point.
 
-The [trace tests](lean/docs/TUBES.md#what-remains-for-the-full-trace-action) and the [comparison with Hodge tensors at individual points](lean/SCOPE.md#the-manuscript-section-by-section) remain open in general.
+See the [exact hypotheses in Lean](lean/ZilberPink/Isolation/PairEstimates.lean) and the [comparison with the manuscript](lean/SCOPE.md).
 
 ## Dependencies of the manuscript
 
 [PDF](integral-zilber-pink.pdf) · [LaTeX source](main.tex) · [Source ZIP](arxiv-source.zip) · [Review and verification questions](REVIEW.md)
 
-Theorem 1.1 assumes comparison results from [three OpenAI preprints](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676). The trace comparison in Lemma 2.2 and filtered descent test in Lemma 5.4 are proposed extensions requiring independent verification. Lean does not establish these steps or the construction on the total space in Proposition 7.1. No priority or effectivity is claimed.
+Theorem 1.1 assumes comparison results from [three OpenAI preprints](https://github.com/openai/math/tree/d8a83e95f2784780115951f4e26343f0de305676). The trace comparison in Lemma 2.2 and filtered descent test in Lemma 5.4 are proposed extensions requiring independent verification. Lean does not establish these steps or the compatible Betti, de Rham and étale construction in Proposition 7.1. No priority or effectivity is claimed.
 
 ## Reading the manuscript
 

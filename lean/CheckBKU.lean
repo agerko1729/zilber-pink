@@ -1,3 +1,9 @@
+import ZilberPink.FamilyComparison.Filling
+import ZilberPink.Isolation.PairEstimates
+import ZilberPink.MovingPeriods.AnchorDegree
+import ZilberPink.MovingPeriods.OmittedFactors
+import ZilberPink.TernaryComparison.PointTests
+import ZilberPink.TernaryComparison.Realization
 import ZilberPink.Spectrum.Origin.Dyadic
 import ZilberPink.Spectrum.Heat.Comparison
 import ZilberPink.Spectrum.Adelic.Measures
@@ -64,6 +70,56 @@ open ConjugateCount ModelConjugation
 #check BKU.conjecture_iff_remaining_arithmetic
 #print axioms ZilberPink.Coordinates.BKU.conjecture_iff_remaining_arithmetic
 end
+
+/-! ## Pair estimates and the isolated-point criterion -/
+
+#print ZilberPink.Coordinates.OrbitLoss.IsolatedPairArithmetic
+#print ZilberPink.Coordinates.OrbitLoss.RemainingGain
+#print ZilberPink.Coordinates.RationalAdvance.LosingDenominators
+#print ZilberPink.Coordinates.OrbitLoss.PairDegreeBound
+
+#check ZilberPink.Coordinates.RationalAdvance.denominator_of_losing_pairs
+#print axioms ZilberPink.Coordinates.RationalAdvance.denominator_of_losing_pairs
+#check ZilberPink.Coordinates.LinearDegree.degree_optima_of_losing_pairs
+#print axioms ZilberPink.Coordinates.LinearDegree.degree_optima_of_losing_pairs
+#check ZilberPink.Coordinates.OrbitLoss.conjecture_iff_isolated_pair_arithmetic
+#print axioms ZilberPink.Coordinates.OrbitLoss.conjecture_iff_isolated_pair_arithmetic
+#check ZilberPink.Coordinates.OrbitLoss.period_bound_of_high_pair
+#print axioms ZilberPink.Coordinates.OrbitLoss.period_bound_of_high_pair
+#check ZilberPink.Coordinates.PairLoss.optimal_point_algebraic_of_horizontal
+#print axioms ZilberPink.Coordinates.PairLoss.optimal_point_algebraic_of_horizontal
+
+/-! ## Closed fibers and arithmetic tests in the ternary case -/
+
+#print ZilberPink.Coordinates.Variation.MonodromySplit.ClosedFiberRealization
+#print ZilberPink.Coordinates.RankOneProducts.FrozenTernaryTest
+
+#check ZilberPink.Coordinates.oneArithmeticMatch_iff_closed_fiber
+#print axioms ZilberPink.Coordinates.oneArithmeticMatch_iff_closed_fiber
+#check ZilberPink.Coordinates.Variation.RationalHodgeInjection.exists_retraction
+#print axioms ZilberPink.Coordinates.Variation.RationalHodgeInjection.exists_retraction
+#check ZilberPink.Coordinates.Variation.MonodromySplit.closedFiber_of_ternary
+#print axioms ZilberPink.Coordinates.Variation.MonodromySplit.closedFiber_of_ternary
+#check ZilberPink.Coordinates.FaithfulSpread.finite_of_ternary
+#print axioms ZilberPink.Coordinates.FaithfulSpread.finite_of_ternary
+#check ZilberPink.Coordinates.BKU.ternaryConjecture_iff_frozenTernaryTest
+#print axioms ZilberPink.Coordinates.BKU.ternaryConjecture_iff_frozenTernaryTest
+#check ZilberPink.Coordinates.BKU.ternaryConjecture_iff_arithmetic_degree
+#print axioms ZilberPink.Coordinates.BKU.ternaryConjecture_iff_arithmetic_degree
+#check ZilberPink.Legendre.Factors.finite_stationary_one_algebraic_slot
+#print axioms ZilberPink.Legendre.Factors.finite_stationary_one_algebraic_slot
+
+#print ZilberPink.Coordinates.PointGroupHeight.PolynomialProjectors
+#print ZilberPink.Coordinates.RankOneProducts.FrozenTernaryPointProjectorTest
+
+#check ZilberPink.Coordinates.PointGroupHeight.finite_iff_polynomial
+#print axioms ZilberPink.Coordinates.PointGroupHeight.finite_iff_polynomial
+#check ZilberPink.Coordinates.BKU.ternaryConjecture_iff_arithmetic_point_degree
+#print axioms ZilberPink.Coordinates.BKU.ternaryConjecture_iff_arithmetic_point_degree
+#check ZilberPink.Coordinates.BKU.ternaryConjecture_iff_frozen_point_degree
+#print axioms ZilberPink.Coordinates.BKU.ternaryConjecture_iff_frozen_point_degree
+#check ZilberPink.Coordinates.BKU.ternaryConjecture_iff_frozen_point_projector
+#print axioms ZilberPink.Coordinates.BKU.ternaryConjecture_iff_frozen_point_projector
 
 /-! ## Equivalent tests on a smooth base with one frozen fiber -/
 

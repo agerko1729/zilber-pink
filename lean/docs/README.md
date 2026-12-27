@@ -8,7 +8,7 @@ The [scope review](../SCOPE.md) compares the Lean results with the [manuscript](
 
 - [Removing stationary summands](MOVING-POINTS.md) and [sections with one fixed fiber](MOVING-PERIODS.md)
 - [Period dimension zero, period fibers and centralizers](GEOMETRIC.md)
-- [The open estimate at isolated points](ISOLATION.md) and [projections of maximal drops](ISOLATION.md#projections-of-maximal-drops)
+- [The two arithmetic estimates at isolated points](ISOLATION.md#two-arithmetic-estimates) and [projections of maximal drops](ISOLATION.md#projections-of-maximal-drops)
 - [Counting divisors](SECTIONS.md) and [curves preserving the generic Hodge group and monodromy Lie algebra](SECTIONS.md#curves-through-a-prescribed-point)
 - [Local monodromy, arithmetic rigidity and the quadratic test at neat levels](MONODROMY.md#consecutive-hodge-indices)
 - [The two open level assertions, horizontal codimension and the role of period fibers](LEVELS.md)
@@ -18,7 +18,7 @@ The [scope review](../SCOPE.md) compares the Lean results with the [manuscript](
 - [Compact counts and bounded Weil heights](COMPACT-COUNTS.md)
 - [The period-graph dimension inequality, compact counts in fixed families and projector heights](PERIOD-GRAPHS.md)
 - [Hodge endomorphism orders, trace discriminants, uniform finiteness and arithmetic descent](ORDERS.md)
-- [Projector denominators, tensor height and finiteness below a cutoff](PROJECTOR-HEIGHT.md)
+- [Projector denominators and tensor height](PROJECTOR-HEIGHT.md), including a [polynomial bound from factors and pairs](PROJECTOR-HEIGHT.md#bounds-from-individual-factors-and-pairs)
 
 ## The atypical locus
 
@@ -39,6 +39,8 @@ The [scope review](../SCOPE.md) compares the Lean results with the [manuscript](
 - [Period curves](CURVES.md), [dominant correspondences and pullbacks](CORRESPONDENCES.md), [elliptic examples](EXAMPLES.md), [complex multiplication in the Legendre family](CM.md), [modular cases](MODULAR.md)
 
 ## The arithmetic construction in §§2–7
+
+[Closed-fiber realization](REALIZATION.md#realization-on-a-closed-fiber) and [arithmetic tests for ternary ideals in arbitrary dimension](TERNARY.md#bases-of-any-period-dimension)
 
 - [Tensor heights, stationary local prices and the bridge inequality](LOCAL-PRICES.md)
 - [Blocked tensor comparison, CAT(0) extension, square criterion and geometric matrix estimates](ADELIC-SPECTRUM.md)

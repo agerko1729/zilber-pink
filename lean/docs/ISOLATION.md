@@ -44,6 +44,25 @@ Suppose the union of subvarieties with smaller defect is dense in an input. If t
 
 Choose a minimal sublist retaining the required loss at each point. Some sublist works densely. In the low-level test, on a smooth piece either the sublist consists of two level-two factors or each level-two factor separately loses at least two dimensions. An unchanged level-two factor would need a pair contributing a strict extra loss. On a proper sublist, [horizontality](../ZilberPink/Isolation/Level.lean) precludes that contribution. Starting from the individual losses, at most two further factors are needed per additional unit of loss. This gives the displayed restrictions. Density supplies a smooth piece for this argument. The bound for a qualifying list still covers points on the singular part of $Y$.
 
+## Two arithmetic estimates
+
+[**Theorem**](../ZilberPink/Isolation/PairEstimates.lean) (`conjecture_iff_isolated_pair_arithmetic`). The proper-map conjecture is equivalent to the two assertions below for all the lists and inputs specified above, with three further restrictions. Write $T$ for the indicated high- or low-level set of isolated points.
+
+- Test $Y$ only if some nonempty relative Zariski open has all its points of strict source defect drop in $T$.
+- At the tested $x\in T$, for each $U\in H$, every irreducible closed subvariety of $B$ through $x$ of period dimension zero for $U$ must have codimension at least $p_U(Y)$ in $B$.
+- Omit the [exceptional matches](../ZilberPink/Isolation/ExcludedPairs.lean). Here two factors, individually of full ambient orbit dimension at $x$, have nonadditive orbit dimension there. For some ordering $U,V$, one has $a_V(B)<a_{U\oplus V}(Y)$ and $h<\min(p_U(Y)+p_V(Y),a_U(x))$, where $h$ is the smaller of the two horizontal dimensions at $x$.
+
+The last two restrictions hold on a nonempty relative open. In particular, above level two a two-factor test remains only if the sum of the two period dimensions on $Y$ is at most the smaller ambient horizontal dimension.
+
+1. **Conjugation.** Write $b=e(Y)-a(x)>0$. Form the [remaining set of factors](../ZilberPink/Isolation/PairLinks.lean) at $x$ and call its sum $R$. After fixing a finite set of complex coefficients independent of $x$, require $a_R(\sigma x)-a_R(x)<b$ for all conjugates lying in $Y$. Test this only if $R$ lacks [domain invariance](CONJUGATION.md) and $a_R(Y)-a_R(x)\ge b$. Use the **same** $R$ at both points.
+2. **Denominators.** Enlarge any prescribed finite coefficient set to a finite $S\subset\mathbb C$. For each tested point, use any nonzero projective chart and let $m$ be the joint degree of its coordinates over $\mathbb Q(S)$. When $m$ is finite, require [both denominator tests](PROJECTOR-HEIGHT.md#bounds-from-individual-factors-and-pairs) with $Z=\{x\}$ and $N=A(1+m)^k$. The same $S,A,k$ must work throughout this test set. The point may fail to be optimal for the smaller systems.
+
+$R$ retains each individual loss relative to $B$. It also retains a maximal factor $U$ linked at $x$ by nonadditivity to some $V$ with $a_V(B)<a_{U\oplus V}(B)$, if $V$ loses orbit dimension or $p_U(Y)+p_V(Y)\le h$. In particular **$R$ can contain the entire list**. On an arithmetic base there is also an [algebraicity criterion](../ZilberPink/Isolation/AlgebraicMatches.lean) when the factors are individually maximal and the new links satisfy a horizontal inequality.
+
+[Induction on input dimension and number of factors](../ZilberPink/Isolation/OpenInputs.lean) justifies the first restriction. [Transport](../ZilberPink/Isolation/Arithmetic.lean) bounds the gain on the whole list by the gain on $R$. Choose a common relative open $O$ for the three restrictions and work on $T\cap O$. Fix coefficients defining $Y$ and $Y\setminus O$ before applying the degree test. Conjugates stay in $O$ and retain their strict drop, so they belong to the countable set of optimal points. The coordinate orbit is then finite. The subpower count bounds its size uniformly, giving finiteness on $O$ and hence non-density in $Y$. Conversely, finiteness of $T$ supplies both assertions.
+
+The earlier uniform estimate needs one witness at each point. This polynomial estimate applies to **every** losing factor and every dependent pair that loses orbit dimension. Both arithmetic assertions remain open in general.
+
 ## Finitely many sections for a fixed variation
 
 Here the variation $V$ is arbitrary. Call $W\subseteq Y$ relatively special if every strictly larger subvariety inside $Y$ has larger orbit dimension. On the whole smooth base this is ordinary specialness. For fixed $V,Y$, [**sections_exist**](../ZilberPink/Isolation/Sections.lean) gives a finite family of closed irreducible sections $T\subseteq Y$, each with $a(T)=a(Y)$ and $p(T)=\dim T$. It assigns distinct points $x_W\in W\cap T$ to **all** relatively special $W$. For the section used by $W$,

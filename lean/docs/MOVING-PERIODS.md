@@ -133,7 +133,7 @@ In the second test one can restrict the starting points further. Both $u$ and $x
 $$
 m_1(Z)+m_2(Z)-m_{1\oplus 2}(Z)>d(B),
 $$
-where the two systems are the pullbacks of $W$ by the projections. The denominator estimate still covers conjugates outside these starting conditions.
+where the two systems are the pullbacks of $W$ by the projections. This version of the denominator estimate still covers conjugates outside these starting conditions. See [prescribed anchors](#prescribed-anchors) for smaller tests.
 
 The [reduction](../ZilberPink/MovingPeriods/Sections.lean) uses induction on dimension, smooth open pieces, and a finite partition of optimal points by individual rank and an ideal of the stationary part. One anchor per part suffices. Outside finitely many proper exceptional members, strict drops at conjugates give optimal points again. [Counting their orbits](../ZilberPink/GlobalCounts/Criterion.lean) finishes the implication. In the converse direction the conjecture gives finiteness, so a constant denominator bound suffices.
 
@@ -171,4 +171,18 @@ Suppose monodromy is full and rationally simple. At an anchor of maximal orbit d
 
 On a base of positive dimension $n$, consider the residual reciprocal pairs without shared motion in the [whole-base test](../ZilberPink/MovingPeriods/Criterion.lean). Suppose either individual orbit dimension is maximal. [The rank calculation](../ZilberPink/MovingPeriods/Horizontal.lean) then gives equality of both individual dimensions and the joint orbit dimension with the generic dimension on the base. This calculation only requires that the joint dimension be strictly below the sum, even without optimality. For the residual pairs, the singleton pair is maximal proper special on the square. The horizontal tangent spaces to the Hodge orbits at **both** points have dimension at least $2n$. In particular this case is excluded when the generic orbit dimension is less than $2n$. For the positive-period covering strategy see [Baldi, Klingler and Ullmo](https://arxiv.org/abs/2107.08838).
 
-For a maximal-rank anchor on no positive-dimensional subvariety of period dimension zero, [`simple_anchor_conjugate`](../ZilberPink/MovingPeriods/Frozen.lean) transfers conjugate strict drop on the base from $W$ to the frozen pair if the anchor's horizontal dimension is less than $2n$. The denominator estimate for an arbitrary partner of equal rank is still open. Relations between two fibers can lower their joint orbit dimension without lowering either individual dimension.
+For a maximal-rank anchor on no positive-dimensional subvariety of period dimension zero, [`simple_anchor_conjugate`](../ZilberPink/MovingPeriods/Frozen.lean) transfers conjugate strict drop on the base from $W$ to the frozen pair if the anchor's horizontal dimension is less than $2n$. There is a uniform denominator bound for equal-rank points optimal for the frozen pair on $B$ when the anchor’s horizontal dimension is also strictly below the ambient orbit dimension. The unrestricted estimate is open. Relations between two fibers can lower their joint orbit dimension without lowering either individual dimension.
+
+Let $W$ have full, rationally simple monodromy Lie algebra on a positive-dimensional base $B$. Write $a=a_W(B)$, $p=p_W(B)$ and $h(x)$ for the horizontal dimension at $x$. Suppose $a_W(u)=a$ and $u$ is optimal for $W\oplus W_u$ on $B$. If $h(u)<a$ or $2p\le a$, [`simple_anchor_degree_iff`](../ZilberPink/MovingPeriods/AnchorDegree.lean) reduces the degree estimate for this frozen sum to the degree estimate for $W$ and a partner estimate restricted to `BKU.transportPoints`.
+
+### Finiteness with a stationary summand
+
+Let $V$ have rationally simple connected monodromy Lie algebra. Use $W$ for its moving adjoint and keep the notation $a,h$ above. On any irreducible closed complex input $Y$ there are [only finitely many](../ZilberPink/MovingPeriods/HorizontalAnchors.lean) source-optimal points for $V$ with
+
+$$
+a_W(x)=a, \qquad h(x)<\min(a,2\dim Y).
+$$
+
+If the base is stable over $\overline{\mathbb Q}$ and $Y$ is defined there, [the bound $h(x)<2\dim Y$ alone suffices](../ZilberPink/MovingPeriods/ArithmeticAnchors.lean) at transcendental points of maximal moving orbit dimension. The [partner argument](../ZilberPink/MovingPeriods/PartnerBound.lean) uses the smallest subvariety defined over $\overline{\mathbb Q}$ containing the point and can reverse the roles of the two projections.
+
+On any power of the Legendre line $\mathbb C\setminus\{0,1\}$, take the sum of the coordinate variations and any weight-one variation of period dimension zero. For each irreducible closed $Y$ defined over $\overline{\mathbb Q}$, [only finitely many source-optimal points in $Y$ have at most one algebraic coordinate](../ZilberPink/MovingPeriods/OmittedFactors.lean). This conclusion allows a fixed summand with transcendental Hodge data. It gives no finiteness assertion for the complementary set of points.
