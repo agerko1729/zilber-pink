@@ -1,6 +1,6 @@
 import ZilberPink.SchneiderScaled
 import ZilberPink.BoundaryMatch.CuspGap
-import ZilberPink.BoundaryMatch.SharedPole
+import ZilberPink.BoundaryMatch.DoublePole
 
 /-!
 # Separation at a quadratic limiting period
@@ -218,58 +218,11 @@ theorem contact_gap {b : ℂ} {e : ℕ} (_he : 0 < e) (hb : Ramified b e)
 end
 end ZilberPink.Legendre.CM.TwoPoles
 
-namespace ZilberPink.Legendre.CM.TwoPoles
-
-open Set PoleLimits IncidenceCount Ordinary
-open private fiber_bound cost_le from ZilberPink.BoundaryMatch.SharedPole
-noncomputable section
-
-private theorem contact_orbit {b : ℂ} {e : ℕ} (ho : ∀ σ : ℂ ≃+* ℂ, Ramified (σ b) e) (he : 0 < e)
-    {m n : ℕ} (hm : 0 < m) (hn : 0 < n) {X Y Z R : Fiber}
-    (hX : ∀ i, X.a i = 0) (hY : ∀ i, Y.a i = 0) (hZ : ∀ i, Z.a i = b) (hR : ∀ i, R.a i = 0) :
-    ∃ C : ℝ, 1 ≤ C ∧ ∀ {t x y z : ℂ} {M N : ℕ}, x ≠ 0 → y ≠ 0 → z ≠ b → 0 < M → 0 < N →
-      Correspondence M z x → Correspondence N z y → ¬Correspondence (m*n) x y →
-      X.On t (x⁻¹^e/(z-b)) → Y.On t (y⁻¹^e/(z-b)) → Z.On t z → R.On t ((y^n/x^m-1)^e/(z-b)) →
-      ∀ σ : ℂ ≃+* ℂ, ‖σ t‖ ≤ cost C (max M N) := by
-  have hb : IsAlgebraic ℚ b := singular_alg (ho (RingEquiv.refl ℂ)).singular
-  let S := range (fun σ : ℂ ≃+* ℂ => σ b)
-  have : Finite S := (finite_conjugates hb).to_subtype
-  have hs (p : S) : Ramified p.val e := by
-    obtain ⟨σ, hσ⟩ := p.property
-    rw [←hσ]
-    exact ho σ
-  choose A hA hgap using fun p : S => contact_gap he (hs p) hm hn
-  obtain ⟨B, hB⟩ := Finite.exists_le A
-  have hB' : 1 ≤ B := (hA ⟨b, RingEquiv.refl ℂ, rfl⟩).trans (hB _)
-  obtain ⟨Cx, hx, fx⟩ := fiber_bound isAlgebraic_zero X hX hB'
-  obtain ⟨Cy, _, fy⟩ := fiber_bound isAlgebraic_zero Y hY hB'
-  obtain ⟨Cz, _, fz⟩ := fiber_bound hb Z hZ hB'
-  obtain ⟨Cr, _, fr⟩ := fiber_bound isAlgebraic_zero R hR hB'
-  refine ⟨max (max Cx Cy) (max Cz Cr), hx.trans ((le_max_left ..).trans (le_max_left ..)), ?_⟩
-  intro t x y z M N h₁ h₂ h₃ hM hN ex ey exc xt yt zt rt σ
-  let p : S := ⟨σ b, σ, rfl⟩
-  have hg := hgap p ((map_ne_zero σ).mpr h₁) ((map_ne_zero σ).mpr h₂) (σ.injective.ne h₃) hM hN
-    (ex.map hM σ) (ey.map hN σ) (fun h => exc (by simpa using h.map (mul_pos hm hn) σ.symm))
-  have hg' := hg.trans (mul_le_mul_of_nonneg_right (cost_le (hB p) _) (by positivity))
-  have hl : 0 < max M N := hM.trans_le (le_max_left ..)
-  have hc : 0 ≤ cost B (max M N) := (Real.exp_pos _).le
-  simp only [mul_max_of_nonneg _ _ hc, le_max_iff] at hg'
-  rcases hg' with (h | h) | (h | h)
-  · exact (fx σ hl xt (by simpa [p] using h)).trans (cost_le ((le_max_left ..).trans (le_max_left ..)) _)
-  · exact (fy σ hl yt (by simpa [p] using h)).trans (cost_le ((le_max_right ..).trans (le_max_left ..)) _)
-  · exact (fz σ hl zt (by simpa [p] using h)).trans (cost_le ((le_max_left ..).trans (le_max_right ..)) _)
-  exact (fr σ hl rt (by simpa [p] using h)).trans (cost_le ((le_max_right ..).trans (le_max_right ..)) _)
-
-end
-end ZilberPink.Legendre.CM.TwoPoles
-
 namespace ZilberPink.Legendre.ModularValuation
 
 open Set Coordinates Factors DisjointCusp TriangleCusp AffineLine ModelObj IncidenceCount Filter
 open CM.PoleLimits CM.Node.HeckeTarget
 open scoped Topology
-open private OpenCurve eventually_open extend_parameter from ZilberPink.BoundaryMatch.Finiteness
-open private open_at_both finite_of_two_indices from ZilberPink.BoundaryMatch.SharedPole
 noncomputable section
 
 variable {k : ℕ} {Y : Subvariety (power k).X} {i j u : Fin k}
@@ -286,162 +239,14 @@ def ContactPole (Y : Subvariety (power k).X) (i j u : Fin k) : Prop :=
     Tendsto (fun p => (invariant p j ^ n / invariant p i ^ m - 1)^e / (invariant p u - b)) l (𝓝 0) ∧
     ∀ σ : ℂ ≃+* ℂ, CM.TwoPoles.Ramified (σ b) e
 
-private theorem open_at_contact (hd : sdim Y ≤ 1) (hm : ¬ConstantSlot Y u) {b : ℂ}
-    (hb : IsAlgebraic ℚ b) (ha : Chow.DefinedOverAlgebraics (power k).M.chow (Y : Set (power k).X))
-    {l : Filter (power k).X} [l.NeBot] (hY : ∀ᶠ p in l, p ∈ (Y : Set (power k).X))
-    (hi : Tendsto (fun p => ‖invariant p i‖) l atTop)
-    (hj : Tendsto (fun p => ‖invariant p j‖) l atTop) :
-    ∃ T : OpenCurve Y, (comap T.val l).NeBot ∧
-      (∀ p, invariant (T.val p) i ≠ 0) ∧ (∀ p, invariant (T.val p) j ≠ 0) ∧
-      ∀ p, invariant (T.val p) u ≠ b := by
-  obtain ⟨L, _, hi', hj'⟩ := open_at_both hd ha hY hi hj
-  let U := L.U ∩ {x | invariant x u ≠ b}
-  have ho : IsOpen U := L.isOpen.inter (closed_js (origin.slot_regular line k) b).isOpen_compl
-  obtain ⟨C, hC⟩ := ((finite_invariant_fiber hd hm b).image (fun x => ‖invariant x i‖)).bddAbove
-  have hU : ∀ᶠ x in l, x ∈ U ∩ (Y : Set (power k).X) := by
-    filter_upwards [eventually_open L hd hY hi, hi.eventually (eventually_gt_atTop C)] with x hx hp
-    exact ⟨⟨hx.1, fun e => hp.not_ge (hC ⟨x, ⟨hx.2, e⟩, rfl⟩)⟩, hx.2⟩
-  let T : OpenCurve Y := ⟨U, ho, hU.exists, by
-    rintro σ x ⟨⟨hx, hn⟩, hy⟩
-    obtain ⟨hx', hy'⟩ := L.invariant σ ⟨hx, hy⟩
-    refine ⟨⟨hx', ?_⟩, hy'⟩
-    change invariant ((DisjointCusp.stable k).act σ x) u ≠ b
-    rw [invariant_act, ←σ.fix hb]
-    exact σ.injective.ne hn, fun _ h => L.good ⟨h.1.1, h.2⟩⟩
-  refine ⟨T, comap_neBot_iff_frequently.mpr ?_, fun p => ?_, fun p => ?_, fun p => p.property.1.2⟩
-  · exact hU.frequently.mono fun x hx => ⟨⟨x, hx⟩, rfl⟩
-  · exact hi' ⟨p.val, p.property.1.1, p.property.2⟩
-  exact hj' ⟨p.val, p.property.1.1, p.property.2⟩
-
-open private exists_detector from ZilberPink.PoleCurve.Parameter
-
-private theorem contact_parameter {B : ModelObj} {hb : B.M.StableOverAlgebraics}
-    (hd : sdim (whole B.X) ≤ 1) {s f g z v : B.X → ℂ}
-    (hs : Scalar hb s) (hf : Scalar hb f) (hg : Scalar hb g) (hz : Scalar hb z) (hv : Scalar hb v)
-    (hne : ∀ x, s x ≠ 0) {b : Coeff} (l : Filter B.X) [l.NeBot] (hs' : Tendsto s l (𝓝 0))
-    (hf' : Tendsto f l (𝓝 0)) (hg' : Tendsto g l (𝓝 0)) (hz' : Tendsto z l (𝓝 (b:ℂ)))
-    (hv' : Tendsto v l (𝓝 0)) :
-    ∃ (t : B.X → ℂ) (X F G Z R : Fiber), (∀ w, {x | t x = w}.Finite) ∧ (∀ i, X.a i = 0) ∧
-      (∀ i, F.a i = 0) ∧ (∀ i, G.a i = 0) ∧ (∀ i, Z.a i = (b:ℂ)) ∧ (∀ i, R.a i = 0) ∧
-      ∀ x, X.On (t x) (s x) ∧ F.On (t x) (f x) ∧ G.On (t x) (g x) ∧ Z.On (t x) (z x) ∧ R.On (t x) (v x) := by
-  obtain ⟨p, hp, ep⟩ := compress hd hs hf hg hne 0 0
-  obtain ⟨q, hq, eq⟩ := compress hd hs hz hv hne b 0
-  obtain ⟨r, hr, er⟩ := compress hd hs hp hq hne 0 0
-  have hr' := (er l hs').mpr ⟨(ep l hs').mpr ⟨hf', hg'⟩, (eq l hs').mpr ⟨hz', hv'⟩⟩
-  obtain ⟨t, ht, h⟩ := exists_detector hd hs hr hne hs' hr'
-  obtain ⟨X, hX, hx⟩ := h s hs 0 (fun _ _ a _ => a)
-  obtain ⟨F, hF, h₁⟩ := h f hf 0 (fun m _ a c => ((ep m a).mp ((er m a).mp c).1).1)
-  obtain ⟨G, hG, h₂⟩ := h g hg 0 (fun m _ a c => ((ep m a).mp ((er m a).mp c).1).2)
-  obtain ⟨Z, hZ, h₃⟩ := h z hz b (fun m _ a c => ((eq m a).mp ((er m a).mp c).2).1)
-  obtain ⟨R, hR, h₄⟩ := h v hv 0 (fun m _ a c => ((eq m a).mp ((er m a).mp c).2).2)
-  exact ⟨t, X, F, G, Z, R, ht, hX, hF, hG, hZ, hR, fun x => ⟨hx x, h₁ x, h₂ x, h₃ x, h₄ x⟩⟩
-
-private theorem ContactPole.parameter (h : ContactPole Y i j u) (hd : sdim Y ≤ 1)
-    (hmv : ¬ConstantSlot Y u) (ha : Chow.DefinedOverAlgebraics (power k).M.chow (Y : Set (power k).X)) :
-    ∃ (b : ℂ) (m n e : ℕ) (t : (power k).X → ℂ) (X F G Z R : Fiber),
-      (∀ σ : ℂ ≃+* ℂ, CM.TwoPoles.Ramified (σ b) e) ∧ 0 < m ∧ 0 < n ∧ 0 < e ∧
-      (∀ w, {p ∈ (Y : Set (power k).X) | t p = w}.Finite) ∧
-      (∀ a, X.a a = 0) ∧ (∀ a, F.a a = 0) ∧ (∀ a, G.a a = 0) ∧ (∀ a, Z.a a = b) ∧ (∀ a, R.a a = 0) ∧
-      ∀ p ∈ (Y : Set (power k).X), X.On (t p) (invariant p i)⁻¹ ∧
-        F.On (t p) ((invariant p i)⁻¹ ^ e / (invariant p u - b)) ∧
-        G.On (t p) ((invariant p j)⁻¹ ^ e / (invariant p u - b)) ∧
-        Z.On (t p) (invariant p u) ∧
-        R.On (t p) ((invariant p j ^ n / invariant p i ^ m - 1)^e / (invariant p u - b)) := by
-  obtain ⟨l, b, m, n, e, hl, hy, hm, hn, he, hi, hj, hu, hf', hg', hr, hram⟩ := h
-  letI := hl
-  have hb : IsAlgebraic ℚ b := singular_alg (hram (RingEquiv.refl ℂ)).singular
-  obtain ⟨T, hl', hi', hj', hu'⟩ := open_at_contact hd hmv hb ha hy hi hj
-  let l' := comap T.val l
-  have : l'.NeBot := hl'
-  have ht : Tendsto T.val l' l := tendsto_comap
-  let b' : Coeff := ⟨b, mem_algebraicClosure_iff.mpr hb⟩
-  let f (r : Fin k) (x : T.obj.X) := invariant (T.val x) r
-  have hf (r : Fin k) : Scalar T.stable (f r) := by
-    have h : Scalar (DisjointCusp.stable k) (fun x => invariant x r) :=
-      ⟨regular_jMap.comp (origin.slot_regular line k r), fun σ x => invariant_act σ x r⟩
-    exact h.restrict T
-  have hs := (hf i).inv hi'
-  have hsub : Scalar T.stable (fun p => f u p - b) := by
-    simpa [b'] using (hf u).shear (hf u) 0 b'
-  have ha' {g : T.obj.X → ℂ} (hg : Scalar T.stable g) :
-      Scalar T.stable (fun p => g p ^ e / (f u p - b)) := by
-    let P : MvPolynomial (Fin 2) Coeff := MvPolynomial.X 0 ^ e * MvPolynomial.X 1
-    simpa [P, div_eq_mul_inv] using hg.pair (hsub.inv (fun p => sub_ne_zero.mpr (hu' p))) P
-  have hratio : Scalar T.stable (fun p => f j p ^ n / f i p ^ m - 1) := by
-    let P : MvPolynomial (Fin 2) Coeff := MvPolynomial.X 0 ^ n * MvPolynomial.X 1 ^ m - 1
-    simpa [P, div_eq_mul_inv] using (hf j).pair hs P
-  have hinv : Tendsto (fun p => (f i p)⁻¹) l' (𝓝 0) := by
-    apply tendsto_zero_iff_norm_tendsto_zero.mpr
-    simpa only [f, norm_inv, Function.comp_def] using tendsto_inv_atTop_zero.comp (hi.comp ht)
-  obtain ⟨s, X, F, G, Z, R, hs', hX, hF, hG, hZ, hR, heq⟩ :=
-    contact_parameter (T.dimension.le.trans hd) hs (ha' hs) (ha' ((hf j).inv hj')) (hf u)
-      (ha' hratio) (fun p => inv_ne_zero (hi' p)) (b := b') l'
-      hinv (hf'.comp ht) (hg'.comp ht) (hu.comp ht) (hr.comp ht)
-  obtain ⟨t, ht', he'⟩ := extend_parameter T hd s hs'
-  refine ⟨b, m, n, e, t, X, F, G, Z, R, hram, hm, hn, he, ht', hX, hF, hG, hZ, hR, fun p hp => ?_⟩
-  rcases he' p hp with e | ⟨q, rfl, e⟩
-  · simp only [e, Fiber.On, ne_eq, not_true_eq_false, false_implies, and_self]
-  rw [e]
-  exact heq q
-
-open ConjugateCount AffineLine
-open private algebraic_of_scaled from ZilberPink.BoundaryMatch.Matches
-
 /-- One shared pole with CM contact suffices for all optima in the triple. No arithmetic
 assumption is imposed on the input curve. -/
 theorem ContactPole.finite_triple {Y : Subvariety (power 3).X} {i j u : Fin 3}
     (h : ContactPole Y i j u) (hd : sdim Y ≤ 1) (hij : i ≠ j) :
     (optima (TriangleCusp.joint 3).V.data.e (inside (Y : Set (power 3).X))).Finite := by
-  by_cases ha : Chow.DefinedOverAlgebraics (power 3).M.chow (Y : Set (power 3).X)
-  swap
-  · exact cube_finite_nonarithmetic Y ha
-  apply finite_triple_of_ordinary hd
-  intro _ hr hmove
-  obtain ⟨b, m, n, e, t, X, F, G, Z, R, ho, hm, hn, he', hf, hX, hF, hG, hZ, hR, he⟩ :=
-    h.parameter hd (hmove u) ha
-  have hs : b ∈ Andre.singular := (ho (RingEquiv.refl ℂ)).singular
-  have hb := singular_integral hs
-  obtain ⟨P, hP, hp⟩ := X.auxiliary_relation hX
-  obtain ⟨D, hD, hden⟩ := X.denominator_aux Z hX (fun a => (hZ a).symm ▸ hb)
-  obtain ⟨C, hC, hbound⟩ := CM.TwoPoles.contact_orbit ho he' hm hn hF hG hZ hR
-  let E := {p ∈ (Y : Set (power 3).X) | t p = 0 ∨ invariant p i = 0 ∨ invariant p j = 0 ∨
-    CM.Correspondence (m * n) (invariant p i) (invariant p j)}
-  have hE : E.Finite := by
-    apply ((hf 0).union ((finite_invariant_fiber hd (hmove i) 0).union
-      ((finite_invariant_fiber hd (hmove j) 0).union (bounded_matches hd hij hr (m*n))))).subset
-    rintro p ⟨hy, ht | hi | hj | he⟩
-    · exact .inl ⟨hy, ht⟩
-    · exact .inr (.inl ⟨hy, hi⟩)
-    · exact .inr (.inr (.inl ⟨hy, hj⟩))
-    exact .inr (.inr (.inr ⟨hy, m*n, mul_pos hm hn, le_rfl, he⟩))
-  let S := ordinaryTriples Y \ E
-  have hS : S ⊆ DisjointCusp.below (TriangleCusp.joint 3).V Y :=
-    fun _ hx => ordinaryTriples_subset hd hr hx.1
-  have hnz (p) (h : p ∈ S) : t p ≠ 0 ∧ invariant p i ≠ 0 ∧ invariant p j ≠ 0 ∧
-      ¬ CM.Correspondence (m*n) (invariant p i) (invariant p j) := by
-    simpa only [E, mem_setOf_eq, h.1.1, true_and, not_or] using h.2
-  have hc (p) (h : p ∈ S) : IsIntegral ℤ ((D : ℂ) * t p) :=
-    hden (hnz p h).2.1 (he p h.1.1).1 (he p h.1.1).2.2.2.1 (h.1.2.2 i u)
-  have hD' : 0 ≤ Real.log (D : ℝ) := Real.log_nonneg (Nat.one_le_cast.mpr hD)
-  have hfin : S.Finite := by
-    apply finite_of_two_indices hd (hmove i) hS t
-      (fun w => (hf w).subset (fun _ h => ⟨h.1.1.1, h.2⟩)) hP
-      (fun p h => hp (hnz p h).2.1 (hnz p h).1 (he p h.1.1).1)
-      (fun _ h => h.1.2.2 u i) (fun _ h => h.1.2.2 u j)
-      (fun p h => ⟨algebraic_invariant_below hd ha (hS h) i, algebraic_invariant_below hd ha (hS h) u,
-        algebraic_of_scaled hD (hc p h)⟩) (show 0 ≤ Real.log (D : ℝ) + C by linarith) 72
-    intro p h M N hM hN e₁ e₂ K _ w hw
-    obtain ⟨_, hi, hj, hex⟩ := hnz p h
-    obtain ⟨_, h₁, h₂, h₃, h₄⟩ := he p h.1.1
-    have hz : invariant p u ≠ b := fun eq => h.1.2.1 u (eq.symm ▸ hs)
-    have hb := hbound hi hj hz hM hN e₁ e₂ hex h₁ h₂ h₃ h₄
-    have hd := hc p h
-    rw [←hw] at hd hb
-    have hL : 1 ≤ (1 + Real.log ((max M N : ℕ) : ℝ))^72 := one_le_pow₀
-      (le_add_of_nonneg_right (Real.log_nonneg (Nat.one_le_cast.mpr (hM.trans_le (le_max_left ..)))))
-    exact (height_of_orbit K w hD hd (mul_nonneg (zero_le_one.trans hC) (zero_le_one.trans hL)) hb).trans
-      (by rw [add_mul]; exact add_le_add_left (le_mul_of_one_le_right hD' hL) _)
-  exact (hE.union hfin).subset (fun p hp => (em (p ∈ E)).imp_right (fun h => ⟨hp, h⟩))
+  obtain ⟨l, b, m, n, e, hl, hy, _, _, _, hi, hj, hu, _, _, _, hcm⟩ := h
+  letI := hl
+  exact finite_triple_of_two_poles_cm hd hij hy hi hj hu (hcm (RingEquiv.refl ℂ)).singular
 
 end
 end ZilberPink.Legendre.ModularValuation

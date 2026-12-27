@@ -56,6 +56,10 @@ From `lean/`, use `lake build` with a module name from this table. The umbrella 
 | [Finite trace orbits for rational ternary ideals](docs/SPECTRA.md#dyadic-orbits-on-a-fixed-complex-line) | [ZilberPink.TernaryRigidity.Orbits](ZilberPink/TernaryRigidity/Orbits.lean) |
 | [Geometric transport at a generic parameter](docs/TUBES.md#geometric-transport-at-a-generic-parameter) | [ZilberPink.FamilyComparison.Comparison](ZilberPink/FamilyComparison/Comparison.lean) |
 | [Integral Betti inclusion and the remaining test](docs/TUBES.md#which-betti-inclusions-remain) | [ZilberPink.FamilyComparison.Residual](ZilberPink/FamilyComparison/Residual.lean) |
+| [Two poles with a CM limit in a modular triple](docs/DENOMINATORS.md#two-poles-and-a-cm-limit) | [ZilberPink.BoundaryMatch.DoublePole](ZilberPink/BoundaryMatch/DoublePole.lean) |
+| [Finiteness from meridian powers](docs/TERNARY.md#finiteness-from-meridian-powers) | [ZilberPink.TernaryComparison.UnipotentCovers](ZilberPink/TernaryComparison/UnipotentCovers.lean) |
+| [One or two marked fibers and the Hodge Lie projector](docs/TERNARY.md#arithmetic-invariance-of-the-point-projector) | [ZilberPink.TernaryComparison.MarkedPoints](ZilberPink/TernaryComparison/MarkedPoints.lean) |
+| [Denominators on the three-punctured sphere](docs/TERNARY.md#arithmetic-bases-of-period-dimension-at-most-one) | [ZilberPink.TernaryComparison.Denominators](ZilberPink/TernaryComparison/Denominators.lean) |
 | [Generic Hodge comparison and marking fields](docs/COVERS.md#one-reference-group-for-all-algebraic-marks) | [ZilberPink.ArithmeticTransport.PrincipalLevel](ZilberPink/ArithmeticTransport/PrincipalLevel.lean) |
 | [Integral fiber actions](docs/COVERS.md#arithmetic-actions-in-the-original-integral-lattice) | [ZilberPink.ArithmeticTransport.FiberActions](ZilberPink/ArithmeticTransport/FiberActions.lean) |
 | [Arithmetic transport over one number field](docs/TUBES.md#arithmetic-transport-over-one-number-field) | [ZilberPink.ArithmeticTransport.Comparison](ZilberPink/ArithmeticTransport/Comparison.lean) |

@@ -2,7 +2,7 @@
 
 **The general conjecture remains unproved in this repository.** The [manuscript](integral-zilber-pink.pdf) proposes a conditional, unrefereed argument. The [Lean library](lean/README.md) proves reductions and special cases.
 
-The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0). The [Lean statement](lean/ZilberPink/BKUStatement.lean) assumes a proper period map at a connected neat integral level. It includes special subvarieties of period dimension zero and the singularity test on the period image.
+The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0). The [Lean statement](lean/ZilberPink/BKUStatement.lean) asks for finiteness of the maximal atypical special subvarieties. It assumes a proper period map at a connected neat integral level. It includes special subvarieties of period dimension zero and the singularity test on the period image.
 
 ## Lean formalization
 
@@ -10,10 +10,17 @@ The target is [Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.100
 
 ### Checked results
 
-- [Global counting](lean/docs/GLOBAL-COUNTS.md) and [reduction to isolated points](lean/THEOREM.md#the-route-through-the-counting-theorem) make the formal conjecture equivalent to the two assertions below.
-- [Two commuting transvections with independent increments](lean/docs/MONODROMY.md#finiteness-from-transvections) give finiteness when the monodromy Lie algebra has dimension at most seven. On a punctured line, [at most three nonidentity meridians per simple ideal](lean/docs/MONODROMY.md#three-places-per-simple-ideal) suffice if the meridian returns are unipotent and each ideal has dimension at most seven. Include infinity. [See other proved cases](lean/THEOREM.md#unconditional-instances).
-- The [entire 2-adic trace function has finite orbit](lean/docs/SPECTRA.md#dyadic-orbits-on-a-fixed-complex-line) on a marked punctured line if every simple monodromy ideal is rational and three-dimensional. This covers ranks up to three. [Transport between generic fibers](lean/docs/TUBES.md#arithmetic-transport-over-one-number-field) works in arbitrary rank.
-- On [arithmetic covering curves](lean/docs/COVERS.md#arithmetic-actions-in-the-original-integral-lattice) the same ideal condition gives finite orbit. Finite orbit gives an integral arithmetic action on the moving adjoint and a comparison with **generic** Hodge tensors.
+[Global counting](lean/docs/GLOBAL-COUNTS.md) and [reduction to isolated points](lean/THEOREM.md#the-route-through-the-counting-theorem) make the Lean conjecture equivalent to the two open assertions below. The [proved cases](lean/THEOREM.md#unconditional-instances) include finiteness from [two transvections](lean/docs/MONODROMY.md#finiteness-from-transvections) or [three places per simple ideal](lean/docs/MONODROMY.md#three-places-per-simple-ideal) under the indicated dimension and monodromy hypotheses.
+
+On a complex curve in $Y(1)^3$ with [two poles and a limit with complex multiplication (CM)](lean/docs/DENOMINATORS.md#two-poles-and-a-cm-limit), suppose one point has three distinct non-CM isogeny classes. Then only finitely many points have at most one. No rate of approach to the boundary is required. See [Papas, Theorem 1.5](https://arxiv.org/pdf/2402.09487#page=3) for the classical case.
+
+On a punctured complex line, suppose each complex simple monodromy Lie ideal is individually defined over $\mathbb Q$ and has dimension three. Monodromy may permute the ideals.
+
+| Result | Further hypotheses |
+| --- | --- |
+| [Finiteness of maximal atypical members](lean/docs/TERNARY.md#finiteness-from-meridian-powers) | Either of two local monodromy tests, a domain level containing monodromy and a proper period map. No test at infinity or neatness is required. |
+| [Finite orbit of the full 2-adic trace](lean/docs/SPECTRA.md#dyadic-orbits-on-a-fixed-complex-line) | None. See also the [result on arithmetic covering curves](lean/docs/COVERS.md#arithmetic-actions-in-the-original-integral-lattice). |
+| [Arithmetic invariance of the Hodge Lie projector in one or two fibers](lean/docs/TERNARY.md#arithmetic-invariance-of-the-point-projector) | Algebraic punctures and marks. The result concerns the moving adjoint. Invariance alone gives no [denominator bound](lean/docs/TERNARY.md#arithmetic-bases-of-period-dimension-at-most-one). |
 
 ### What remains open
 

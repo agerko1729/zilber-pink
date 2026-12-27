@@ -1,7 +1,8 @@
+import ZilberPink.TernaryComparison.MarkedPoints
+import ZilberPink.TernaryComparison.UnipotentCovers
 import ZilberPink.GeneralSections.Legendre
 import ZilberPink.GeneralSections.Finiteness
 import ZilberPink.CompactCounts.Meeting
-import ZilberPink.ModularIndices.Generic
 import ZilberPink.ModularIndices.Powers
 import ZilberPink.ModularOrbits
 import ZilberPink.AndreOort
@@ -11,10 +12,8 @@ import ZilberPink.HodgeHeight.Descent
 import ZilberPink.HodgeHeight.Volume
 import ZilberPink.BoundaryMatch.Cubic
 import ZilberPink.TernaryDescent.PeriodOne
-import ZilberPink.TernaryDescent.Isotropic
 import ZilberPink.FilteredLie.Boundary
 import ZilberPink.PlaneCurves.Products
-import ZilberPink.Monodromy.Rigidity
 import ZilberPink.BoundaryMatch.Example
 import ZilberPink.BoundaryMatch.Centers
 import ZilberPink.BoundaryMatch.Variations
@@ -341,7 +340,6 @@ import ZilberPink.Spectrum.Products.Padded
 import ZilberPink.ArithmeticTransport.Comparison
 import ZilberPink.ArithmeticTransport.Restriction
 import ZilberPink.ArithmeticTransport.Separated
-import ZilberPink.ArithmeticTransport.LineSections
 import ZilberPink.Monodromy.SmallOptima
 import ZilberPink.Monodromy.ThreePlaces
 

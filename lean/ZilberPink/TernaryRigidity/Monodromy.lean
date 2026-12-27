@@ -134,14 +134,11 @@ theorem commute_projection {U : Mat D.s} (hu : U ∈ D.moving.variation.genericG
   intro v hv
   simp only [←mulVec_mulVec, hB.kills _ hv, hB.kills _ (hm _ hv), mulVec_zero]
 
-theorem preserves_levelFour (g : Loops b) (hg : levelFour D.moving.variation b (eta _ g) = 1) :
-    let U := D.moving.variation.loopMatrices (classicalLine P) b g
+theorem generic_equations {U : Mat D.s} (hu : U ∈ D.moving.variation.genericGroup (mark b)) :
     B.proj.Respects U ∧ U * B.proj.sectionMap = B.proj.sectionMap * B.proj.l U ∧
       (B.proj.l U).transpose * B.Q.map (algebraMap ℚ ℂ) * B.proj.l U = B.Q.map (algebraMap ℚ ℂ) := by
-  let W := D.moving.variation
-  let U := W.loopMatrices (classicalLine P) b g
   have hc : U * (B.proj.sectionMap * B.proj.q) = (B.proj.sectionMap * B.proj.q) * U :=
-    (hB.commute_projection (generic_levelFour W b g hg)).eq
+    (hB.commute_projection hu).eq
   have he : U * B.proj.sectionMap = B.proj.sectionMap * B.proj.l U := by
     simpa only [MTQuotient.l_apply, Matrix.mul_assoc, B.proj.right_inv, mul_one, Matrix.mul_one] using
       congrArg (· * B.proj.sectionMap) hc
@@ -149,15 +146,17 @@ theorem preserves_levelFour (g : Loops b) (hg : levelFour D.moving.variation b (
   · change B.proj.q * U = B.proj.l U * B.proj.q
     simpa only [MTQuotient.l_apply,←Matrix.mul_assoc, B.proj.right_inv, Matrix.one_mul] using
       congrArg (B.proj.q * ·) hc.symm
-  have ha : U ∈ W.algebraicMonodromy (mark b) := by
-    obtain ⟨u, rfl⟩ := (planeLoops_bijective (mark b)).2 g
-    rw [show U = _ from planeLoops_matrix (mark b) W u]
-    exact W.piMatrices_mem_algebraicMonodromy u
+  have ha := Variation.FullMonodromyLie.generic_le D.fullLie hu
   have ho := (pairing_isometry_iff _ _ _).mpr (FrickeSpin.monodromy_isometries _ ha).2
   intro v w
-  change pairing B.Q ((B.proj.l U).mulVec v) ((B.proj.l U).mulVec w) = pairing B.Q v w
   rw [hB.form (mark b), hB.form (mark b), mulVec_mulVec, mulVec_mulVec,←he,←mulVec_mulVec,←mulVec_mulVec]
   exact ho _ _
+
+theorem preserves_levelFour (g : Loops b) (hg : levelFour D.moving.variation b (eta _ g) = 1) :
+    let U := D.moving.variation.loopMatrices (classicalLine P) b g
+    B.proj.Respects U ∧ U * B.proj.sectionMap = B.proj.sectionMap * B.proj.l U ∧
+      (B.proj.l U).transpose * B.Q.map (algebraMap ℚ ℂ) * B.proj.l U = B.Q.map (algebraMap ℚ ℂ) :=
+  hB.generic_equations (generic_levelFour D.moving.variation b g hg)
 
 end Supported
 end
@@ -448,6 +447,26 @@ private theorem scalar_projection (T : Mat 3) (h : Centroid D (B.extend T)) :
   have hk : T 0 0 = c := by rw [he]; simp
   rw [hk, he]
 
+/-- The centralizer of the powered geometric returns consists of scalars
+even on a finite-index test group and after extension of scalars. -/
+theorem scalar_powered {M : ℕ} (hm : 0 < M) (hM : ∀ a, π (a^M) = 1)
+    {H : Subgroup ((model P).Loops (mark b))} (hi : H.FiniteIndex)
+    (ι : ℚ_[2] →+* ℂ) (T : Mat 3)
+    (h : ∀ g ∈ H, Commute
+      ((LocalAction.powered π (hB.representation hJ) M hM (eta _ (planeLoops (mark b) g))).val.val.map ι) T) :
+    T = T 0 0 • (1 : Mat 3) := by
+  apply scalar_projection hB hJ
+  refine centroid_of_powers D hi hm fun g hg => ?_
+  let u : Loops b := planeLoops (mark b) g
+  have hh := h g hg
+  rw [hB.powered_eta hJ ι M hM] at hh
+  have hk : π (eta _ (u^M)) = 1 := by rw [map_pow]; exact hM _
+  have he : (W).loopMatrices (classicalLine P) b (u^M) = ((W).loopChange (mark b) (g^M)).l := by
+    rw [show u^M = planeLoops (mark b) (g^M) from (map_pow _ _ _).symm]
+    exact (planeLoops_matrix (mark b) W _).trans (Variation.loopChange_left (A := ThreePointOptima.base P) W _ _).symm
+  rw [←he]
+  exact commute_extended hB hJ _ hk T hh
+
 theorem rigid_powered {M : ℕ} (hm : 0 < M) (hM : ∀ a, π (a^M) = 1) :
     LocalAction.RigidCentralizer (LocalAction.powered π (hB.representation hJ) M hM) := by
   apply LocalAction.RigidCentralizer.of_comp (p := (eta (Loops b)).comp (planeLoops (mark b)))
@@ -455,19 +474,13 @@ theorem rigid_powered {M : ℕ} (hm : 0 < M) (hM : ∀ a, π (a^M) = 1) :
   obtain ⟨ι⟩ := padic_complex_embedding 2
   let T := v.val.val.map ι
   have h : T = T 0 0 • (1 : Mat 3) := by
-    apply scalar_projection hB hJ
-    refine centroid_of_powers D hi hm fun g hg => ?_
+    refine hB.scalar_powered hJ hm hM hi ι T fun g hg => ?_
     let u : Loops b := planeLoops (mark b) g
     let A := LocalAction.powered π (hB.representation hJ) M hM (eta _ u)
     have hh := congrArg (fun x : SO B.form => x.val.val.map ι) (hv g hg).symm
     change (A.val.val * v.val.val).map ι = (v.val.val * A.val.val).map ι at hh
-    rw [Matrix.map_mul, Matrix.map_mul, show A.val.val.map ι = _ from hB.powered_eta hJ ι M hM u] at hh
-    have hk : π (eta _ (u^M)) = 1 := by rw [map_pow]; exact hM _
-    have he : (W).loopMatrices (classicalLine P) b (u^M) = ((W).loopChange (mark b) (g^M)).l := by
-      rw [show u^M = planeLoops (mark b) (g^M) from (map_pow _ _ _).symm]
-      exact (planeLoops_matrix (mark b) W _).trans (Variation.loopChange_left (A := ThreePointOptima.base P) W _ _).symm
-    rw [←he]
-    exact commute_extended hB hJ _ hk T hh
+    rw [Matrix.map_mul, Matrix.map_mul] at hh
+    exact hh
   apply SO.scalar (hB.form_det hJ) v (c := v.val.val 0 0)
   ext i j
   apply ι.injective

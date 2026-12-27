@@ -18,7 +18,8 @@ import ZilberPink.BoundaryMatch.Variations
 import ZilberPink.ArithmeticTransport.Comparison
 import ZilberPink.ArithmeticTransport.Restriction
 import ZilberPink.ArithmeticTransport.Separated
-import ZilberPink.ArithmeticTransport.LineSections
+import ZilberPink.TernaryComparison.MarkedPoints
+import ZilberPink.TernaryComparison.UnipotentCovers
 import ZilberPink.Monodromy.SmallOptima
 import ZilberPink.Monodromy.ThreePlaces
 
@@ -386,6 +387,48 @@ end
 #print axioms ZilberPink.Coordinates.CurveAction.IntegralExtension.markFour_field
 #print axioms ZilberPink.Coordinates.AffineLine.integral_line_curve
 #print axioms ZilberPink.Coordinates.CurveAction.IntegralExtension.localAction_path
+
+/-! ## Two poles with a CM limit on a modular curve -/
+
+-- The finite limit is a singular modulus. There is no contact rate assumption.
+#print ZilberPink.Legendre.ModularValuation.CMDoublePole
+#check ZilberPink.Legendre.ModularValuation.finite_triple_of_two_poles_cm
+#check ZilberPink.Legendre.HeckeExcess.Orbit.exists_full_tuple_iff
+#print axioms ZilberPink.Legendre.HeckeExcess.Orbit.exists_full_tuple_iff
+#check ZilberPink.Legendre.ModularValuation.CMDoublePole.finite_classes
+#check ZilberPink.Legendre.ModularValuation.CMDoublePole.modular
+#check ZilberPink.Legendre.ModularValuation.CenteredCubic.finite_all_centers
+#print axioms ZilberPink.Legendre.ModularValuation.finite_triple_of_two_poles_cm
+#print axioms ZilberPink.Legendre.ModularValuation.CMDoublePole.finite_classes
+#print axioms ZilberPink.Legendre.ModularValuation.CMDoublePole.modular
+#print axioms ZilberPink.Legendre.ModularValuation.CenteredCubic.finite_all_centers
+
+/-! ## Finiteness after a surjection from a punctured line -/
+
+#print ZilberPink.Coordinates.AffineLine.ProjectiveMeridianPower
+#print ZilberPink.Coordinates.AffineLine.MeridianPowerCondition
+#check ZilberPink.Coordinates.BKU.ternary_of_unipotent_pullback
+#check ZilberPink.Coordinates.BKU.ternary_meridian_powers
+#print ZilberPink.Coordinates.SpinProduct.BoundedProjector
+#check ZilberPink.Coordinates.SpinProduct.frozen_projectors_of_meridians
+#print axioms ZilberPink.Coordinates.BKU.ternary_of_unipotent_pullback
+#print axioms ZilberPink.Coordinates.BKU.ternary_meridian_powers
+#print axioms ZilberPink.Coordinates.SpinProduct.frozen_projectors_of_meridians
+
+/-! ## Marked Hodge Lie projectors on punctured lines -/
+
+-- One principal section fixes the point projector for rational ternary ideals.
+-- A frozen pair uses two sections over the same absolute Galois element.
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.marked_comparison
+#check ZilberPink.Fuchsian.SpinSquare.Permuted.frozen_comparison
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.marked_comparison
+#print axioms ZilberPink.Fuchsian.SpinSquare.Permuted.frozen_comparison
+
+-- Polynomial control of the denominators in this test is still open.
+#print ZilberPink.Coordinates.SpinProduct.FrozenProjectorBound
+#print ZilberPink.Coordinates.SpinProduct.MovingProjectorBound
+#check ZilberPink.Coordinates.SpinProduct.threePointBound_iff_moving
+#print axioms ZilberPink.Coordinates.SpinProduct.threePointBound_iff_moving
 
 /-! ## Arithmetic tensor comparison -/
 

@@ -181,7 +181,8 @@ def ThreePointBound : Prop :=
       (V.frozenPair c).lossCost (B := D) x ≤ a * coordinateDegree (coord x)^k
 
 private theorem exists_iso : ∃ F : (L).RegularIso D,
-    ∀ x, (L).M.AlgebraicPoint x ↔ (D).M.AlgebraicPoint (F.map x) := by
+    (∀ x, (L).M.AlgebraicPoint x ↔ (D).M.AlgebraicPoint (F.map x)) ∧
+      ∀ x, coord (F.map x) 0 = AffineLine.coord x := by
   let p := twicePolynomial
   have hp : p ≠ 0 := twicePolynomial_ne_zero
   have hi : Function.Injective (unpunctured p hp) := by
@@ -212,7 +213,7 @@ private theorem exists_iso : ∃ F : (L).RegularIso D,
     · exact isAlgebraic_zero
     exact isAlgebraic_one
   have hD : (D).M.StableOverAlgebraics := stable _ twicePolynomial_algebraic hp
-  refine ⟨⟨f, regular_unpunctured p hp, hg⟩, fun x => ?_⟩
+  refine ⟨⟨f, regular_unpunctured p hp, hg⟩, fun x => ?_, value_unpunctured p hp⟩
   change (L).M.AlgebraicPoint x ↔ (D).M.AlgebraicPoint (f x)
   have hd : (D).M.rep (f x) (0 : Fin 2) ≠ 0 := nonzero _ _
   constructor
@@ -234,7 +235,7 @@ theorem threePointBound_iff :
     exact fun h r V hw hv c hc =>
       (arithmetic_frozen_criterion twicePolynomial_algebraic hv hc).mp (h r V hw hv c hc)
   rw [he, ←twice_punctures]
-  obtain ⟨F, hF⟩ := exists_iso
+  obtain ⟨F, hF, _⟩ := exists_iso
   refine ⟨transfer F (fun x => (hF x).mp), transfer F.symm ?_⟩
   intro x hx
   exact (hF (F.map.symm x)).mpr (by rwa [F.map.apply_symm_apply])

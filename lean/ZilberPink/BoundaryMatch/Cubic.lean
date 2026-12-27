@@ -367,8 +367,8 @@ theorem contact_zero {Y : Subvariety (power 3).X} (hD : D ≠ 0) (hd : sdim Y �
 
 end
 
-/-- Finiteness for every non-CM center and for zero. -/
-theorem finite_optima (ho : b ∉ Andre.singular ∨ b = 0) (hD : D ≠ 0)
+/-- Every complex center is allowed. -/
+theorem finite_all_centers (hD : D ≠ 0)
     {T : Set (power 3).X} (hc : IsClosed T) (ht : T ⊆ locus b D) :
     (optima (TriangleCusp.joint 3).V.data.e (inside T)).Finite := by
   letI := A.M.noetherian
@@ -382,12 +382,31 @@ theorem finite_optima (ho : b ∉ Andre.singular ∨ b = 0) (hD : D ≠ 0)
   let Y : Subvariety A.X := ⟨U, hir U hU, hcl U hU⟩
   have hy : (Y : Set A.X) ⊆ locus b D := (subset_sUnion_of_mem hU).trans ht
   obtain ⟨hd, hm⟩ := curve hD hy hi
-  rcases ho with ho | rfl
+  by_cases hb : b ∈ Andre.singular
   swap
-  · exact (contact_zero hD hd.le hm hy).finite_triple hd.le (by decide)
-  have h : SharedPole Y 0 1 2 := cubic_sharedPole hd.le hm ho
-    (fun _ hp => (hy hp).1) (fun _ hp => (hy hp).2)
-  exact h.finite_triple hd.le (by decide)
+  · have h : SharedPole Y 0 1 2 := cubic_sharedPole hd.le hm hb
+      (fun _ hp => (hy hp).1) (fun _ hp => (hy hp).2)
+    exact h.finite_triple hd.le (by decide)
+  obtain ⟨l, hl, hY', hu⟩ := approach hd.le (hm 2) b
+  letI := hl
+  let x := fun i p => centered b (p : (power 3).X) i
+  have hz : Tendsto (x 2) l (𝓝 0) := by simpa [x, centered] using hu.sub_const b
+  have hp : ∀ᶠ p in l, x 0 p + x 1 p + x 2 p = 0 ∧ x 0 p * x 1 p * x 2 p = D := hY'.mono fun _ h => hy h
+  have hq : ∀ᶠ p in l, x 1 p + x 0 p + x 2 p = 0 ∧ x 1 p * x 0 p * x 2 p = D :=
+    hp.mono fun p h => by rwa [add_comm (x 1 p), mul_comm (x 1 p)]
+  have shift {i : Fin 3} (h : Tendsto (fun p => ‖x i p‖) l atTop) :
+      Tendsto (fun p => ‖invariant p i‖) l atTop := by
+    refine tendsto_atTop.mpr fun K => ?_
+    filter_upwards [h.eventually (eventually_ge_atTop (K + ‖b‖))] with p hp
+    exact le_of_add_le_add_right (hp.trans (norm_sub_le (invariant p i) b))
+  exact finite_triple_of_two_poles_cm hd.le (by decide : (0 : Fin 3) ≠ 1) hY'
+    (shift (large hD hz hp)) (shift (large hD hz hq)) hu hb
+
+/-- The earlier criterion with its original hypotheses. -/
+theorem finite_optima (_ho : b ∉ Andre.singular ∨ b = 0) (hD : D ≠ 0)
+    {T : Set (power 3).X} (hc : IsClosed T) (ht : T ⊆ locus b D) :
+    (optima (TriangleCusp.joint 3).V.data.e (inside T)).Finite :=
+  finite_all_centers hD hc ht
 
 end CenteredCubic
 end

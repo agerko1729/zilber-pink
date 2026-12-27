@@ -172,17 +172,17 @@ $$
 z\longrightarrow b,\qquad y^n/x^m\longrightarrow 1,
 $$
 
-where $b$ is any complex number outside the set of singular moduli. A root of unity as the last limit works by increasing both exponents. [SharedPole.finite_triple](../ZilberPink/BoundaryMatch/SharedPole.lean) gives finiteness of **all source-defect optima** in $Y$. Its hypothesis allows any nontrivial filter witnessing these limits. It imposes no condition on the field of definition of $Y$ or on the other branches. The [preceding example](#an-exceptional-point-on-a-curve-with-simultaneous-poles) used a different branch with only one pole.
+where $b$ is any complex number outside the set of singular moduli. A root of unity as the last limit works by increasing both exponents. [SharedPole.finite_triple](../ZilberPink/BoundaryMatch/SharedPole.lean) gives finiteness of **all source-defect optima** in $Y$. Its hypothesis allows any nontrivial filter witnessing these limits. It imposes no condition on the field of definition of $Y$ or on the other branches. For a [CM limit](#two-poles-and-a-cm-limit), no ratio hypothesis is needed. The [preceding example](#an-exceptional-point-on-a-curve-with-simultaneous-poles) used a different branch with only one pole.
 
 ### A family with no single pole
 
-Take any such $b$, for instance [3456](../ZilberPink/BoundaryMatch/Centers.lean), and any $D\in\mathbb C^\times$. Put $X=x-b$, $Y'=y-b$, $Z=z-b$. Impose
+Take any complex $b$, for instance [3456](../ZilberPink/BoundaryMatch/Centers.lean), and any $D\in\mathbb C^\times$. Put $X=x-b$, $Y'=y-b$, $Z=z-b$. Impose
 
 $$
 X+Y'+Z=0,\qquad XY'Z=D.
 $$
 
-[CenteredCubic](../ZilberPink/BoundaryMatch/Cubic.lean) proves that the locus is nonempty. Each irreducible component is a curve on which all three invariants vary and the generic Hodge orbit has dimension three. This component statement holds for any complex center $b$. For $b$ outside the singular moduli or [at $b=0$](#a-cm-limit-with-an-extra-condition), every closed subset of the locus has only finitely many optima. On a moving component, approach $z=b$. Then $|XY'|\to\infty$ and $X+Y'\to0$. Both diverge and $y^2/x^2\to1$. Permuting the slots gives the other branches. The sum equation rules out divergence of just one invariant while the other two stay bounded.
+[CenteredCubic](../ZilberPink/BoundaryMatch/Cubic.lean) proves that the locus is nonempty. Each irreducible component is a curve on which all three invariants vary and the generic Hodge orbit has dimension three. `finite_all_centers` proves for **every complex center** that every closed subset of the locus has only finitely many optima. This uses the [two-pole CM theorem](#two-poles-and-a-cm-limit) for singular moduli. On a moving component, approach $z=b$. Then $|XY'|\to\infty$ and $X+Y'\to0$. Both diverge and $y^2/x^2\to1$. Permuting the slots gives the other branches. The sum equation rules out divergence of just one invariant while the other two stay bounded.
 
 ### The two isogeny degrees
 
@@ -197,9 +197,28 @@ Consider the arithmetic case where $Y$ is defined over $\overline{\mathbb Q}$, a
    The constant is uniform over the finitely many conjugates of $b$. The estimate applies away from the fixed correspondence and with both $x,y$ nonzero.
 3. For an arithmetic curve a single auxiliary parameter with finite fibers enforces the four limits. The match with $z$ and, where necessary, the simultaneous poles give the same uniform denominator conclusion as above. At each complex embedding the fiber equation of whichever error is largest bounds the parameter there. This bounds its **logarithmic** height by a polynomial in $\log\max(M,N)$. Partition the points according to which pair has the larger *minimum* determinant. On each part the bound now works for every determinant of the chosen pair, so the one-pair height argument applies.
 
+### Two poles and a CM limit
+
+On a complex algebraic curve in $Y(1)^3$, suppose two distinct coordinates tend to infinity along one branch and the third tends to a singular modulus $b$. Assume there is a point with three distinct non-CM isogeny classes. Then **only finitely many points have at most one non-CM class**. There is no hypothesis on the limiting ratio of powers, on the rate at which the third coordinate approaches $b$, or on the field of definition of the curve. The full-tuple premise matters. For instance $(t,t,b)$ has a simultaneous pole with CM limit and at most one non-CM class everywhere. For the classical result over $\overline{\mathbb Q}$ see [Papas, Theorem 1.5](https://arxiv.org/pdf/2402.09487#page=3).
+
+The [Lean statements](../ZilberPink/BoundaryMatch/DoublePole.lean) use a nontrivial filter to express the simultaneous limits. They do not require or compute pole orders on a smooth compactification.
+
+- `CMDoublePole.finite_classes` gives the assertion in affine $j$-coordinates. By `exists_full_tuple_iff`, the three-class hypothesis is equivalent to excluding a coordinate constantly CM and any fixed positive-determinant Hecke correspondence holding identically between distinct slots. The correspondences use integral period matrices, which need not be primitive.
+- `finite_triple_of_two_poles_cm` and `CMDoublePole.finite_over` prove finiteness of optima on Legendre curves and their closed inputs over the invariant curve, without the three-class hypothesis.
+- `CMDoublePole.modular` applies to a variation in any source dimension with three upper half-plane charts mapping to the curve. The point Hodge orbit dimension must equal the number of non-CM isogeny classes at every point.
+
+Here is how the proof avoids a contact assumption. It suffices to handle ordinary matches on an arithmetic curve with full generic rank and all slots moving, as in the non-CM argument.
+
+1. An [algebraic equation for the divergent coordinates](../ZilberPink/BoundaryMatch/AlgebraicRates.lean) gives positive $m,n$ and a nonzero algebraic limit $\lambda$ of $y^n/x^m$ along a finer filter. If $\lambda$ has infinite multiplicative order, use [separation of its logarithm](../ZilberPink/BoundaryMatch/CuspRatios.lean) from algebraic combinations of a quadratic lift of $b$. Otherwise raise the two powers to make the limit one.
+2. In the latter case, write $\eta$ for the logarithm of the corresponding quotient of nome powers, near one. For a lift $u$ of $b$, the [modular derivative identity](../ZilberPink/BoundaryMatch/LeadingTerm.lean) gives an exponent $e$ dividing six. Locally $(j(p)-b)^e=(2\pi i(p-u))^6 F(p)$, where $F(u)$ is a nonzero algebraic multiple of the modular discriminant at $u$.
+3. Suppose no exponential bound in a polynomial of the log isogeny degrees works. Along an ultrafilter, all the boundary errors then decay faster than the reciprocal of every such bound. [Truncation and elimination](../ZilberPink/BoundaryMatch/CuspJets.lean) force the projective ratio $[\eta^6:(z-b)^e]$ close to a fixed algebraic value at the same scale. The [CM discriminant estimate](../ZilberPink/BoundaryMatch/QuadraticCenters.lean) rules this out, including at zero and infinity, after excluding the fixed correspondence of determinant $mn$. The exponent can be chosen after fixing the conjugate of $b$ along the ultrafilter.
+4. This controls a parameter with finite fibers in every archimedean embedding. Integrality of the singular modulus controls its denominators. The [two-index height argument](../ZilberPink/BoundaryMatch/SharedPole.lean) gives finiteness.
+
+For a finite **non-CM** limit the earlier power-ratio hypothesis still applies. The argument here does not establish finiteness on every modular curve.
+
 ### A CM limit with an extra condition
 
-When $b$ is a singular modulus the ordinary-period estimate in step 2 can fail. [**ContactPole.finite_triple**](../ZilberPink/BoundaryMatch/Ramification.lean) uses the following sufficient condition. Along the branch require $z\ne b$ and
+The earlier [local separation estimate](../ZilberPink/BoundaryMatch/Ramification.lean), `contact_gap`, is still useful when there is extra contact. It uses a fixed exponent of 72 in the cost. The original `ContactPole.finite_triple` now follows directly from the [theorem without a rate hypothesis](#two-poles-and-a-cm-limit). The earlier contact condition is as follows. Along the branch require $z\ne b$ and
 $$
 \frac{x^{-e}}{z-b},\qquad \frac{y^{-e}}{z-b},\qquad
 \frac{(y^n/x^m-1)^e}{z-b}\ \longrightarrow\ 0 .

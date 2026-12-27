@@ -38,6 +38,35 @@ The proof has three steps.
 2. When $p(X)=1$, an arithmetic curve maps into $X$ and meets all but finitely many period values. Only finitely many exceptional values lack an algebraic representative. A special of constant period with an algebraic representative **modulo actual monodromy** descends by `MonodromySplit.special_descent_zero`. Freezing the moving system there forces the arithmetic envelope to have period dimension zero. Specialness makes the envelope equal to the given subvariety.
 3. Each exceptional period fiber has finitely many irreducible components. For singularity alone, use the finitely many singular period values **at the supplied level**. This avoids assuming that a change of level or of field preserves singularities.
 
+## Arithmetic invariance of the point projector
+
+Let $P$ be a finite set of algebraic numbers and let $X=\mathbb A^1_{\mathbb C}\setminus P$. Choose an algebraic reference point $z$ and a monodromy splitting of a variation $V$ there. Assume every complex simple ideal of the moving monodromy Lie algebra has dimension three and is individually defined over $\mathbb Q$. The full monodromy may permute the ideals. Write $W$ for the **moving adjoint** of $V$.
+
+The [finite trace theorem](../ZilberPink/TernaryRigidity/Orbits.lean) and [generic comparison](../ZilberPink/ArithmeticTransport/PrincipalLevel.lean) supply an integral arithmetic extension on the 2-adic lattice of $W$. The point comparison concerns a section of this extension. It applies even at critical points of all the period maps.
+
+- [`marked_comparison`](../ZilberPink/TernaryComparison/MarkedPoints.lean) gives a number field of degree at most $C\deg(x)$ at every algebraic $x\in X$. Above its fixing subgroup, the local section normalizes the point Hodge Lie algebra of $W_x$ and fixes the vector of its orthogonal projector. Here $\deg(x)=[\mathbb Q(x):\mathbb Q]$.
+- [`frozen_comparison`](../ZilberPink/TernaryComparison/MarkedPoints.lean) works for **all pairs** of algebraic marks $b,x$ with one extension. Take the compositum of their section fields. Its degree is at most $C^2\deg(b)\deg(x)$. For every absolute Galois element fixing that field, let $Z_b,Z_x$ be the corresponding matrices at the two marks. Write $F$ for `W.frozenPair b` and $P_{b,x}$ for `(F.gradingProjector x).val`. Then
+
+$$
+\operatorname{Ad}_{Z_b\oplus Z_x}\, P_{b,x}
+= P_{b,x}\,\operatorname{Ad}_{Z_b\oplus Z_x}
+\qquad\text{on }\operatorname{End}(W_b\oplus W_x).
+$$
+
+Both sections must lift the **same** Galois element. The frozen fiber carries its own arithmetic action. The theorem does not identify this paired action with the geometric monodromy of $F$. The fields work for every choice of connecting paths. The matrix identities hold under every [abstract embedding](../ZilberPink/ACGEmbedding.lean) $\mathbb Q_2\hookrightarrow\mathbb C$.
+
+### Why the projector is invariant
+
+1. A [rational similitude matching two highest Hodge lines](../ZilberPink/TernaryComparison/Germs.lean) yields a local algebraic correspondence. A power substitution allows both derivatives to vanish. [Resolving the marked branch](../ZilberPink/TernaryComparison/Branches.lean) retains the chosen germ even when its plane equation is singular.
+2. [Continuation](../ZilberPink/TernaryComparison/Returns.lean) gives paired equations for ordinary loops and their Galois transforms. On each simple ideal the common centralizer of the powered returns consists of scalars. The determinants remove the scalar ambiguity after sixth powers. [Intertwining at level four](../ZilberPink/TernaryComparison/Sections.lean) then removes all positive powers, including the one used to fix the correspondence coefficients.
+3. [Rational half-turns](../ZilberPink/TernaryComparison/Similitudes.lean) give fixation of rational Hodge vectors of type $(0,0)$. On a ternary summand with such a nonzero vector, the projection of the point Lie algebra in adjoint coordinates lies on that middle line. On the other summands every nonzero rational Hodge map to a ternary summand is a similitude. This gives equivariance **on the point Lie subspace of the source**.
+4. Apply the test to [all four components of an auxiliary projector](../ZilberPink/TernaryComparison/LieAlgebras.lean) for the joint Lie algebra. This proves normalization. [Equivariance under the normalizer](../ZilberPink/BKUFieldPositiveNormalizer.lean) yields the displayed identity for the canonical projector on the full endomorphism space.
+
+The field degree bounds the index of a subgroup of the absolute Galois group. The comparison gives no lower bound on the size of its matrix image and no bound on the integer needed to clear the projector. It does not characterize all Hodge tensors at a mark or compare projectors at conjugate marks.
+
+
+For example, in ordinary linear algebra the projector onto $\mathbb Q(1,2n)$ for the usual dot product has entries in $\mathbb Z_2$ and least clearing integer $1+4n^2$. A trivial action fixes every one of these projectors. This illustrates why dyadic integrality and invariance alone cannot bound an integer denominator. It gives no counterexample for a fixed variation.
+
 ## The remaining estimates
 
 **All three universal tests below are open in Lean.** Each is equivalent to the indicated finiteness assertion. The tests have different domains. A [full ternary system](../ZilberPink/SpinProductFull.lean) satisfies the ideal condition and its monodromy and generic Hodge group have equal Lie spaces.
@@ -54,9 +83,16 @@ $$
 
 [`threePointBound_iff_period_one`](../ZilberPink/TernaryDescent/ThreePoints.lean) proves equivalence with finiteness of optima for $a(Y)-\dim Y$ on every closed input for **all** arithmetic bases of period dimension at most one with the ideal condition. The input can be complex and the variation can have any pure weight and fixed part. In the same file `threePointBound_iff_proper` proves equivalence with the proper-map conclusion on this class at **all** admissible domain levels containing monodromy. That conclusion gives finitely many maximal members and a closed, proper union. Its converse uses a closed period embedding in the tested dimension. Finite coverings in the reduction can introduce monodromy permuting the ideals. The [neat punctured-line theorem](RATIONAL-CURVES.md#variations-of-arbitrary-rank) leaves this test open.
 
-For this test [the 2-adic trace already has finite orbit](SPECTRA.md#dyadic-orbits-on-a-fixed-complex-line), even with permutations and anisotropic forms. The [field of a marked section](COVERS.md#one-reference-group-for-all-algebraic-marks) has degree at most linear in the degree of the mark. The missing bound is on `lossCost`, which measures denominators in the integral lattice.
+**An equivalent test with the invariant projector.** Choose one reference point on $D$, for instance $2$. In [`MovingProjectorBound`](../ZilberPink/TernaryComparison/Denominators.lean), take $U$ to be the moving adjoint of an arbitrary variation split there and satisfying the ideal condition. At the same marks $c,x$ and with the same loss of at least two, ask for a nonzero integer $d$ such that
 
-One number field suffices for the comparison on the square. Adjoin $c$. Conjugation over this field preserves the joint point orbit dimension. The [count](../ZilberPink/BoundaryCount/Conclusion.lean) at denominator cutoff $H$ is $O(H^\eta)$ for every $\eta>0$. The proposed bound would apply at every conjugate. Taking $k\eta<1$ bounds the degree and hence the denominator. The count then gives finiteness. [On an individual complex curve](../ZilberPink/FilteredLie/Curves.lean), it suffices to find $\delta,\epsilon>0$ such that at least $\delta d^\epsilon$ distinct conjugates have lifts of loss at least two with certificates bounded polynomially in $d$. Here $d$ is the degree of the normalized coordinate tuple over the parameter field. See the [relative counting argument](../ZilberPink/FilteredLie/Counting.lean).
+$$
+d P_{c,x} \text{ has integral entries},\qquad
+|d|\le A[\mathbb Q(x):\mathbb Q]^k.
+$$
+
+Here $P_{c,x}$ is exactly the [invariant projector above](#arithmetic-invariance-of-the-point-projector). The constants may depend on the system and $c$. `threePointBound_iff_moving` proves equivalence for any one chosen reference point. In one direction the full projector supplies a certificate, and the frozen joint ranks agree on passing from a full system to its moving adjoint. In the reverse direction finiteness of high-loss points gives a constant bound. This does not identify the minimum `lossCost` with the denominator of the full projector. **The bound remains open without further hypotheses.** See the [isotropic case](#a-proved-case-on-the-three-punctured-sphere) and the [local monodromy criteria](#finiteness-from-meridian-powers).
+
+For the counting step, a [separate conjugation theorem](../ZilberPink/TernaryDescent/ThreePoints.lean) supplies one number field on the square. Adjoin $c$. Conjugation over this field preserves the joint point orbit dimension. The [count](../ZilberPink/BoundaryCount/Conclusion.lean) at denominator cutoff $H$ is $O(H^\eta)$ for every $\eta>0$. The proposed bound would apply at every conjugate. Taking $k\eta<1$ bounds the degree and hence the denominator. The count then gives finiteness. [On an individual complex curve](../ZilberPink/FilteredLie/Curves.lean), it suffices to find $\delta,\epsilon>0$ such that at least $\delta d^\epsilon$ distinct conjugates have lifts of loss at least two with certificates bounded polynomially in $d$. Here $d$ is the degree of the normalized coordinate tuple over the parameter field. See the [relative counting argument](../ZilberPink/FilteredLie/Counting.lean).
 
 ### A proved case on the three-punctured sphere
 
@@ -77,6 +113,31 @@ $$
 Near each deleted point one of $t$, $t-1$ and $1/t$ is a square of a local function. Each peripheral loop upstairs maps to a square. Consequently the pulled-back monodromy lies in the subgroup **generated by** squares of monodromy elements downstairs. For a ternary isometry in isotropic coordinates, correct the determinant and write the resulting rational matrix as $\operatorname{Sym}^2 B$ with $\det B=1$ over $\mathbb C$. The [retrieval identity](../ZilberPink/SpinLiftTrace.lean) shows that $(\operatorname{tr}B)B$ is rational. Hence $B^2=(\operatorname{tr}B)B-I$ is rational even when the trace vanishes. Thus each determinant-corrected monodromy element upstairs has a rational spin lift. We need no choice of lifts compatible with multiplication. An invariant integral lattice for each subsystem lets us invoke [finiteness with an elliptic comparison on punctured lines](RATIONAL-CURVES.md). Surjectivity gives finiteness downstairs.
 
 This proof does not cover arbitrary permutations of the ideals or anisotropic forms. Direct images from other curves can introduce permutations. We therefore cannot deduce the universal arithmetic period-one assertion from this proved case.
+
+### Finiteness from meridian powers
+
+Let $X=\mathbb A^1_{\mathbb C}\setminus T$ with $T$ any finite set. Assume the rational ternary ideal condition above for $V$. At each tested finite puncture $p$, choose one meridian based at a common mark, and write $M_p$ for its action on $V$. A test with exponent $n$ asks that $\lambda_p M_p^n-I$ be nilpotent for some nonzero complex scalar $\lambda_p$.
+
+[The local criterion](../ZilberPink/TernaryComparison/UnipotentCovers.lean) allows either of the following.
+
+1. Use exponent one at all finite punctures except possibly one, where there is no test.
+2. Use exponent two at two distinct finite punctures and exponent one at all the others.
+
+**No test at infinity is required.** For $T=\{0,1\}$ it suffices that *one* of the two finite meridians be projectively unipotent, or that *both squares* be projectively unipotent.
+
+Under either condition relative optima in every closed input are finite. At a domain level containing monodromy with proper period map, `BKU.ternary_meridian_powers` gives finitely many maximal atypical members and a closed proper union, including the singularity test on the period image. No neatness, individual invariance of the ideals or input null vectors are required. For neat levels see the [earlier theorem](RATIONAL-CURVES.md#variations-of-arbitrary-rank).
+
+For every complex mark $b$, `SpinProduct.frozen_projectors_of_meridians` bounds the denominator of the joint point Lie projector at **all complex** $x$ with a loss of at least two orbit dimensions. It applies separately to the original variation with a frozen fiber and to the moving adjoint with a frozen fiber. Each bound is constant in $x$, may depend on $b$ and the system and is ineffective. It follows from finiteness of the high-loss set. This proof is independent of the arithmetic invariance theorem.
+
+The more general result `BKU.ternary_of_unipotent_pullback` requires a regular surjection from a punctured line onto the smooth base such that the moving adjoint has unipotent generators after pullback. To produce one in case 1, the adjoint action cancels the scalar, and a cyclic substitution $v\mapsto b+v^N$ uses quasi-unipotence at the exceptional puncture $b$. In case 2, first substitute
+
+$$
+u\longmapsto b+(c-b)(u+u^{-1})^2/4,
+$$
+
+where $b,c$ are the two punctures tested at exponent two. Delete the poles and the preimages of $T$. The local exponent is two above $b,c$ and one above the other finite punctures. Only the pole at zero needs a further cyclic substitution. [The meridian calculation](../ZilberPink/TernaryComparison/Meridians.lean) tracks powers up to conjugation, and the finite meridians generate. Both substitutions have a punctured line as source. A general finite cover need not have genus zero.
+
+Upstairs, unipotent generators allow splitting into ternary subsystems and a part of period dimension zero. Apply [punctured-line finiteness](RATIONAL-CURVES.md) there. Surjectivity transfers finiteness for each frozen sample of the moving adjoint. [The fixed part](../ZilberPink/TernaryComparison/UnipotentCovers.lean) can be grouped with a frozen fiber to recover the assertion for the original variation. Quasi-unipotence alone at every puncture gives no proof of either local condition.
 
 ### Bases of any period dimension
 

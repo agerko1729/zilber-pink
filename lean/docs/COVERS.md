@@ -95,7 +95,7 @@ $$
 [L:\mathbb Q]\le 4^{s^2}\,[G_{\mathbb Q}:U]\,[k_x:\mathbb Q].
 $$
 
-The full geometric group together with the reference section generates the split group over $U$ before taking level four. The generic comparison uses the **whole** level-four subgroup. For a section alone, stability of extra Hodge lines at an isolated point and the converse implication in [`FiberTests`](../ZilberPink/ACGFiber.lean) remain unproved here. The field bound gives no denominator estimate for a point's Hodge projector. The [height comparison](../ZilberPink/ACGCompare.lean) also requires quantitative detection.
+The full geometric group together with the reference section generates the split group over $U$ before taking level four. The generic comparison uses the **whole** level-four subgroup. For the identity cover of an arithmetic line with rational ternary ideals, a [local section](TERNARY.md#arithmetic-invariance-of-the-point-projector) fixes the canonical point Lie projector of the moving adjoint. The paired result includes the projector for a frozen fiber together with a varying fiber. For arbitrary tensor lines at isolated points, stability under a section and the converse implication in [`FiberTests`](../ZilberPink/ACGFiber.lean) remain unproved here. The field bound gives no denominator estimate for a point's Hodge projector. The [height comparison](../ZilberPink/ACGCompare.lean) also requires quantitative detection.
 
 ## Equations over a specified field
 
