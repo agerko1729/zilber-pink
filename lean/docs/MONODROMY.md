@@ -2,7 +2,7 @@
 
 Lean proves local quasi-unipotence for holomorphic punctured disks and a fixed-base finiteness theorem for the rational local systems of integral variations. The [energy guide](ENERGY.md) describes how local quasi-unipotence gives differentiable metrics of finite energy.
 
-For Zilber–Pink finiteness see [transvections in small Lie dimension](#finiteness-from-transvections) and [a test on three places per simple ideal](#three-places-per-simple-ideal).
+For Zilber–Pink finiteness see [rank four](#rank-four), [transvections in small Lie dimension](#finiteness-from-transvections) and [a test on three places per simple ideal](#three-places-per-simple-ideal).
 
 ## Finite punctures, infinity and actual monodromy
 
@@ -131,6 +131,37 @@ The [reciprocal Legendre pair](../ZilberPink/Monodromy/SmallOptima.lean) satisfi
 **Which weights?** A symmetric polarization excludes a rank-one transvection. Its logarithm is skew-adjoint, so multiplying by the symmetric form gives an alternating matrix of even rank. For weight zero one can use [`finite_of_extremal_pair`](../ZilberPink/Monodromy/SmallOptima.lean) directly. It asks for commuting independent rational elements $u,v$ of $\mathfrak h$ such that $\operatorname{im}((\operatorname{ad}u)^2)=\mathbb C u$ and likewise for $v$.
 
 If transvections generate, [every complex simple ideal is rational](../ZilberPink/Monodromy/Transvections.lean) in arbitrary dimension. On a punctured line this gives the proper-map conclusion when **each** ideal has dimension at most seven, with no bound on their number.
+
+## Rank four
+
+Fix a rank-four polarizable integral variation of one pure weight on a smooth irreducible [coordinate model](../SCOPE.md#comparison-still-needed). At one marking let $\Delta$ be a subgroup of finite index in monodromy. Either of the following hypotheses suffices.
+
+1. **Split orthogonal form.** $\Delta$ preserves a nondegenerate symmetric rational form admitting a two-dimensional totally isotropic subspace over $\mathbb Q$. The form can be the polarization. The plane need not be invariant. Real signature $(2,2)$ alone does not supply a rational plane.
+2. **Invariant subspace.** $\Delta$ preserves a nonzero proper complex subspace of the fiber. In dimension two the subspace must be defined over $\mathbb Q$. For a line or a hyperplane no rationality is required.
+
+In each case the [relative optima for source defect](../ZilberPink/CFTransfer.lean) in **each closed subset** of the base form a finite set. This conclusion needs no period-map properness assumption.
+
+For the period-image statement take an arithmetic level $\Gamma$ containing full monodromy and assume the period map at $\Gamma$ is proper. [`BKU.rank_four_locus`](../ZilberPink/Monodromy/RankFour.lean) proves that **finitely many maximal atypical subvarieties cover the entire atypical locus, which is closed and proper in the base**. It uses the same level for both clauses of [atypicality](../ZilberPink/BKUStatement.lean) and includes period dimension zero. The [two integral-level conditions](../ZilberPink/RestrictedLevelArithmetic.lean) of the conjecture imply the required arithmetic-level condition. Here $\Gamma$ need not be neat. The theorem does not require $\Delta$ to be normal.
+
+### Why the dimension bound suffices
+
+The [dimension gap](../ZilberPink/FrickeCartanTests.lean) for semisimple monodromy leaves two possibilities inside a matrix space of dimension at most six. Dimension at most three gives the existing orbit-spread bound. At dimension six the Lie algebra fills the space. It is therefore enough to exhibit two independent, commuting, nonzero rational matrices $N$ in that space with
+
+$$
+N^2=0,\qquad NXN\in\mathbb C N\quad\text{for every }X\text{ in the space}.
+$$
+
+Indeed $[N,[N,X]]=-2NXN$. The Hodge adjoint supplies an $X$ for which this is nonzero. The [matrix criterion](../ZilberPink/Monodromy/ExtremalMatrices.lean) thus provides the two rational lines required by the [earlier criterion in the moving Lie algebra](../ZilberPink/Monodromy/SmallOptima.lean). It needs no prescription of unipotent generators. The finiteness step uses the [result on two moving ternary factors](../ZilberPink/TernaryHeight/MovingTwo.lean).
+
+- For the split form $Q$, take a basis $u,v$ of a rational null plane. Choose a rational null vector $w$ with $Q(u,w)=0$ and $Q(v,w)=1$. For $b=v,w$ use $N_b(x)=Q(b,x)u-Q(u,x)b$. These operators satisfy the criterion in the space of infinitesimal isometries.
+- For an invariant rational plane, [the complement construction](../ZilberPink/Monodromy/InvariantSubspaces.lean) finds a rational operator commuting with the subgroup and acting as a nonzero scalar on the plane. Its kernel is an invariant complement. There is a rational basis adapted to the two planes. Rationality is tested by stability under every field automorphism of $\mathbb C$. No splitting of the Hodge filtration or integral lattice is assumed. Perfectness makes each infinitesimal block traceless. Use the elementary upper triangular nilpotent in each block.
+- For a complex line, perfectness forces the Lie algebra to kill the line. Weil adjointness gives a fixed vector pairing nontrivially with it. Restricting the bilinear forms associated to the Lie matrices to a complement of their common kernel and using the dimension gap gives a bound of three. A hyperplane has an invariant line complement at finite index.
+
+### Examples and limits
+
+[Tensoring two rank-two variations with alternating polarizations](../ZilberPink/Monodromy/RankFour.lean) gives a split symmetric form. The weights may differ. The same file proves monodromy Lie dimension six and finite optima for the tensor product of the Legendre systems at $t$ and $t-1$ on the affine line minus $0,1,2$.
+
+A direct sum of two rank-two variations of the same weight satisfies the invariant-plane criterion. The earlier [elliptic-pair proof](../ZilberPink/EllipticModularConclusion.lean) already covered the elliptic direct sum. The new argument works from one virtually invariant rational plane without an initial decomposition into subvariations. Neither criterion settles arbitrary rank four, for instance the case of full symplectic monodromy. See [prior work and scope](TERNARY.md#prior-work-and-scope).
 
 ## Three places per simple ideal
 

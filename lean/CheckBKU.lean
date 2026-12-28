@@ -11,7 +11,7 @@ import ZilberPink.ModelConjugation.RetainedLoss
 import ZilberPink.TernaryComparison.PointTests
 import ZilberPink.TernaryComparison.Realization
 import ZilberPink.TernaryComparison.UnipotentCovers
-import ZilberPink.Monodromy.SmallOptima
+import ZilberPink.Monodromy.RankFour
 import ZilberPink.AndreOort
 import ZilberPink.BoundaryMatch.DoublePole
 
@@ -96,6 +96,19 @@ open ZilberPink ZilberPink.Coordinates
 #check BKU.ternaryConjecture_iff_frozenTernaryTest
 #check BKU.ternary_meridian_powers
 #check BKU.transvection_small
+#print ZilberPink.Coordinates.NullPlane
+#check Variation.finiteOptima_of_split_form
+#check Variation.finiteOptima_split_four
+#check Variation.monodromyDimension_of_invariant_line
+#check Transvection.rational_complement
+#check Variation.finiteOptima_reducible_four
+#check BKU.rank_four_locus
+#check BKU.split_four
+#check Variation.finiteOptima_two_binary
+#check Variation.finiteOptima_tensor_pair
+#check ZilberPink.Legendre.tensor_pair_ranks
+#print axioms ZilberPink.Coordinates.BKU.rank_four_locus
+#print axioms ZilberPink.Legendre.tensor_pair_ranks
 #check ZilberPink.Legendre.HeckeExcess.andre_oort
 #check ZilberPink.Legendre.ModularValuation.finite_triple_of_two_poles_cm
 #print axioms ZilberPink.Legendre.ModularValuation.finite_triple_of_two_poles_cm

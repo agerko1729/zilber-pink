@@ -59,6 +59,7 @@ lake build ZilberPink.HodgeHeight.Pairs
 | --- | --- |
 | [Two arithmetic tests on isolated points](docs/ISOLATION.md#two-arithmetic-estimates) | [ZilberPink.Isolation.PairEstimates](ZilberPink/Isolation/PairEstimates.lean) |
 | [Rational Hodge summand on a closed fiber](docs/REALIZATION.md#realization-on-a-closed-fiber) | [ZilberPink.TernaryComparison.Realization](ZilberPink/TernaryComparison/Realization.lean) |
+| [Rank four with a split form or invariant subspace](docs/MONODROMY.md#rank-four) | [ZilberPink.Monodromy.RankFour](ZilberPink/Monodromy/RankFour.lean) |
 | [Arithmetic criteria for ternary ideals](docs/TERNARY.md#bases-of-any-period-dimension) | [ZilberPink.TernaryComparison.PointTests](ZilberPink/TernaryComparison/PointTests.lean) |
 | [Finiteness from transvections](docs/MONODROMY.md#finiteness-from-transvections) | [ZilberPink.Monodromy.SmallOptima](ZilberPink/Monodromy/SmallOptima.lean) |
 | [Three places per simple ideal](docs/MONODROMY.md#three-places-per-simple-ideal) | [ZilberPink.Monodromy.ThreePlaces](ZilberPink/Monodromy/ThreePlaces.lean) |
@@ -66,6 +67,7 @@ lake build ZilberPink.HodgeHeight.Pairs
 | [Finite trace orbits for rational ternary ideals](docs/SPECTRA.md#dyadic-orbits-on-a-fixed-complex-line) | [ZilberPink.TernaryRigidity.Orbits](ZilberPink/TernaryRigidity/Orbits.lean) |
 | [Geometric transport at a generic parameter](docs/TUBES.md#geometric-transport-at-a-generic-parameter) | [ZilberPink.FamilyComparison.Comparison](ZilberPink/FamilyComparison/Comparison.lean) |
 | [Integral Betti inclusion and the remaining test](docs/TUBES.md#which-betti-inclusions-remain) | [ZilberPink.FamilyComparison.Residual](ZilberPink/FamilyComparison/Residual.lean) |
+| [Common cusp in a modular power](docs/DENOMINATORS.md#a-common-cusp-in-any-modular-power) | [ZilberPink.ModularCusp.Shifts](ZilberPink/ModularCusp/Shifts.lean) |
 | [Two poles with a CM limit in a modular triple](docs/DENOMINATORS.md#two-poles-and-a-cm-limit) | [ZilberPink.BoundaryMatch.DoublePole](ZilberPink/BoundaryMatch/DoublePole.lean) |
 | [Finiteness from meridian powers](docs/TERNARY.md#finiteness-from-meridian-powers) | [ZilberPink.TernaryComparison.UnipotentCovers](ZilberPink/TernaryComparison/UnipotentCovers.lean) |
 | [One or two marked fibers and the Hodge Lie projector](docs/TERNARY.md#arithmetic-invariance-of-the-point-projector) | [ZilberPink.TernaryComparison.MarkedPoints](ZilberPink/TernaryComparison/MarkedPoints.lean) |

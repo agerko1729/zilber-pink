@@ -88,7 +88,7 @@ Another [equivalence](docs/LEVELS.md) asks for finiteness in generic adjoint Hod
 
 ## Two unconditional bounds
 
-- [Global subpower count](docs/GLOBAL-COUNTS.md) for the sum of geometric degrees below a projector denominator cutoff.
+- For a proper period map, the sum of degrees of maximal atypical members with [full Lie projector denominator](docs/GLOBAL-COUNTS.md) at most $H$ is $O(H^\varepsilon)$ for every $\varepsilon>0$.
 - [Two polynomial inequalities](docs/PROJECTOR-HEIGHT.md) between the full Lie projector denominator and intrinsic tensor height. See the [curve](docs/COUNTING.md) and [divisor](docs/SECTIONS.md#counting-divisors) estimates for a different cutoff based on an orbit-loss certificate.
 
 ## Unconditional instances
@@ -105,6 +105,8 @@ Another [equivalence](docs/LEVELS.md) asks for finiteness in generic adjoint Hod
 [Centralizers and relative orbit dimensions](docs/GEOMETRIC.md#centralizers-and-relative-orbit-dimensions) give finiteness for explicitly bounded subfamilies, including a singularity test at proper level. The numerical centralizer inequality cannot hold at period dimension zero if the base has positive period dimension.
 
 ### Further cases in small dimension
+
+In [rank four](docs/MONODROMY.md#rank-four), suppose a finite-index subgroup of monodromy preserves a split rational orthogonal form, a rational plane, a complex line or a complex hyperplane. At any arithmetic level containing full monodromy with proper period map, [`BKU.rank_four_locus`](ZilberPink/Monodromy/RankFour.lean) proves finiteness of the maximal atypical members and closedness and properness of their union. Finiteness of optimal subvarieties in each closed subset holds even without the proper-map hypothesis.
 
 The [case theorems](ZilberPink/BKUCases.lean), [monodromy criteria](docs/MONODROMY.md) and [examples](docs/EXAMPLES.md) state their precise rank, dimension, level and properness requirements.
 

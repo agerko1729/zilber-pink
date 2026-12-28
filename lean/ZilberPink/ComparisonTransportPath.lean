@@ -1,4 +1,3 @@
-import ZilberPink.ComparisonAdjointPointwise
 import ZilberPink.ASTransport
 
 /-!

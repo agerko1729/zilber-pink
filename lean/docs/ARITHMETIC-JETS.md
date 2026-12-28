@@ -55,9 +55,9 @@ Let $E$ be the ideal shear and $g_0$ the marked covector operation. [`directed_a
 
 For the four endpoints reserve four pairs of upper-digit groups per external register. In each endpoint one group holds the actual upper digits. The lower digits, main labels and modes have zero placement. Write $t,s$ for the numbers of lower and upper digits, $M=t+s$, $w$ for the number of wires per register, $e$ for the number of external registers and $N=nB_0$ for the number of copies. Here $e=c+1\ge1$ and $n,B_0>0$. For $d>0$ the padded dimension is exactly
 
-$
+$$
 (2d)^e 2^{Nw[M+e(t+8s)]}.
-$
+$$
 
 Multiply log dimensions by $\lambda^2=1/N$. The sum over nonzero placements is at most $8ews\log 2$ already at finite $N$. In the total, the mode contribution tends to zero as $B_0\to\infty$ at fixed $n,e$, uniformly when $\lambda d$ is bounded. These are [counts for a concrete finite register](../ZilberPink/ArithmeticJets/Registers.lean). The bound holds for arbitrary real placements of the upper groups. The [padded row construction](../ZilberPink/ArithmeticJets/PaddedRows.lean) realizes these factor dimensions and identifies the active reading and spectator in each external slot.
 

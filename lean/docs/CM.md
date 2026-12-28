@@ -293,10 +293,12 @@ the least match determinant in terms of the field degree and heights.
 
 [CuspBranchesConclusion](../ZilberPink/CuspBranchesConclusion.lean)
 proves the same pullback conclusion for
-$
+
+$$
   P(x)Q(y)\prod_{i\in I} (x^{d_i} - u_i y^{e_i}) = R(x,y),
   \qquad (x,y)=(j_1,j_2).
-$
+$$
+
 Here $P,Q$ are nonzero complex polynomials whose roots are
 singular moduli. Either polynomial can be constant. The list of
 oblique factors is finite, the orders are positive, and every field
@@ -304,10 +306,12 @@ conjugate of each $u_i$ has absolute value one. Slopes and factors
 may repeat. The condition on the remainder is explicit. For each
 monomial $x^a y^b$ occurring in $R$ there must be rational
 $t_i\in[0,1]$ such that
-$
+
+$$
   a<\deg P+\sum_i t_i d_i,\qquad
   b<\deg Q+\sum_i (1-t_i)e_i.
-$
+$$
+
 [Below](../ZilberPink/CuspBranchesPolygon.lean) writes these inequalities
 with a common positive denominator for each monomial. They give a
 power saving relative to the product of the maximal monomial sizes.

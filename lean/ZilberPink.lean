@@ -340,7 +340,7 @@ import ZilberPink.Spectrum.Products.Padded
 import ZilberPink.ArithmeticTransport.Comparison
 import ZilberPink.ArithmeticTransport.Restriction
 import ZilberPink.ArithmeticTransport.Separated
-import ZilberPink.Monodromy.SmallOptima
+import ZilberPink.Monodromy.RankFour
 import ZilberPink.Monodromy.ThreePlaces
 import ZilberPink.Geometric.CentralizerGaps
 import ZilberPink.Geometric.Diagonal

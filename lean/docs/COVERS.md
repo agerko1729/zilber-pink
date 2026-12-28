@@ -48,9 +48,9 @@ Coordinate conjugation gives a bijection on points. No continuity of the field a
 
 Fix $z\in U$. Write $W=\pi_1(U,z)$ and $\widehat W$ for its profinite completion. The [normal cover construction](../ZilberPink/RiemannArithmeticRealize.lean) realizes every finite quotient $W/N$ for a finite-index normal subgroup $N$. For any complex field automorphism $\sigma$ fixing $z$ and preserving $P$ setwise, and any $a\in\widehat W$, there is a unique $b\in\widehat W$ such that
 
-$
+$$
  e(\mathrm{turn}_M(a,u))=\mathrm{turn}_{M'}(b,e(u))
-$
+$$
 
 for every pair of conjugate presentations $M,M'$, the coordinate conjugation $e$, and every point $u$ above $z$. Here the turns are the continuous extensions of monodromy on those finite fibers. [Simultaneous realization](../ZilberPink/RiemannArithmeticSimultaneous.lean) handles any finite list of such conditions by a single ordinary loop. Compactness and separation by finite quotients give the [action by continuous group automorphisms](../ZilberPink/RiemannArithmeticProfinite.lean).
 
