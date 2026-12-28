@@ -4,13 +4,17 @@
 
 [Proofs by topic](README.md) · [Exact statement and open problems](../THEOREM.md)
 
+**In this guide**
+
+- Lean proves the analytic Zilber–Pink conclusion for [direct sums of two polarized integral elliptic variations](#arbitrary-integral-elliptic-variations), including [all regular pullbacks from the Legendre square](#finiteness-on-the-legendre-square).
+- The [shifted pair](#the-shifted-legendre-pair) and [fractional linear pair](#a-rational-curve-with-exactly-two-numerical-exceptions) have explicit exceptional loci.
+- For curves in arbitrary modular powers, [two tests on three and four coordinates](#curves-in-arbitrary-powers-and-the-test-on-four-coordinates) are still unproved in general in Lean. See [the classical triple results and the scope of the Lean criteria](DENOMINATORS.md#prior-results-and-limits-of-the-proof). [Explicit families of arithmetic curves](#arithmetic-curves-in-all-modular-powers) satisfy both tests.
+
 [Further finiteness theorems](MODULAR.md) treat special members with up to two constant coordinates in any codimension and simultaneous CM tuples under explicit boundary conditions.
 
 [Two full period images](#two-ordered-modular-period-images) give an example where the singular-image clause accounts for every atypical point. The computations here use the full ordered modular level.
 
 [Examples and their Hodge loci](EXAMPLES.md) · [Conjecture and scope](../SCOPE.md) · [Axiom audit](../Audit.lean)
-
-The [Legendre square theorem](#finiteness-on-the-legendre-square) gives the analytic Zilber–Pink conclusion for **all regular pullbacks** of the direct sum of the two coordinate variations. The [shifted pair](#the-shifted-legendre-pair) and [fractional linear pair](#a-rational-curve-with-exactly-two-numerical-exceptions) also have explicit descriptions of their exceptional loci.
 
 The arithmetic step is the classical theorem of [André on pairs of singular moduli](https://doi.org/10.1515/crll.1998.505.203). For effective results and the use of conjugates near the cusp and Diophantine estimates, see [Kühne](https://annals.math.princeton.edu/2012/176-1/p13) and [Bilu, Masser and Zannier](https://doi.org/10.1017/S0305004112000461). See also [Pila’s theorem for arbitrary powers](https://annals.math.princeton.edu/2011/173-3/p11). The Lean proof of the square constructs its own estimates. It gives no computable threshold for all curves or general theorem for arbitrary variations.
 
@@ -531,7 +535,7 @@ The [divisor theorem](../ZilberPink/DisjointCuspDivisors.lean) is independent of
 
 The two curves contain uncountably many values parametrized respectively by Hecke sheets $(j(mz),j(z))$ and $(j(nw),j(w))$. Analytic continuation in each variable extends the hypersurface equation $P$ to the product of these sheets. [DisjointCuspPole](../ZilberPink/DisjointCuspPole.lean) substitutes $z=Dt$, $w=t$ for a sufficiently large integer $D$. Unless $m\le\deg_{X_2} P$ or $n\le\deg_{X_4} P$ (one-based indices), the pole orders of the support monomials are distinct. This contradicts cancellation of the leading term. The resulting bounded pair gives a finite union of proper closed sets. For a curve, the dimension-gain theorem takes every point drop outside a proper closed subset to a drop of codimension at most one in its envelope.
 
-[DisjointCuspResidual](../ZilberPink/DisjointCuspResidual.lean) proves an **exact equivalence** for finiteness on all ordinary modular power curves. Both tests remain open. In the second test, [only the case of arithmetic points on arithmetic curves remains](#two-disjoint-matches-on-a-surface).
+[DisjointCuspResidual](../ZilberPink/DisjointCuspResidual.lean) proves an **exact equivalence** for finiteness on all ordinary modular power curves. Neither test has a general proof in this library. In the second test, [only the case of arithmetic points on arithmetic curves remains](#two-disjoint-matches-on-a-surface).
 
 * On an arithmetic curve of generic orbit rank three in the cube, algebraic points of strictly smaller defect must be non-dense.
 * On a curve of generic orbit rank four in the fourth power whose arithmetic envelope has dimension at most two, only finitely many points may match slots 1 and 2 and simultaneously slots 3 and 4. The second test allows transcendental points and transcendental coefficients of the curve.
@@ -584,7 +588,7 @@ Consequently [MovingFieldElliptic](../ZilberPink/MovingFieldElliptic.lean) prove
 
 The previous [test with a two-dimensional envelope](../ZilberPink/DisjointCuspResidual.lean) reduces to an **arithmetic curve and arithmetic points**. [HeckeSurfaceArithmetic](../ZilberPink/HeckeSurfaceArithmetic.lean) proves finiteness of simultaneous matches between slots 1 and 2 and between slots 3 and 4 on every nonarithmetic curve of generic orbit rank four in the fourth power of the twice-punctured Legendre line. On *any* curve of this rank, only finitely many such points fail to be defined over the algebraic numbers. These two statements do not require a uniform height or degree bound.
 
-The resulting [equivalence](../ZilberPink/HeckeSurfaceArithmetic.lean) has two open tests. Both range only over curves defined over the algebraic numbers, of orbit rank equal to the number of slots.
+The resulting [equivalence](../ZilberPink/HeckeSurfaceArithmetic.lean) has two tests still unproved in general in Lean. Both range only over curves defined over the algebraic numbers, of orbit rank equal to the number of slots.
 
 * In the cube, the algebraic points of strictly smaller source defect must be non-dense.
 * In the fourth power, only finitely many algebraic points may have the two specified matches.

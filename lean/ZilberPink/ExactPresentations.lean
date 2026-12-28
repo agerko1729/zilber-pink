@@ -2,7 +2,11 @@ import ZilberPink.ExactConclusion
 import ZilberPink.ExactNumerical
 
 /-!
-# A sufficient condition with the two unproved geometric inputs separated
+# An earlier criterion using crossing presentations and singular preimages
+
+`ZilberPinkReduction.lean` proves `SingularPreimages` and derives
+`AtypicalLocusConjecture` from `CurveAndHigherJetTests` alone.
+The later reduction does not require crossing presentations.
 -/
 
 namespace ZilberPink.Coordinates

@@ -10,9 +10,10 @@ For a fixed arithmetic punctured line and a pointed covering curve, see the [con
 
 **In this guide**
 
+- On the sphere punctured at $0,1,\infty$, Galois substitutions fixing the algebraic base point preserve the dyadic trace [in rank two](#rank-two-on-the-thrice-punctured-sphere) and [in any rank with a local reflection](#a-reflection-suffices-in-any-rank).
+- For general variations, see the [scope of the arithmetic conclusion](#scope-of-the-arithmetic-conclusion) and the [estimates still needed](#remaining-arithmetic-estimates).
 - [The pointed trace](#integral-hodge-realization-of-the-pointed-trace) and [the digit experiments](#what-the-digit-experiments-measure)
 - [The swap and rectangle estimates](#the-swap-and-rectangle-estimates)
-- [Scope of the arithmetic conclusion](#scope-of-the-arithmetic-conclusion) and [remaining estimates](#remaining-arithmetic-estimates)
 - [A finite test on a fixed curve](#a-finite-arithmetic-test-on-a-fixed-curve) and [arithmetic extensions on punctured spheres](#arithmetic-extensions-on-punctured-spheres)
 - [The original and moving trace criteria](#the-original-and-moving-trace-criteria-are-equivalent) and [return disks inside a prescribed curve](#return-disks-inside-a-prescribed-curve)
 
@@ -427,7 +428,7 @@ For the forward direction [the translates of one marked sheet generate all the s
 
 ### Returns to individual covering sheets
 
-[CoordinateCover](../ZilberPink/SheetReturnsLift.lean) describes a surjective topological covering given by coordinate projection, with fibers of size at most `b`. Over an open ball in the independent coordinates, every point of the initial fiber determines a continuous lifted sheet. [SheetReturnsAtlas](../ZilberPink/SheetReturnsAtlas.lean) identifies the labels with every fiber over the ball. [Presented](../ZilberPink/SheetReturnsField.lean) requires the total space to be an open piece of the zero set of the equations over the field, contained in one complex prime locus and including all points generic over that field. These conditions give open tests that distinguish the sheets. They hold, for example, on a principal open set of a geometrically irreducible locus defined over the field if the cutting polynomial does not vanish identically there.
+[`CoordinateCover`](../ZilberPink/SheetReturnsAtlas.lean) describes a surjective topological covering given by coordinate projection, with fibers of size at most `b`. Over an open ball in the independent coordinates, every point of the initial fiber determines a continuous lifted sheet. [SheetReturnsAtlas](../ZilberPink/SheetReturnsAtlas.lean) identifies the labels with every fiber over the ball. [Presented](../ZilberPink/SheetReturnsField.lean) requires the total space to be an open piece of the zero set of the equations over the field, contained in one complex prime locus and including all points generic over that field. These conditions give open tests that distinguish the sheets. They hold, for example, on a principal open set of a geometrically irreducible locus defined over the field if the cutting polynomial does not vanish identically there.
 
 For a chart lying entirely under the covering, [FineSheet.of_covering](../ZilberPink/SheetReturnsBranch.lean) supplies the fields of the cover used in the return argument. [CoarseBox.returns_of_covering](../ZilberPink/SheetReturnsCoarse.lean) gives an algebraic point on any specified sheet and a simultaneous lower bound on conjugate mass in every sheet. Its height bound applies to the base coordinates. [disk_returns_on_covering](../ZilberPink/SheetReturnsFine.lean) gives the strict saving at fine depth under `Adelic.RationalSpecialization`, with the field extension degree constrained as stated. The covering, arithmetic presentation, and inclusion of the full moving chart in the base of the covering are hypotheses. The result does not produce a Hodge sector or its arithmetic presentation.
 

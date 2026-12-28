@@ -68,6 +68,7 @@ The [scope review](../SCOPE.md) compares the Lean results with the [manuscript](
 - [Optimal points at bounded logarithmic Weil height on arbitrary complex bases](COMPACT-COUNTS.md#bounded-weil-height-on-complex-bases)
 - [Fields of definition, nonarithmetic atypical members and the estimate on the three-punctured sphere](TERNARY.md)
 - [Projector denominators on modular curves](DENOMINATORS.md)
+  - [A common cusp in any power](DENOMINATORS.md#a-common-cusp-in-any-modular-power) and [a torsion ratio at two poles in a triple](DENOMINATORS.md#two-poles-with-unrestricted-third-coordinate)
   - [Two divergent invariants](DENOMINATORS.md#two-divergent-invariants-on-a-modular-triple) and [a single boundary point](DENOMINATORS.md#one-boundary-point-of-a-curve-in-a-legendre-product)
   - [Moving orbit dimension at most two](DENOMINATORS.md#moving-orbit-dimension-at-most-two) and [height tests on projections](DENOMINATORS.md#variations-on-higher-dimensional-bases)
 - [Rational curves and open modular tests](RATIONAL-CURVES.md)

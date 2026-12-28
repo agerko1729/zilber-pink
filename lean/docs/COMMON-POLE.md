@@ -19,7 +19,7 @@ The base is a smooth irreducible quasi-projective coordinate model. At each poin
 
 `BKU.polynomial_modular` gives finitely many maximal atypical members and an atypical locus strictly smaller than the base at each admissible arithmetic level with a proper period map. It tests actual period images, including the case where the whole image of a special subvariety lies in the singular locus of the ambient image. The analytic formulation using reduced period closures holds after every regular pullback. There may be infinitely many smaller atypical members.
 
-`PairProjector.polynomial_modular` gives an instance of the [open estimate](../THEOREM.md#the-open-estimate). For a fixed list of systems of one weight and irreducible input $Y$, **one denominator bound works at every point** where the total orbit dimension drops by more than $\dim Y$. Some pair of list members, possibly equal, has a rational Lie subalgebra certifying a strict drop. The pair and certificate may vary with the point. Neither the bound nor the finite exceptional set is computed.
+`PairProjector.polynomial_modular` gives an instance of the [open estimate](../THEOREM.md#uniform-projector-bounds-for-pairs). For a fixed list of systems of one weight and irreducible input $Y$, **one denominator bound works at every point** where the total orbit dimension drops by more than $\dim Y$. Some pair of list members, possibly equal, has a rational Lie subalgebra certifying a strict drop. The pair and certificate may vary with the point. Neither the bound nor the finite exceptional set is computed.
 
 ## Why two matches suffice
 

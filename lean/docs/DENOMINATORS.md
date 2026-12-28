@@ -2,6 +2,8 @@
 
 The [isolated point estimate](ISOLATION.md) asks for a bound uniform in exceptional points. Here the arithmetic estimate grows with the cost of equations. Separate arguments give finiteness without a cutoff for certain systems with moving orbit dimension at most two and for [reciprocal projections](#reciprocal-projections-in-three-coordinates) of modular triples. See [prior work](RATIONAL-CURVES.md#prior-work) for results in the literature with wider scope.
 
+**Curve criteria** · [One boundary point](#one-boundary-point-of-a-curve-in-a-legendre-product) · [Two poles in a triple](#two-poles-with-unrestricted-third-coordinate) · [A common cusp in any power](#a-common-cusp-in-any-modular-power)
+
 ## A denominator bound on arithmetic subvarieties
 
 Let $S$ be a smooth coordinate model stable over $\overline{\mathbb Q}$. Suppose a weight-zero variation $U$ admits at each point a rational decomposition as in [**SplitFiber**](../ZilberPink/MatchSpinFiber.lean). The summands have dimension three, one Hodge line at each index $-1,0,1$, and a polarization with a nonzero rational isotropic vector. The splittings need not fit together over the base.
@@ -227,6 +229,19 @@ Here $e$ is a positive integer. For each conjugate $b'$ of $b$ require a quadrat
 
 The integer quadratic from the cusp estimate can vanish at $u$. If it does, its two roots are $u,\overline u$. Its absolute value at a nearby $p$ is then bounded below by a constant times $|p-u|$. Otherwise there is a lattice lower bound at $u$. This gives separation for the three displayed ratios and $z-b$. At $b=0$ the modular invariant vanishes to order at least three at the elliptic point. On the centered cubic, $z=D/(xy)$ and $x+y=-z$ give the required limits for $e=3$, $m=n=2$.
 
+### Two poles with unrestricted third coordinate
+
+Let $C$ be an irreducible complex algebraic curve in $Y(1)^3$. Suppose two different coordinates $x,y$ satisfy
+$$
+ |x|\longrightarrow\infty,\qquad y^n/x^m\longrightarrow\zeta
+$$
+along a sequence in $C$, for positive integers $m,n$ and a root of unity $\zeta$. The third coordinate may have a finite limit, diverge or have no specified limit.
+
+- If some point of $C$ represents three distinct non-CM isogeny classes, [`JUnityPole.finite_classes`](../ZilberPink/ModularCusp/Triples.lean) gives finitely many points representing at most one. Dropping the full-rank hypothesis would admit the diagonal, where every point qualifies.
+- `JUnityPole.finite_over` gives finitely many source-defect optima on each irreducible Legendre lift over $C$, without the full-rank hypothesis. The [proper-map conclusion](../ZilberPink/ModularCusp/Shifts.lean) applies to variations with the modular ranks described below.
+
+Pass to a subsequence on which the third coordinate has a limit in $\mathbb P^1$. The finite CM and finite non-CM cases use earlier criteria. If the third coordinate diverges, on the arithmetic curve pass to a further power ratio with an algebraic limit. A [limit of infinite order](../ZilberPink/ModularCusp/PowerRatios.lean) gives separation of a logarithm from a quadratic expression. For two torsion limits, [cusp expansions](../ZilberPink/ModularCusp/Germs.lean) and [comparison of two quadratic equations](../ZilberPink/ModularCusp/QuadraticJets.lean) give separation. The [height argument](../ZilberPink/ModularCusp/Triples.lean) uses one pair for the denominator and both pairs at the complex places. [Prior results](#prior-results-and-limits-of-the-proof) include the general triple theorem claimed in two preprints.
+
 ### Prior results and limits of the proof
 
 For irreducible curves over $\overline{\mathbb Q}$ in $Y(1)^3$ outside proper special subvarieties, see [Papas, Theorem 1.5](https://arxiv.org/pdf/2402.09487#page=3) for two poles with a CM limit, without any rate condition, and one pole with two CM limits. See [Daw, Orr and Papas, Theorem 1.3](https://arxiv.org/pdf/2510.09603#page=4) for one pole with isogenous finite limits.
@@ -234,3 +249,23 @@ For irreducible curves over $\overline{\mathbb Q}$ in $Y(1)^3$ outside proper sp
 The reduction handles nonarithmetic curves, constant slots, smaller generic ranks and CM exceptions separately. Preprints by [Papas](https://arxiv.org/abs/2611.39180) and [Jaswal](https://manvirjaswal.github.io/papers/zilber-pink-y13/) claim the classical unlikely-intersection theorem for all curves in $Y(1)^3$. Neither proof is imported here.
 
 These criteria leave open projections for which neither a qualifying boundary point nor the required height bound is known. They do not give the [isolated-point estimate](ISOLATION.md) for general integral variations.
+
+## A common cusp in any modular power
+
+Let $C\subset Y(1)^d$ be an irreducible complex algebraic curve. Write $j_i$ for its coordinate functions. Suppose that along a sequence in $C$ there is a parameter $x$ with $|x|\to\infty$ and there are **distinct rational constants** $c_i$ such that
+$$
+  x(j_i-x-c_i)\longrightarrow0\qquad\text{for every }i.
+$$
+No global parametrization is required. One may use any coordinate as $x$ after subtracting its offset. Lean uses a nontrivial filter, which allows passing to the projections and lifting to the Legendre cover.
+
+Count the isogeny classes of the non-CM elliptic curves represented by the coordinates of a point. CM coordinates contribute nothing. For example, two disjoint isogenous pairs among four coordinates give at most two classes.
+
+- [`JShiftPole.full` and `JShiftPole.finite_drops`](../ZilberPink/ModularCusp/Shifts.lean) prove that the count reaches $d$ and that **only finitely many points have count at most $d-2$**. There is no bound on the isogeny degrees in the hypotheses. The Lean inequality is written as count plus two at most $d$.
+- `JShiftPole.finite_over` proves finiteness of source-defect optima relative to any irreducible Legendre subvariety above $C$.
+- `JShiftPole.proper` and `JUnityPole.proper` give finiteness of maximal atypical members and a proper atypical locus in the [coordinate model](../SCOPE.md). The period map must be proper at the specified arithmetic level, which must contain the monodromy. Supply [holomorphic upper half-plane charts](../ZilberPink/UpperChartsDefs.lean) with transitions in $\mathrm{SL}_2(\mathbb Z)$. On the entire smooth base their modular tuple must lie in $C$ and its class count must equal the pointwise Hodge orbit dimension. The base may have arbitrary dimension. For the elliptic sums of these charts the rank identity is automatic. The `system` theorems give [finiteness of optima on all closed inputs](../ZilberPink/PullbackZilberPink.lean) for those sums.
+
+**Example.** Take $v^2(x^3+1)=1$ and $j_i=x+i(1+v)$ for $i=0,1,2,3$. As $|x|\to\infty$, $|xv|\to0$. [The example](../ZilberPink/ModularCusp/Example.lean) includes both choices of $v$. At $x=0,\ v=-1$ all four coordinates coincide. Classically the family comes from a curve of genus one, since setting $w=1/v$ gives $w^2=x^3+1$. Lean rules out a rational choice of $v$ as a function of $x$. The genus calculation is outside the Lean proof. This example also admits an approach by [plane equations for pairs](../ZilberPink/HeckeRatio/Matches.lean).
+
+**Why two terms matter.** Two lost classes have a witness on at most four slots. On three slots the preceding pole criterion applies. On four slots only two disjoint matches remain. The [period lifts](../ZilberPink/ModularCusp/Periods.lean) give two monic quadratics with coefficients of controlled algebraic height. If the approach to the cusp were too fast for the determinants, those quadratics, written in the same coordinate, would coincide. Write the four offsets as $0,a,e,e+b$. The [first-order comparison](../ZilberPink/ModularCusp/TranslatedJets.lean) then forces $2e+b=a$. Even when the two pair sums agree, the second-order slope is $e(e+b)\ne0$. Its product with the imaginary part of the period is unbounded. The remaining imaginary terms stay bounded. This gives a [uniform separation estimate](../ZilberPink/ModularCusp/PairBounds.lean) for the two correspondences. The [four-slot proof](../ZilberPink/ModularCusp/FourSlots.lean) bounds the height of a parameter with finite fibers and applies the library’s counting theorem.
+
+**Attribution.** [Daw and Orr, Theorem 1.3](https://arxiv.org/pdf/2208.06338#page=2) prove the classical unlikely-intersection theorem for Hodge-generic curves defined over $\overline{\mathbb Q}$ whose closure contains $(\infty,\ldots,\infty)$, without any offset condition. Their [Theorem 1.8](https://arxiv.org/pdf/2208.06338#page=4) treats heights with two modular relations. For the treatment of transcendental points and curves see [Pila, §7](https://arxiv.org/pdf/1508.05050#page=11). The contribution here is a Lean proof for the more restricted boundary data, including the passage to complex curves and the conclusions for associated variations. There is no claim of mathematical priority.

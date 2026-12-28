@@ -7,10 +7,10 @@
 **In this guide**
 
 - [The chosen arithmetic quotient](#the-chosen-arithmetic-quotient) and [what the period rank measures](#what-the-period-rank-measures)
-- [Compact bases](#compact-bases) and [remaining hypotheses](#remaining-hypotheses)
+- Lean proves [algebraicity of the singular preimage](#algebraicity-of-the-singular-preimage) on [arbitrary smooth bases](#period-closures-on-arbitrary-smooth-bases).
+- At [period dimension one](#period-dimension-one-on-arbitrary-smooth-bases), numerical finiteness on curves remains open. See also the [results for compact bases](#compact-bases) and the [remaining arithmetic hypotheses](#remaining-hypotheses).
 - [Extending a period map across a puncture](#extending-a-period-map-across-a-puncture) and [bounded classes at arbitrary crossings](#bounded-classes-at-arbitrary-crossings)
 - [Comparing singular image germs](#comparing-singular-image-germs)
-- [Period closures on arbitrary smooth bases](#period-closures-on-arbitrary-smooth-bases) and [algebraicity of the singular preimage](#algebraicity-of-the-singular-preimage)
 
 ## The chosen arithmetic quotient
 
@@ -509,7 +509,7 @@ The local finiteness target comes from [Cattani, Deligne and Kaplan, Theorem 2.5
 
 [HasExactCrossingCover](../ZilberPink/ExactCover.lean) requires a smooth compact model, an irreducible Zariski open in it and a regular surjection from the open onto the base. In local coordinates at every excluded point, the boundary is **exactly** a union of coordinate hyperplanes. The condition is independent of the variation. Under this hypothesis, [boundedComponents_of_exact](../ZilberPink/ExactBoundaryClasses.lean) yields closedness of transported loci in all weights. [ExactDomain](../ZilberPink/ExactDomain.lean) proves the full conclusion at every domain level when period rank equals the generic orbit dimension. The numerical collection is then empty. The combined locus equals the preimage of the singularities of the entire period image and is a proper finite union, including at levels with torsion.
 
-In lower rank, [ExactNumerical](../ZilberPink/ExactNumerical.lean) derives numerical finiteness from finiteness of optima without using any singularity test. [ExactPresentations](../ZilberPink/ExactPresentations.lean) keeps three inputs visible for the general combined locus. They are the jet and comparison hypotheses, the existence of crossing presentations for arbitrary smooth models and the algebraicity of the remaining singular preimages. The library has no general compactification and resolution theorem.
+[Numerical finiteness from finite optima](../ZilberPink/ExactNumerical.lean) does not use the singularity test. An [earlier sufficient criterion](../ZilberPink/ExactPresentations.lean) for the combined locus assumes `CurveAndHigherJetTests`, `CrossingPresentations` and `SingularPreimages`. The [later reduction](../ZilberPink/ZilberPinkReduction.lean) proves `SingularPreimages` and requires only `CurveAndHigherJetTests`. This arithmetic premise remains open. The library also has no general compactification and resolution theorem for arbitrary models.
 
 ### Determinant estimates across unequal face weights
 

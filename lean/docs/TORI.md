@@ -40,7 +40,7 @@ Assume the rational point test. For each fixed list and input, one denominator b
 
 The base is a smooth irreducible complex quasi-projective coordinate model. Stability means that the embedded base is invariant under field automorphisms fixing $\overline{\mathbb Q}$ pointwise. Descent gives finite homogeneous equations over $\overline{\mathbb Q}$ for each subvariety relative to this model. There is no assertion that its conjugates are special or that one number field works for the family.
 
-Descent removes an obstruction in the [arithmetic route to Zilber–Pink](../THEOREM.md#the-open-estimate). It permits infinitely many special points. The bound at algebraic points is **still open**. So is the [general estimate over complex parameters](FACTORS.md).
+Descent removes an obstruction in the [arithmetic route to Zilber–Pink](../THEOREM.md#uniform-projector-bounds-for-pairs). It permits infinitely many special points. The bound at algebraic points is **still open**. So is the [general estimate over complex parameters](FACTORS.md).
 
 ### From a fixed flag to an algebraic point
 

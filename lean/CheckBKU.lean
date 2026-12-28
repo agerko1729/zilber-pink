@@ -1,3 +1,4 @@
+import ZilberPink.ModularCusp.Example
 import ZilberPink.BKUMain
 import ZilberPink.SheafComparison.Base
 import ZilberPink.SheafComparison.Locus
@@ -98,3 +99,24 @@ open ZilberPink ZilberPink.Coordinates
 #check ZilberPink.Legendre.HeckeExcess.andre_oort
 #check ZilberPink.Legendre.ModularValuation.finite_triple_of_two_poles_cm
 #print axioms ZilberPink.Legendre.ModularValuation.finite_triple_of_two_poles_cm
+
+-- Cusp criteria on irreducible complex modular curves.
+#print ZilberPink.Legendre.ModularValuation.AsymptoticShifts
+#print ZilberPink.Legendre.ModularValuation.JShiftPole
+#print ZilberPink.Legendre.ModularValuation.JUnityPole
+#check ZilberPink.Legendre.CM.TripleCusp.shiftBound
+#print axioms ZilberPink.Legendre.CM.TripleCusp.shiftBound
+#check ZilberPink.Legendre.ModularValuation.JShiftPole.full
+#print axioms ZilberPink.Legendre.ModularValuation.JShiftPole.full
+#check ZilberPink.Legendre.ModularValuation.JShiftPole.finite_drops
+#print axioms ZilberPink.Legendre.ModularValuation.JShiftPole.finite_drops
+#check ZilberPink.Legendre.ModularValuation.JShiftPole.proper
+#print axioms ZilberPink.Legendre.ModularValuation.JShiftPole.proper
+#check ZilberPink.Legendre.ModularValuation.JUnityPole.finite_classes
+#print axioms ZilberPink.Legendre.ModularValuation.JUnityPole.finite_classes
+#check ZilberPink.Legendre.ModularValuation.JUnityPole.proper
+#print axioms ZilberPink.Legendre.ModularValuation.JUnityPole.proper
+#check ZilberPink.Legendre.ModularValuation.CubicShifts.finite_parameters
+#print axioms ZilberPink.Legendre.ModularValuation.CubicShifts.finite_parameters
+#check ZilberPink.Legendre.ModularValuation.CubicShifts.exceptional_zero
+#print axioms ZilberPink.Legendre.ModularValuation.CubicShifts.exceptional_zero

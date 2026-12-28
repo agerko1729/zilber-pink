@@ -56,9 +56,11 @@ There is no positivity condition on $q$. A special $Z$ also qualifies if **all**
 
 [Lean proves](ZilberPink/BKUImages.lean) that on a proper map the actual images are closed, the indicated dimensions exist and are unique, and the family agrees with the one computed from regular germs of the reduced period spaces. For any such family the [maximal members](ZilberPink/ClosedAtypicalComponents.lean) are exactly the maximal irreducible closed subvarieties of its union. The union [cannot equal the base](ZilberPink/ClosedAtypicalAnalytic.lean). The missing assertion is that the union is Zariski closed.
 
-## The open estimate
+<a name="the-open-estimate"></a>
 
-A second [equivalent criterion](ZilberPink/BKUMain.lean) is `PairProjector.ComplexEstimate`. Fix a principal open in complex affine $d$-space with $d>0$ and a list of at most $2(d+1)$ distinct irreducible moving systems satisfying the indicated hypotheses. At every point where the orbit dimension of the sum drops by more than $d$, some pair must admit a rational Lie subalgebra certifying a strict drop. One bound on the denominators of the corresponding projectors must work at all such points. Pair and subalgebra may vary. The same list member may be used twice.
+## Uniform projector bounds for pairs
+
+The conjecture is also [equivalent to `PairProjector.ComplexEstimate`](ZilberPink/BKUMain.lean). This uniform bound remains open. Fix a principal open in complex affine $d$-space with $d>0$ and a list of at most $2(d+1)$ distinct irreducible moving systems satisfying the indicated hypotheses. At every point where the orbit dimension of the sum drops by more than $d$, some pair must admit a rational Lie subalgebra certifying a strict drop. One bound on the denominators of the corresponding projectors must work at all such points. Pair and subalgebra may vary. The same list member may be used twice.
 
 The [factor guide](docs/FACTORS.md) gives the hypotheses and the reduction. See also the [restriction to shorter lists and isolated points](docs/ISOLATION.md), a [four-factor example](ZilberPink/RationalCurves/Example.lean) and a [rank-three bound in dimension one](ZilberPink/RationalCurves/Ternary.lean).
 
@@ -66,9 +68,9 @@ The [factor guide](docs/FACTORS.md) gives the hypotheses and the reduction. See 
 
 | Formulation | What Lean proves equivalent to it |
 | --- | --- |
-| [Proper period maps](ZilberPink/BKUStatement.lean) at neat finite-index integral levels in the real identity component | The open projector estimate |
-| [Reduced analytic period closures](ZilberPink/AnalyticZilberPink.lean) at arbitrary admissible arithmetic levels | The same estimate |
-| [Existence of dominant algebraic period models and finiteness](ZilberPink/ZilberPinkStatement.lean) | The same estimate and existence of the models at the stated levels |
+| [`BKU.Conjecture`](ZilberPink/BKUStatement.lean) concerns proper period maps at neat finite-index integral levels in the real identity component | The open projector estimate |
+| [`AnalyticZilberPink`](ZilberPink/AnalyticZilberPink.lean) uses reduced analytic period closures at arbitrary admissible arithmetic levels | The same estimate |
+| [`IntegralHodgeLocusConjecture`](ZilberPink/ZilberPinkStatement.lean) requires dominant algebraic period models and finiteness | The same estimate and existence of the models at the stated levels |
 
 The first equivalence uses [closed embeddings at connected neat levels](ZilberPink/BKUEmbedded.lean) to prove the reverse implication. No general construction of a compactification is needed for the equivalence. At a **fixed** level a [supplied dominant algebraic period model](ZilberPink/ZilberPinkLevel.lean) gives exactly the same atypical family as the analytic one. Singularities need not be preserved on changing levels.
 
@@ -92,6 +94,7 @@ Another [equivalence](docs/LEVELS.md) asks for finiteness in generic adjoint Hod
 ## Unconditional instances
 
 - [Finiteness from transvections](docs/MONODROMY.md#finiteness-from-transvections) in monodromy Lie dimension at most seven. Two commuting transvections with independent increments suffice on any smooth model. One suffices with unipotent generation.
+- An [irreducible complex curve in $Y(1)^d$ with a common cusp](docs/DENOMINATORS.md#a-common-cusp-in-any-modular-power) has only finitely many points with at most $d-2$ non-CM isogeny classes if $j_i=x+c_i+o(1/|x|)$ at the cusp with distinct rational $c_i$. For [three slots](docs/DENOMINATORS.md#two-poles-with-unrestricted-third-coordinate), one torsion power ratio at two poles suffices for finite optima regardless of the third coordinate. Both results give [the proper-map conclusion](ZilberPink/ModularCusp/Shifts.lean) with the pointwise modular rank identity.
 - For a [complex modular triple with two poles and a CM limit](docs/DENOMINATORS.md#two-poles-and-a-cm-limit), one such boundary point suffices. There is no rate or power-ratio requirement. On Legendre lifts and for compatible variations, there are only finitely many subvarieties optimal for the source defect in each closed input. For the classical $Y(1)^3$ case see [Papas, Theorem 1.5](https://arxiv.org/pdf/2402.09487#page=3).
 - [Rational three-dimensional ideals on punctured lines](docs/TERNARY.md#finiteness-from-meridian-powers) when the finite meridians are projectively unipotent except for one unrestricted return or two whose squares pass the same test. Infinity is unrestricted. The conclusion holds at every domain level containing monodromy with a proper period map. The proof also bounds both frozen projector denominators at a loss of at least two orbit dimensions.
 - [Finiteness on punctured lines](docs/MONODROMY.md#three-places-per-simple-ideal) with unipotent meridian returns on the moving adjoint and at most three nonidentity returns per simple ideal of dimension at most seven. All ideals must satisfy the bound. The three places can vary by ideal.

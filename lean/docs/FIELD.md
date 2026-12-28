@@ -135,7 +135,7 @@ One of two alternatives must hold.
 
 At points with $a(E_x)-a(x)>c_x$, the first alternative is impossible. If they also meet the loss threshold on $Y$, the second alternative must cover **all** of them. Pointwise existence of a denominator is automatic. Uniformity prevents these points from being Zariski dense in $Y$. The [argument on powers](../ZilberPink/OwnEnvelopeComparison.lean) works with $f=0$, any fixed nonnegative constant, or the integer square root, among [other choices](../ZilberPink/PointExcessThreshold.lean). [A stronger sufficient hypothesis](../ZilberPink/BKUFieldRoute.lean) demands the first alternative at every nonalgebraic point satisfying the loss threshold on $B$, regardless of $Y$.
 
-**Neither uniform estimate has a general Lean proof.** Passage from rational bases to the conjecture in this route also requires [integral conjugate traces or suitable realizations](../THEOREM.md). The [direct equivalence over complex bases](../THEOREM.md#the-open-estimate) has one open estimate and requires neither comparison hypothesis.
+**Neither uniform estimate has a general Lean proof.** Passage from rational bases to the conjecture in this route also requires [integral conjugate traces or suitable realizations](../THEOREM.md). The [direct equivalence over complex bases](../THEOREM.md#uniform-projector-bounds-for-pairs) has one open estimate and requires neither comparison hypothesis.
 
 ## Relation to earlier work
 
