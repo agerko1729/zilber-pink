@@ -1,6 +1,6 @@
 # What would finish the Lean proof?
 
-**The general conjecture is unproved here.** Its type is [`ZilberPink.Coordinates.BKU.Conjecture`](ZilberPink/BKUStatement.lean). The project proves the equivalences and cases below using Lean's standard axioms. It has no term of this type free of additional mathematical hypotheses.
+**The general conjecture is unproved here.** Its equivalent [classical](ZilberPink/PureVariations/Conjecture.lean) and [coordinate](ZilberPink/BKUStatement.lean) types are `PureVariations.Conjecture` and `BKU.Conjecture` in the namespace `ZilberPink.Coordinates`. The project proves the equivalences and cases below using Lean's standard axioms. It has no term of either type free of additional mathematical hypotheses.
 
 ## The route through the counting theorem
 
@@ -42,7 +42,7 @@ The [residual criterion](docs/ISOLATION.md#residual-estimates) discards certain 
 
 ## The statement
 
-The source is [Baldi, Klingler and Ullmo, Definition 2.2 and Conjecture 2.5](https://arxiv.org/pdf/2107.08838#page=4), with their [proper period map convention](https://arxiv.org/pdf/2107.08838#page=3). The formal statement uses a single pure weight, a [sheaf of integral lattices](docs/SHEAVES.md), a polarization and a holomorphic horizontal filtration on a smooth irreducible complex quasi-projective [coordinate model](ZilberPink/SPModelObj.lean).
+The source is [Baldi, Klingler and Ullmo, Definition 2.2 and Conjecture 2.5](https://arxiv.org/pdf/2107.08838#page=4), with their [proper period map convention](https://arxiv.org/pdf/2107.08838#page=3). The coordinate statement uses a single pure weight, a [sheaf of integral lattices](docs/SHEAVES.md), a polarization and a holomorphic horizontal filtration on a smooth irreducible complex quasi-projective [coordinate model](ZilberPink/SPModelObj.lean).
 
 Let $S$ be the base, $Z$ a [special subvariety](ZilberPink/ImageConclusion.lean) and $\Phi$ the period map at the chosen level. Write $a,b$ for the dimensions of the generic Hodge domains on $S,Z$ and $p,q$ for the dimensions of $\Phi(S),\Phi(Z)$. The numerical test is
 
@@ -65,6 +65,8 @@ The conjecture is also [equivalent to `PairProjector.ComplexEstimate`](ZilberPin
 The [factor guide](docs/FACTORS.md) gives the hypotheses and the reduction. See also the [restriction to shorter lists and isolated points](docs/ISOLATION.md), a [four-factor example](ZilberPink/RationalCurves/Example.lean) and a [rank-three bound in dimension one](ZilberPink/RationalCurves/Ternary.lean).
 
 ## Three choices of scope
+
+[Classical variation inputs](docs/CLASSICAL.md) give the same problem as the first row. The reference level can be recorded by its action on a single stalk. At that level the marked problem counts exactly the same family for every embedding, flat marking and polarization. [Hodge tensor loci](docs/HODGE-CLASSES.md) give a second way to test specialness. No hypothesis about geometric origin or an algebraic filtered connection is imposed.
 
 | Formulation | What Lean proves equivalent to it |
 | --- | --- |

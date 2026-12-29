@@ -17,9 +17,11 @@ A special $Z$ qualifies if either
 
 The conjecture says that only finitely many qualifying members are **maximal** under inclusion. Lean identifies these with the maximal irreducible closed subvarieties of their union. It proves that the union cannot be the whole base. Zariski closedness of the union remains open.
 
-### Comparison still needed
+<a name="comparison-still-needed"></a>
 
-The [sheaf constructions](docs/SHEAVES.md) encode the integral lattice, local flat markings and reduced analytic function germs. They include comparisons with algebraic local rings on the coordinate models. [Integral sheaf isomorphisms](docs/SHEAVES.md#independence-from-the-lattice-presentation) respecting the Hodge filtration preserve both atypicality tests at corresponding levels. [Regular isomorphisms of the base](docs/SHEAVES.md#changing-the-coordinate-base) preserve the maximal members by direct image. An equivalence with the usual category of polarizable pure integral variations on arbitrary bases has yet to be formalized.
+### Classical variations and limits of the comparison
+
+The [sheaf constructions](docs/SHEAVES.md) encode the integral lattice, local flat markings and reduced analytic function germs. They include comparisons with algebraic local rings on the coordinate models. [Integral sheaf isomorphisms](docs/SHEAVES.md#independence-from-the-lattice-presentation) respecting the Hodge filtration preserve both atypicality tests at corresponding levels. [Regular isomorphisms of the base](docs/SHEAVES.md#changing-the-coordinate-base) preserve the maximal members by direct image. [The classical formulation](docs/CLASSICAL.md) removes the choice of embedding, frames, Hodge numbers and polarization. It is equivalent to the coordinate statement `BKU.Conjecture`. In [the tensor description](docs/HODGE-CLASSES.md) the full point group is the common stabilizer of rational Hodge tensors in all mixed tensor powers of the fiber. The comparisons concern individual variations and complex points of the groups. They do not identify categories of variations on arbitrary schemes or construct algebraic filtered connections.
 
 For a proper period map the images are closed. In the [broader analytic formulation](docs/QUOTIENT.md), regularity is tested in the **classical closure** of the whole period image, at points actually attained on $Z$. Singularity can depend on the level. Some allowed levels extend outside the rational points of the generic group.
 

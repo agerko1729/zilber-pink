@@ -1,3 +1,6 @@
+import ZilberPink.PureVariations.Conjecture
+import ZilberPink.HodgeClasses.Degrees
+import ZilberPink.HodgeClasses.TensorAutomorphisms
 import ZilberPink.ModularCusp.Example
 import ZilberPink.FamilyComparison.Filling
 import ZilberPink.MovingPeriods.AnchorDegree
@@ -75,7 +78,6 @@ import ZilberPink.AVSWeightZero
 import ZilberPink.AYExtension
 import ZilberPink.AdjointTraceTotal
 import ZilberPink.AffineObstruction
-import ZilberPink.AlgebraicLocalRatios
 import ZilberPink.AndreDilation
 import ZilberPink.AndrePeriodPullback
 import ZilberPink.ArbitraryCoordinates
@@ -215,7 +217,6 @@ import ZilberPink.LegendreReciprocalCombined
 import ZilberPink.LieDescentExistence
 import ZilberPink.LineApproxProbes
 import ZilberPink.LowRealResidue
-import ZilberPink.MLFiniteIndex
 import ZilberPink.MOExtension
 import ZilberPink.MRInclusion
 import ZilberPink.MarkedDomainComparison
@@ -343,13 +344,9 @@ import ZilberPink.Monodromy.RankFour
 import ZilberPink.Monodromy.ThreePlaces
 import ZilberPink.Geometric.Diagonal
 import ZilberPink.Geometric.Correspondences
-import ZilberPink.HodgeTensors.Domains
-import ZilberPink.HodgeTensors.Subdomains
 import ZilberPink.TernaryComparison.HodgeSections
 import ZilberPink.Isolation.Residual
 import ZilberPink.ModelConjugation.RetainedLoss
-import ZilberPink.SheafComparison.Base
-import ZilberPink.SheafComparison.Locus
 
 /-!
 # Partial formalization of the integral Zilber–Pink conjecture

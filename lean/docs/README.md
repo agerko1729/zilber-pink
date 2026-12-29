@@ -4,6 +4,8 @@
 
 The [scope review](../SCOPE.md) compares the Lean results with the [manuscript](../../main.tex). The guides below link to the Lean statements and their hypotheses.
 
+[Classical varieties and unmarked variations](CLASSICAL.md) · [Hodge classes, Mumford–Tate groups and counting by the polarization](HODGE-CLASSES.md)
+
 ## Bounds for arbitrary variations
 
 - [Removing stationary summands](MOVING-POINTS.md) and [sections with one fixed fiber](MOVING-PERIODS.md)

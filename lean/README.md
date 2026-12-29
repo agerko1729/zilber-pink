@@ -4,12 +4,14 @@
 
 ## Statement and hypotheses
 
+[The classical formulation](docs/CLASSICAL.md) starts with an unmarked filtered lattice. Lean proves it equivalent to the coordinate statement below. [The rational tensor description](docs/HODGE-CLASSES.md) identifies the point Mumford–Tate group and special subvarieties.
+
 - [`BKUStatement.lean`](ZilberPink/BKUStatement.lean) defines the proper-map conjecture of Baldi, Klingler and Ullmo in complex projective coordinates. It quantifies over integral lattice systems of pure weight and permits period dimension zero. The singularity clause requires the entire image of the special subvariety to lie in the singular locus of the whole period image.
 - [Independence from the presentation](docs/SHEAVES.md#independence-from-the-lattice-presentation) includes the singularity test. An isomorphism of filtered lattice sheaves conjugates the level by its matrix at the reference point.
 - [`HodgeTensors/Members.lean`](ZilberPink/HodgeTensors/Members.lean) proves equivalence with [one open estimate](THEOREM.md#one-open-estimate-on-selected-conjugates) on isolated points of moving bases. Only selected conjugates need short lines in the fourth tensor power.
 - [`BKUMain.lean`](ZilberPink/BKUMain.lean) proves `BKU.Conjecture ↔ PairProjector.ComplexEstimate`. The [missing estimate](docs/FACTORS.md) asks for one integer bound, uniform in the point, for each fixed list of irreducible moving systems.
 - [`Isolation/PairEstimates.lean`](ZilberPink/Isolation/PairEstimates.lean) proves `BKU.Conjecture ↔ IsolatedPairArithmetic`. The [two arithmetic hypotheses](docs/ISOLATION.md#two-arithmetic-estimates) concern conjugation and growth with field degree. The [residual criterion](docs/ISOLATION.md#residual-estimates) proves parts of these assertions. Both remain open in general.
-- In the [rational three-dimensional ideal case](docs/TERNARY.md#bases-of-any-period-dimension), only the estimate on arithmetic bases remains. [Scope](SCOPE.md) distinguishes the Lean results from the conditional manuscript and records the comparisons still needed with standard definitions.
+- In the [rational three-dimensional ideal case](docs/TERNARY.md#bases-of-any-period-dimension), only the estimate on arithmetic bases remains. [Scope](SCOPE.md) distinguishes the Lean results from the conditional manuscript and records the limits of the classical formulation.
 
 ## Run the checks
 

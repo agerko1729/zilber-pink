@@ -1,7 +1,7 @@
 import ZilberPink.ModularCusp.Example
-import ZilberPink.BKUMain
-import ZilberPink.SheafComparison.Base
-import ZilberPink.SheafComparison.Locus
+import ZilberPink.PureVariations.Conjecture
+import ZilberPink.HodgeClasses.Degrees
+import ZilberPink.HodgeClasses.TensorAutomorphisms
 import ZilberPink.Geometric.Diagonal
 import ZilberPink.Geometric.Correspondences
 import ZilberPink.HodgeTensors.Domains
@@ -23,6 +23,54 @@ hypotheses displayed below. Audit.lean checks the entire library.
 -/
 
 open ZilberPink ZilberPink.Coordinates
+
+/-! ## Classical variations and Hodge tensors -/
+
+#print PureVariations.ClassicalBase
+#print PureVariations.IsVariation
+#print PureVariations.Polarizes
+#print PureVariations.Griffiths
+#print PureVariations.ProperFamily
+#print PureVariations.HasFamily
+#print PureVariations.Conjecture
+#check PureVariations.isVariation_iff_integral
+#print axioms PureVariations.isVariation_iff_integral
+#check PureVariations.IsVariation.exists_localBases
+#print axioms PureVariations.IsVariation.exists_localBases
+#check PureVariations.exists_framed
+#print axioms PureVariations.exists_framed
+#check PureVariations.Framed.change_choices
+#print axioms PureVariations.Framed.change_choices
+#check PureVariations.HasFamily.unique
+#print axioms PureVariations.HasFamily.unique
+#check PureVariations.mem_family
+#print axioms PureVariations.mem_family
+#check PureVariations.conjecture_iff_bku
+#print axioms PureVariations.conjecture_iff_bku
+#check PureVariations.conjecture_iff_proper_levels
+#print axioms PureVariations.conjecture_iff_proper_levels
+#check PureVariations.conjecture_iff_fourth_orbits
+#print axioms PureVariations.conjecture_iff_fourth_orbits
+#check HodgeClasses.Mixed.isHodge_iff_tensorFiltration
+#print axioms HodgeClasses.Mixed.isHodge_iff_tensorFiltration
+#check HodgeClasses.pointGroup_eq_stabilizer
+#print axioms HodgeClasses.pointGroup_eq_stabilizer
+#check HodgeClasses.evaluation_standard
+#print axioms HodgeClasses.evaluation_standard
+#check HodgeClasses.evaluation_mul
+#print axioms HodgeClasses.evaluation_mul
+#check HodgeClasses.mem_pointGroup_iff_fixed
+#print axioms HodgeClasses.mem_pointGroup_iff_fixed
+#check HodgeClasses.generic_iff_hodgeLoci
+#print axioms HodgeClasses.generic_iff_hodgeLoci
+#check HodgeClasses.special_iff_hodgeComponent
+#print axioms HodgeClasses.special_iff_hodgeComponent
+#check HodgeClasses.special_iff_primalComponent
+#print axioms HodgeClasses.special_iff_primalComponent
+#check HodgeClasses.degree_by_pairing
+#print axioms HodgeClasses.degree_by_pairing
+#check HodgeClasses.iUnion_byPairing
+#print axioms HodgeClasses.iUnion_byPairing
 
 /-! ## Proper period maps -/
 

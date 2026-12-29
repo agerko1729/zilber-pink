@@ -2,7 +2,7 @@
 
 **The general conjecture is unproved here.** The [manuscript](integral-zilber-pink.pdf) is conditional and unrefereed. Lean proves a counting theorem, reductions and special cases.
 
-[Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0) asks whether there are only finitely many maximal atypical special subvarieties. The [Lean statement](lean/ZilberPink/BKUStatement.lean) uses a proper period map at a neat finite-index integral level in the real identity component. It allows period dimension zero and includes the singularity clause.
+[Baldi, Klingler and Ullmo, Conjecture 2.5](https://doi.org/10.1007/s00222-023-01226-0) asks whether there are only finitely many maximal atypical special subvarieties. The [Lean statement](lean/ZilberPink/PureVariations/Conjecture.lean) uses a proper period map at a neat finite-index integral level in the real identity component. It includes period dimension zero and the singularity clause.
 
 ## Lean formalization
 
@@ -10,18 +10,20 @@
 
 ### Checked results
 
-The first two results concern maximal atypical members at domain levels containing monodromy. Both include the singularity clause.
+[For a classical variation](lean/docs/CLASSICAL.md), fix the action of the level on one fiber. The atypical family is then independent of the embedding, lattice frames and polarization. [Rational Hodge tensors](lean/docs/HODGE-CLASSES.md) recover the Mumford–Tate group and characterize special subvarieties.
 
-- [Counting by tensor length](lean/docs/GLOBAL-COUNTS.md#counting-with-tensors-of-unrestricted-order). Members with a separating fourth-order line of length at most $H$ have total degree $O(H^\varepsilon)$ for every $\varepsilon>0$. In positive rank, properness ensures that each member has a separating line in $V^{\otimes 4}$. It separates the member from larger competitors in the base or in the singular preimage. The length can vary.
+The first two results concern maximal atypical members at domain levels containing monodromy.
+
+- [Counting by tensor length](lean/docs/GLOBAL-COUNTS.md#counting-with-tensors-of-unrestricted-order). Members with a separating fourth-order line of length at most $H$ have total degree $O(H^\varepsilon)$ for every $\varepsilon>0$. In positive rank, properness ensures that each member has a separating line in $V^{\otimes 4}$.
 - [Prescribed images](lean/docs/GEOMETRIC.md#finiteness-with-prescribed-images). For two regular pullbacks of the same pure weight whose sum has a proper period map, only finitely many members have a given pair of image closures.
 - [Galois actions at algebraic points](lean/docs/TERNARY.md#comparison-with-the-point-group). On a line with algebraic punctures, suppose each complex simple monodromy ideal is three-dimensional and defined over $\mathbb Q$. With compatible block forms, the principal 2-adic sections over the comparison fields fix all integral Hodge tensors of the moving adjoint at a point or pair.
 - [Finiteness of optima in rank four](lean/docs/MONODROMY.md#rank-four) holds if a finite-index subgroup of monodromy preserves a split rational orthogonal form or a nonzero proper rational subspace. See also [modular curves and further cases](lean/THEOREM.md#unconditional-instances).
 
 ### What remains open
 
-[Lean proves equivalence](lean/ZilberPink/HodgeTensors/Members.lean) of the coordinate conjecture with [one arithmetic estimate](lean/THEOREM.md#one-open-estimate-on-selected-conjugates). On certain moving bases, each isolated defect drop needs fourth-order witnesses on a nonempty finite selection of distinct conjugates. Their lengths must be bounded by a polynomial in the size of the selection, uniform on the base. For an infinite orbit, the selection must include the original point.
+[Lean proves equivalence](lean/ZilberPink/PureVariations/Conjecture.lean) of the classical conjecture with [one arithmetic estimate](lean/THEOREM.md#one-open-estimate-on-selected-conjugates). On certain moving bases, each isolated defect drop needs fourth-order witnesses at selected distinct conjugates. Their lengths must grow at most polynomially in the number selected, uniformly for a fixed base and variation.
 
-Neither this estimate nor the [comparison of the coordinate model with standard variations of Hodge structure](lean/SCOPE.md#comparison-still-needed) is proved.
+The estimate is unproved. The [comparison](lean/SCOPE.md#classical-variations-and-limits-of-the-comparison) covers individual variations of one pure weight on smooth irreducible classical complex quasi-projective varieties.
 
 ## Dependencies of the manuscript
 
