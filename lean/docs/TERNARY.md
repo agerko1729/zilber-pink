@@ -69,6 +69,27 @@ The field degree bounds the index of a subgroup of the absolute Galois group. Th
 
 For example, in ordinary linear algebra the projector onto $\mathbb Q(1,2n)$ for the usual dot product has entries in $\mathbb Z_2$ and least clearing integer $1+4n^2$. A trivial action fixes every one of these projectors. This illustrates why dyadic integrality and invariance alone cannot bound an integer denominator. It gives no counterexample for a fixed variation.
 
+### Comparison with the point group
+
+Assume the same ideal condition on the moving adjoint over the arithmetic punctured line. [Theorem `principal_marks`](../ZilberPink/TernaryComparison/HodgeSections.lean) chooses one extension and a comparison field $L_b$ for each algebraic mark $b$. For one constant $A$,
+
+$$
+[L_b:\mathbb Q]\le A[\mathbb Q(b):\mathbb Q],\qquad
+[L_bL_c:\mathbb Q]\le A[\mathbb Q(b,c):\mathbb Q].
+$$
+
+Here $L_bL_c$ is the compositum. Over the ground and chart fields the two level-four kernels each have index at most $4^{r^2}$ for moving rank $r$. This gives the joint bound even when the two chart fields overlap. The following statements use these same fields for every path and embedding. On a pair, use the same Galois element fixing the compositum and the same embedding $\mathbb Q_2\hookrightarrow\mathbb C$ on both fibers. The two paths are arbitrary.
+
+**Without a hypothesis on the forms**, these sections normalize every rational Lie subalgebra of the generic Lie algebra containing the marked circle grading. For a pair, the generic Lie algebra here is that of $W_b\oplus W$ with the first fiber held constant. The grading is taken at $c$. The [proof](../ZilberPink/TernaryComparison/Intermediate.lean) pulls the subalgebra back through the adjoint representation. Its projector commutes with the inner derivations from that subspace. Between ternary summands, each rational Hodge map is zero, is a similitude, or singles out a rational middle line killed by every source derivation intertwining the map with a target derivation. In the last case the source vectors in question project onto that line. The section fixes those rational Hodge vectors.
+
+Fix a path from the mark to the reference fiber. In positive moving rank, if short tensor tests give a filtered rank bound at the mark, [fourth_invariant](../ZilberPink/HodgeTensors/Members.lean) gives one fourth-order line with this rank bound that is stable under all the sections transported along that path. In rank zero the line is a padded scalar. It uses a projector **inside** the generic Lie algebra. Length for the original polarization is at most $CH^e$ for input cutoff $H\ge1$ under the integral polarization. The exponent depends only on rank. The constant can depend on the variation, including the frozen fiber, and the reference mark. This line may differ from the [quadratic construction](GLOBAL-COUNTS.md#counting-with-tensors-of-unrestricted-order).
+
+**With compatible forms**, the sections belong to the point Mumford–Tate group itself. On a pair they belong to the joint group. They fix every integral type-$(0,0)$ tensor in every ordinary or padded tensor power. Compatibility asks for a decomposition into supported ternary blocks. Whenever the same nonzero complex scalar makes two block gradings rational, the block forms must be similar over $\mathbb Q$. For a pair, this includes comparisons across marks. Neat monodromy of $V$, or generation by unipotents for $W$, suffices on this punctured line.
+
+Here is why this additional test works. A rational element of the Lie normalizer in the trace complement of the point Lie algebra commutes with the grading. Use the auxiliary group of isometries normalizing the point Lie algebra and commuting with the block projections and the maps obtained by inserting rational Hodge similitudes between blocks. For such a Lie element in the auxiliary Lie algebra, the restriction to each block is a scalar multiple of the grading. The scalars have rational squares, since the grading squared has trace eight. [Rational conjugacy](../ZilberPink/TernaryComparison/RationalRotations.lean) gives Hodge similitudes on the required pairs of blocks. Commutation with these maps forces proportional nonzero scalars over $\mathbb Q$ to be equal. Their sum vanishes by trace orthogonality. Separating the square classes by field automorphisms shows all scalars vanish. This gives [Lie containment](../ZilberPink/TernaryComparison/LieContainment.lean). A positive power of the section then belongs to the point group. Congruence to the identity modulo four allows one to remove the power by testing rational tensor lines.
+
+**Still open** are the converse from Galois stability to Hodge type, comparison of all Hodge tensors across conjugate marks, and the growth bound for the shortest separating witness. These results concern the constructed dyadic sections of the moving adjoint. They supply neither a general étale realization of $V$ nor the hypotheses of the manuscript.
+
 ## The remaining estimates
 
 **All three universal tests below are open in Lean.** Each is equivalent to the indicated finiteness assertion. The tests have different domains. A [full ternary system](../ZilberPink/SpinProductFull.lean) satisfies the ideal condition and its monodromy and generic Hodge group have equal Lie spaces.

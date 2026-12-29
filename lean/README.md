@@ -6,7 +6,7 @@
 
 - [`BKUStatement.lean`](ZilberPink/BKUStatement.lean) defines the proper-map conjecture of Baldi, Klingler and Ullmo in complex projective coordinates. It quantifies over integral lattice systems of pure weight and permits period dimension zero. The singularity clause requires the entire image of the special subvariety to lie in the singular locus of the whole period image.
 - [Independence from the presentation](docs/SHEAVES.md#independence-from-the-lattice-presentation) includes the singularity test. An isomorphism of filtered lattice sheaves conjugates the level by its matrix at the reference point.
-- [`ConjugateLines.lean`](ZilberPink/GlobalCounts/ConjugateLines.lean) proves equivalence with [one open estimate](THEOREM.md#one-open-estimate-on-selected-conjugates) on isolated points of moving bases. Only selected conjugates need short tensor lines.
+- [`HodgeTensors/Members.lean`](ZilberPink/HodgeTensors/Members.lean) proves equivalence with [one open estimate](THEOREM.md#one-open-estimate-on-selected-conjugates) on isolated points of moving bases. Only selected conjugates need short lines in the fourth tensor power.
 - [`BKUMain.lean`](ZilberPink/BKUMain.lean) proves `BKU.Conjecture ↔ PairProjector.ComplexEstimate`. The [missing estimate](docs/FACTORS.md) asks for one integer bound, uniform in the point, for each fixed list of irreducible moving systems.
 - [`Isolation/PairEstimates.lean`](ZilberPink/Isolation/PairEstimates.lean) proves `BKU.Conjecture ↔ IsolatedPairArithmetic`. The [two arithmetic hypotheses](docs/ISOLATION.md#two-arithmetic-estimates) concern conjugation and growth with field degree. The [residual criterion](docs/ISOLATION.md#residual-estimates) proves parts of these assertions. Both remain open in general.
 - In the [rational three-dimensional ideal case](docs/TERNARY.md#bases-of-any-period-dimension), only the estimate on arithmetic bases remains. [Scope](SCOPE.md) distinguishes the Lean results from the conditional manuscript and records the comparisons still needed with standard definitions.
@@ -29,7 +29,7 @@ printf '%s\n' 'import ZilberPink.BKUStatement' \
   '#print ZilberPink.Coordinates.BKU.atypical' | lake env lean --stdin
 ```
 
-To build just the main equivalence and its dependencies, run `lake build ZilberPink.BKUMain` from `lean/`. For the short tensor criterion alone, use `lake build ZilberPink.GlobalCounts.ConjugateLines`. To print the definitions, proved implications and selected special cases, run the following command there. It builds the imports of the inspection script first.
+To build just the main equivalence and its dependencies, run `lake build ZilberPink.BKUMain` from `lean/`. For the short tensor criterion alone, use `lake build ZilberPink.HodgeTensors.Members`. To print the definitions, proved implications and selected special cases, run the following command there. It builds the imports of the inspection script first.
 
 ```sh
 lake lean CheckBKU.lean -- -DwarningAsError=true

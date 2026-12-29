@@ -10,16 +10,18 @@
 
 ### Checked results
 
-- [Counting with a tensor line](lean/docs/GLOBAL-COUNTS.md#counting-with-a-single-tensor-line) covers both clauses of atypicality. For a proper period map every maximal member has a separating integral tensor line as a witness, with the two tensor indices bounded uniformly. Members with a witness of length at most $H$ have total degree $O(H^\varepsilon)$ for every $\varepsilon>0$. This still allows infinitely many members as $H$ grows. See the [comparison with Urbanik](lean/docs/GLOBAL-COUNTS.md#relation-to-previous-work).
-- [Finiteness with no length bound](lean/docs/GEOMETRIC.md#centralizers-and-relative-orbit-dimensions) holds under additional conditions on monodromy or relative orbit dimensions.
-- In [rank four](lean/docs/MONODROMY.md#rank-four), optima are finite in each closed subset if a finite-index subgroup of monodromy preserves a split rational orthogonal form or a nonzero proper rational subspace. For a proper period map at an arithmetic level containing monodromy there are finitely many maximal atypical members. Their union is closed and proper in the base.
-- [Further cases](lean/THEOREM.md#unconditional-instances) include [curves in modular powers with prescribed expansions at one cusp](lean/docs/DENOMINATORS.md#a-common-cusp-in-any-modular-power) and [certain curves in $Y(1)^3$ with two poles](lean/docs/DENOMINATORS.md#two-poles-with-unrestricted-third-coordinate). For two poles and a CM limit on Hodge-generic curves over $\overline{\mathbb Q}$, see [Papas, Theorem 1.5](https://arxiv.org/pdf/2402.09487#page=3).
+The first two results concern maximal atypical members at domain levels containing monodromy. Both include the singularity clause.
+
+- [Counting by tensor length](lean/docs/GLOBAL-COUNTS.md#counting-with-tensors-of-unrestricted-order). Members with a separating fourth-order line of length at most $H$ have total degree $O(H^\varepsilon)$ for every $\varepsilon>0$. In positive rank, properness ensures that each member has a separating line in $V^{\otimes 4}$. It separates the member from larger competitors in the base or in the singular preimage. The length can vary.
+- [Prescribed images](lean/docs/GEOMETRIC.md#finiteness-with-prescribed-images). For two regular pullbacks of the same pure weight whose sum has a proper period map, only finitely many members have a given pair of image closures.
+- [Galois actions at algebraic points](lean/docs/TERNARY.md#comparison-with-the-point-group). On a line with algebraic punctures, suppose each complex simple monodromy ideal is three-dimensional and defined over $\mathbb Q$. With compatible block forms, the principal 2-adic sections over the comparison fields fix all integral Hodge tensors of the moving adjoint at a point or pair.
+- [Finiteness of optima in rank four](lean/docs/MONODROMY.md#rank-four) holds if a finite-index subgroup of monodromy preserves a split rational orthogonal form or a nonzero proper rational subspace. See also [modular curves and further cases](lean/THEOREM.md#unconditional-instances).
 
 ### What remains open
 
-[One arithmetic estimate](lean/THEOREM.md#one-open-estimate-on-selected-conjugates) would remove the cutoff. On certain smooth bases where all strict defect drops are points, each such point must admit a nonempty finite set of distinct conjugates with tensor lines witnessing a drop. Include the point itself when its orbit is infinite. The length bound must be polynomial in the size of the set and uniform on the base. [Lean proves equivalence](lean/ZilberPink/GlobalCounts/ConjugateLines.lean) with the conjecture in the coordinate model. The estimate remains open.
+[Lean proves equivalence](lean/ZilberPink/HodgeTensors/Members.lean) of the coordinate conjecture with [one arithmetic estimate](lean/THEOREM.md#one-open-estimate-on-selected-conjugates). On certain moving bases, each isolated defect drop needs fourth-order witnesses on a nonempty finite selection of distinct conjugates. Their lengths must be bounded by a polynomial in the size of the selection, uniform on the base. For an infinite orbit, the selection must include the original point.
 
-[Changes of lattice presentation or coordinates](lean/docs/SHEAVES.md#independence-from-the-lattice-presentation) preserve the maximal atypical family at corresponding levels. A [comparison with standard variations of Hodge structure](lean/SCOPE.md#comparison-still-needed) also remains open.
+Neither this estimate nor the [comparison of the coordinate model with standard variations of Hodge structure](lean/SCOPE.md#comparison-still-needed) is proved.
 
 ## Dependencies of the manuscript
 

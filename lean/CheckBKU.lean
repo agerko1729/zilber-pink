@@ -3,9 +3,10 @@ import ZilberPink.BKUMain
 import ZilberPink.SheafComparison.Base
 import ZilberPink.SheafComparison.Locus
 import ZilberPink.Geometric.Diagonal
-import ZilberPink.Geometric.CentralizerGaps
-import ZilberPink.Geometric.RelativeRank
-import ZilberPink.GlobalCounts.ConjugateLines
+import ZilberPink.Geometric.Correspondences
+import ZilberPink.HodgeTensors.Domains
+import ZilberPink.HodgeTensors.Subdomains
+import ZilberPink.TernaryComparison.HodgeSections
 import ZilberPink.Isolation.Residual
 import ZilberPink.ModelConjugation.RetainedLoss
 import ZilberPink.TernaryComparison.PointTests
@@ -38,6 +39,12 @@ open ZilberPink ZilberPink.Coordinates
 
 #print ArithmeticSamples.Moving
 #print BKU.OnlyPointDrops
+#print HodgeTensors.OrbitBound
+#print HodgeTensors.FourthOrbitBound
+#print HodgeTensors.FourthMember
+#check BKU.conjecture_iff_fourth_orbits
+#print axioms BKU.conjecture_iff_fourth_orbits
+#check BKU.conjecture_iff_joint_tensors
 #print BKU.ShortOrbitEstimate
 #print ModelConjugation.orbit
 #print PointSeparator.ShortMember
@@ -62,6 +69,31 @@ open ZilberPink ZilberPink.Coordinates
 
 /-! ## Global counting with a cutoff -/
 
+#print HodgeTensors.integralForm
+#print HodgeTensors.kernel
+#print HodgeTensors.ShortFamily
+#print HodgeTensors.OrdinaryFourth
+#check HodgeTensors.fourth_quadratic
+#print axioms HodgeTensors.fourth_quadratic
+#check HodgeTensors.fourth_domain_of_exact
+#check HodgeTensors.fourth_special_component
+#check HodgeTensors.finite_exactPreimages
+#check HodgeTensors.finite_exact_components
+#check HodgeTensors.finite_short_special
+#print HodgeTensors.intermediateIsometries
+#check HodgeTensors.fourth_invariant
+#print HodgeTensors.separated
+#check HodgeTensors.degree_separated
+#check HodgeTensors.denominator_of_family_exact
+#print HodgeTensors.shortAtypical
+#check HodgeTensors.degree_short_atypical
+#check HodgeTensors.iUnion_shortAtypical
+#print HodgeTensors.sourceByDomain
+#print HodgeTensors.ShortDomain
+#check HodgeTensors.rank_vector_eq_line
+#check HodgeTensors.shortDomain_of_vector
+#check HodgeTensors.degree_source_by_domain
+#print axioms HodgeTensors.degree_source_by_domain
 #print GradingProjector.Cert
 #print GradingProjector.MemberBound
 #print LinearDegree.shortNumerical
@@ -84,6 +116,12 @@ open ZilberPink ZilberPink.Coordinates
 #check Variation.centralizer_limit
 #check LinkCost.finite_end_restricted_numerical
 #check Legendre.exists_numerical_diagonal
+#print Correspondences.sharedRank
+#check Correspondences.finite_shared_excess
+#check Correspondences.finite_atypical_fixed_images
+#print Correspondences.doubleDrops
+#check Correspondences.finite_curve_correspondences
+#print axioms Correspondences.finite_curve_correspondences
 #check LinkCost.finite_end_curve_intersections
 #print axioms LinkCost.finite_end_curve_intersections
 
@@ -92,6 +130,19 @@ open ZilberPink ZilberPink.Coordinates
 #print Variation.MonodromySplit.ClosedFiberRealization
 #check Variation.MonodromySplit.closedFiber_of_ternary
 #print axioms Variation.MonodromySplit.closedFiber_of_ternary
+section
+open Fuchsian.SpinSquare.Permuted
+#print TernaryComparison.CompatibleGrades
+#print CompatibleAt
+#check compatibleAt_of_neat
+#check principal_marks
+#check PrincipalMark.pair_intermediate
+#check PrincipalMark.pair_point
+#check PrincipalMark.pair_tensor_fixed
+#print axioms PrincipalMark.pair_intermediate
+#print axioms PrincipalMark.pair_tensor_fixed
+end
+
 #print RankOneProducts.FrozenTernaryTest
 #check BKU.ternaryConjecture_iff_frozenTernaryTest
 #check BKU.ternary_meridian_powers

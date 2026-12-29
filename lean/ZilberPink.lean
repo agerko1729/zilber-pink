@@ -4,7 +4,6 @@ import ZilberPink.MovingPeriods.AnchorDegree
 import ZilberPink.MovingPeriods.OmittedFactors
 import ZilberPink.TernaryComparison.PointTests
 import ZilberPink.TernaryComparison.Realization
-import ZilberPink.TernaryComparison.MarkedPoints
 import ZilberPink.TernaryComparison.UnipotentCovers
 import ZilberPink.GeneralSections.Legendre
 import ZilberPink.GeneralSections.Finiteness
@@ -342,10 +341,11 @@ import ZilberPink.ArithmeticTransport.Restriction
 import ZilberPink.ArithmeticTransport.Separated
 import ZilberPink.Monodromy.RankFour
 import ZilberPink.Monodromy.ThreePlaces
-import ZilberPink.Geometric.CentralizerGaps
 import ZilberPink.Geometric.Diagonal
-import ZilberPink.Geometric.RelativeRank
-import ZilberPink.GlobalCounts.ConjugateLines
+import ZilberPink.Geometric.Correspondences
+import ZilberPink.HodgeTensors.Domains
+import ZilberPink.HodgeTensors.Subdomains
+import ZilberPink.TernaryComparison.HodgeSections
 import ZilberPink.Isolation.Residual
 import ZilberPink.ModelConjugation.RetainedLoss
 import ZilberPink.SheafComparison.Base

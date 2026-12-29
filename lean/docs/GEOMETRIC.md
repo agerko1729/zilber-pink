@@ -109,6 +109,23 @@ Both ranks can fall at the intersection. No horizontal gap or degree bound is re
 
 **Example of the two numerical tests.** Take the [moving system of the Legendre pair](../ZilberPink/LegendrePair.lean) on $C=\mathbb A^1\setminus\{0,1,2\}$. Its monodromy Lie algebra is full, with orbit dimension two and period dimension one. On $C^2$ take the sum of the two pullbacks. Independent loops give the product Lie algebra on the surface. On the diagonal the two pullbacks coincide, so the restricted monodromy is diagonal and its centralizer in the product Lie algebra is zero. The period defect falls from $4-2$ to $2-1$. The only strict irreducible enlargement is the surface, so the diagonal is special and maximal numerical. Its increment over the second pullback falls from two to zero while the period dimension falls by one. [`Legendre.exists_numerical_diagonal`](../ZilberPink/Geometric/Diagonal.lean) verifies the ranks, maximality and both tests for this positive-period example.
 
+### Finiteness with prescribed images
+
+Let $U,V$ be variations of the same pure weight and arbitrary ranks on the base $B$. Write $m_U(Z)$ for the orbit dimension of restricted connected monodromy. Set
+$$
+j(Z)=m_U(Z)+m_V(Z)-m_{U\oplus V}(Z).
+$$
+
+[Correspondences.lean](../ZilberPink/Geometric/Correspondences.lean) proves three finiteness results with no height cutoff.
+
+- In each irreducible closed $Y$, only finitely many members are maximal for $j(Z)-j(Y)>\dim Y-\dim Z$.
+- Suppose the systems are pulled back by regular maps $f$ and $g$. In any closed input, only finitely many weak optima of their sum have given Zariski image closures $\overline{f(Z)}$ and $\overline{g(Z)}$. For a proper period map at a domain level containing the monodromy of the sum, the same conclusion holds among globally maximal BKU atypical members, including those qualifying by singularity.
+- On the square of a curve $Y$, use the pullbacks of $U$ and $V$ by the first and second projections. Only finitely many irreducible closed correspondences dominating both copies of $Y$ lose at least two joint monodromy orbit dimensions relative to $Y^2$. Their intersections with the diagonal are finite after discarding those containing it. This allows partial losses, and requires neither fullness nor rational simplicity. The theorem `of_full_simple` checks the inclusion of the correspondences in the earlier curve criterion.
+
+On a smooth piece of $Y$, take the centralizer of the restricted joint monodromy inside the ambient joint monodromy. Its rank modulo the flag stabilizer is at most the sum of the two individual losses. For the Lie normalizer in the generic Lie algebra the corresponding upper bound is $a_{U\oplus V}(Y)-[j(Z)-j(Y)]$, where $a$ denotes Hodge orbit dimension. Thus a weak optimum where $j$ increases admits a bounded Lie certificate of strict orbit drop. Non-density and Noetherian induction give finiteness for members simultaneously optimal for weak defect and for $-j$. With prescribed images, restrict the input to the inverse images of both closures. Neither individual monodromy rank changes under enlargement there.
+
+For an earlier finiteness theorem on smooth curve products using joint **Hodge** orbit loss, see [`Variation.coupledCurves_finite`](CORRESPONDENCES.md#two-smooth-curves). The set of possible image pairs may be infinite. In particular, this argument gives no bound on points with varying images.
+
 ## Why density forces a full orbit
 
 The geometric argument rests on [`weak_density`](../ZilberPink/Geometric/Density.lean). Fix an irreducible input $Y$ and an integer $\alpha$. Suppose the members of $Y$ of weak defect below $\alpha$ and positive period dimension for every variation on a given finite list have Zariski-dense union. Then every nonempty relative Zariski open meets a member with these properties and with $a(W)=a(Y)$. This member can be newly constructed.

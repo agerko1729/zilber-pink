@@ -13,7 +13,7 @@ The [scope review](../SCOPE.md) compares the Lean results with the [manuscript](
 - [Local monodromy, arithmetic rigidity and the quadratic test at neat levels](MONODROMY.md#consecutive-hodge-indices)
 - [The two open level assertions, horizontal codimension and the role of period fibers](LEVELS.md)
 - [Curve counts](COUNTING.md) and [open tests on punctured lines](COUNTING.md#what-remains-on-a-punctured-line)
-- [Global counts](GLOBAL-COUNTS.md), [short tensor lines and selected conjugates](GLOBAL-COUNTS.md#selected-conjugates), [residual factor estimates](ISOLATION.md#residual-estimates) and [centralizers](GEOMETRIC.md#centralizers-and-relative-orbit-dimensions)
+- [Global counts](GLOBAL-COUNTS.md), [fourth tensor powers](GLOBAL-COUNTS.md#counting-with-tensors-of-unrestricted-order), [selected conjugates](GLOBAL-COUNTS.md#selected-conjugates), [residual factor estimates](ISOLATION.md#residual-estimates) and [centralizers](GEOMETRIC.md#centralizers-and-relative-orbit-dimensions)
 - [Field automorphisms, Hodge orbit dimensions, and arithmetic tests for finiteness](CONJUGATION.md)
 - [Compact counts and bounded Weil heights](COMPACT-COUNTS.md)
 - [The period-graph dimension inequality, compact counts in fixed families and projector heights](PERIOD-GRAPHS.md)

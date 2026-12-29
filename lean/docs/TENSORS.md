@@ -2,6 +2,8 @@
 
 **The tensor degrees are bounded. A uniform bound on the sizes of the needed Hodge classes is open.** The distinction matters both for the arithmetic comparison in §8 and for an independent route to finiteness on smooth projective bases.
 
+For the weaker test of separating a member by orbit dimension, [a single fourth-order line](GLOBAL-COUNTS.md#counting-with-tensors-of-unrestricted-order) suffices in positive rank. Its stabilizer need not equal the full point group.
+
 ## The precise finiteness criterion
 
 Let $V$ be a variation in the [coordinate model](../SCOPE.md) on a smooth irreducible projective base. Fix a reference point $z$ and a group of integral isometries of its lattice containing monodromy. Alternatively use the [generic domain quotient at rational level](QUOTIENT.md), in particular any arithmetic level. The [basis](../ZilberPink/DomainFiniteness.lean) and [pairing](../ZilberPink/DomainHeights.lean) criteria still use the **original lattice and polarization**. Take the [maximal members of each atypical class](../ZilberPink/CompactDetectorCriterion.lean), numerical and combined, in the chosen quotient. A numerical maximum may lie strictly inside a combined maximum. Take both lists.

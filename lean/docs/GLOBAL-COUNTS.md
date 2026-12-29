@@ -46,15 +46,54 @@ For a [tensor version](../ZilberPink/GlobalCounts/TensorCount.lean), fix a refer
 
 Write $\delta(W)=a(W)-p(W)$. For a special $W$ maximal among those with $\delta(W)<\delta(B)$, it suffices to require $s<\delta(B)+p(W)$. This numerical count needs no properness or level hypothesis.
 
-**Both clauses of atypicality.** At a domain level containing monodromy, use the generic Lie algebra as ambient algebra. Let $S$ be the preimage of the singular locus of the period image. Among the maximal BKU members, `shortAtypical` selects those passing the numerical test above or those contained in $S$ with a line satisfying
+**Both clauses of atypicality.** At a domain level containing monodromy, use the generic Lie algebra as ambient algebra. Let $S$ be the preimage of the singular locus of the **classical closure** of the whole period image. For a proper period map this is the singular locus of the image itself. Among the maximal BKU members, `shortAtypical` selects those passing the numerical test above or those contained in $S$ with a line satisfying
 
 $$
 s< e(T)+\dim W\qquad\text{for every irreducible closed }W\subsetneq T\subseteq S.
 $$
 
-For each $b$ and $\varepsilon>0$, `degree_short_atypical` bounds their degree sum by $O(H^\varepsilon)$, counting each member once. For a **proper** period map, `exists_shortAtypical` gives one $b$ for which every maximal BKU member qualifies at some $H$. Indeed, a member maximal by singularity alone is source-optimal in $S$, and an exact-rank witness works in either test. Only the bound on format indices is common. The length can vary with $W$.
+For each $b$ and $\varepsilon>0$, `degree_short_atypical` bounds their degree sum by $O(H^\varepsilon)$, counting each member once. For a **proper** period map, `exists_shortAtypical` gives one $b$ for which every maximal BKU member qualifies at some $H$. Indeed, a member maximal by singularity alone is source-optimal in $S$, and an exact-rank witness works in either test. In fact the next result allows $(m,k)=(4,1)$. The length can vary with $W$.
 
 Why can the rank exceed $a(W)$? The point Lie algebra [adds no directions modulo the flag stabilizer](../ZilberPink/GlobalCounts/Gap.lean) to the chosen Lie algebra. This gives the required dimension inequality for the period graph. Transport through the rational normalizer extends the certificate at one generic mark to every point of $W$. On a complementary section the displayed inequality is exactly the strict separation needed for the count. When $s=a(W)$, `denominator_of_short_exact` bounds $D(W)$ itself by a polynomial in $H$. This applies, in particular, to a line passing the numerical test with $\delta(B)-\delta(W)=1$. For larger $s$ the estimate is on the separating projector.
+
+### Counting with tensors of unrestricted order
+
+In positive rank, **one line in $V_z^{\otimes 4}$ suffices**. Fix a reference fiber with rational polarization $Q$. Write $Q_0=dQ$, where $d$ is the least common denominator of its entries. At a marked filtration $F$, test integral tensors fixed by the Hodge circle and of $Q_0$-length at most $H$, an integer $\ge 1$. Take the common kernel $K_H$ of the infinitesimal actions on these **vectors**. [ShortFamily](../ZilberPink/HodgeTensors/Families.lean) allows the format $(m,k)$ to vary without bound. It uses copies of ordinary tensor powers of degrees up to $mk$ with trivial padding. On circle-fixed integral vectors, length is the square root of the polarization self-pairing. The bound is on each vector separately.
+
+Let $L$ be the generic Lie algebra and $P$ the infinitesimal stabilizer of $F$. Assume that the circle grading $g$ at $F$ lies in $L$, as it does at a transported period. Suppose the image of $L\cap K_H$ modulo $P$ has dimension at most $s$. Then [fourth_quadratic](../ZilberPink/HodgeTensors/Selection.lean) gives a nonzero integral $v\in V_z^{\otimes 4}$ whose **line** is stable under the Hodge torus. Its line stabilizer in $L$ has image of dimension at most $s$ modulo $P$, and
+
+$$
+\|v\|_Q\le C(Q)H^2.
+$$
+
+This preserves the rank bound at the same flag. It need not preserve the joint stabilizer. The theorem also works for a Lie subalgebra $L$ containing the circle grading inside the Lie algebra of a rational similitude group. In rank zero it uses a padded scalar.
+
+Clearing $Q$ matters. In degree $j$, squared length scales by $d^j$. For example, tensoring repeatedly with a constant type-$(0,0)$ vector of squared length $1/2$ makes an uncleared length arbitrarily small. From a line of format bounded by $b$ and $Q$-length $\le H$, the joint test follows at $d^{b^2}H$.
+
+[The counting consequences](../ZilberPink/HodgeTensors/Members.lean) use a point of maximal group dimension in $W$ and a path to $z$.
+
+- If $s<e(T)+\dim W$ for every larger $T$ in the input, the least separating projector cost is polynomially bounded in $H$. Conversely, a linear multiple of this cost suffices for the joint test. The resulting degree sum is $O(H^\varepsilon)$ for each fixed closed input and every $\varepsilon>0$.
+- Among maximal BKU members at a domain level containing monodromy, count those separated in the whole base **or** in $S$. The same bound holds. Properness ensures exhaustion as $H$ increases.
+- At $s=a(W)$, the full denominator $D(W)$ is polynomially bounded. The line recovers the [connected Hodge domain](../ZilberPink/HodgeTensors/Domains.lean) through the marked flag. The two nested orbits are equal because the smaller is closed and local sections make it open in the larger. Equality of the two groups does not follow. A line constructed directly from the full projector has length at most $C(Q)D(W)$ and gives the special-component test at every integral isometry level containing monodromy.
+
+At a fixed cutoff, [finite_exactPreimages](../ZilberPink/HodgeTensors/Domains.lean) gives only finitely many distinct closed preimages of exact-rank domains in the base, even when the starting flag and the integral isometry level vary. The torus at the flag must be in the generic group. Each level must contain monodromy and normalize the generic group. The bound on length controls the stratification by the number of bounded Hodge classes in a **fixed** tensor variation. Local persistence along a stratum and closedness give finiteness of all the components. For the classical bounded-class theorem see [Cattani, Deligne and Kaplan, Theorem 1.1](https://arxiv.org/pdf/alg-geom/9402009#page=2). No growth estimate for *all* these components is asserted.
+
+[Fourth-order lines stable under additional actions](TERNARY.md#comparison-with-the-point-group) incur a polynomial cost. A line from a Lie projector detects exactly the normalizer of its image inside the similitudes. The quadratic construction need not have this property.
+
+#### Why the bound is quadratic
+
+1. [Differentiate one position](../ZilberPink/HodgeTensors/Slots.lean) at a time. For a tensor $t$, write $D_i(X)$ for the action of $X$ in position $i$ on $t$. In a Hodge orthonormal frame $\|D_i(E)\|\le H$ for each matrix unit $E$.
+2. [Contract pairs of positions](../ZilberPink/HodgeTensors/Contractions.lean). With Hodge metric adjoints, the $D_i^*D_j$ on $\operatorname{End}(V_z)$ are Hodge endomorphisms of length $O_Q(H^2)$ after clearing a fixed denominator. By circle equivariance the adjoints can be computed using the polarizations. The target pairing is integral for $Q_0$. Only the inverse of the fixed pairing on $\operatorname{End}(V_z)$ contributes denominators. The length bound is on each contraction. The sum over $i,j$ for $t$ is positive semidefinite, kills the grading $g$ and has the kernel of $\sum_i D_i$. In the span of the short endomorphisms choose a positive semidefinite $A$ killing $g$ with smallest kernel dimension. Adding any of these sums shows $\ker A\subseteq K_H$. Thus $[\operatorname{ad}X,A]=0$ implies $[g,X]\in K_H$. Removing the zero-weight part of such an $X\in L$ gives an element of $L\cap K_H$ in the same class modulo $P$.
+3. The coefficients of $A$ can be large. On the negative weights of $L$ keep a maximal nonzero minor of the commutator map nonzero. Its degree is at most $r^2$ for lattice rank $r$. Integers from $0$ to $r^2+1$ suffice for the coefficients of at most $r^4$ short spanning operators. The new operator still gives the rank bound. It need no longer kill $g$.
+4. Add the identity if the trace vanishes. [Raise the two dual indices](../ZilberPink/HodgeTensors/Fourth.lean) with $Q^{-1}$ and clear a fixed denominator. Among similitudes, nonzero trace identifies the line condition with commutation under the adjoint action. For the trace-orthogonal Lie projector in the saturated Shimura setting see [Vasiu, §4.3.1.1](https://arxiv.org/pdf/math/0307098v1#page=64) and the [projector comparison in this library](../ZilberPink/HodgeHeight/Commutant.lean).
+
+#### Source codimension and domains of definition
+
+[The source count](../ZilberPink/HodgeTensors/Subdomains.lean) takes the special members $W$ maximal among those with $e(W)<e(B)$. Maximality is imposed **before** the cutoff. Test the bound $s<e(B)+\dim W$. Every strict enlargement $T$ has $e(T)\ge e(B)$, since it lies in a special enlargement of the same orbit dimension. This proves separation. The degree sum is again $O(H^\varepsilon)$.
+
+One can test at a flag $F$ outside the period image. Its torus must lie in the generic group, and some generic point of $W$ must lift into the connected point-group orbit through $F$. Lean transports the short fourth line to that point. The degree bound is uniform over integral isometry levels containing monodromy and normalizing the generic group.
+
+In particular, suppose the projected domain contains the periods of $W$ and the difference between $a(B)$ and the point orbit dimension at $F$ exceeds $\operatorname{codim}_B W$. It suffices to have a short integral circle-fixed vector whose stabilizer in the ambient isometries lies in the point group at $F$. [The stabilizer comparison](../ZilberPink/HodgeTensors/Stabilizers.lean) gives the same filtered rank for a nonzero such vector inside the isometries and its line in the ambient group. The source count includes maximal proper special members passing this test. It requires neither simplicity nor isolation, and has no period-dimension or properness hypothesis. See the [limits of comparison with Urbanik](#relation-to-previous-work).
 
 ### Selected conjugates
 
@@ -67,6 +106,8 @@ $$
 On an infinite orbit the member being counted must belong to $E$. On a finite orbit it can be any member. **Only finitely many members qualify.** Indeed the sum of degrees on $E$ is then bounded by a constant times its square root. The resulting uniform cutoff puts all the selected sets in one finite family. Taking the union of the finite orbits represented there still gives a finite set.
 
 On the [isolated moving bases](MOVING-POINTS.md), `BKU.conjecture_iff_short_orbits` asks for such a set for **each** point $x$ with $a(x)<e(B)$. Use $|E|$ for the sum and require $s<e(B)$ at the selected points. The absence of larger defect drops ensures separation. Converse necessity follows by choosing singleton sets in a finite family. This **open estimate** makes no demand on the rank or the tensor length of the other conjugates.
+
+[BKU.conjecture_iff_fourth_orbits](../ZilberPink/HodgeTensors/Members.lean) allows one ordinary fourth tensor at each selected point. In the equivalent joint test under $Q_0$, the orders and number of tensors are unrestricted. Compression leaves the coefficient set and selections unchanged and doubles the exponent in the length bound.
 
 ### What degree means here
 
@@ -108,7 +149,9 @@ The [compact-set theorem](COMPACT-COUNTS.md) alone leaves open what happens as p
 
 ## Relation to previous work
 
-- [Urbanik, Definition 1.9 and Theorem 1.10](https://arxiv.org/pdf/2512.04491#page=4) proves a global estimate for isolated period-zero atypical members when the generic adjoint group is rationally simple. Here [Urbanik’s definition of isolated](https://arxiv.org/pdf/2512.04491#page=3) requires maximality among **all** proper special subvarieties. He uses special Mumford–Tate groups and source codimension. The BKU test in this library uses period-image codimensions and a singularity clause. Urbanik bounds a **sum of projective degrees** using tensor order and polarization pairing. The tensor can define an atypical subdomain larger than the member’s generic domain. The Lean tensor count uses a **line** in an augmented tensor representation and a filtered rank threshold. Urbanik uses a **vector** stabilizer and source codimension. The project does not prove that one theorem specializes to the other.
+- [Urbanik, Definitions 1.7–1.9 and Theorem 1.10](https://arxiv.org/pdf/2512.04491v1#page=3) bounds the sum of projective degrees of isolated atypical members of period dimension zero when the generic adjoint group is rationally simple. Isolated means maximal among **all** proper special subvarieties. Urbanik uses source codimension. The stabilizer of his defining **vector** must equal the special Mumford–Tate group at a very general flag of an atypical subdomain. This domain can be larger than the member’s generic domain. For integral $Q$, the pairing cutoff is squared length $H^2$. Clearing a rational $Q$ can cost a factor $d^R$ in squared length at fixed order $R$.
+
+  The [fixed-format count](#counting-with-a-single-tensor-line) uses a **line** and a rank threshold. The joint test takes **vectors** of unrestricted order and returns a line in the ordinary fourth power in positive rank. The [source count](#source-codimension-and-domains-of-definition) for a single vector $t$ requires only $\operatorname{Stab}_{G\cap\operatorname{Isom}(Q)}(t)\subseteq M_F$, with $G$ the ambient generic group and $M_F$ the full point group. The separate BKU test uses period-image codimension and includes singularity. Identification with Urbanik’s groups, connected domains and ample degree remains to be formalized.
 - For counting distinct projections and combining upper bounds with large Galois orbits, see [Habegger–Pila, Theorem 1.2 and Corollary 7.2](https://arxiv.org/pdf/1409.0771). For analytic interpolation and Weierstrass decomposition, see [Binyamini–Novikov](https://arxiv.org/pdf/1605.04537).
 - For the broader Hodge-theoretic setting see [Bakker–Klingler–Tsimerman on definability](https://arxiv.org/abs/1810.04801) and [Bakker–Tsimerman on Ax–Schanuel](https://benjamin-bakker.github.io/hodge.ax.schanuel.pdf). For a different use of discriminant and counting bounds for Hecke translates in the Siegel setting see [Baldi–Binyamini–Daw–Urbanik, §1.3](https://arxiv.org/pdf/2612.07478#page=5).
 
