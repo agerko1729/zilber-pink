@@ -29,13 +29,11 @@ uses the Taylor coefficients of the exponential of a linear form.
 
 namespace ZilberPink.Schneider.ExpPeriod.Vector
 open Polynomial Curve
-open Curve.RayInput (conv conv_degree)
+open Curve.JetInput Curve.RayInput
 noncomputable section
 variable {K : Type} [Field K] {σ : K →+* ℂ} {D : Curve} {u α β : ℂ}
 
-private theorem scaled_eq (w : ℂ) (f : ℂ → ℂ) (r : ℕ) :
-    FrameTaylor.scaled w f r = w^r * CauchyJet.coefficient f r := by
-  simp only [FrameTaylor.scaled,OrbitDescent.Jet.coeff,CauchyJet.coefficient,smul_eq_mul,div_eq_mul_inv,mul_comm]
+open private scaled_eq conv_eval analytic_monomial scaled_sum from ZilberPink.Elliptic.Taylor
 
 def expTerm (p : K[X]) (k r : ℕ) := C ((k:K)^r/(r.factorial:K))*p^r
 
@@ -91,17 +89,6 @@ theorem poly_degree (T : Input K) {L : ℕ} (c : Table L) (r : ℕ) :
   natDegree_sum_le_of_forall_le _ _ fun _ _ => natDegree_sum_le_of_forall_le _ _ fun _ _ =>
     natDegree_sum_le_of_forall_le _ _ fun _ _ => (natDegree_C_mul_le _ _).trans (T.basis_degree ..)
 
-private theorem conv_eval {w s : ℂ} {f g : ℂ → ℂ} (hf : AnalyticAt ℂ f 0) (hg : AnalyticAt ℂ g 0)
-    {p q : ℕ → K[X]} (hp : ∀ r, (p r).eval₂ σ s = FrameTaylor.scaled w f r)
-    (hq : ∀ r, (q r).eval₂ σ s = FrameTaylor.scaled w g r) (r : ℕ) :
-    (conv p q r).eval₂ σ s = FrameTaylor.scaled w (fun t => f t * g t) r := by
-  rw [conv,eval₂_finsetSum,FrameTaylor.scaled_mul w hf hg]
-  exact Finset.sum_congr rfl fun m _ => by rw [eval₂_mul,hp,hq]
-
-private theorem analytic_monomial (hu : u ∉ D.L.lattice) (t : ℂ) (i : ℕ) :
-    AnalyticAt ℂ (fun z => D.xFn (u+t*z)^i) 0 :=
-  (D.line_analytic (u:=u) (β:=t) (z:=0) (by simpa using hu)).pow i
-
 variable {T : Input K} (h : T.Realizes σ D u α β)
     (hu : u ∉ D.L.lattice)
 
@@ -120,12 +107,6 @@ theorem Realizes.basis_eval (s : ℂ) (i j k r : ℕ) :
   have hl := conv_eval hf hg (h.left.term_eval hu h₁ i) (h.left.term_eval hu h₂ j)
   have he := conv_eval (hf.fun_mul hg) hk hl (expTerm_eval h₃ k) r
   simpa only [one_mul,basis] using he
-
-private theorem scaled_sum {ι : Type} [Fintype ι] (w : ℂ) (f : ι → ℂ → ℂ)
-    (hf : ∀ i, AnalyticAt ℂ (f i) 0) (r : ℕ) :
-    FrameTaylor.scaled w (fun t => ∑ i, f i t) r = ∑ i, FrameTaylor.scaled w (f i) r := by
-  unfold FrameTaylor.scaled
-  rw [FrameTaylor.coeff_sum _ _ (fun i _ => hf i),Finset.mul_sum]
 
 include h hu in
 /-- Evaluation at arbitrary slopes includes constant second or third coordinates. -/
@@ -169,7 +150,7 @@ divide this denominator at every order in the jet.
 
 namespace ZilberPink.Schneider.ExpPeriod.Vector
 open Curve RatioLog Polynomial
-open Curve.RayInput (conv denominator_pos jetBudget)
+open Curve.RayInput
 noncomputable section
 variable {K : Type} [Field K]
 namespace Input
@@ -181,102 +162,14 @@ structure Cleared (T : Input K) (a m : ℕ) : Prop where
   speed₁ : Sized ((a:K) * T.a) m
   speed₂ : Sized ((a:K) * T.b) m
 
-variable {a m L H b d : ℕ}
+open private Bounded Bounded.linear Bounded.pow conv_bound denominator_bound RayInput.expense term_bound
+  from ZilberPink.Elliptic.CoefficientSize
 
-private theorem sized_sum {I : Type} (s : Finset I) (f : I → K)
-    (hf : ∀ i ∈ s, Sized (f i) b) (hc : s.card ≤ 2^m) :
-    Sized (∑ i ∈ s, f i) (m+b) := by
-  classical
-  rw [←Finset.sum_attach]
-  exact Sized.sum (fun i : s => hf i.val i.property) (by simpa using hc)
-
-private def Bounded (H b : ℕ) (p : K[X]) := ∀ n ≤ H, Sized (p.coeff n) b
-
-private theorem Bounded.linear {x y : K} (hx : Sized x m) (hy : Sized y m) :
-    Bounded H m (C x + C y * X) := by
-  intro n _
-  rcases n with _ | _ | n
-  · simpa using hx
-  · simpa using hy
-  simpa [coeff_C,coeff_X] using Sized.nat (K:=K) (Nat.zero_le (2^m))
-
-private theorem Bounded.mul {p q : K[X]} (hf : Bounded H b p) (hg : Bounded H d q)
-    (hH : H+1 ≤ 2^m) : Bounded H (m+(b+d)) (p*q) := by
-  intro n hn
-  rw [coeff_mul]
-  refine sized_sum _ _ ?_ (by rw [Finset.Nat.card_antidiagonal]; omega)
-  intro i hi
-  have he := Finset.mem_antidiagonal.mp hi
-  exact (hf _ (by omega)).mul (hg _ (by omega))
-
-private theorem Bounded.pow {p : K[X]} (hf : Bounded H b p) (hH : H+1 ≤ 2^m) (r : ℕ) :
-    Bounded H ((m+b)*r) (p^r) := by
-  induction r with
-  | zero =>
-    have h₀ : Sized (0:K) 0 := by simpa using Sized.nat (K:=K) (show 0 ≤ 2^0 by decide)
-    have h₁ : Sized (1:K) 0 := by simpa using Sized.nat (K:=K) (show 1 ≤ 2^0 by decide)
-    simpa using Bounded.linear (H:=H) h₁ h₀
-  | succ r ih =>
-    rw [pow_succ',show (m+b)*(r+1) = m+(b+(m+b)*r) by ring]
-    exact hf.mul ih hH
-
-private theorem conv_bound {p q : ℕ → K[X]} {x y : K}
-    (hp : ∀ r ≤ H, Bounded H b (C x * p r)) (hq : ∀ r ≤ H, Bounded H d (C y * q r))
-    (hH : H+1 ≤ 2^m) (r : ℕ) (hr : r ≤ H) :
-    Bounded H (m+(m+(b+d))) (C (x*y) * conv p q r) := by
-  intro n hn
-  rw [conv,Finset.mul_sum,finsetSum_coeff]
-  refine sized_sum _ _ ?_ (by rw [Finset.card_range]; omega)
-  intro k hk
-  rw [Finset.mem_range] at hk
-  rw [map_mul,mul_mul_mul_comm]
-  exact ((hp k (by omega)).mul (hq (r-k) (by omega)) hH) n hn
-
-private theorem denominator_bound (ha : a ≤ 2^m) (hn : L+2*H+6 ≤ 2^m) :
-    RayInput.denominator a L H ≤ 2^(m*H+m*(L+2*H)) := by
-  rw [RayInput.denominator,pow_add 2,pow_mul,pow_mul]
-  exact Nat.mul_le_mul ((Nat.factorial_le_pow H).trans (Nat.pow_le_pow_left (by omega) H))
-    (Nat.pow_le_pow_left ha _)
-
-variable [CharZero K] {σ : K →+* ℂ} {D : Curve} {u α β : ℂ}
-
-private def expense (L H m : ℕ) := 10*(L+H+1)*(m+1)
-
-private theorem term_bound {U : JetInput K} (hu : U.Realizes σ D u) (hz : u ∉ D.L.lattice)
-    (ha : 0 < a) (hm : a ≤ 2^m) (hU : U.Cleared a m) (hn : L+2*H+6 ≤ 2^m)
-    {p : K[X]} (hp : Bounded H m (C (a:K) * p)) {i r : ℕ} (hi : i ≤ L) (hr : r ≤ H) :
-    Bounded H (expense L H m) (C (RayInput.denominator a L H:K) * U.term p i r) := by
-  let N := L+2*H
-  have ht : i+2*r ≤ N := by unfold N; omega
-  let z := jetNumerator (a:K) ((a:K)^2*U.h) ((a:K)*U.x) ((a:K)*U.y) i r
-  have hb : Sized z (m*N+(3*m+3)*r) :=
-    jetNumerator_bound (Sized.nat hm) hU.h hU.x hU.y hn ht
-  have hd : r.factorial * a^(i+2*r) ∣ RayInput.denominator a L H :=
-    mul_dvd_mul (Nat.factorial_dvd_factorial hr) (pow_dvd_pow a ht)
-  obtain ⟨b,hb'⟩ := hd
-  have hh : b ≤ RayInput.denominator a L H :=
-    Nat.le_of_dvd (denominator_pos ha L H) ⟨_,hb'.trans (mul_comm ..)⟩
-  have hg : Sized (b:K) (m*H+m*N) := Sized.nat (hh.trans (denominator_bound hm hn))
-  have he : (RayInput.denominator a L H:K) * U.entry i r = ((b:K)*z) * (a:K)^r := by
-    have h := hu.entry_scaled hz (Nat.cast_ne_zero.mpr ha.ne' : (a:K) ≠ 0) i r
-    rw [hb',Nat.cast_mul,Nat.cast_mul,Nat.cast_pow,show i+2*r = (i+r)+r by omega,pow_add]
-    unfold z
-    rw [←h]
-    ring
-  have hP : C (RayInput.denominator a L H:K) * U.term p i r = C ((b:K)*z) * (C (a:K) * p)^r := by
-    rw [JetInput.term,←mul_assoc,←map_mul,he,map_mul,map_pow,mul_pow,mul_assoc]
-  intro k hk
-  rw [hP,coeff_C_mul]
-  have hH : H+1 ≤ 2^m := by omega
-  refine ((hg.mul hb).mul ((hp.pow hH r) k hk)).mono ?_
-  have h := Nat.mul_le_mul_left (5*m+3) hr
-  unfold expense N
-  ring_nf at h ⊢
-  omega
+variable {a m L H b : ℕ} [CharZero K] {σ : K →+* ℂ} {D : Curve} {u α β : ℂ}
 
 private theorem exp_bound (ha : 0 < a) (hm : a ≤ 2^m) (hn : L+2*H+6 ≤ 2^m)
     {p : K[X]} (hp : Bounded H m (C (a:K)*p)) {i r : ℕ} (hi : i ≤ L) (hr : r ≤ H) :
-    Bounded H (expense L H m) (C (RayInput.denominator a L H:K)*expTerm p i r) := by
+    Bounded H (RayInput.expense L H m) (C (RayInput.denominator a L H:K)*expTerm p i r) := by
   have hd : r.factorial*a^r ∣ RayInput.denominator a L H :=
     mul_dvd_mul (Nat.factorial_dvd_factorial hr) (pow_dvd_pow a (by omega))
   obtain ⟨q,hq⟩ := hd
@@ -293,9 +186,9 @@ private theorem exp_bound (ha : 0 < a) (hm : a ≤ 2^m) (hn : L+2*H+6 ≤ 2^m)
   intro k hk
   rw [he,coeff_C_mul]
   have hH : H+1 ≤ 2^m := by omega
-  refine ((ht.mul (hs.pow r)).mul ((hp.pow hH r) k hk)).mono ?_
+  refine ((ht.mul (hs.pow r)).mul (Bounded.pow hp hH r k hk)).mono ?_
   have h := Nat.mul_le_mul_left m hr
-  unfold expense
+  unfold RayInput.expense
   ring_nf at h ⊢
   omega
 
@@ -325,7 +218,7 @@ theorem Realizes.basis_bound {i j k r : ℕ} (hi : i ≤ L) (hj : j ≤ L) (hk :
   rw [coeff_C_mul] at hs
   rw [Nat.cast_pow,pow_succ,pow_two,basis]
   refine hs.mono ?_
-  unfold expense jetBudget
+  unfold RayInput.expense jetBudget
   ring_nf
   omega
 

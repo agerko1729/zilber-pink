@@ -1,116 +1,12 @@
-import ZilberPink.PureVariations.Lattices
-import ZilberPink.StalkVariationCharts
+import ZilberPink.PureVariations.FlatCoordinates
 import ZilberPink.CornerStepMatch
 import ZilberPink.EllipticModularColumns
 
 /-!
-# Holomorphic generation and transversality in arbitrary flat markings
+# Constancy of the Hodge numbers
 
-On an overlap, the change of complex coordinates is locally constant:
-its columns are the coordinates of integral basis sections. Hence a
-horizontal frame along a plot gives such a frame in any flat marking.
--/
-
-namespace ZilberPink.Coordinates.PureVariations
-open Function Set Filter TopologicalSpace CategoryTheory LatticeSheaf
-open scoped Topology TensorProduct
-noncomputable section
-
-variable {B : TopCat.{0}} {S : B.Presheaf AddCommGrpCat.{0}}
-    {U V : Opens B} {r : ℕ}
-
-/-- Express a filtration step in the coordinates of the given marking. -/
-def markedStep (F : StalkSteps S) (P : Marking S r U) (x : B) (p : ℤ) : Set (Vec r) := by
-  classical
-  exact if h : x ∈ U then P.complexCoordinates h '' (F x p : Set _) else ∅
-
-theorem markedStep_eq (F : StalkSteps S) (P : Marking S r U) {x : B} (h : x ∈ U) (p : ℤ) :
-    markedStep F P x p = P.complexCoordinates h '' (F x p : Set _) := by
-  simp only [markedStep, dif_pos h]
-
-theorem markedStep_frames (F : StalkSteps S) (A : Frames S r) (i x : B) (p : ℤ) :
-    markedStep F (A.marking i) x p = A.chartStep F i x p := rfl
-
-private def change (P : Marking S r U) (L : Marking S r V) {x : B} (hx : x ∈ U) (kx : x ∈ V) :
-    Vec r ≃ₗ[ℂ] Vec r := (P.complexCoordinates hx).symm.trans (L.complexCoordinates kx)
-
-private theorem change_single (P : Marking S r U) (L : Marking S r V)
-    {x : B} (hx : x ∈ U) (kx : x ∈ V) (i j : Fin r) :
-    change P L hx kx (Pi.single i 1) j =
-      ((L.fiber kx).symm (S.germ U x hx (P.basisSections (Pi.single i 1))) j : ℂ) := by
-  rw [← coords_single P hx i, change, LinearEquiv.trans_apply, LinearEquiv.symm_apply_apply,
-    Marking.complexCoordinates_tmul, mul_one]
-  rfl
-
-/-- A single invertible matrix relates all steps on a neighborhood of the center. -/
-theorem markedStep_change (F : StalkSteps S) (P : Marking S r U) (L : Marking S r V)
-    {x : B} (hx : x ∈ U) (kx : x ∈ V) :
-    ∃ T : Mat r, T.det ≠ 0 ∧ ∀ᶠ y in 𝓝 x, ∀ p, T.mulVec '' markedStep F P y p = markedStep F L y p := by
-  let e := change P L hx kx
-  let T := LinearMap.toMatrix' e.toLinearMap
-  have ht : T.mulVec = e := funext (LinearMap.toMatrix'_mulVec e.toLinearMap)
-  have hd := ((Matrix.isUnit_iff_isUnit_det T).mp
-    (Matrix.mulVec_injective_iff_isUnit.mp (ht ▸ e.injective))).ne_zero
-  refine ⟨T, hd, ?_⟩
-  have hs (i : Fin r) := L.locally_constant kx hx (P.basisSections (Pi.single i 1))
-  filter_upwards [U.isOpen.mem_nhds hx, V.isOpen.mem_nhds kx, eventually_all.mpr hs] with y hy ky h p
-  have he : e = change P L hy ky := by
-    apply LinearEquiv.toLinearMap_injective
-    apply (Pi.basisFun ℂ (Fin r)).ext
-    intro i
-    ext j
-    rw [Pi.basisFun_apply]
-    change change P L hx kx (Pi.single i 1) j = change P L hy ky (Pi.single i 1) j
-    rw [change_single, change_single, h i ky hy]
-  rw [markedStep_eq F P hy, markedStep_eq F L ky, ht, he, ← image_comp]
-  have hf : change P L hy ky ∘ P.complexCoordinates hy = L.complexCoordinates ky :=
-    funext fun v => by simp [change]
-  rw [hf]
-
-variable {X : Type} [TopologicalSpace X] {n d : ℕ} {M : ProjectiveModel X n}
-    (D : StalkVariation M r) {W : Opens M.analyticBase} {g : Vec d → X}
-
-/-- A simultaneous holomorphic frame for all the filtration steps in the given
-marking, with Griffiths transversality at the center. -/
-theorem exists_horizontal_frame (P : Marking D.lattice.presheaf r W)
-    (hg : M.Plot g) (h : M.point (g 0) ∈ W) :
-    ∃ A : Vec d → Mat r, HorizontalFrame D.label A A ∧
-      ∀ᶠ t in 𝓝 0, ∀ p, step D.label (A t) p = markedStep D.F P (M.point (g t)) p := by
-  let x := M.point (g 0)
-  let L := D.frames.marking x
-  obtain ⟨T, hd, ht⟩ := markedStep_change D.F L P (D.frames.covers x) h
-  obtain ⟨H, hH⟩ := D.exists_splitting
-  obtain ⟨A, ha⟩ := (D.charts hH).preferred hg
-  change HorizontalFrame D.label (H (g 0) ∘ g) A at ha
-  refine ⟨fun t => T * A t, ha.of_change T hd ?_, ?_⟩
-  · filter_upwards [ha.flags] with t he p
-    rw [← he.2 p]
-    exact (columnSpace_mul T (A t) _).symm
-  have hf : Tendsto (M.point ∘ g) (𝓝 0) (𝓝 x) := hg.continuousAt_point.tendsto
-  filter_upwards [ha.flags, hf.eventually ((D.frames.U x).isOpen.mem_nhds (D.frames.covers x)),
-    hf.eventually ht] with t he hy hc p
-  calc
-    step D.label (T * A t) p = T.mulVec '' step D.label (A t) p := columnSpace_mul _ _ _
-    _ = T.mulVec '' markedStep D.F L (M.point (g t)) p :=
-      congrArg (T.mulVec '' ·) ((he.2 p).trans ((hH (g 0) (g t) hy).2 p))
-    _ = markedStep D.F P (M.point (g t)) p := hc p
-
-/-- The two conditions on holomorphic section germs hold in every marking and
-along every plot. The rank of the marking is automatically the rank of the lattice. -/
-theorem horizontal_steps {s : ℕ} (P : Marking D.lattice.presheaf s W)
-    (hg : M.Plot g) (h : M.point (g 0) ∈ W) :
-    HorizontalSteps (fun t => markedStep D.F P (M.point (g t))) := by
-  have he : s = r := (marking_rank P h).symm.trans
-    (marking_rank (D.frames.marking _) (D.frames.covers _))
-  subst s
-  obtain ⟨A, ha, hs⟩ := exists_horizontal_frame D P hg h
-  exact (horizontalSteps_iff.mpr ⟨ha.generated, ha.sections⟩).congr (hs.mono fun _ he => funext he)
-
-end
-end ZilberPink.Coordinates.PureVariations
-
-/-!
-## Constancy of the Hodge numbers
+The holomorphic frame and section tests in arbitrary markings are in
+`ZilberPink.PureVariations.FlatCoordinates`.
 
 Holomorphic sections extending a basis stay independent near the center.
 Applying this to two opposite steps whose dimensions sum to the rank

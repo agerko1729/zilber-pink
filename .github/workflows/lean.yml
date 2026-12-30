@@ -18,6 +18,15 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
         with:
           persist-credentials: false
+      - name: Reject tracked build products and scratch files
+        shell: sh
+        run: |
+          ignored=$(git ls-files --cached --ignored --exclude-per-directory=.gitignore)
+          if [ -n "$ignored" ]; then
+            echo "Tracked files matching repository ignore rules" >&2
+            printf '%s\n' "$ignored" >&2
+            exit 1
+          fi
       - uses: leanprover/lean-action@ba3fdfe5c4476c925da13bf11a005ddb47e47aee
         with:
           lake-package-directory: lean
@@ -25,6 +34,24 @@ jobs:
           build: true
           use-github-cache: false
           use-mathlib-cache: true
+      - name: Check the standalone conjecture and its import budget
+        working-directory: lean
+        run: |
+          lake env lean -DwarningAsError=true --stdin <<'LEAN'
+          import ZilberPink.PureVariations.Statement
+
+          open Lean Elab Command in
+          run_cmd do
+            let env ← getEnv
+            let imported := env.header.moduleNames.filter (Name.isPrefixOf `ZilberPink ·)
+            if imported.size > 650 then
+              throwError "The standalone statement imports {imported.size} project modules"
+            logInfo m!"Standalone statement imports {imported.size} project modules"
+
+          open ZilberPink.Coordinates in
+          example : PureVariations.Conjecture ↔ BKU.Conjecture :=
+            PureVariations.conjecture_iff_bku
+          LEAN
       - name: Show the conjecture and the hypotheses of the reduction
         working-directory: lean
         run: lake env lean -DwarningAsError=true CheckBKU.lean

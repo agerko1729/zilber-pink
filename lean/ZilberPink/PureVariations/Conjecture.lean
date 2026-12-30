@@ -3,13 +3,13 @@ import ZilberPink.HodgeTensors.Members
 import ZilberPink.PureVariations.Sections
 
 /-!
-# Zilber–Pink for classical polarizable integral variations
+# Independence and equivalent forms of the classical conjecture
 
-The input consists of a classical variety and a filtered lattice. At
-a reference point specify the level by its action on the complexified
-stalk. If a marked presentation at that level meets the hypotheses
-of the proper-map conjecture, all presentations give the same family.
-No conjecture is assumed in this comparison.
+`ZilberPink.PureVariations.Statement` defines `Conjecture` and
+`HasFamily` and proves equivalence to `BKU.Conjecture`. Here we
+show that the choice of embedding, frames and polarization leaves
+the family at the given stalk action unchanged. We also compare
+with the Hodge class test and the open arithmetic estimate.
 -/
 
 namespace ZilberPink.Coordinates.PureVariations
@@ -64,18 +64,6 @@ theorem change_choices (L : Framed S.plotSpace r) (K : Framed S.plotSpace s)
 
 end Framed
 
-/-- Candidate levels specified as sets of transformations of the reference
-fiber. Only actions of the prescribed arithmetic subgroups are admitted. -/
-abbrev StalkActions (D : FilteredLattice S.plotSpace) (z : S.X) :=
-  Set (ComplexStalk D.lattice.presheaf (S.point z) → ComplexStalk D.lattice.presheaf (S.point z))
-
-/-- A family at the given level. The witnesses choose a presentation,
-markings and a polarization. The comparison theorem eliminates these choices. -/
-def HasFamily (D : FilteredLattice S.plotSpace) (z : S.X)
-    (A : StalkActions D z) (C : Set (Subvariety S.X)) : Prop :=
-  ∃ (r : ℕ) (L : Framed S.plotSpace r) (P : S.Presentation) (Γ : Subgroup (RationalChange r)),
-    L.D = D ∧ HEq (L.action (S.point z) Γ) A ∧ ProperFamily P.obj (L.realize P).atlas z Γ C
-
 /-- One may use any one marked realization of the filtered lattice. -/
 theorem hasFamily_iff (L : Framed S.plotSpace r) (P : S.Presentation)
     (z : S.X) (A : StalkActions L.D z) (C : Set (Subvariety S.X)) :
@@ -103,28 +91,6 @@ theorem HasFamily.unique {D : FilteredLattice S.plotSpace} {A : StalkActions D z
   rw [← eq_of_heq he, hasFamily_action_iff L P] at h'
   obtain ⟨_, _, _, _, _, hc'⟩ := h'
   exact hc.symm.trans hc'
-
-/-- The Zilber–Pink conjecture with a proper period map, for one pure
-weight on a smooth irreducible classical complex quasi-projective variety.
-This proposition has no unconditional proof here. -/
-def Conjecture : Prop :=
-  ∀ (S : ClassicalBase) (D : FilteredLattice S.plotSpace), IsVariation D →
-    ∀ (z : S.X) (A : StalkActions D z) (C : Set (Subvariety S.X)),
-      HasFamily D z A C → (maximalMembers C).Finite
-
-/-- The marked and unmarked problems are equivalent. -/
-theorem conjecture_iff_bku : Conjecture ↔ BKU.Conjecture := by
-  constructor
-  · intro h B r E z Γ hg hi hf hn hp
-    let P := ClassicalBase.modelPresentation B
-    obtain ⟨L, hL⟩ := Framed.realize_surjective P E
-    apply h (ClassicalBase.ofModel B) L.D L.valid z (L.action _ Γ) _
-    refine (hasFamily_action_iff L P z Γ _).mpr ?_
-    change L.realize P = E at hL
-    rw [hL]
-    exact ⟨hg, hi, hf, hn, hp, rfl⟩
-  rintro h S D _ z A C ⟨r, L, P, Γ, _, _, hg, hi, hf, hn, hp, rfl⟩
-  exact h P.obj r (L.realize P) z Γ hg hi hf hn hp
 
 /-- One open arithmetic bound suffices for the unmarked problem.
 Conversely finiteness gives that bound by taking singletons. -/

@@ -20,18 +20,20 @@ With [elan](https://github.com/leanprover/elan) installed, start at the reposito
 ```sh
 cd lean
 lake exe cache get
-lake build ZilberPink.BKUStatement
+lake build ZilberPink.PureVariations.Statement
 ```
 
-To print only the conjecture and the two clauses of atypicality after that build, run this in a POSIX shell.
+This builds the [classical statement](ZilberPink/PureVariations/Statement.lean) and its equivalence to the coordinate conjecture. CI limits this entry point to 650 project modules, excluding Mathlib and its dependencies. To inspect the two formulations and the two clauses of atypicality, run this in a POSIX shell.
 
 ```sh
-printf '%s\n' 'import ZilberPink.BKUStatement' \
+printf '%s\n' 'import ZilberPink.PureVariations.Statement' \
+  '#print ZilberPink.Coordinates.PureVariations.Conjecture' \
+  '#check ZilberPink.Coordinates.PureVariations.conjecture_iff_bku' \
   '#print ZilberPink.Coordinates.BKU.Conjecture' \
   '#print ZilberPink.Coordinates.BKU.atypical' | lake env lean --stdin
 ```
 
-To build just the main equivalence and its dependencies, run `lake build ZilberPink.BKUMain` from `lean/`. For the short tensor criterion alone, use `lake build ZilberPink.HodgeTensors.Members`. To print the definitions, proved implications and selected special cases, run the following command there. It builds the imports of the inspection script first.
+For the coordinate statement alone, run `lake build ZilberPink.BKUStatement`. To build the coordinate reduction to the projector estimate, run `lake build ZilberPink.BKUMain` from `lean/`. For the short tensor criterion alone, use `lake build ZilberPink.HodgeTensors.Members`. To print the definitions, proved implications and selected special cases, run the following command there. It builds the imports of the inspection script first.
 
 ```sh
 lake lean CheckBKU.lean -- -DwarningAsError=true
@@ -82,6 +84,6 @@ lake build ZilberPink.HodgeHeight.Pairs
 
 ## Repository practice
 
-Publish only after a substantive mathematical advance or correction. Batch related results into a single reviewed commit. Examples include proving a case of the conjecture, removing a hypothesis in a main reduction, or correcting a material error. Group supporting lemmas and documentation with that result. Keep experiments in `scratch/` and exclude build products. Before publishing, state the open premises, check the build and axiom audit, and replay the proofs in a fresh kernel.
+Publish proof changes only after a substantive mathematical advance or correction. Batch related results into a single reviewed commit. Examples include proving a case of the conjecture, removing a hypothesis in a main reduction, or correcting a material error. Group supporting lemmas and documentation with that result. Keep experiments in `scratch/` and exclude build products. Before publishing, state the open premises, check the build and axiom audit, and replay the proofs in a fresh kernel.
 
 The [manuscript](../README.md#provenance) and the formalization were developed with OpenAI’s Codex.

@@ -1,13 +1,14 @@
+import ZilberPink.PureVariations.Statement
 import ZilberPink.PureVariations.Variations
 import ZilberPink.PureVariations.ClassicalTopology
 import ZilberPink.SheafComparison.Locus
 
 /-!
-# Presentations of a variation on a classical variety
+# Comparing presentations and levels
 
-The complex topology and the analytic plots are intrinsic. The chosen
-markings and polarization can be held fixed while changing the algebraic
-embedding. In that case the two atlases are related by regular pullback.
+`ZilberPink.PureVariations.Statement` defines the realization of a
+framed variation and `ProperFamily`. We compare realizations under
+a change of embedding and transfer the level between markings.
 -/
 
 namespace ZilberPink.Coordinates.PureVariations
@@ -16,61 +17,10 @@ open Function Set Filter TopologicalSpace CategoryTheory Opposite LatticeSheaf
 open scoped Topology TensorProduct
 noncomputable section
 
-def ClassicalBase.plotSpace (S : ClassicalBase) : PlotSpace where
-  space := S.analyticBase
-  plot g := S.Plot (S.value ∘ g)
+open private spaceOn from ZilberPink.PureVariations.Statement
 
-private def spaceOn (X : Type) (t : TopologicalSpace X)
-    (L : ∀ {d : ℕ}, (Vec d → X) → Prop) : PlotSpace := ⟨@TopCat.of X t, @L⟩
-
-variable {S : ClassicalBase} (P : S.Presentation)
-
-theorem ClassicalBase.Presentation.plots_eq : @S.Plot = @P.M.Plot :=
-  funext fun _ => funext fun g => propext (P.plot_iff g)
-
-theorem ClassicalBase.Presentation.plotSpace_eq : S.plotSpace = modelSpace P.M :=
-  congrArg₂ (spaceOn S.X) P.pointsTopology_eq P.plots_eq
-
-variable {T U : PlotSpace} {r : ℕ}
-
-/-- Auxiliary choices on the intrinsic space. These supplement the
-original filtration, never replace its lattice. -/
-structure Framed (T : PlotSpace) (r : ℕ) where
-  D : FilteredLattice T
-  valid : IsVariation D
-  e : Frames D.lattice.presheaf r
-  label : Fin r → ℤ
-  Q : T.space → Matrix (Fin r) (Fin r) ℚ
-  form : ∀ x, ComplexStalk D.lattice.presheaf x → ComplexStalk D.lattice.presheaf x → ℂ
-  flat : ∀ (i x : T.space) (h : x ∈ e.U i) u v,
-    pairing (Q i) ((e.marking i).complexCoordinates h u)
-      ((e.marking i).complexCoordinates h v) = form x u v
-  pure : ∀ (i x : T.space), x ∈ e.U i → ∃ A : Mat r,
-    Polarized D.weight label (Q i) A ∧ ∀ p, step label A p = e.chartStep D.F i x p
-
+variable {S : ClassicalBase} {T : PlotSpace} {r : ℕ}
 variable {X : Type} [TopologicalSpace X] {n : ℕ} {M : ProjectiveModel X n}
-
-def framed (E : StalkVariation M r) : Framed (modelSpace M) r :=
-  ⟨unmark E, unmark_variation E, E.frames, E.label, E.Q, E.form, E.flat, E.pure⟩
-
-def Framed.stalk [IrreducibleSpace X] (L : Framed (modelSpace M) r)
-    (hs : M.Smooth) : StalkVariation M r where
-  lattice := L.D.lattice
-  frames := L.e
-  weight := L.D.weight
-  label := L.label
-  F := L.D.F
-  form := L.form
-  Q := L.Q
-  flat := L.flat
-  pure := L.pure
-  horizontal x := by
-    obtain ⟨A⟩ := hs.2.exists_local_plot x
-    have hi : M.point (A.g 0) ∈ L.e.U (M.point x) := by rw [A.center]; exact L.e.covers _
-    exact ⟨_, A, L.valid.horizontal (L.e.marking _) (g := M.point ∘ A.g) A.plot hi⟩
-
-theorem stalk_framed [IrreducibleSpace X] (hs : M.Smooth) (E : StalkVariation M r) :
-    (framed E).stalk hs = E := rfl
 
 theorem exists_framed (D : FilteredLattice S.plotSpace) :
     IsVariation D ↔ ∃ (r : ℕ) (L : Framed S.plotSpace r), L.D = D := by
@@ -85,20 +35,6 @@ theorem exists_framed (D : FilteredLattice S.plotSpace) :
   exact L.valid
 
 namespace Framed
-
-def transport (L : Framed T r) (h : T = U) : Framed U r := h ▸ L
-
-theorem transport_back (L : Framed T r) (h : T = U) :
-    (L.transport h).transport h.symm = L := by cases h; rfl
-
-def realize (L : Framed S.plotSpace r) (P : S.Presentation) : StalkVariation P.M r :=
-  (L.transport P.plotSpace_eq).stalk P.obj.smooth
-
-theorem realize_surjective (P : S.Presentation) :
-    Surjective (fun L : Framed S.plotSpace r => L.realize P) := by
-  intro E
-  refine ⟨(framed E).transport P.plotSpace_eq.symm, ?_⟩
-  simp only [realize, transport_back, stalk_framed]
 
 private def Splitting (L : Framed T r) (H : T.space → T.space → Mat r) : Prop :=
   ∀ i x, x ∈ L.e.U i → Polarized L.D.weight L.label (L.Q i) (H i x) ∧
@@ -169,29 +105,7 @@ open scoped TensorProduct
 noncomputable section
 variable {T : PlotSpace} {r s : ℕ}
 
-private def operator {U : Type} (e : U ≃ Vec r) (g : RationalChange r) : U → U :=
-  fun v => e.symm (g.l.mulVec (e v))
-
-private theorem operator_injective {U : Type} (e : U ≃ Vec r) : Function.Injective (operator e) := by
-  intro g h he
-  apply RationalChange.eq_of_left_eq
-  apply Matrix.ext_iff_mulVec.mpr
-  intro w
-  obtain ⟨v, rfl⟩ := e.surjective w
-  exact e.symm.injective (congrFun he v)
-
-/-- The level as a set of transformations on the unmarked complex stalk. -/
-def Framed.action (L : Framed T r) (z : T.space) (Γ : Subgroup (RationalChange r)) :
-    Set (ComplexStalk L.D.lattice.presheaf z → ComplexStalk L.D.lattice.presheaf z) :=
-  operator ((L.e.marking z).complexCoordinates (L.e.covers z)).toEquiv '' (Γ : Set _)
-
-theorem Framed.action_injective (L : Framed T r) (z : T.space) : Function.Injective (L.action z) := by
-  let e := ((L.e.marking z).complexCoordinates (L.e.covers z)).toEquiv
-  intro Γ Δ h
-  ext g
-  have he := Set.ext_iff.mp h (operator e g)
-  change operator e g ∈ operator e '' (Γ : Set _) ↔ operator e g ∈ operator e '' (Δ : Set _) at he
-  simpa only [(operator_injective e).mem_set_image] using he
+open private operator from ZilberPink.PureVariations.FlatCoordinates
 
 private theorem conjugate_action {U : Type} (e f : U ≃ Vec r) (k : RationalChange r)
     (h : ∀ v, k.l.mulVec (e v) = f v) (Γ : Subgroup (RationalChange r)) :
@@ -217,14 +131,6 @@ private theorem complexIso_self {A : TopCat.{0}} (S : A.Sheaf AddCommGrpCat.{0})
     change z ⊗ₜ[ℤ] ((TopCat.Presheaf.stalkFunctor AddCommGrpCat x).map (𝟙 S.presheaf) a) = _
     simp
     rfl
-
-/-- The proper period map and the two atypicality tests at a connected
-neat integral level of finite index in the integral generic group. -/
-def ProperFamily (B : ModelObj) {r : ℕ} (V : Variation B.M r) (z : B.X)
-    (Γ : Subgroup (RationalChange r)) (C : Set (Subvariety B.X)) : Prop :=
-  ∃ hg : V.monodromyGroup z ≤ Γ,
-    Γ ≤ V.integralIdentityGroup B.smooth z ∧ Γ.relIndex (V.integralGenericGroup B.smooth z) ≠ 0 ∧
-    NeatLevel Γ ∧ IsProperMap (V.hodgePeriodMap hg B.smooth) ∧ BKU.atypical V hg = C
 
 /-- For the same filtered lattice, keep the action on its reference
 stalk fixed. All the level and properness conditions transfer, and

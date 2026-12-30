@@ -1,6 +1,6 @@
 # What would finish the Lean proof?
 
-**The general conjecture is unproved here.** Its equivalent [classical](ZilberPink/PureVariations/Conjecture.lean) and [coordinate](ZilberPink/BKUStatement.lean) types are `PureVariations.Conjecture` and `BKU.Conjecture` in the namespace `ZilberPink.Coordinates`. The project proves the equivalences and cases below using Lean's standard axioms. It has no term of either type free of additional mathematical hypotheses.
+**The general conjecture is unproved here.** Its equivalent [classical](ZilberPink/PureVariations/Statement.lean) and [coordinate](ZilberPink/BKUStatement.lean) types are `PureVariations.Conjecture` and `BKU.Conjecture` in the namespace `ZilberPink.Coordinates`. The project proves the equivalences and cases below using Lean's standard axioms. It has no term of either type free of additional mathematical hypotheses.
 
 ## The route through the counting theorem
 
